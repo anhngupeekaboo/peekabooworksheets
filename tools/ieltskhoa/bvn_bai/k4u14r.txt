@@ -1,0 +1,173 @@
+=== 11
+--- gram The examiner’s toolbox | Exact words, linking and this + noun · 12 questions | “Good thing, good thing, good thing …” The examiner is asleep! Wake him up with exact words.
+R Link with this + noun | **This** problem / trend / idea / method + verb | Many pupils are nervous. **This problem** is often ignored.
+R Link with a result | As a result, … · **which means that** … | He revised early, **which means that** he slept well.
+R Exact words | good → **effective, useful** · important → **essential** · a lot of → **a large number of** | It is **an effective** method.
+R Careful words | **may, can, tend to** + V · often, usually | Short breaks **can help** pupils to concentrate.
+Exams make many pupils nervous. This ___ is often ignored. :: problem|problems|thing of :: this + danh từ số ít.
+The figures rose quickly after 2010. This [[trend]] continued until 2020. (t…) :: Nói lại “rose quickly” bằng <b>this trend</b>.
+Which word is the most exact? “Reading aloud is a ___ way to learn sounds.” :: useful|nice|big :: useful: có ích, chính xác hơn nice.
+Small children tend [[to imitate]] (imitate) their parents. :: tend <b>to V</b>: có xu hướng.
+He practised every day, [[which]] means that he made fast progress. :: , <b>which</b> thay cho cả ý phía trước.
+“Homework is very, very important.” Say it better: “Homework is ___.” :: essential|importanter|much important :: very important = <b>essential</b>.
+Find the mistake: “These method is used in many schools.” :: These|is|many :: method số ít: <b>This</b> method.
+Find the mistake: “As the result, the figure fell.” :: the result|the figure|fell :: Cụm cố định: As <b>a</b> result.
+A large number of students ___ the free lessons. :: attend|attends|attending :: a large number of + danh từ số nhiều + động từ số nhiều.
+Which sentence is more careful? :: Exams can make some students ill.|Exams make every student ill.|Exams are always an illness. :: can và some làm câu thận trọng hơn.
+~This idea is not supported by any evidence. :: This + danh từ + is not + V3.
+~Learning alone can be extremely effective. :: V-ing làm chủ ngữ + can be + tính từ.
+--- build Build your writing – Small shops in Oakland | Step 2: sentences · Step 3: a short report | In your homework, you write a full report. Here is a small one first, with every part in the right place!
+C {"kind":"line","title":"Three kinds of shops in Oakland, 1995–2025","x":[1995,2005,2015,2025],"series":[["Bookshops",[24,22,12,10]],["Cafés",[15,20,35,48]],["Phone shops",[2,16,18,9]]],"unit":""}
+The line graph [[illustrates]] how the number of three kinds of shops changed in Oakland. (i…) :: Chủ ngữ the line graph: thêm s.
+Which sentence is the best overview? :: Overall, cafés became far more common, while bookshops lost their first place.|Overall, there were 24 bookshops in 1995 and 48 cafés in 2025.|Overall, the graph has three lines and covers four different years. :: Overview: ý lớn, không số.
+In 1995, there were more bookshops ___ cafés. :: than|as|from :: more … <b>than</b>.
+The number of cafés more than [[tripled]] over thirty years. (15 → 48) (t…) :: 15 × 3 = 45, nên hơn gấp ba.
+Cafés overtook bookshops ___ 2005 and 2015. :: between|from|since :: <b>between</b> A and B.
+The figure for phone shops rose sharply to 16, before [[peaking]] (peak) at 18 in 2015. :: before + V-ing.
+Join: “Phone shops rose until 2015. Then they fell by half.” :: After rising until 2015, the number of phone shops halved.|After rose until 2015, the number of phone shops halved.|After rising until 2015, halved the number of phone shops. :: After + V-ing, chủ ngữ + động từ.
+Find the mistake: “There was only 10 bookshops left in 2025.” :: was|only|left :: 10 bookshops: <b>were</b>.
+~By 2025, there were almost five times as many cafés as bookshops. :: five times as many … as.
+~The steepest fall in bookshops came after 2005. :: The steepest fall in + sự vật.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The line graph [[shows]] how many bookshops, cafés and phone shops there were in Oakland [[between]] 1995 and 2025.
+[[Overall]], cafés became the most common type, [[while]] the other two [[finished]] with only about ten shops [[each]].
+In 1995, bookshops were in first place, [[with]] 24 shops. This figure changed very [[little]] until 2005, but it then fell sharply to 12 [[in]] 2015. Over the [[same]] period, the number of cafés rose steadily from 15 to 48.
+Phone shops showed a different [[pattern]]. There were only two at the beginning, but the figure had risen to 18 by 2015, before [[dropping]] to nine.
+--- lnew A month in Lisbon | Form completion · 10 questions | A phone call to a language school. How do you spell your street, and is your cat allowed to come? Listen once!
+rub Complete the form. Write ONE WORD AND/OR A NUMBER for each answer.
+post Where would you like to go for a language course? What would you ask on the phone?
+---
+H Lisbon Language School – Course form
+R <table class="form"><tbody><tr><th>Name</th><td>Leo [[Hartley]]</td></tr><tr><th>Course</th><td>evening course, level: [[beginner]]</td></tr><tr><th>Start</th><td>[[14|14th|fourteenth]] June</td></tr><tr><th>Length</th><td>[[four|4]] weeks</td></tr><tr><th>Group</th><td>not more than [[eight|8]] students</td></tr><tr><th>Price</th><td>€ [[420]], with the book</td></tr><tr><th>Room</th><td>with a family, ten minutes from the school by [[tram]]</td></tr><tr><th>Cannot eat</th><td>[[nuts]]</td></tr><tr><th>Reason for the course</th><td>wants to talk to his wife’s [[grandmother]]</td></tr><tr><th>Bring on the first day</th><td>your passport and a [[photo|photograph]]</td></tr></tbody></table> :: Đánh vần <b>H-A-R-T-L-E-Y</b>. ;; chỉ biết ba từ: <b>beginner</b>. ;; không phải 7 mà là <b>14</b> June. ;; khóa học <b>four</b> tuần. ;; nhiều nhất <b>eight</b> người. ;; 420 đã gồm sách. ;; đi <b>tram</b> mười phút. ;; không ăn được <b>nuts</b>. ;; muốn nói chuyện với <b>grandmother</b> của vợ. ;; mang hộ chiếu và một tấm <b>photo</b>.
+---
+Woman: Lisbon Language School, good morning.
+Man: Good morning. I’d like to book a Portuguese course for this summer.
+Woman: Wonderful. Can I have your name first?
+Man: It’s Leo Hartley. That’s H, A, R, T, L, E, Y.
+Woman: Thank you. And have you studied Portuguese before?
+Man: Well, I know the words for “coffee”, “thank you” and “octopus”.
+Woman: So you’re a beginner! That’s fine. We have a morning course and an evening course for your level.
+Man: I have to work online in the mornings, so the evening one, please. Does it start on the 7th of June?
+Woman: The morning course does. The evening course starts a week later, on the 14th. It takes four weeks, from Monday to Thursday.
+Man: And how big are the groups? In my last course, there were twenty-five of us, and I never said a word.
+Woman: Oh, that won’t happen here. We never take more than eight. Most groups have six.
+Man: Great. What does it cost?
+Woman: It’s 420 euros, and that includes the book.
+Man: Good. I also need a place to stay.
+Woman: You could rent a flat, but most students stay with a family. There’s a very nice one near the river. You can’t walk to the school, but the tram takes only ten minutes.
+Man: A family, yes. Then I have to practise! Could you tell them that I can’t eat nuts? Everything else is fine.
+Woman: No nuts. I’ll write that down. May I ask why you are learning Portuguese? We ask everybody.
+Man: My wife is from Porto. Her parents speak English, but her grandmother doesn’t. She is ninety, and she tells wonderful stories. Everybody laughs, and I just sit there and smile.
+Woman: That’s the best reason that I’ve heard all week! Please bring your passport on the first day, and one photo for your student card.
+Man: I will. Thank you very much. Or … obrigado!
+Woman: You see? You have started already.
+--- lex
+book | verb | to arrange to have or use something at a later time | đặt trước | reserve | We should [[book]] a table for Saturday.
+octopus | noun | a sea animal with eight arms | con bạch tuộc | a sea animal with eight arms | An [[octopus]] has three hearts.
+level | noun | how good you are at something | trình độ, cấp độ | how good you are | The test shows your [[level]] of English.
+include | verb | to have something as a part | bao gồm | have as a part | Does the price [[include]] breakfast?
+rent | verb | to pay money to live in a place | thuê | pay to use a flat or car | They want to [[rent]] a house near the sea.
+tram | noun | a kind of train that runs along city streets | tàu điện | a street train | The [[tram]] stops in front of the museum.
+nut | noun | a dry fruit in a hard shell | hạt, quả hạch | for example an almond | He broke the [[nut]] with a stone.
+passport | noun | a small book that you need to travel to other countries | hộ chiếu | a travel document | You can’t fly to Japan without your [[passport]].
+smile | verb | to make a happy face | mỉm cười | look happy | [[Smile]], please! I’m taking a photo.
+already | adverb | before now | đã … rồi | before this moment | It’s only nine, and the soup is [[already]] gone!
+--- lmiss
+Gap 1 – “Leo ___”. What will the speaker do after saying the name? :: spell it|sing it|translate it :: Tên riêng thường được đánh vần.
+Gap 2 – “level: ___”. Which words are possible here? :: beginner, intermediate, advanced|morning, evening, night|Monday, Tuesday, Friday :: Trình độ khóa học.
+Gap 3 – “___ June”. You will probably hear two dates. Why? :: There are two courses.|The woman has forgotten the date.|The year has two Junes. :: Hai khóa khai giảng hai ngày khác nhau.
+Gap 5 – “not more than ___ students” means ___. :: the biggest number that is possible|the number in most groups|the number in his last course :: Không quá: con số tối đa.
+Gap 6 – “with the book”. Listen for the word ___. :: “includes”|“because”|“before” :: with = includes.
+Gap 7 – “ten minutes … by ___” :: a kind of transport|a person|a month :: by + phương tiện.
+Gap 8 – “Cannot eat: ___” :: a food|a time|a place :: Loại thức ăn.
+Gap 10 – “your passport and a ___” :: a thing|an adjective|a country :: a + danh từ số ít.
+--- lseg
+4-6 :: How much Portuguese does Leo know? :: almost nothing|enough for a conversation|more than his wife :: Chỉ biết ba từ.
+7-8 :: Why does Leo choose the evening course? :: He has a job in the mornings.|It is much cheaper.|It starts earlier. :: I have to work online in the mornings.
+9 :: What was the problem in his last course? :: There were too many students.|The teacher never spoke.|The lessons were too short. :: twenty-five of us, and I never said a word.
+10 :: How many students do most groups have? :: six|eight|twenty-five :: Most groups have six.
+14 :: How do students get from the family to the school? :: by tram|on foot|by boat :: You can’t walk; the tram takes ten minutes.
+15 :: Why is Leo happy to stay with a family? :: He must speak Portuguese there.|He can eat nuts there.|He does not like flats. :: Then I have to practise!
+17 :: What does Leo do when the grandmother tells a story? :: He smiles, but he understands nothing.|He laughs louder than everybody.|He translates it for his wife. :: I just sit there and smile.
+18 :: What does the woman think of Leo’s reason? :: It is lovely.|It is strange.|It is common. :: the best reason that I’ve heard all week.
+--- ldic
+Woman :: We have a morning course and an evening course for your [[level]].
+Man :: I have to work [[online]] in the [[mornings]].
+Woman :: It takes four weeks, from Monday to [[Thursday]].
+Man :: In my last course, there were twenty-five of us, and I never said a [[word]].
+Woman :: You could [[rent]] a flat, but most students stay with a [[family]].
+Man :: Everything [[else]] is fine.
+Man :: Her [[parents]] speak English, but her grandmother doesn’t.
+Woman :: You have [[started]] already.
+
+=== 12
+--- gram Ten mistakes that cost points | Agreement, articles, tenses, prepositions · 12 questions | The test is over, and your pen needs a rest. Your eyes don’t! Find what the tired pen missed.
+R One or many? | The **number** of … **has** · A **number** of … **have** | **The number** of students **has** grown. **A number** of students **have** left.
+R Every, each, nobody | + **singular** verb | **Every** child **needs** sleep.
+R Countable or not? | much / less + uncountable · many / **fewer** + plural | **less** time, **fewer** mistakes
+R Verb + preposition | depend **on** · succeed **in** · pay attention **to** · graduate **from** | It **depends on** the teacher.
+The number of evening courses [[has]] increased since 2000. (have) :: The number of: động từ số ít.
+A number of parents ___ against the plan. :: are|is|was :: A number of: động từ số nhiều.
+Every pupil [[has]] to learn a foreign language. (have) :: every + động từ số ít.
+I made ___ mistakes in this test than in the last one. :: fewer|less|fewest :: mistakes đếm được: <b>fewer</b>.
+Success depends ___ hard work and good sleep. :: on|of|from :: depend <b>on</b>.
+She succeeded [[in]] passing the test. :: succeed <b>in</b> + V-ing.
+Pay attention [[to]] the small words. :: pay attention <b>to</b>.
+Find the mistake: “Childrens learn faster than adults.” :: Childrens|learn|than :: children đã là số nhiều.
+Find the mistake: “Nobody want to lose points.” :: want|to lose|points :: Nobody + động từ số ít: <b>wants</b>.
+Find the mistake: “My brother is married with a dentist.” :: with|is|dentist :: married <b>to</b>.
+~There is less traffic on Sunday mornings. :: less + danh từ không đếm được.
+~The results depend on the age of the students. :: depend on.
+--- build Build your writing – Museum visitors in Corby | Step 2: sentences · Step 3: a short report | Your Writing test is still fresh in your head. Do a small report slowly, with all the time in the world!
+C {"kind":"line","title":"Visitors to three places in Corby, 2000–2025 (thousands a year)","x":[2000,2005,2010,2015,2020,2025],"series":[["Art museum",[40,42,50,65,30,70]],["Castle",[90,85,80,70,35,60]],["Zoo",[60,75,90,95,40,92]]],"unit":""}
+Which line never had the highest figure? :: the art museum|the castle|the zoo :: Bảo tàng chưa bao giờ đứng đầu: 70 vẫn dưới 92.
+The line graph [[compares]] the number of visitors to three places. (compare) :: Chủ ngữ số ít: thêm s.
+All three places lost a large [[number]] of visitors in 2020. (n…) :: a large <b>number of</b> + danh từ số nhiều.
+In 2020, the figures for all three places were ___ than in any other year. :: lower|low|lowest :: So sánh hơn: <b>lower than</b>.
+The zoo overtook the castle [[between]] 2005 and 2010. :: between … and.
+Join: “The castle was first in 2000. It was last in 2025.” :: Although the castle was first in 2000, it was last in 2025.|Despite the castle was first in 2000, it was last in 2025.|The castle was first in 2000, whereas last it in 2025. :: Although + mệnh đề.
+After the drop in 2020, the figure for the art museum more than ___. :: doubled|tripled|halved :: 30 lên 70: hơn gấp đôi.
+Find the mistake: “The number of visitors to the castle have fallen.” :: have|visitors|fallen :: The number of … <b>has</b>.
+~The zoo was the most popular place for fifteen years. :: the most popular + danh từ.
+~By 2025, the museum had more visitors than the castle. :: more … than.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The line graph [[compares]] the number of people who visited an art museum, a castle and a zoo in Corby over a 25-year [[period]].
+Overall, the castle [[lost]] its first place, while the zoo and the museum became [[more]] popular. All three places had a very [[bad]] year in 2020.
+In 2000, the castle was the favourite, [[with]] 90,000 visitors. The figure then fell [[slowly]] to 70,000 in 2015. The [[opposite]] trend was seen in the zoo, [[which]] overtook the castle before 2010 and [[reached]] 95,000 five years later. The museum had the [[fewest]] visitors at the beginning, but after the sharp drop in 2020, it recovered quickly and [[even]] beat the castle.
+--- lex
+collect | verb | to get things and keep them together | sưu tầm | bring together | My uncle likes to [[collect]] old radios.
+disappear | verb | to stop existing | biến mất | stop existing | Many small shops [[disappear]] every year.
+expert | noun | a person who knows a lot about a subject | chuyên gia | a person who knows a lot | She is an [[expert]] on spiders.
+century | noun | a period of one hundred years | thế kỷ | a hundred years | This bridge was built in the last [[century]].
+war | noun | fighting between countries | chiến tranh | a long fight between countries | The castle was destroyed in the [[war]].
+waste | verb | to use time or money badly | lãng phí | use badly | Don’t [[waste]] water!
+anger | noun | the strong feeling when something makes you mad | sự tức giận | the feeling of being angry | He hit the table in [[anger]].
+nowhere | adverb | not in any place | không nơi nào | not anywhere | My keys are [[nowhere]] to be found.
+grandparent | noun | the mother or father of your parents | ông hoặc bà | your mother’s mother, for example | Each [[grandparent]] told the children a story.
+successful | adjective | having the result that you wanted | thành công | with a good result | The party was very [[successful]].
+--- lmiss
+“languages in the world: about ___” – What kind of answer do you need? :: a number|a name|a verb :: about + con số.
+“parents want a better ___ for their children” :: a singular noun|a plural noun|a verb :: a better + danh từ số ít.
+“village in the ___” :: a place, for example mountains or valley|a time, for example evening|a person, for example teacher :: in the + nơi chốn.
+“the oldest speaker was ___ years old” – Numbers like 93 may sound like ___. :: 92 or 39|900 and 300|9 or 3 :: Cẩn thận các số nghe gần giống.
+“not lists of words, but ___” – The answer is the ___ of a list. :: opposite|beginning|number :: not A but B: hai ý trái nhau.
+“write down the ___ and the place” :: a noun|an adjective|an adverb :: the + danh từ, ngang hàng với the place.
+“when people use it to tell a ___” :: something that you tell|something that you eat|a place to go :: tell a story, a joke, a secret.
+--- lseg
+0-1 :: What does Ada collect? :: languages that may soon be gone|boxes from seven countries|photographs of old speakers :: I collect languages, before they disappear.
+2-3 :: Why do many small languages die? :: Parents choose the big language for their children.|Mothers are often angry with their sons.|There are wars in most of the villages. :: muốn con có việc tốt hơn.
+4-5 :: What did Ada take with her on the first trip? :: a machine and many questions|a dictionary and some goats|new shoes and a map :: a new recording machine and two hundred questions.
+6-7 :: Why did Ada think that she had wasted a day? :: The old lady did not answer her question.|The machine did not work.|The bus came too late. :: Bà nói chuyện dê suốt ba tiếng.
+8-9 :: What did Ada learn from that day? :: Stories are better than lists.|Goats have a bad character.|Questions are better than stories. :: Don’t collect lists of words. Collect stories.
+9 :: What is the problem with the beautiful song? :: Ada does not know where it is from.|Ada has lost the recording.|Ada cannot sing it. :: a beautiful song from nowhere.
+10-11 :: What happens in a language nest? :: Old people play with little children.|Teachers give tests in the old language.|Children teach their grandparents. :: Grandparents … just play with the little ones.
+12-13 :: When is a language safe? :: when children joke in it|when there is a good dictionary|when schools teach it :: when two children use it to tell a joke.
+--- ldic
+Ada :: I collect languages, before they [[disappear]].
+Ada :: Some have millions of speakers, and others have [[one]].
+Ada :: You can’t be [[angry]] with her.
+Ada :: I was twenty-four, and I took a [[bus]] to a village high up in the [[mountains]].
+Ada :: I thought that I had [[wasted]] a day.
+Ada :: Collect [[stories]].
+Ada :: There are no [[lessons]] and no tests.
+Ada :: It was so [[successful]] that other countries [[copied]] it.

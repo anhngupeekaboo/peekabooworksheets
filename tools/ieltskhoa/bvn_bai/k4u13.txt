@@ -1,0 +1,563 @@
+=== 1
+--- use
+Ana was born in Lisbon, so her [[mother]] tongue is Portuguese. (m…) :: <b>mother tongue</b>: tiếng mẹ đẻ.
+Nobody in the room spoke Korean, so they had to find an ___. :: interpreter|accent|gesture :: <b>interpreter</b>: phiên dịch viên.
+He learned the language at thirty, but he sounds like a native [[speaker]]. (s…) :: <b>native speaker</b>: người bản ngữ.
+My cousin speaks with a strong Irish ___. :: accent|dialect|pronunciation :: <b>speak with an accent</b>: nói có giọng vùng miền.
+In the mountains, old people still speak a local [[dialect]]. (d…) :: <b>dialect</b>: phương ngữ, có từ vựng riêng của một vùng.
+The ___ of “colonel” is a surprise for every learner. :: pronunciation|vocabulary|gesture :: <b>pronunciation</b>: cách phát âm.
+You can [[build]] your vocabulary by reading ten pages a day. (b…) :: <b>build your vocabulary</b>: mở rộng vốn từ.
+He made a rude ___ with his hand and drove away. :: gesture|dialect|accent :: <b>make a gesture</b>: làm một cử chỉ.
+Babies cannot talk, but they communicate [[with]] their parents all day. :: <b>communicate with</b> somebody: giao tiếp với ai.
+It is hard to ___ your feelings in a foreign language. :: express|hesitate|pick :: <b>express your feelings</b>: bày tỏ cảm xúc.
+She picked [[up]] Italian while she was working in a hotel in Rome. :: <b>pick up</b> a language: tự học được một ngôn ngữ.
+Please do not hesitate ___ me if you have a question. :: to call|calling|call :: <b>hesitate to do</b> something: ngần ngại làm gì.
+--- gram Three ways to talk about the past and now | Past simple, present perfect simple, present perfect continuous · 12 questions | “I learned”, “I have learned” or “I have been learning”? One small story, three different photos!
+R Past simple | S + **V2 / V-ed** + finished time | I **learned** my first English song **in 2012**.
+R Present perfect simple | have / has + **V3** · a result, a number | I **have learned** forty songs **so far**.
+R Present perfect continuous | have / has been + **V-ing** · how long | I **have been singing** in English **for** ten years.
+R for or since? | **for** + a period · **since** + a starting point | **for** six months · **since** March
+She ___ French since she was ten, and she still has a lesson every week. :: has been learning|learned|is learning :: Bắt đầu lúc mười tuổi và còn tiếp tục: <b>has been learning</b>.
+They [[moved]] (move) to Canada in 2019. :: Có mốc 2019 đã qua: quá khứ đơn <b>moved</b>.
+How many languages have you ___ so far? :: learned|learning|learn :: Hỏi số lượng đến bây giờ: have + V3.
+I have known my English teacher [[for]] six years. :: six years là khoảng thời gian: <b>for</b>.
+We have lived next to an Italian family [[since]] 2015. :: 2015 là mốc bắt đầu: <b>since</b>.
+Find the mistake: “I have been knowing her for a long time.” :: been knowing|for|long :: know chỉ trạng thái, không dùng tiếp diễn: <b>have known</b>.
+Find the mistake: “He has visited London two years ago.” :: has visited|two|ago :: Có ago nên dùng quá khứ đơn: <b>visited</b>.
+Your eyes are red. Have you [[been]] reading all night? :: Việc kéo dài vừa dừng, còn dấu hiệu: have you <b>been</b> reading.
+I ___ this word three times today, and I still can’t spell it! :: have written|have been writing|write :: Có số lần (three times): hiện tại hoàn thành đơn.
+When ___ to learn the guitar? :: did you start|have you started|have you been starting :: Câu hỏi When hỏi về một mốc đã qua: quá khứ đơn.
+~She has been teaching English for twenty years. :: has been + V-ing + for + khoảng thời gian.
+~I have never met a native speaker of Welsh. :: have + never + V3: chưa từng.
+--- build Build your writing – Two language cafés | Step 2: sentences · Step 3: a paragraph with two changes in every sentence | One café goes up, one café goes down, and both of them sell very good cake. Tell the story of the lines!
+C {"kind":"line","title":"Visitors to two language cafés in Oxley, 2000–2025 (a month)","x":[2000,2005,2010,2015,2020,2025],"series":[["Café Hola",[40,80,160,150,90,90]],["Café Bonjour",[200,180,120,60,70,140]]],"unit":""}
+The number of visitors to Café Hola [[doubled]] between 2000 and 2005. (40 → 80) (d…) :: Gấp đôi: <b>doubled</b>.
+After ___ a peak of 160 in 2010, the figure for Café Hola fell. :: reaching|reached|reach :: After + <b>V-ing</b>.
+The figure for Café Hola rose to 160 in 2010, before [[falling]] (fall) to 90 in 2020. :: before + <b>V-ing</b>.
+Between 2000 and 2015, the figure for Café Bonjour fell ___ 200 to 60. :: from|by|at :: <b>from</b> X <b>to</b> Y.
+Café Bonjour had 60 visitors a month in 2015. By 2025, this figure had more than ___. :: doubled|tripled|halved :: 60 → 140: hơn gấp đôi, chưa tới gấp ba.
+After 2020, the number of visitors to Café Hola [[remained]] stable at 90. (r…) :: <b>remain stable</b>: giữ nguyên.
+Join: “The figure fell to 60. Then it rose to 140.” :: The figure fell to 60, before rising to 140.|The figure fell to 60, before rose to 140.|The figure before falling to 60, rising to 140. :: before + V-ing: <b>before rising</b>.
+Find the mistake: “The number of visitors were 200 in 2000.” :: were|of|in :: Chủ ngữ là the number (số ít): <b>was</b>.
+~After reaching a peak in 2010, the figure fell steadily. :: After + V-ing, chủ ngữ + quá khứ đơn.
+~The number of visitors halved between 2005 and 2015. :: halve: giảm một nửa.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+The number of visitors to Café Hola [[doubled]] in the first five years, from 40 [[to]] 80. It then doubled again and [[reached]] a peak of 160 in 2010. After that, the figure fell to 90 in 2020 and [[remained]] stable until the [[end]] of the period.
+Café Bonjour showed a very [[different]] pattern. In 2000, it was [[much]] more popular than Café Hola, with 200 visitors a month. However, the figure dropped [[sharply]] to 60 in 2015, before [[rising]] to 140 in 2025. [[As]] a result, Café Bonjour finished in first place, [[although]] it still had [[fewer]] visitors than in 2000.
+--- para Your turn: two evening classes | 50
+C {"kind":"line","title":"Students in two evening classes in Oxley, 2005–2025","x":[2005,2010,2015,2020,2025],"series":[["Italian",[20,40,80,50,50]],["Latin",[60,30,15,15,30]]],"unit":""}
+T Write four sentences about the two classes: two sentences for each line. Every sentence must have two numbers or two changes in it.
+S Italian goes up | **The number of Italian students** … **between** … **and** … | 13
+S Italian after the peak | **After reaching a peak of** … | 12
+S Latin goes down | **In contrast, the figure for Latin halved** … | 13
+S Latin at the end | **It then** … **, before** … | 12
+K One sentence starts with <b>After reaching</b>
+K One sentence has <b>before + V-ing</b>
+K Your numbers are the same as in the graph
+M The number of Italian students doubled twice, from 20 in 2005 to 80 in 2015. After reaching this peak, it fell to 50 and remained stable until the end of the period. / In contrast, the figure for Latin halved in the first five years, from 60 to 30, and by 2015 it had halved again. It then stayed at only 15 students until 2020, before doubling to 30 in 2025.
+--- lnew The man between two languages | Multiple choice, Note completion · 10 questions | An interpreter tells all his secrets. What do you do when the president tells a joke and you don’t understand it? Listen once!
+rub Questions 1–4: choose A, B or C. Questions 5–10: complete the notes. Write ONE WORD ONLY for each answer.
+post Would you like to be an interpreter? What would be the hardest part for you?
+---
+H Questions 1–4
+C How did Daniel learn his second language? | from his grandmother | at university | while he was working in a kitchen :: A :: Bà nội chỉ nói tiếng Tây Ban Nha, nên anh học lỏm từ <b>bà</b>.
+C What is the biggest difference between an interpreter and a translator? | the money | the time | the vocabulary :: B :: Người dịch viết có cả buổi chiều, phiên dịch viên chỉ có hai giây: khác nhau về <b>thời gian</b>.
+C Why do interpreters work in pairs? | They speak different dialects. | They check each other’s mistakes. | They get tired very quickly. :: C :: Sau hai mươi phút thì <b>đầu óc mệt</b>.
+C What did Daniel do when the minister told a joke? | He explained it slowly. | He asked the audience to laugh. | He stopped speaking. :: B :: Anh nói “Hãy cười đi ạ” và <b>mọi người cười</b>.
+H Questions 5–10
+H How to become an interpreter
+N read a [[newspaper]] in both languages every day :: Đọc <b>newspaper</b> mỗi ngày bằng hai thứ tiếng.
+N learn to listen and [[speak]] at the same time :: Nghe và <b>speak</b> cùng lúc.
+N practise at home with the [[radio]] :: Luyện với <b>radio</b>, nói theo sau ba giây.
+N do not copy every [[gesture]] of the speaker :: Không bắt chước mọi <b>gesture</b>.
+N if you miss a word, don’t [[hesitate]] :: Lỡ một từ thì đừng <b>hesitate</b>, nói tiếp.
+N always bring some [[water]] :: Luôn mang theo <b>water</b>.
+---
+Host: My guest today has the strangest job in the world. He speaks all day, but he never says anything of his own. Daniel, you are an interpreter. Did you study languages at university?
+Daniel: I did, but that’s not where it started. My grandmother lived with us, and her mother tongue was Spanish. She refused to speak anything else. If I wanted a biscuit, I had to ask in Spanish. So I picked it up in about six months.
+Host: Is an interpreter the same as a translator?
+Daniel: People always mix them up. Both of us need a huge vocabulary. But a translator writes, and he can think about one word all afternoon and drink three cups of coffee. I have about two seconds. That’s the real difference.
+Host: And you never work alone?
+Daniel: No, there are always two of us in the little glass box. After twenty minutes, your brain is like an old potato. So we change places every twenty minutes.
+Host: What’s the most difficult thing to interpret?
+Daniel: Jokes! Once, a minister told a long joke about a fish, and it simply didn’t work in English. So I said, “Ladies and gentlemen, the minister has just told a joke. Please laugh now.” And they did! He was so happy.
+Host: Wonderful! Now, some of our listeners would like to do your job. What should they do?
+Daniel: First, read a newspaper in both languages every single day. You can’t interpret a speech about the economy if you don’t know what’s going on. Then you have to learn to listen and speak at the same time. It feels impossible at first.
+Host: How do you practise that?
+Daniel: Turn on the radio and repeat everything, three seconds later. Your family will hate you. And remember, you are a voice, not an actor. Some beginners copy every gesture of the speaker. Please don’t.
+Host: And what if you miss a word?
+Daniel: Then it’s gone. Don’t hesitate, because while you are thinking about one word, you lose the next ten. Oh, and always bring some water. Nobody wants to hear an interpreter who is coughing.
+--- lex
+interpret | verb | to say in another language what someone is saying | dịch nói, phiên dịch | translate by speaking | She can [[interpret]] from Thai into English.
+refuse | verb | to say that you will not do something | từ chối | say no to something | My little brother will always [[refuse]] to eat soup.
+mix up | phrasal verb | to think that one thing is another thing | nhầm lẫn | confuse two things | People often [[mix up]] the twins.
+huge | adjective | extremely large | rất lớn, khổng lồ | very big | They live in a [[huge]] house with twelve rooms.
+brain | noun | the part of your head that thinks | bộ não | the thing you think with | Sleep is good for your [[brain]].
+minister | noun | an important person in a government | bộ trưởng | a member of the government | The [[minister]] of education visited our school.
+economy | noun | the money, trade and industry of a country | nền kinh tế | the business of a country | Tourism is important for the [[economy]] of the island.
+impossible | adjective | that nobody can do | không thể làm được | that cannot be done | It is [[impossible]] to read in this noise.
+repeat | verb | to say something again | nhắc lại, lặp lại | say again | Could you [[repeat]] your name, please?
+cough | verb | to push air out of your throat with a loud noise | ho | make a noise when you have a cold | He started to [[cough]] in the middle of the film.
+--- lmiss
+Question 1 asks “How did Daniel learn …?” Which words should you listen for? :: people, places and studies|numbers and prices|months and years :: Ba đáp án nói về người dạy hoặc nơi học.
+Question 2 asks about “the biggest difference”. The speaker may mention all three things, so listen for ___. :: “the real difference”|the first thing that he says|the longest word :: Cụm nhấn mạnh báo đáp án.
+Question 3 begins with “Why”. The answer will be a ___. :: reason|place|number :: Why hỏi lý do.
+Gap 5 – “read a ___ in both languages every day” :: a singular noun|a plural noun|a verb :: Sau a là danh từ số ít.
+Gap 6 – “learn to listen and ___ at the same time” :: a verb|a noun|an adjective :: to listen and + động từ nguyên mẫu.
+Gap 8 – “do not copy every ___” :: a singular noun|a plural noun|an adverb :: Sau every là danh từ số ít.
+Gap 9 – “if you miss a word, don’t ___” :: a verb|a noun|a number :: Sau don’t là động từ nguyên mẫu.
+Gap 10 – “always bring some ___” :: something that you can carry|a person|a time :: bring some + đồ vật.
+--- lseg
+0 :: Why does the host call this “the strangest job”? :: Daniel speaks, but the words are not his.|Daniel is paid only for silence.|Daniel speaks to himself all day. :: he never says anything of his own: không nói điều gì của riêng mình.
+1 :: Why did Daniel have to ask for biscuits in Spanish? :: His grandmother used only Spanish.|His parents made it a rule.|The biscuits came from Spain. :: She refused to speak anything else.
+2-3 :: What do interpreters and translators both need? :: a lot of words|a lot of time|a lot of coffee :: Both of us need a huge vocabulary.
+4-5 :: What happens every twenty minutes? :: The other interpreter starts speaking.|The speaker takes a break.|Everyone has a hot meal. :: we change places every twenty minutes.
+6-7 :: How did the minister feel at the end of the story? :: pleased|angry|embarrassed :: He was so happy.
+8-9 :: Why is the newspaper important? :: You must understand the topic of a speech.|You must find a job in it.|You must learn to write quickly. :: You can’t interpret a speech if you don’t know what’s going on.
+10-11 :: What mistake do some beginners make? :: They move like the speaker.|They speak too quietly.|They listen to the radio. :: Some beginners copy every gesture of the speaker.
+12-13 :: Why should you forget a word that you have missed? :: You will lose the words that come next.|The speaker will say it again.|Nobody in the room knows it. :: while you are thinking about one word, you lose the next ten.
+--- ldic
+Daniel :: My grandmother lived with us, and her [[mother]] [[tongue]] was Spanish.
+Daniel :: She [[refused]] to speak anything else.
+Daniel :: People always [[mix]] them [[up]].
+Daniel :: After twenty minutes, your [[brain]] is like an old [[potato]].
+Daniel :: So we change [[places]] every twenty minutes.
+Daniel :: It feels [[impossible]] at first.
+Daniel :: Turn on the radio and [[repeat]] everything, three seconds [[later]].
+Daniel :: Nobody wants to hear an interpreter who is [[coughing]].
+
+=== 2
+--- use
+Our ___ has only five students, so everybody can ask questions. :: tutorial|presentation|extract :: <b>tutorial</b>: buổi học nhóm nhỏ với giảng viên.
+I have to [[give]] a presentation about dolphins tomorrow. (g…) :: <b>give a presentation</b>: thuyết trình.
+My teacher always gives me useful feedback [[on]] my essays. :: <b>feedback on</b> something: nhận xét về cái gì.
+We listened to a short ___ from a radio play. :: extract|assignment|tutor :: <b>an extract from</b>: đoạn trích từ.
+Careful [[observation]] is the first step of every science project. (o…) :: <b>observation</b>: sự quan sát.
+Everybody has strengths and ___. :: weaknesses|feedbacks|techniques :: <b>strengths and weaknesses</b>: điểm mạnh và điểm yếu.
+Scientists ___ out a study of 200 families last year. :: carried|figured|picked :: <b>carry out a study</b>: tiến hành nghiên cứu.
+It took me an hour to [[figure]] out the bus timetable. (f…) :: <b>figure out</b>: tìm ra, hiểu ra.
+You have to hand in the [[assignment]] before Friday. (a…) :: <b>hand in an assignment</b>: nộp bài.
+Her ___ meets her every Tuesday to talk about her work. :: tutor|tutorial|extract :: <b>tutor</b> là người; tutorial là buổi học.
+This is a good [[technique]] for remembering long numbers. (t…) :: <b>a technique for</b> + V-ing: kỹ thuật để làm gì.
+The map was so ___ that we walked in a circle. :: confusing|confused|confuse :: Đồ vật gây bối rối: <b>confusing</b>. Người bị bối rối: confused.
+--- gram Small words for numbers and time | by, to, from, of, in, at, over, until · 12 questions | “It rose by 5” and “it rose to 5” are two very different stories. Small words, big money!
+R The change or the result? | rise / fall **by** + the change · **to** + the result | The figure rose **by** 20, **from** 30 **to** 50.
+R A noun of change | a rise **in** + thing · a rise **of** + number | There was a rise **in** sales, a rise **of** 20%.
+R A point that does not move | a peak **of** · remain stable **at** | It reached a peak **of** 50 and remained stable **at** 50.
+R Time | **between** A **and** B · **from** A **to** B · **over** the period · **by** 2025 · **until** | **Over** ten years, sales doubled. They rose **until** 2020.
+The price rose [[from]] £4 to £9. :: <b>from</b> X to Y.
+The price rose from £4 to £9. In other words, it rose [[by]] £5. :: Mức thay đổi đi với <b>by</b>.
+There was a sharp fall [[in]] the number of tourists. :: a fall <b>in</b> + sự vật.
+We can see an increase ___ 300 students between 2010 and 2015. :: of|in|by :: an increase <b>of</b> + con số.
+The figure remained stable ___ 12% for ten years. :: at|by|in :: stable <b>at</b> + mức.
+Sales reached a peak [[of]] 900 in July. :: a peak <b>of</b> + con số.
+___ 2025, the town had three language schools. Ten years earlier, it had none. :: By|Until|Over :: <b>By</b> 2025: tính tới năm 2025.
+The number rose steadily ___ 2018, and then it began to fall. :: until|by|during :: <b>until</b>: cho tới khi.
+Between 1990 [[and]] 2000, the population did not change. :: between A <b>and</b> B.
+Find the mistake: “The figure fell with 30%.” :: with|figure|fell :: Mức thay đổi: fell <b>by</b> 30%.
+~There was a slight rise in the price of books. :: There was a + tính từ + rise in + sự vật.
+~Over the whole period, the figure rose by half. :: Over the whole period, … rose by + mức tăng.
+--- build Build your writing – Who studies where? | Step 2: sentences · Step 3: a paragraph with exact small words | Three ways to learn a language, one graph. Put every small word in the right place, and the examiner will smile!
+C {"kind":"line","title":"How adults in Denby learned a language, 1995–2025 (%)","x":[1995,2005,2015,2025],"series":[["Evening classes",[70,60,35,20]],["Online",[0,10,40,65]],["Private tutor",[10,15,15,15]]],"unit":"%"}
+The percentage of adults who went to evening classes fell [[by]] 50 points over the whole period. (70 → 20) :: Mức giảm: <b>by</b>.
+There was a sharp rise ___ the percentage of adults who learned online. :: in|of|by :: a rise <b>in</b> + sự vật.
+Online learning rose from 10% in 2005 to 40% in 2015, a rise [[of]] 30 points. :: a rise <b>of</b> + con số.
+The figure for private tutors remained stable [[at]] 15% from 2005 to 2025. :: stable <b>at</b>.
+___ 2015, online learning had overtaken evening classes. :: By|Until|Over :: By + mốc + had + V3.
+~Evening classes were the most popular choice until 2005. :: until + mốc thời gian.
+Join: “Evening classes fell. Online learning rose.” :: Evening classes fell, whereas online learning rose.|Evening classes fell, despite online learning rose.|Evening classes whereas fell, online learning rose. :: <b>whereas</b> nối hai mệnh đề trái nhau.
+Find the mistake: “The figure for tutors rose to 5 points, from 10% to 15%.” :: to 5|for|from :: Mức tăng là 5 điểm: rose <b>by 5</b> points.
+Which sentence is true? :: Online learning rose by 65 points in thirty years.|Online learning rose to 40% by 2005.|Online learning fell after 2015. :: Từ 0 lên 65 trong ba mươi năm.
+~Nobody in Denby learned a language online in 1995. :: Nobody + động từ quá khứ: con số 0%.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+In 1995, seven out of ten adults in Denby went to evening classes, and [[nobody]] learned online. [[Over]] the next thirty years, however, there was a steady fall [[in]] the figure for evening classes, [[from]] 70% [[to]] 20%.
+Online learning showed the [[opposite]] trend. It rose [[by]] only 10 points in the first ten years, but [[between]] 2005 and 2015 there was a much sharper rise [[of]] 30 points. At this stage, it had [[overtaken]] evening classes, and it finished [[at]] 65%. The figure for private tutors hardly changed and was [[never]] higher than 15%.
+--- para Your turn: reasons to learn | 50
+C {"kind":"line","title":"Why people in Denby learned a language, 2005–2025 (%)","x":[2005,2015,2025],"series":[["For work",[30,45,60]],["For travel",[50,40,25]],["For fun",[20,15,15]]],"unit":"%"}
+T Write four sentences about the three reasons. Use by, to, of, in, at and until at least once.
+S Work | **There was a steady rise in** … | 14
+S Travel | **In contrast, the figure for travel fell** … **from** … **to** … | 13
+S The top reason | **Until** … **, but by 2025** … | 12
+S Fun | **The percentage** … **remained** … **at** … | 11
+K You used <b>rise in</b> and not “rise of” before a thing
+K You used <b>by</b> for a change and <b>to</b> for a result
+K There is one sentence with <b>by 2025</b>
+M There was a steady rise in the percentage of people who learned a language for work, from 30% to 60%. In contrast, the figure for travel fell by 25 points over the same period, from 50% to 25%. / Travel was the main reason in 2005, but by 2025, work had become by far the most common answer. The percentage of people who learned for fun fell slightly and then remained stable at 15%.
+--- rnew Hello, little one! | True / False / Not Given, Summary completion · 12 questions · 20 minutes | “Who’s a clever little doggy?” Why do we talk like this to babies, and to dogs? First the words, then the story!
+rub Questions 1–6: do the statements agree with the passage? Choose TRUE, FALSE or NOT GIVEN. Questions 7–12: complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+post How do people in your family talk to babies or pets?
+---
+H Questions 1–6
+T Parents decide to speak in a high voice because teachers tell them to. :: FALSE :: Chuyện này tự xảy ra, <b>không ai dạy họ</b>.
+T “Parentese” uses real words and correct grammar. :: TRUE :: Khác với “baby talk”, nó có <b>từ thật và ngữ pháp đúng</b>.
+T The babies in the Seattle project all came from rich families. :: NOT GIVEN :: Bài không nói về thu nhập của các gia đình.
+T At eighteen months, the trained group knew more words than the other group. :: TRUE :: Gần <b>100 từ</b> so với 60 từ.
+T Puppies were more interested in the special voice than older dogs were. :: TRUE :: Chó con chạy tới loa, chó lớn <b>không quan tâm</b>.
+T Cats enjoy hearing the special voice from a stranger. :: FALSE :: Mèo chỉ phản ứng với giọng của <b>chủ</b>.
+H Questions 7–12
+P People all over the world speak to babies in a special way. They speak more slowly, make the [[vowels]] longer and use a higher voice. :: kéo dài các <b>vowels</b>.
+P This helps a baby to find the [[beginning]] and the end of each word. :: tìm chỗ <b>beginning</b> và chỗ kết thúc của từ.
+P Just as important is the [[pause]] at the end of a question, because it gives the baby a turn. :: khoảng <b>pause</b> sau câu hỏi.
+P In Seattle, parents listened to a [[recording]] of their own family and got advice. :: nghe <b>recording</b> của chính nhà mình.
+P With pets, we do something similar. Scientists used a [[loudspeaker]] to test dogs. :: dùng <b>loudspeaker</b>.
+P Perhaps the high voice is simply a sign of [[love]]. :: dấu hiệu của <b>love</b>.
+---
+Put a baby in front of a judge, a bus driver or a strict maths teacher, and something funny happens. The voice goes up. The words get longer. “Helloooo! Who’s got two little teeth?” {{1 Nobody has taught these people to speak like this.}} They do it without thinking, and they do it in almost every country on earth. In Russia and in Japan, in cities and in small villages, adults slow down, {{7 stretch their vowels}} and sing their sentences to babies.
+Scientists call this way of speaking “parentese”. It is not the same as baby talk. Baby talk has silly sounds and wrong grammar, like “Did oo see the wabbit?” {{2 Parentese is real language, with real words in the right order.}} It is only slower, higher and full of music. For a baby, normal speech is like a train that passes without stopping. Parentese opens the doors. {{8 It shows the baby where one word ends and the next one has its beginning.}}
+But does it really help? Researchers in Seattle carried out a long study to find out. The babies in the project wore small jackets with a recorder inside. When the children were six, ten and fourteen months old, half of the parents had a meeting with a tutor. {{10 They listened to a recording of their own family}} and got feedback. “Look, here you asked a question, and then you waited. That was great!” {{9 The pause after a question is important, because it tells the baby: now it’s your turn.}} The other parents got no advice. {{4 At eighteen months, the children in the first group could say almost a hundred words, and the others about sixty.}}
+There is one more group that often hears this voice: our pets. In a French experiment, scientists recorded women who were speaking to photos of dogs. Then {{11 they played the sentences through a loudspeaker}} and watched what real dogs did. {{5 Puppies ran to the machine, barked and wanted to play. Older dogs looked up for a moment and then went on with their day.}} They had probably figured out that a box on the floor never throws a ball.
+Cats are harder to study, because they do not like leaving the house and do not care what scientists want. A team from Paris therefore visited them at home. {{6 The cats moved their ears and looked around when their owner used the special voice. When a stranger did the same, they did nothing at all.}} A cat, it seems, knows exactly who is talking to whom.
+So why do we do it, even with animals that will never learn to speak? A dog will not build a large vocabulary, however long we wait. Some researchers believe that the voice has an older and simpler message. It doesn’t say, “Learn this word.” It says, “I’m talking to you, and only to you.” {{12 Perhaps it is just the sound of love.}} That would explain why the strict maths teacher does it too, when nobody else is in the room.
+--- rlex
+strict | adjective | making sure that people follow the rules | nghiêm khắc | not relaxed about rules | Our coach is very [[strict]], so nobody comes late.
+stretch | verb | to make something longer | kéo dài, kéo giãn | make longer | Singers [[stretch]] the last word of a song.
+vowel | noun | one of the sounds a, e, i, o or u | nguyên âm | a sound like a or o | The word “queue” has four [[vowel]] letters in a row.
+silly | adjective | not serious or sensible | ngớ ngẩn | a little stupid | He put on a [[silly]] hat to make the children laugh.
+recorder | noun | a machine that keeps sounds | máy ghi âm | a machine for saving sounds | The reporter put her [[recorder]] on the table.
+advice | noun | an opinion about what somebody should do | lời khuyên | helpful suggestions | My tutor gave me good [[advice]] about my essay.
+turn | noun | the time when you can or must do something | lượt | your chance to do something | Wait! It’s not your [[turn]] yet.
+puppy | noun | a young dog | chó con | a baby dog | The [[puppy]] ate my homework. Really!
+bark | verb | to make the sound that a dog makes | sủa | make a noise like a dog | The dogs next door [[bark]] all night.
+stranger | noun | a person whom you do not know | người lạ | an unknown person | Never open the door to a [[stranger]].
+--- rtrans
+Put a baby in front of a judge, a bus driver or a strict maths teacher, and something funny happens. :: Đặt một em bé trước mặt một vị thẩm phán, một bác tài xe buýt hay một thầy cô dạy toán nghiêm khắc, và một chuyện buồn cười sẽ xảy ra.|Đặt một em bé trước mặt một vị thẩm phán, một bác tài xe buýt hay một thầy cô dạy toán nghiêm khắc, và em bé sẽ thấy rất buồn cười về họ.|Một vị thẩm phán, một bác tài xe buýt và một thầy cô dạy toán nghiêm khắc đặt một em bé lên phía trước, rồi kể một câu chuyện buồn cười. :: in front of: trước mặt · something funny happens: có chuyện buồn cười xảy ra.
+They do it without thinking, and they do it in almost every country on earth. :: Họ làm vậy mà không cần suy nghĩ, và ở hầu hết mọi nước trên trái đất người ta đều làm vậy.|Họ làm vậy sau khi suy nghĩ rất kỹ, và ở hầu hết mọi nước trên trái đất người ta đều làm vậy.|Họ làm vậy mà không cần suy nghĩ, nhưng chỉ ở vài nước trên trái đất người ta mới làm vậy. :: without thinking: không cần nghĩ · almost every: hầu như mọi.
+Baby talk has silly sounds and wrong grammar. :: Kiểu nói nựng có những âm ngớ ngẩn và ngữ pháp sai.|Kiểu nói nựng có những âm êm tai và ngữ pháp rất đơn giản.|Em bé nói chuyện phát ra âm ngớ ngẩn nhưng đúng ngữ pháp. :: silly: ngớ ngẩn · wrong: sai.
+For a baby, normal speech is like a train that passes without stopping. :: Với em bé, lời nói bình thường giống như một đoàn tàu chạy qua mà không dừng lại.|Với em bé, lời nói bình thường giống như một đoàn tàu dừng lại ở mọi ga trên đường.|Em bé nói chuyện bình thường khi ngồi trên một đoàn tàu chạy qua mà không dừng lại. :: be like: giống như · without stopping: không dừng.
+The babies in the project wore small jackets with a recorder inside. :: Các em bé trong dự án mặc những chiếc áo khoác nhỏ có máy ghi âm bên trong.|Các em bé trong dự án được tặng áo khoác nhỏ và một chiếc máy ghi âm riêng.|Cha mẹ các em bé mặc áo khoác và ghi âm lại mọi thứ bên trong nhà mình. :: wear – wore: mặc · inside: bên trong.
+They listened to a recording of their own family and got feedback. :: Họ nghe bản ghi âm của chính gia đình mình và nhận lời nhận xét.|Họ nghe bản ghi âm của gia đình khác và viết lời nhận xét gửi lại.|Họ tự ghi âm gia đình mình nhưng không nhận được lời nhận xét nào. :: their own family: chính gia đình họ · get feedback: nhận nhận xét.
+The pause after a question is important, because it tells the baby: now it’s your turn. :: Khoảng dừng sau câu hỏi rất quan trọng, vì nó báo cho em bé rằng bây giờ tới lượt con.|Câu hỏi sau khoảng dừng rất quan trọng, vì nó báo cho em bé rằng bây giờ con nên im lặng.|Khoảng dừng sau câu hỏi rất quan trọng, vì nó cho cha mẹ thời gian để nghĩ câu tiếp theo. :: pause: khoảng dừng · it’s your turn: tới lượt con.
+Older dogs looked up for a moment and then went on with their day. :: Những con chó lớn hơn ngước lên một lát rồi lại tiếp tục việc của mình trong ngày.|Những con chó lớn hơn ngước lên một lát rồi chạy ngay tới chỗ phát ra tiếng nói.|Những con chó lớn hơn tìm kiếm một lát rồi đi ra ngoài chơi cho tới hết ngày. :: look up: ngước lên · go on with: tiếp tục.
+They had probably figured out that a box on the floor never throws a ball. :: Có lẽ chúng đã hiểu ra rằng một cái hộp trên sàn không bao giờ ném bóng.|Có lẽ chúng đã tìm ra một quả bóng bị ném vào cái hộp để ở trên sàn nhà.|Chắc chắn chúng chưa hiểu rằng một cái hộp trên sàn thì không thể ném bóng. :: figure out: hiểu ra · probably: có lẽ.
+Cats are harder to study, because they do not like leaving the house and do not care what scientists want. :: Mèo khó nghiên cứu hơn, vì chúng không thích ra khỏi nhà và chẳng quan tâm các nhà khoa học muốn gì.|Mèo học khó hơn chó, vì chúng không thích ra khỏi nhà và chẳng ai quan tâm tới chúng cả.|Mèo khó nghiên cứu hơn, vì các nhà khoa học không thích tới nhà và chẳng quan tâm mèo muốn gì. :: harder to study: khó nghiên cứu hơn · care: quan tâm.
+A dog will not build a large vocabulary, however long we wait. :: Một con chó sẽ không có được vốn từ lớn, dù chúng ta có chờ bao lâu đi nữa.|Một con chó sẽ có được vốn từ lớn, nếu như chúng ta chịu chờ đủ lâu với nó.|Một con chó sẽ không có được vốn từ lớn, nên chúng ta phải chờ nó thật lâu. :: however long: dù bao lâu.
+That would explain why the strict maths teacher does it too, when nobody else is in the room. :: Điều đó giải thích vì sao thầy cô dạy toán nghiêm khắc cũng làm vậy khi trong phòng không có ai khác.|Điều đó giải thích vì sao thầy cô dạy toán nghiêm khắc không làm vậy khi trong phòng có người khác.|Thầy cô dạy toán nghiêm khắc sẽ giải thích lý do cho người khác khi không còn ai ở trong phòng. :: explain why: giải thích vì sao · nobody else: không ai khác.
+
+=== 3
+--- use
+Small children ___ language without any lessons. :: acquire|imitate|sign :: <b>acquire language</b>: tiếp thu ngôn ngữ.
+My niece [[imitates]] everything that her big sister does. (i…) :: <b>imitate</b>: bắt chước. Chủ ngữ số ít nên thêm s.
+Birds fly south by [[instinct]]. Nobody shows them the way. (i…) :: <b>by instinct</b>: theo bản năng.
+My uncle is ___, so he watches films with subtitles. :: deaf|isolated|complex :: <b>deaf</b>: khiếm thính.
+Maya learned to [[sign]] because her best friend cannot hear. (s…) :: <b>sign</b>: nói bằng ngôn ngữ ký hiệu.
+A ___ studies how languages work. :: linguist|researcher|tutor :: <b>linguist</b>: nhà ngôn ngữ học.
+The instructions were so [[complex]] that I asked my ten-year-old son for help. (c…) :: <b>complex</b>: phức tạp.
+The village is ___ from the rest of the island in winter. :: isolated|acquired|imitated :: <b>isolated from</b>: bị tách khỏi.
+The whole [[community]] came to the party: young and old, rich and poor. (c…) :: <b>community</b>: cộng đồng.
+There is strong ___ that music helps the memory. :: evidence|instinct|generation :: <b>strong evidence</b>: bằng chứng rõ ràng; từ này không đếm được.
+A team of [[researchers]] followed the children for ten years. (r…) :: <b>researcher</b>: nhà nghiên cứu.
+Family recipes are passed from one generation to the ___. :: next|other|last :: <b>from one generation to the next</b>: từ đời này sang đời khác.
+--- gram Endings that make nouns | -ation, -ment, -ness, -ity · 12 questions | Change the tail, change the word! Today you build nouns, because Task 1 and Task 2 love nouns.
+R Verb → noun | verb + **-ation / -ion** | communicate → **communication** · observe → **observation**
+R Verb → noun | verb + **-ment** | improve → **improvement** · argue → **argument**
+R Adjective → noun | adjective + **-ness** | weak → **weakness** · kind → **kindness**
+R Adjective → noun | adjective + **-ity** | complex → **complexity** · able → **ability**
+There was a clear [[improvement]] (improve) in her pronunciation. :: improve + -ment.
+Good [[communication]] (communicate) is important in every team. :: communicate bỏ e rồi thêm -ion.
+His greatest ___ is that he never listens. :: weakness|weakment|weakity :: weak + <b>-ness</b>.
+The [[complexity]] (complex) of the grammar surprised him. :: complex + -ity.
+She has the [[ability]] (able) to learn a song after one listening. :: able → <b>ability</b>.
+After the ___, they did not speak for a week. :: argument|arguement|arguation :: argue bỏ e: <b>argument</b>.
+Which word is a noun? :: development|develop|developed :: develop + <b>-ment</b> là danh từ.
+We need your [[permission]] (permit) to record the lesson. :: permit → <b>permission</b>.
+The ___ of the teacher helped the shy boy. :: kindness|kindly|kind :: Sau the, trước of: danh từ <b>kindness</b>.
+“The ___ of the three figures shows a clear trend.” Which word fits? :: comparison|compare|comparing it :: compare → <b>comparison</b>.
+~The invention of the phone changed communication. :: The + danh từ + of + danh từ.
+~There is no evidence for this explanation. :: explain → explanation.
+--- build Build your writing – Three kinds of radio | Step 2: sentences · Step 3: introduction and overview | No numbers in the overview! Pretend that you are looking at the graph from the other side of the street.
+C {"kind":"line","title":"Hours a week that people in Dunmore listened to three kinds of radio, 2000–2025","x":[2000,2005,2010,2015,2020,2025],"series":[["Music radio",[14,13,11,8,5,4]],["News radio",[4,5,5,6,6,6]],["Podcasts",[0,0,1,3,6,8]]],"unit":""}
+Which introduction is best? :: The line graph illustrates how many hours a week people in Dunmore spent on three kinds of radio between 2000 and 2025.|The line graph is hours a week of Dunmore radio in 2000–2025 and it has three lines.|I can see a graph about radio, and I will describe it now. :: Nêu loại biểu đồ + nội dung + thời gian, viết bằng từ của mình.
+The line graph [[shows]] how many hours a week people listened to three kinds of radio. (show) :: Chủ ngữ số ít: shows.
+Change the words: “listened to the radio” = “spent time ___ to the radio” :: listening|listen|to listen :: spend time + <b>V-ing</b>.
+Overall, [[while]] podcasts became popular, music radio lost most of its listeners. (w…) :: <b>while</b>: trong khi.
+It is also [[clear]] that news radio changed very little. (c…) :: <b>It is clear that</b> + câu.
+The most noticeable change was ___ podcasts. :: in|of|at :: The change <b>in</b> + sự vật.
+Which sentence does NOT belong in an overview? :: Music radio fell from 14 hours to 4 hours.|Music radio lost its first place.|Podcasts grew the most. :: Overview không ghi số cụ thể.
+Find the mistake: “The graph illustrates how much hours people listened.” :: much|illustrates|listened :: hours đếm được: how <b>many</b> hours.
+~Overall, podcasts replaced music radio as the favourite. :: replace A as B: thay A trở thành B.
+~The line graph covers a period of twenty-five years. :: cover a period of + thời gian.
+--- cloze Step 3 | Put the introduction and the overview together · 12 gaps
+The line graph [[illustrates]] how [[many]] hours a week people in Dunmore [[spent]] listening to three kinds of radio [[over]] a 25-year period, [[starting]] in 2000.
+[[Overall]], while podcasts [[became]] more and more popular, people [[lost]] interest in music radio. It is also clear [[that]] news radio changed [[far]] less than the other two. The most [[noticeable]] change was in podcasts, which moved from last [[place]] to first.
+--- para Your turn: three hobbies | 55
+C {"kind":"line","title":"Members of three clubs in Dunmore, 2005–2025","x":[2005,2010,2015,2020,2025],"series":[["Chess club",[30,35,50,90,120]],["Photo club",[110,100,70,40,45]],["Choir",[60,65,60,62,64]]],"unit":""}
+T Write the introduction (one sentence) and the overview (two sentences) for this graph. No numbers in the overview!
+S Introduction | **The line graph illustrates** … **over a** … | 20
+S Overview 1 | **Overall, while** … **, the photo club** … | 18
+S Overview 2 | **The most noticeable change was in** … | 17
+K Your introduction does not copy the title word for word
+K There is no number in the overview
+K You wrote about all three clubs
+M The line graph illustrates how many people belonged to a chess club, a photo club and a choir in Dunmore over a twenty-year period from 2005. / Overall, while the chess club attracted more and more people, the photo club lost a large part of its members. The most noticeable change was in the chess club, which moved from last place to first, whereas the size of the choir hardly changed at all.
+--- lnew Whistle while you walk | Table completion, Short answer · 10 questions | There is an island where people don’t shout from hill to hill. They whistle! Listen once and fill in the table.
+rub Questions 1–6: complete the table. Write ONE WORD AND/OR A NUMBER for each answer. Questions 7–10: answer the questions. Write NO MORE THAN TWO WORDS for each answer.
+post Is there something old in your family or town that children should learn at school?
+---
+H Questions 1–6
+R <table class="qt2"><thead><tr><th>When</th><th>What happened</th></tr></thead><tbody><tr><th>long ago</th><td>farmers whistled because the island has deep [[valleys]]</td></tr><tr><th>until the [[1950s]]</th><td>almost everybody could whistle</td></tr><tr><th>after that</th><td>many people left to look for work in other countries, and homes got a [[telephone]]</td></tr><tr><th>in the [[1990s]]</th><td>only a few old people could still whistle</td></tr><tr><th>1999</th><td>whistling became a [[compulsory]] subject at primary school</td></tr><tr><th>today</th><td>every child has a lesson of [[30]] minutes a week</td></tr></tbody></table> :: Đảo có các <b>valleys</b> sâu. ;; cho tới những năm <b>1950</b>. ;; nhà nào cũng có <b>telephone</b>. ;; tới những năm <b>1990</b>. ;; thành môn <b>compulsory</b>. ;; mỗi tuần <b>30</b> phút.
+H Questions 7–10
+P How far can a whistle travel on a quiet day? [[five kilometres|5 kilometres|5 km|five kilometers|5 kilometers]] :: tới <b>năm ki-lô-mét</b>.
+P Which part of the body changes the sound? [[a finger|finger|the finger]] :: Một <b>ngón tay</b> đặt trong miệng.
+P What do many visitors think they hear? [[birds|a bird]] :: Khách tưởng là <b>tiếng chim</b>.
+P What did Rosa’s grandfather whistle every evening? [[her name]] :: Ông huýt sáo <b>tên</b> của cô để gọi về ăn tối.
+---
+Rosa: Good morning, everybody, and welcome to La Gomera. My name is Rosa, and before we start walking, please listen. That was my brother, on the other side of the valley. He says that the coffee is ready.
+Tom: He whistled that? Real words?
+Rosa: Real words. It’s called Silbo. Look around you. This island is full of deep valleys. Your neighbour may live only 800 metres away, but the path to his house takes two hours. So farmers didn’t walk, and they didn’t shout. They whistled. On a quiet day, you can hear it from five kilometres away.
+Tom: And everybody could do that?
+Rosa: Until the 1950s, yes, almost everybody. Then life became hard. Many families left and went to Venezuela to find work. And those who stayed got a telephone. Who needs to whistle when you can call? By the 1990s, only a few old people still knew how to do it.
+Tom: So what saved it?
+Rosa: The schools. Some grandparents were afraid that the language would die with them, and they asked the government for help. Since 1999, Silbo has been a compulsory subject at primary school. Every child has thirty minutes a week. My daughter is better than me already!
+Tom: How does it work, exactly?
+Rosa: You put one finger into your mouth, and you use it to change the sound. You don’t whistle a secret code. It’s just Spanish, but with only two vowels and four consonants. So “boca” and “moca” sound the same, and you have to guess from the sentence.
+Tom: That must be confusing.
+Rosa: Sometimes! Visitors think that they can hear birds. And the birds think so, too. There are blackbirds here that have learned to imitate us.
+Tom: Did you learn it at school?
+Rosa: No, I’m too old for that. I learned it from my grandfather. He stood in front of the house every evening and whistled my name. That meant that dinner was on the table. Everybody in the valley knew when I was late! Right, shall we go? The coffee is getting cold.
+--- lex
+whistle | verb | to make a high sound with air through your lips | huýt sáo | make music with your lips | He can [[whistle]] louder than the referee.
+valley | noun | low land between hills or mountains | thung lũng | the land between two hills | A small river runs through the [[valley]].
+neighbour | noun | a person who lives near you | hàng xóm | the person next door | Our [[neighbour]] has seven cats.
+path | noun | a narrow way for people who walk | đường mòn | a small way to walk on | Follow this [[path]] to the beach.
+shout | verb | to speak in a very loud voice | la to, hét | speak very loudly | You don’t need to [[shout]]. I can hear you.
+government | noun | the group of people who control a country | chính phủ | the people who run a country | The [[government]] will build three new hospitals.
+secret | adjective | that only a few people know about | bí mật | that nobody must know | They had a [[secret]] place under the stairs.
+code | noun | a system of signs for hiding a message | mật mã | a hidden language | The message was written in [[code]].
+guess | verb | to give an answer when you are not sure | đoán | try to answer without knowing | [[Guess]] how old my grandmother is!
+consonant | noun | a sound like b, m or t, not a vowel | phụ âm | a letter like b or t | The word “strong” begins with three [[consonant]] sounds.
+--- lmiss
+Look at the left column of the table. It tells you that the speaker will talk about ___. :: time, past and present|different places on the island|the people in her family :: Cột trái là mốc thời gian.
+Gap 1 – “the island has deep ___” :: a plural noun|a singular noun|a verb in the past :: Không có a sau has nên là danh từ số nhiều.
+Gap 2 – “until the ___” :: a time|a place or a town|a price :: until the + mốc thời gian.
+Gap 3 – “homes got a ___” :: a thing|a person’s name|an adjective :: got a + danh từ số ít.
+Gap 5 – “became a ___ subject” :: an adjective|a verb|an adverb :: a + tính từ + subject.
+Question 7 begins with “How far”. You will write ___. :: a number + unit|north, south, east or west|a year :: How far hỏi khoảng cách.
+Question 9 – “What do many visitors think they hear?” Listen for a word after ___. :: “Visitors think that”|“Good morning”|“How does it work” :: Người nói thường dùng lại từ trong câu hỏi.
+“NO MORE THAN TWO WORDS” means that you can write ___. :: one or two words|exactly two words, never one|three short words :: Tối đa hai từ.
+--- lseg
+0 :: What did Rosa’s brother say? :: There is coffee for the group.|The walk is too dangerous.|His coffee is already cold. :: He says that the coffee is ready.
+1-2 :: Why didn’t farmers visit their neighbours on foot? :: The way was very long.|The neighbours were unfriendly.|The valley was full of water. :: 800 mét đường chim bay nhưng đi bộ hai tiếng.
+3-4 :: Which two things nearly killed the whistling language? :: work in other countries and the phone|the schools and the government|tourists and birds :: Nhiều gia đình đi xa và nhà nào cũng có điện thoại.
+5-6 :: Who asked the government for help? :: some grandparents|some teachers|Rosa’s daughter :: Some grandparents were afraid that the language would die.
+7-8 :: Why do you sometimes have to guess? :: Different words can sound the same.|The code changes every day.|The speaker stands too far away. :: boca và moca nghe giống nhau.
+9-10 :: What can the blackbirds do? :: copy the whistles|find the visitors|wake up the farmers :: learned to imitate us: bắt chước.
+11-12 :: What does Rosa mean by “I’m too old for that”? :: There were no Silbo lessons when she was at school.|She has forgotten everything that she learned.|She is not able to whistle any more. :: Môn này chỉ có từ 1999, lúc đó cô đã lớn.
+12 :: How did the neighbours know that Rosa was late? :: They could hear her grandfather.|They could see her on the path.|They were invited to dinner. :: Cả thung lũng nghe ông huýt tên cô.
+--- ldic
+Rosa :: This island is full of deep [[valleys]].
+Rosa :: So farmers didn’t walk, and they didn’t [[shout]].
+Rosa :: On a quiet day, you can hear it from five [[kilometres|kilometers]] away.
+Rosa :: Many families left and went to Venezuela to find [[work]].
+Rosa :: Every child has [[thirty|30]] minutes a week.
+Tom :: That must be [[confusing]].
+Rosa :: There are blackbirds here that have learned to [[imitate]] us.
+Rosa :: Everybody in the [[valley]] knew when I was [[late]]!
+
+=== 4
+--- use
+“Good morning” is the first [[phrase]] that most learners remember. (p…) :: <b>phrase</b>: cụm từ.
+The course is for ___, so you don’t need to know anything. :: beginners|authors|dialogues :: <b>beginner</b>: người mới bắt đầu.
+If you don’t know a word, look it [[up]] in a dictionary. :: <b>look up</b> a word: tra từ.
+He wore a winter coat on the beach. It was ___! :: absurd|literal|memorable :: <b>absurd</b>: vô lý, lố bịch.
+The ___ meaning of “it’s raining cats and dogs” is very strange. :: literal|misleading|absurd :: <b>literal meaning</b>: nghĩa đen.
+Our last day at school was the most [[memorable]] day of the year. (m…) :: <b>memorable</b>: đáng nhớ.
+The photo on the box is ___. The real cake is tiny! :: misleading|amusing|literal :: <b>misleading</b>: gây hiểu lầm.
+The clown tried to [[amuse]] the children while they were waiting. (a…) :: <b>amuse</b>: làm cho vui.
+The novel was translated [[into]] thirty languages. :: <b>translate into</b>: dịch sang.
+She is the ___ of three books about the sea. :: author|beginner|dialogue :: <b>the author of</b>: tác giả của.
+His first poem was [[published]] in a school magazine. (p…) :: <b>publish</b>: xuất bản, đăng. Sau was dùng V3.
+I like the film, but the ___ between the two brothers is boring. :: dialogue|phrase|author :: <b>dialogue</b>: lời thoại.
+--- gram Similar or different? | both, like, whereas, the opposite, the gap · 12 questions | Two lines are friends, and one line is always in a bad mood. Learn to say who is like whom!
+R Two things are alike | **Both** A **and** B + plural verb · **Like** A, B … | **Both** books **and** films **became** cheaper.
+R Two things are different | A …, **whereas** B … · **In contrast**, … · **Unlike** A, B … | Books fell, **whereas** films rose.
+R Two opposite trends | **The opposite trend was seen in** + noun | **The opposite trend was seen in** the south.
+R The distance | The **gap between** A **and** B **narrowed / widened** | **The gap between** rich **and** poor **widened**.
+Both the north [[and]] the south had more students in 2020. :: <b>Both</b> A <b>and</b> B.
+Both figures ___ sharply after 2010. :: rose|rises|has risen :: Both figures là số nhiều, có mốc quá khứ.
+[[Like]] the town centre, the north saw a sharp rise. (L…) :: <b>Like</b> + danh từ: giống như.
+Sales of paper maps fell, ___ sales of phones rose. :: whereas|despite|because of :: <b>whereas</b> + mệnh đề trái ngược.
+The opposite trend was seen [[in]] South Ashford. :: seen <b>in</b> + nơi hoặc sự vật.
+In 2000, the gap was 40 points. In 2020, it was 10. The gap ___. :: narrowed|widened|doubled :: Khoảng cách nhỏ lại: <b>narrow</b>.
+In 2000, the gap was 5 points. In 2020, it was 30. The gap [[widened]]. (w…) :: Khoảng cách rộng ra: <b>widen</b>.
+Find the mistake: “Unlike of the north, the south lost students.” :: of|lost|the south :: <b>Unlike</b> + danh từ, không có of.
+Find the mistake: “Both of the line fell after 2015.” :: line|fell|after :: Both of the + danh từ số nhiều: <b>lines</b>.
+A followed a similar pattern ___ B. :: to|with|as :: a similar pattern <b>to</b>.
+~The gap between the two lines almost disappeared in 2010. :: The gap between A and B + động từ.
+~In contrast, the figure for cinemas fell by half. :: In contrast, + câu trái ngược.
+--- build Build your writing – Three ways to read | Step 2: sentences · Step 3: two body paragraphs | Who belongs with whom? Put the similar lines in one paragraph, and give the other one its own room!
+C {"kind":"line","title":"Books borrowed from Kelton library, 2005–2025 (thousands a year)","x":[2005,2010,2015,2020,2025],"series":[["Paper books",[80,70,55,40,38]],["DVDs",[30,35,20,8,2]],["E-books",[0,5,15,30,36]]],"unit":""}
+Which two lines belong in the same paragraph? :: paper books and DVDs|DVDs and e-books|paper books and e-books :: Hai đường cùng giảm.
+Looking [[first]] at paper books, the figure fell from 80,000 to 38,000. (f…) :: <b>Looking first at</b> …: trước hết xét …
+~Like paper books, DVDs lost most of their popularity. :: Like A, B + động từ.
+DVDs rose slightly to 35,000, before ___ to only 2,000. :: falling|fell|fall :: before + V-ing.
+The opposite [[trend]] was seen in e-books. (t…) :: <b>the opposite trend</b>: xu hướng ngược lại.
+Join: “The library had no e-books in 2005. In 2025, people borrowed 36,000 of them.” :: The library had no e-books in 2005, but by 2025 the figure had reached 36,000.|The library had no e-books in 2005, by 2025 the figure reaching 36,000.|The library had no e-books in 2005, whereas in 2025 reached 36,000. :: but by 2025 + had + V3.
+In 2005, the gap [[between]] paper books and e-books was 80,000. :: the gap <b>between</b> A and B.
+By 2025, this gap had ___ to only 2,000. :: narrowed|widened|risen :: 38 trừ 36 là 2: khoảng cách hẹp lại.
+Find the mistake: “Both paper books and DVDs was less popular in 2025.” :: was|less|in :: Chủ ngữ số nhiều: <b>were</b>.
+~E-books were almost as popular as paper books in 2025. :: almost as … as: gần bằng.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+Looking first [[at]] paper books, the number fell [[throughout]] the period, from 80,000 to 38,000, although the last five years saw [[hardly]] any change. [[Like]] paper books, DVDs became much [[less]] popular. They reached a peak in 2010, [[before]] dropping to almost zero.
+The opposite trend was [[seen]] in e-books. [[Nobody]] borrowed one in 2005, but the figure [[climbed]] steadily to 36,000. As a result, the [[gap]] between paper books and e-books [[narrowed]] from 80,000 to [[only]] 2,000.
+--- para Your turn: what people watch | 60
+C {"kind":"line","title":"How often people in Kelton went out in the evening, 2005–2025 (times a year)","x":[2005,2015,2025],"series":[["Cinema",[14,9,5]],["Theatre",[6,4,3]],["Live music",[3,6,12]]],"unit":""}
+T Write two short body paragraphs. Put the two similar lines together, and write about the gap at the end.
+S Two similar lines | **Both** … **and** … **became less popular. Cinema visits** … | 22
+S One more detail | **Like the cinema, the theatre** … | 12
+S The other one | **The opposite trend was seen in** … | 14
+S The gap | **By 2025, live music** … | 12
+K You have two paragraphs, and similar lines are together
+K You used <b>both</b> or <b>like</b> and <b>the opposite trend</b>
+K Every number is correct
+M Both the cinema and the theatre became less popular over the twenty-year period. Cinema visits fell sharply from 14 to only 5 a year. Like the cinema, the theatre lost about half of its visits, although the figure was low from the beginning. / The opposite trend was seen in live music, where the figure doubled twice, from 3 to 12. By 2025, people in Kelton went to a concert more than twice as often as to the cinema.
+--- rnew The dictionary that began in a prison | Multiple choice, Sentence completion · 12 questions · 20 minutes | Who wrote the biggest dictionary in the world? Thousands of people, and one of them had a very dark secret.
+rub Questions 1–5: choose the correct letter, A, B or C. Questions 6–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post Would you help with a project like this without money? Why, or why not?
+---
+H Questions 1–5
+C Why did the London club want a new dictionary in 1857? | The old ones had too many pictures. | The old ones did not tell the whole story of words. | The old ones were too expensive. :: B :: Từ điển cũ thiếu từ và <b>không cho biết lịch sử của từ</b>.
+C What did James Murray ask the public to do? | to send sentences from books | to invent new words | to pay for the dictionary :: A :: Ông xin mọi người đọc sách và <b>gửi câu có từ cần tìm</b>.
+C What happened to the word “bondmaid”? | It was spelled wrongly. | It had no meaning. | Its papers were lost. :: C :: Các <b>mẩu giấy bị rơi sau chồng sách</b>.
+C Why was Dr Minor in the hospital? | He had killed a man. | He was a famous doctor there. | He had broken his leg. :: A :: Ông bị bệnh tâm thần và đã <b>bắn chết một người</b>.
+C What does the writer say about the dictionary today? | It is no longer printed. | It is finished at last. | It is never complete. :: C :: Từ mới ra mỗi năm nên <b>không bao giờ xong</b>.
+H Questions 6–12
+N The first editor died at the age of thirty, and his papers were kept in many [[bags]]. :: giấy tờ để trong các <b>bags</b>.
+N Murray worked in a small [[iron]] building in his garden. :: căn nhà nhỏ bằng <b>iron</b>.
+N So many letters arrived that the post office gave him his own [[postbox]]. :: có <b>postbox</b> riêng.
+N Murray’s eleven [[children]] earned pocket money by sorting the papers. :: các <b>children</b> phân loại giấy.
+N Dr Minor was an army doctor from [[America]]. :: đến từ <b>America</b>.
+N He sent Murray exactly the words that he [[needed]] that week. :: đúng từ Murray đang <b>needed</b>.
+N Murray died while the editors were still working on the letter [[T]]. :: Murray mất khi sách mới làm tới chữ <b>T</b>.
+---
+In 1857, a club of gentlemen in London had a complaint. They loved words, and {{1 every English dictionary that they knew was missing thousands of them. Worse, none of them explained where a word had come from and how its meaning had changed.}} So they decided to make a better one. It would contain every word in the language, with its full life story. They thought that the job would take ten years.
+It did not begin well. {{6 The first editor died at thirty, and the second one left behind two tons of paper in old bags. In one of them lived a family of mice.}} In 1879, the work was given to James Murray, a schoolteacher who had left school himself at fourteen. {{7 He put up a small iron building in his garden, filled it with a thousand little boxes, and sat down.}} It was so cold in there that he sometimes worked with his feet in a box of newspapers.
+Murray knew that one man could not read every book in English. {{2 So he wrote to the public. Please read, he said. When you find an interesting word, write down the whole sentence on a piece of paper, and send it to me.}} Today, we would call this crowdsourcing. Over the years, about five million pieces of paper arrived from all over the world. {{8 The post office had to put a special postbox in front of his house}}, and a letter with the address “Dr Murray, Oxford” always found him. {{9 His eleven children sorted the papers for pocket money}}, and it was said that they used longer words in an argument than any other children in the town.
+Things went wrong, of course. {{3 When the book with the letter B had been printed, somebody noticed that the word “bondmaid” was not in it. The papers had fallen behind a pile of books.}} It finally appeared almost fifty years later. And the word “set” had so many meanings that one man spent weeks on those three letters.
+One of the best helpers was a certain Dr Minor. For twenty years, he sent thousands of perfect sentences. {{11 He even asked which words Murray was working on, so that he could send exactly the ones that were needed that week.}} But he never accepted an invitation to Oxford, although he lived only an hour away by train. In the end, Murray went to visit him. The address turned out to be a large hospital behind high walls. {{10 Minor was an army doctor from America}}, and he was seriously ill in his mind. {{4 One night in London, he had shot an innocent man, because he believed that someone had broken into his room.}} He had been locked up ever since. He had a lot of time and a room full of books. The two men became friends.
+{{12 The last part of the dictionary came out in 1928, seventy-one years after the idea. Murray did not see it. He had died thirteen years earlier}}, somewhere in the letter T. It had 414,825 words in it, and some of them were already out of date. {{5 The work has never stopped. New words are added four times a year, and the editors do not expect to finish.}} After all, nobody has told the language to stop, either.
+--- rlex
+complaint | noun | words that say that you are not happy about something | lời phàn nàn | saying that something is wrong | The hotel got a [[complaint]] about the cold soup.
+editor | noun | a person who prepares a book or newspaper | biên tập viên | the person in charge of a book | The [[editor]] changed the title of my story.
+iron | noun | a hard, heavy metal | sắt | a strong metal | The old gate is made of [[iron]].
+public | noun | ordinary people in general | công chúng | all the people | The castle is open to the [[public]] on Sundays.
+sort | verb | to put things into groups or in order | phân loại, sắp xếp | put in order | Please [[sort]] these letters by date.
+pile | noun | many things on top of each other | chồng, đống | a lot of things in a heap | There is a [[pile]] of dirty plates in the kitchen.
+accept | verb | to say yes to something | chấp nhận, nhận lời | say yes to | I would like to [[accept]] your invitation.
+turn out | phrasal verb | to be found to be something in the end | hóa ra là | prove to be | The easy test may [[turn out]] to be very hard.
+innocent | adjective | having done nothing wrong | vô tội | not guilty | The police let him go, because he was [[innocent]].
+out of date | phrase | old and not useful any more | lỗi thời, hết hạn | no longer modern | This map is [[out of date]], so we got lost.
+--- rtrans
+It would contain every word in the language, with its full life story. :: Nó sẽ có đủ mọi từ trong ngôn ngữ, kèm theo toàn bộ lịch sử của từng từ.|Nó sẽ kể lại toàn bộ cuộc đời của những người đã tạo ra các từ đó.|Nó sẽ có đủ mọi từ trong ngôn ngữ, nhưng không kèm theo lịch sử của từ. :: contain: có chứa · full life story: toàn bộ lịch sử.
+They thought that the job would take ten years. :: Họ nghĩ rằng công việc sẽ mất mười năm.|Họ biết rằng công việc đã mất mười năm.|Họ nghĩ rằng mình sẽ nhận việc sau mười năm. :: take ten years: mất mười năm.
+In 1879, the work was given to James Murray, a schoolteacher who had left school himself at fourteen. :: Năm 1879, công việc được giao cho James Murray, một giáo viên mà chính ông đã nghỉ học từ năm mười bốn tuổi.|Năm 1879, James Murray giao công việc này cho một giáo viên đã dạy học từ năm người đó mới mười bốn tuổi.|Năm 1879, công việc được giao cho James Murray, một giáo viên vừa rời ngôi trường nơi ông dạy mười bốn năm. :: was given to: được giao cho · leave school: nghỉ học.
+It was so cold in there that he sometimes worked with his feet in a box of newspapers. :: Trong đó lạnh tới mức có lúc ông phải để chân trong một thùng giấy báo mà làm việc.|Trong đó lạnh nên có lúc ông đốt một thùng giấy báo để sưởi ấm chân mình.|Trong đó lạnh tới mức ông phải đi bộ ra ngoài để lấy một thùng giấy báo. :: so … that: tới mức.
+Murray knew that one man could not read every book in English. :: Murray biết rằng một người không thể đọc hết mọi cuốn sách tiếng Anh.|Murray biết một người đàn ông không đọc được cuốn sách tiếng Anh nào.|Murray biết rằng một người có thể đọc hết sách tiếng Anh nếu cố gắng. :: could not read every book: không thể đọc hết.
+When you find an interesting word, write down the whole sentence on a piece of paper, and send it to me. :: Khi tìm thấy một từ thú vị, hãy chép cả câu ra một mẩu giấy rồi gửi cho tôi.|Khi tìm thấy một từ thú vị, hãy viết một câu mới với từ đó rồi gửi cho tôi.|Khi tìm thấy một mẩu giấy thú vị, hãy gửi cho tôi cả cuốn sách chứa câu đó. :: write down: chép lại · the whole sentence: cả câu.
+The papers had fallen behind a pile of books. :: Các mẩu giấy đã rơi ra phía sau một chồng sách.|Các mẩu giấy đã được kẹp vào trong một chồng sách.|Một chồng sách đã rơi xuống và che mất các tờ báo. :: fall behind a pile: rơi ra sau chồng.
+But he never accepted an invitation to Oxford, although he lived only an hour away by train. :: Nhưng ông không bao giờ nhận lời mời tới Oxford, dù chỉ sống cách đó một giờ tàu.|Nhưng ông không bao giờ được mời tới Oxford, vì ông sống cách đó hơn một giờ tàu.|Nhưng ông chưa bao giờ nhận lời đi tàu tới Oxford, dù chuyến đi kéo dài một giờ. :: accept an invitation: nhận lời mời · although: mặc dù.
+The address turned out to be a large hospital behind high walls. :: Địa chỉ đó hóa ra là một bệnh viện lớn nằm sau những bức tường cao.|Địa chỉ đó nằm ở phía sau một bệnh viện lớn có những bức tường cao.|Ông bị đuổi ra khỏi một bệnh viện lớn nằm sau những bức tường cao. :: turn out to be: hóa ra là.
+He had been locked up ever since. :: Từ đó tới nay ông luôn bị nhốt.|Từ đó ông tự khóa cửa phòng mình.|Ông chỉ bị nhốt một thời gian ngắn. :: lock up: nhốt · ever since: từ đó tới nay.
+It had 414,825 words in it, and some of them were already out of date. :: Cuốn từ điển có 414.825 từ, và vài từ trong đó đã lỗi thời.|Cuốn từ điển có 414.825 từ, và vài từ trong đó chưa có nghĩa.|Cuốn từ điển thiếu 414.825 từ, và vài từ trong đó đã lỗi thời. :: out of date: lỗi thời.
+After all, nobody has told the language to stop, either. :: Suy cho cùng, cũng đâu có ai bảo ngôn ngữ phải dừng lại.|Cuối cùng thì cũng có người bảo ngôn ngữ phải dừng lại.|Sau tất cả, không ai còn nói ngôn ngữ đó nữa. :: after all: suy cho cùng · either: cũng không.
+
+=== 5
+--- gram The report grammar of Unit 13 | Tenses, small words, two changes, comparing · 14 questions | One last walk around your toolbox before the big report. Is every tool in its place?
+R Finished time in a graph | **past simple** | In 2010, the figure **stood** at 40%.
+R Before another point in the past | **By** + year, **had** + V3 | **By** 2020, apps **had overtaken** books.
+R Two changes | After + **V-ing**, … · …, before + **V-ing** | It rose to 70, **before falling** to 48.
+R Side by side | **whereas** · **Both** … **and** · **the opposite trend** | Books fell, **whereas** films rose.
+In 2015, the number of students ___ sharply. :: rose|has risen|rises :: Có năm 2015: quá khứ đơn.
+By 2020, podcasts [[had]] overtaken music radio. :: By + mốc quá khứ: <b>had</b> + V3.
+After [[peaking]] (peak) in 2012, sales fell for eight years. :: After + V-ing.
+The figure dropped ___ 15 points, from 60% to 45%. :: by|to|of :: Mức giảm: <b>by</b>.
+There was a slight increase [[in]] the number of beginners. :: an increase <b>in</b>.
+Both A and B ___ a similar pattern. :: followed|was followed|following :: Both A and B + động từ số nhiều.
+The figure stood [[at]] 30% in 2005. :: <b>stand at</b> + con số.
+Find the mistake: “The number of people which used apps rose.” :: which|of|rose :: Người dùng <b>who</b>.
+Find the mistake: “Overall, films was the most popular.” :: was|the most|Overall :: films ở đây số nhiều: <b>were</b>.
+Three times as ___ people took the Spanish test. :: many|much|more :: people đếm được: as <b>many</b>.
+The gap between the two figures widened [[from]] 5 to 20 points. :: widen <b>from</b> X to Y.
+Which sentence is an overview? :: Overall, two of the three figures rose, while one fell.|In 2010, the figure for films was exactly 55%.|The graph has three lines with three colours. :: Overview nói bức tranh chung, không số.
+~By 2025, the order of the three had changed completely. :: By + năm + had + V3.
+~The figure more than doubled over the whole period. :: more than doubled: tăng hơn gấp đôi.
+--- build Build your writing – Four paragraphs in ten minutes | Step 2: sentences · Step 3: a very short report | In your homework today, you improve your report about Marsden. Warm up first with a small report about music lessons!
+C {"kind":"line","title":"Pupils who learned three instruments in Marsden, 2005–2025","x":[2005,2010,2015,2020,2025],"series":[["Piano",[150,140,120,80,75]],["Guitar",[60,90,130,140,135]],["Violin",[40,42,40,41,40]]],"unit":""}
+Which sentence belongs in paragraph 1? :: The line graph illustrates how many pupils learned three instruments in Marsden.|Overall, the guitar replaced the piano in first place.|The number of piano pupils halved. :: Đoạn 1 là câu giới thiệu.
+Overall, the guitar [[overtook]] (overtake) the piano and became the favourite. :: overtake – <b>overtook</b>.
+The number of piano pupils ___ from 150 to 75 over the period. :: halved|doubled|narrowed :: 150 xuống 75: giảm một nửa.
+The [[steepest]] (steep) drop came between 2015 and 2020. :: So sánh nhất: <b>steepest</b>.
+The figure for the guitar rose to a peak of 140, before falling very ___. :: slightly|sharply|slight :: 140 xuống 135: giảm nhẹ, cần trạng từ.
+Join: “The violin started at 40. It finished at 40.” :: The figure for the violin was the same at the beginning and at the end.|The figure for the violin it was the same at the beginning and the end.|The figure for the violin were the same from the beginning until end. :: Câu có một chủ ngữ số ít: was.
+Find the mistake: “In 2025, there were nearly twice as many guitar pupils than piano pupils.” :: than|many|nearly :: twice as many … <b>as</b>.
+~The guitar was already more popular than the piano in 2015. :: already đứng sau was.
+Say it better: “The violin didn’t change.” :: The figure for the violin remained stable at around 40.|The violin was no change at around 40.|The violin stayed the same change, 40. :: <b>remain stable at</b>.
+~By 2020, the guitar had become the most common choice. :: By + năm + had become.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The line graph [[compares]] the number of pupils who learned the piano, the guitar and the violin in Marsden [[between]] 2005 and 2025.
+[[Overall]], the guitar became the most popular instrument, [[whereas]] the piano lost half of its pupils. The violin changed the [[least]].
+Looking first at the piano, the [[figure]] fell throughout the period, from 150 to 75, with the [[steepest]] drop after 2015. The [[opposite]] trend was seen in the guitar. It more than [[doubled]] in the first ten years, [[overtook]] the piano before 2015, and [[remained]] in first place. The violin, [[however]], stayed at around 40 pupils.
+--- lnew A tour of the language museum | Multiple choice, Matching · 10 questions | A museum with no old stones and no gold, only words. Put on your headphones and listen once!
+rub Questions 1–5: choose A, B or C. Questions 6–10: what can visitors do in each room? Write the correct letter, A–G.
+post Which room would you visit first? Why?
+---
+H Questions 1–5
+C What was the building before it became a museum? | a theatre | a school | a post office :: C :: Ngày trước thư từ khắp nơi tới đây: <b>bưu điện</b>.
+C How long does a normal visit take? | about one hour | about two hours | a whole day :: B :: Sách ghi một giờ nhưng hầu hết khách cần <b>khoảng hai giờ</b>.
+C What is free for groups today? | the audio guide | the coffee | the postcards :: A :: Hôm nay <b>máy thuyết minh</b> không mất tiền.
+C What must visitors leave at the desk? | phones | umbrellas | big bags :: C :: Điện thoại được mang, <b>túi lớn</b> để lại bàn.
+C Why is the garden closed? | It is being cleaned. | A film is being made there. | The weather is bad. :: B :: Người ta đang <b>quay phim</b>.
+H Questions 6–10
+P A listen to sleeping people<br>B send a message with your hands<br>C record your own accent<br>D write with a feather<br>E eat something from an old menu<br>F break a secret code<br>G sing with a choir
+M Red Room :: C :: đọc một bài thơ ngắn để <b>ghi lại giọng</b> của mình.
+M Silent Room :: B :: học năm dấu hiệu để <b>nói bằng tay</b>.
+M Night Room :: A :: nghe người ta <b>nói mớ</b>.
+M Blue Room :: F :: giải <b>mật mã</b> của một điệp viên.
+M Tower Room :: D :: viết bằng <b>lông chim</b>.
+---
+Jack: Good afternoon, everyone, and welcome to the Museum of Words. My name is Jack, and I’m your guide. Before we start, a few facts. This beautiful building is 120 years old. People often think that it was a theatre, because of the red curtains. In fact, millions of letters passed through this hall. It was the main post office of the city.
+Jack: Your guidebook says that you need one hour. I’ve worked here for six years, and I’ve never seen anyone finish in one hour. Most people take about two. We close at six, so you have enough time.
+Jack: Normally, you pay three pounds for an audio guide, but for groups it’s free today. Just take one from the table. The postcards, I’m afraid, still cost money.
+Jack: You can take photos, so please keep your phones. And nobody will steal your umbrella. But the rooms are small, so big bags must stay here at the desk.
+Jack: One more thing. Our garden is usually the favourite place for a picnic. I’m sorry, but you can’t go in today. They are making a film out there, and the actors don’t like sandwiches in the picture.
+Jack: Now, the rooms. We begin with the Red Room. There’s a small box with a microphone. You read a short poem, and the machine adds your accent to our big map. We already have voices from ninety countries.
+Jack: Next is the Silent Room. In there, please don’t speak at all. A deaf teacher will show you five signs, and then you can send a message to a friend across the room without a sound.
+Jack: After that comes the Night Room. It’s dark, and there are beds. Lie down, and you’ll hear recordings of real people who talk in their sleep. One man orders a pizza every night.
+Jack: In the Blue Room, you become a spy. There’s a letter on the wall in a secret code. If you can read it, you’ll find a small surprise. Children are usually faster than their parents.
+Jack: And finally, 86 steps up to the Tower Room. You’ll sit at an old desk and write your name with a feather, just like people did 300 years ago. Be careful, the ink doesn’t wash out. Right, are you ready? Then follow me!
+--- lex
+curtain | noun | a piece of cloth that hangs in front of a window or stage | rèm, màn | cloth in front of a window | Please close the [[curtain]]. The sun is too bright.
+guidebook | noun | a book with information for tourists | sách hướng dẫn du lịch | a book for visitors | The [[guidebook]] says that the castle opens at nine.
+steal | verb | to take something that is not yours | ăn cắp | take without asking | Somebody tried to [[steal]] my bike last night.
+microphone | noun | a machine that you speak into to make your voice louder or record it | micro | a thing that you speak into | Speak into the [[microphone]], please.
+poem | noun | a short piece of writing with lines, often with a rhythm | bài thơ | a text like a song without music | She wrote a [[poem]] about her cat.
+silent | adjective | without any sound | im lặng | very quiet | The whole class was [[silent]] for a minute.
+spy | noun | a person who secretly finds out information | điệp viên | a secret agent | The [[spy]] hid the letter in his shoe.
+surprise | noun | something that you did not expect | điều bất ngờ | something unexpected | I have a little [[surprise]] for you in this box.
+feather | noun | one of the light things that cover a bird | lông chim, lông vũ | part of a bird’s coat | The boy found a blue [[feather]] in the garden.
+ink | noun | coloured liquid for writing | mực viết | the liquid in a pen | My pen has no more [[ink]].
+--- lmiss
+Question 1 – “What was the building before …?” You may hear a wrong idea first, for example after the words ___. :: “People often think that …”|“Good afternoon”|“Follow me” :: Ý sai hay được nêu trước rồi sửa lại bằng In fact.
+Question 2 – The guide may say two times. You need the time for ___. :: a normal visit|the guidebook|the closing hour :: Câu hỏi hỏi thời gian tham quan bình thường.
+Question 5 – “Why is the garden closed?” Listen for ___. :: a reason after “I’m sorry, but”|a number|a colour :: Lý do thường đứng ngay sau lời xin lỗi.
+Questions 6–10: there are seven letters and five rooms. So ___. :: two letters are not used|every letter is used once|one letter is used twice :: Thừa hai chữ cái.
+In the recording, the rooms will probably come ___. :: in the same order as the questions|in ABC order|in any order :: Câu hỏi luôn theo thứ tự bài nghe.
+“send a message with your hands” may sound like ___ in the recording. :: “five signs”|“a red curtain”|“ninety countries” :: Người nói dùng từ khác để diễn đạt cùng ý.
+“write with a feather” – the speaker may talk about ___, too. :: ink|pizza|beds :: Viết bằng lông chim thì cần mực.
+--- lseg
+0 :: Why do people think that the building was a theatre? :: It has red curtains.|It is 120 years old.|It is very large. :: because of the red curtains.
+1 :: What does the guide think of the guidebook? :: It gives the wrong time.|It is too expensive.|It is very old. :: Sách ghi một giờ, nhưng chưa thấy ai xong trong một giờ.
+2 :: What do you still have to pay for? :: postcards|the audio guide|the table :: The postcards still cost money.
+3 :: Why must big bags stay at the desk? :: There isn’t much space in the rooms.|Somebody may steal them.|Nobody can take photos. :: the rooms are small.
+4 :: What do visitors usually do in the garden? :: They eat there.|They act there.|They make films. :: the favourite place for a picnic.
+5 :: What does the machine do with your voice? :: It puts it on a map.|It makes it louder.|It writes a poem. :: adds your accent to our big map.
+7 :: What does one man do in his sleep? :: He asks for food.|He makes pizza.|He walks around. :: orders a pizza every night.
+8-9 :: Which warning does the guide give? :: The ink stays on your clothes.|The steps are broken.|The code is too hard. :: the ink doesn’t wash out: mực không giặt sạch được.
+--- ldic
+Jack :: It was the [[main]] post office of the city.
+Jack :: Normally, you [[pay]] three pounds for an audio guide, but for groups it’s [[free]] today.
+Jack :: But the rooms are small, so big [[bags]] must stay here at the desk.
+Jack :: We already have [[voices]] from [[ninety|90]] countries.
+Jack :: In there, please don’t [[speak]] at all.
+Jack :: There’s a letter on the wall in a [[secret]] [[code]].
+Jack :: If you can read it, you’ll find a small [[surprise]].
+Jack :: Be [[careful]], the ink doesn’t wash out.

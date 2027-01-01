@@ -2,7 +2,7 @@
 Mỗi buổi có hai thư mục: ielts-55-day<N>/ (trên lớp) và ielts-55-day<N>-ve-nha/ (giao bài).
 Dùng: KHOA=4 python3 tools/ieltskhoa/build.py [--audio] [--pdf] [--only 3,4,5]
 Bài soạn: k4/dNN.txt (cách viết ở mk.py), hình ở k4/charts.py; khoa.py: tên và địa chỉ của khóa."""
-import inprint, charts, ontu, hotu
+import inprint, charts, ontu, hotu, bvn
 import os, sys, json, html, re, math, shutil, subprocess, asyncio, random, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +17,7 @@ _gap = PC.gap_html
 PC.gap_html = lambda *a: _gap(*a).replace('chỗ trống', 'gap')
 import glob, importlib, khoa, days
 DAYS = days.DAYS
+bvn.apply(DAYS, khoa.N)   # bài về nhà theo trình tự mới
 
 e, J = html.escape, lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 strip = lambda s: re.sub(r'<[^>]+>', '', s)
@@ -159,6 +160,9 @@ def block(b, i, ctx):
         assert 10 <= len(Q) <= 20, title
         return card(tag, title, rub('🔁 Read the grey sentence. Complete the new sentence so that it means the same. Use the word in CAPITALS and do not change it. Write 1–5 words.')
                     + f'<div class="qs wy" id="{i}"></div><div id="{i}f"></div>'), f'I45.set("{i}",{J(Q)});\n'
+    if k in ('vt', 'mt', 'trans', 'seg', 'dic'):   # khối của bvn.py
+        h, js = bvn.vt(b, ctx, voice) if k == 'vt' else bvn.mt(b, i) if k == 'mt' else bvn.trans(b, i) if k == 'trans' else bvn.segb(b, i) if k == 'seg' else bvn.dic(b, i, PC.gap_html)
+        return card(tag, title, h), js
     if k == 'chart': return card('', '', chart(b['chart'])), ''
     if k == 'text': return card('', '', b['html']), ''
     if k == 'write':     # đề đứng yên một bên, phần viết một bên; nộp bài sang trang của cô
@@ -197,6 +201,9 @@ def block(b, i, ctx):
     if k == 'gram':      # ngữ pháp 5 phút: bảng nhắc lại công thức rồi 10 câu hỏi nhanh
         r = ''.join(f'<div class="fbr gr"><b>{j}</b><span class="h">{e(a)}</span><span class="f">{bold(f)}</span><span class="e">{bold(x)}</span></div>' for j, (a, f, x) in enumerate(b['rows'], 1))
         return card('Grammar', title, rub('🔁 ' + e(b['tip'])) + f'<div class="fbl gl">{r}</div><div class="qs" id="{i}"></div><div id="{i}f"></div>'), f'I45.set("{i}",{J(qset(b["qs"]))});\n'
+    if k == 'recap':     # bảng nhắc lại công thức
+        r = ''.join(f'<div class="fbr gr"><b>{j}</b><span class="h">{e(a)}</span><span class="f">{e(f)}</span><span class="e">{bold(x)}</span></div>' for j, (a, f, x) in enumerate(b['rows'], 1))
+        return card(b.get('tag', 'Formulas'), title, rub('🔁 ' + e(b['tip'])) + f'<div class="fbl gl">{r}</div>'), ''
     if k == 'timer':
         if b.get('mins'): bt, m = f'<button class="btn" type="button" data-s="{b["mins"]*60}">▶ Start {b["mins"]} minutes</button>', b['mins']
         else: bt, m = '<button class="btn gold" type="button" data-s="60">📝 Prepare: 1 minute</button><button class="btn" type="button" data-s="120">🎤 Speak: 2 minutes</button>', 2
@@ -241,6 +248,18 @@ def shows(*ids): return '{onStage:s=>{const f=s==="final";' + ''.join(f'document
 def fam(ws):   # họ từ và collocation hiện ở mặt sau thẻ
     f = hotu.of(ws); return f'window.PKFAM={J(f)};\n' if f else ''
 
+def stages(x, B, js, ctx, w):   # ba bước Pre · While · Post trên cùng một trang
+    if not x.get('postb'): return B, js
+    P = {}
+    for k in ('preb', 'postb'):
+        P[k] = ''
+        for n, b in enumerate(x[k]):
+            h, s = block(b, f'{k[:3]}{n}', ctx); P[k] += h; js += s
+    names = [f'Pre-{w}', f'While-{w}', f'Post-{w}']
+    tabs = '<nav class="sgn" id="sgn" aria-label="Three steps">' + ''.join(f'<button type="button" data-g="{j}" aria-pressed="{"true" if j == 0 else "false"}"><b>{j + 1}</b>{t}</button>' for j, t in enumerate(names)) + '</nav>'
+    nxt = lambda j: f'<p class="sgx"><button type="button" class="btn" data-g="{j}">Next: {names[j]} →</button></p>'
+    return tabs + ''.join(f'<div class="sgs" data-s="{j}">{h}{nxt(j + 1) if j < 2 else ""}</div>\n' for j, h in enumerate((P['preb'], B, P['postb']))), js + 'BV.stages();\n'
+
 def body_of(x, d, part, ctx):
     t = x['t']
     if t == 'flash':
@@ -263,7 +282,7 @@ def body_of(x, d, part, ctx):
         for n, b in enumerate(x['blocks']):
             h, s = block(b, f'k{n}', ctx); B += h; S += s
         return B, S
-    pre = ''
+    pre = js = ''
     if x.get('pre'): pre, js = mcq_card('pre', 'Before', 'Warm-up', x['pre'], f'🔎 Answer {len(x["pre"])} quick questions before you ' + ('read.' if t == 'read' else 'listen.'))
     if t == 'read':
         tm = f'<div class="tm" id="tm" style="margin-bottom:10px"><output></output><button class="btn" type="button" data-s="{x["timer"]*60}">▶ Start {x["timer"]} minutes</button><button class="btn ghost" type="button" data-x>⟲ Reset</button></div>' if x.get('timer') else ''
@@ -272,7 +291,7 @@ def body_of(x, d, part, ctx):
                        f'<div class="spb" tabindex="0" aria-label="Questions" id="r"><h3>{e(x["qtitle"])}</h3><p style="margin:0 0 8px">{e(x["rub"])}</p>{labels(inputs(x["qs"], x["ans"]))}{exs(x, "r")}{post(x, "r")}</div></div><div class="spbar" id="rf"></div>', ' wide')
         js += 'I45.gaps("r",' + shows('rx', 'rt') + 'document.getElementById("sp").classList.toggle("fin",f)}});\n'
         h, s = band_card(x, d, part); B += h; js += s
-        return B, js
+        return stages(x, B, js, ctx, 'reading')
     if t == 'listen':
         A = ''.join(f'<p><b>{e(w)}:</b> {e(s)}</p>' for w, s in x['audio'])
         for a in x['ans']:   # tô đáp án trong lời thoại (chỗ xuất hiện cuối cùng)
@@ -283,7 +302,7 @@ def body_of(x, d, part, ctx):
         B += f'<section class="card ts fin2" id="ts" hidden><h2><span class="tag">After</span> Transcript</h2>{A}</section>\n'
         js += 'I45.gaps("r",' + shows('rx', 'rt', 'ts') + '}});\n'
         h, s = band_card(x, d, part); B += h; js += s
-        return B, js
+        return stages(x, B, js, ctx, 'listening')
     if t == 'dict':
         h = PC.bai5('a', dict(days='1', read=[], dict=dict(title=x['title'], short='', segs=x['segs'])))
         ctx['meta'] = x['title'] + f' · {sum(l[1].count("[[") for s in x["segs"] for l in s)} gaps'
@@ -306,21 +325,22 @@ HEAD = '''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
 '''
 
+BVC, BVJ = '<link rel="stylesheet" href="../assets/bv.css?v=1">', '<script src="../assets/bv.js?v=1"></script>'
 def page(d, part, n, x, items, body, js, sub):
     g, title, boo = info(x); N = len(items)
     crumb = f'{khoa.NAME} · Day {d["day"]}' + ('' if part == 'cls' else ' · Homework')
     TAB = {'Vocabulary + Grammar': 'Vocabulary', 'Vocabulary + Reading': 'Vocabulary', 'Writing + Grammar': 'Writing', 'Writing Task 1': 'Writing', 'Writing Task 2': 'Writing', 'Speaking Part 1': 'Speaking', 'Speaking Part 2': 'Speaking', 'Extra practice': 'Extra listening'}
-    tab = lambda y: info(y)[1] if y['t'] in ('flash', 'match') else TAB.get(info(y)[0], info(y)[0])
-    dots = ''.join(f'<li class="{"c" if i == n else "d" if i < n else ""}"><a href="../bai-{i}/" title="{e(info(y)[1])}"{" aria-current=page" if i == n else ""}><b>{i}</b>{e(tab(y))}</a></li>' for i, y in enumerate(items, 1))
-    prev = ('../', '← All lessons') if n == 1 else (f'../bai-{n-1}/', f'← Part {n-1}')
-    nxt = ('../', '🎉 Finished! All lessons →') if n == N else (f'../bai-{n+1}/', f'Next: {e(info(items[n])[1])} →')
+    tab = lambda y: info(y)[1] if y['t'] in ('flash', 'match') else 'Extra reading' if y['t'] == 'read' and info(y)[0] == 'Extra practice' else TAB.get(info(y)[0], info(y)[0])
+    dots = ''.join(f'<li class="{"c" if i == n else "d" if i < n else ""}"><a href="../bai-{y.get("no", i)}/" title="{e(info(y)[1])}"{" aria-current=page" if i == n else ""}><b>{i}</b>{e(tab(y))}</a></li>' for i, y in enumerate(items, 1))
+    prev = ('../', '← All lessons') if n == 1 else (f'../bai-{items[n-2].get("no", n-1)}/', f'← Part {n-1}')
+    nxt = ('../', '🎉 Finished! All lessons →') if n == N else (f'../bai-{items[n].get("no", n+1)}/', f'Next: {e(info(items[n])[1])} →')
     css = ''.join(f'<link rel="stylesheet" href="../assets/{c}?v=3">\n' for c in ('peek.css', 'day6.css', 'bank.css'))
     return HEAD.format(t=f'Part {n} · {e(title)} · {crumb}', a='../') + css + f'''<link rel="stylesheet" href="../../theme/ws.css?v=3">
-<link rel="stylesheet" href="../assets/i45.css?v=12">
+<link rel="stylesheet" href="../assets/i45.css?v=12">{BVC if d.get("bv") and part == "hw" else ""}
 <script src="../assets/peek.js?v=3"></script>
 <script src="../assets/day6.js?v=3"></script>
 <script src="../assets/bank.js?v=3"></script>
-<script src="../assets/i45.js?v=8"></script>
+<script src="../assets/i45.js?v=8"></script>{BVJ if d.get("bv") and part == "hw" else ""}
 </head>
 <body class="ws ws-ex">
 <div class="zbar"><a class="home" href="../">← {e(f"Day {d['day']}" + ("" if part == "cls" else " · Homework"))}</a><div class="zoom" aria-label="Zoom"><button id="zout" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zreset" type="button" aria-label="100%" style="font-size:14px">↺</button></div><button class="prt" id="prt" type="button" title="Print" aria-label="Print">🖨</button></div>
@@ -346,7 +366,7 @@ def hub(d, part, items, subs):
     def row(u, n, t, small, right='', boo='', out=''):
         im = f'<img src="../theme/boo/{boo}.png" alt="">' if boo else ''; tag = f'a href="{e(u)}"{out}' if u else 'div'
         return f'<{tag} class="rw"><b>{n}</b>{im}<span>{e(t)}<small>{e(small)}</small></span>{f"<em>{right}</em>" if right else ""}{"<i>›</i>" if u else ""}</{"a" if u else "div"}>\n'
-    on = ''.join(row(f'bai-{n}/', '🔁' if x['t'] == 'review' else n, info(x)[1], subs[n-1], '' if home else f'{d["mins"][n-1]} min', info(x)[2]) for n, x in enumerate(items, 1) if x is not d.get('lis'))
+    on = ''.join(row(f'bai-{x.get("no", n)}/', '🔁' if x['t'] == 'review' else n, info(x)[1], subs[n-1], '' if home else f'{d["mins"][n-1]} min', info(x)[2]) for n, x in enumerate(items, 1) if x is not d.get('lis') and not any(x is y for y in d.get('them', [])))
     if home:
         on += row('', '🎤', d['app'].replace('Speaking app: ', 'Speaking: '), 'Record and submit in the Speaking app')
         bk = ''.join(row('', '✏️', t, 'Write in the book and bring it to the next lesson') for t in d['book'].split(' · '))
@@ -373,7 +393,7 @@ def hub(d, part, items, subs):
 
 # ------------------------------------------------------------ audio
 F, M = 'en-GB-SoniaNeural', 'en-GB-RyanNeural'
-VOICE = {'Marco': M, 'Woman': F, 'Man': M, 'Teacher': F, 'Student': 'en-GB-LibbyNeural', 'Captain': F, 'Ada': F, 'Announcer': 'en-GB-ThomasNeural', 'Anna': F, 'Daniel': M, 'Ben': M, 'Lena': 'en-GB-LibbyNeural', 'Mai': 'en-GB-LibbyNeural', 'Tom': M, 'Mrs Green': F, 'Reporter': M, 'Rosa': F, 'Nam': 'en-GB-ThomasNeural', 'Lucy': 'en-GB-LibbyNeural', 'Lily': 'en-GB-LibbyNeural'}
+VOICE = {'Marco': M, 'Woman': F, 'Man': M, 'Teacher': F, 'Student': 'en-GB-LibbyNeural', 'Captain': F, 'Ada': F, 'Announcer': 'en-GB-ThomasNeural', 'Anna': F, 'Daniel': M, 'Ben': M, 'Lena': 'en-GB-LibbyNeural', 'Mai': 'en-GB-LibbyNeural', 'Tom': M, 'Mrs Green': F, 'Reporter': M, 'Rosa': F, 'Nam': 'en-GB-ThomasNeural', 'Lucy': 'en-GB-LibbyNeural', 'Lily': 'en-GB-LibbyNeural', 'Mrs Carver': F, 'Nina': F, 'Presenter': M}
 
 VOICE.update(khoa.GIONG)
 
@@ -418,12 +438,12 @@ def build(d, part, jobs, joins):
     out = os.path.join(ROOT, folder(d, part)); shutil.rmtree(out, ignore_errors=True) if '--clean' in sys.argv else None
     os.makedirs(out + '/assets', exist_ok=True)
     for a in PC.ASSETS: (open(out + '/assets/' + a, 'w', encoding='utf-8').write(english_js(open(os.path.join(PC.SRC_ASSETS, a), encoding='utf-8').read())) if a.endswith('.js') else shutil.copy(os.path.join(PC.SRC_ASSETS, a), out + '/assets/' + a))
-    for a in ('i45.css', 'i45.js', 'in45.css', 'in45.js'): shutil.copy(os.path.join(HERE, a), out + '/assets/' + a)
+    for a in ('i45.css', 'i45.js', 'in45.css', 'in45.js') + (('bv.css', 'bv.js') if d.get('bv') and part == 'hw' else ()): shutil.copy(os.path.join(HERE, a), out + '/assets/' + a)
     items, ctx, subs = d[part], {}, []
     for n, x in enumerate(items, 1):
         ctx['say'], ctx['meta'] = [], ''
         body, js = body_of(x, d, part, ctx); sub = x.get('sub') or ctx['meta']; subs.append(sub)
-        p = f'{out}/bai-{n}'; os.makedirs(p, exist_ok=True)
+        p = f'{out}/bai-{x.get("no", n)}'; os.makedirs(p, exist_ok=True)
         open(p + '/index.html', 'w', encoding='utf-8').write(page(d, part, n, x, items, body, js, sub))
         if x['t'] in ('flash', 'listen', 'dict') or ctx['say']: os.makedirs(p + '/audio', exist_ok=True)
         if x['t'] == 'flash':
@@ -432,6 +452,7 @@ def build(d, part, jobs, joins):
             if 'audio/' + os.path.basename(old) not in [f for f, _ in ctx['say']]: os.remove(old)
         jobs += [(t, F if k % 2 else M, f'{p}/{f}', '-10%') for k, (f, t) in enumerate(ctx['say'])]
         if x['t'] == 'listen': lines_audio(jobs, joins, p + '/audio', 'full', x['audio'], .6, RATE(d, x))
+        for nm, L in bvn.clips(x): lines_audio(jobs, joins, p + '/audio', nm, L, .5, RATE(d, x))
         if x['t'] == 'dict':
             for i, s in enumerate(x['segs'], 1): lines_audio(jobs, joins, p + '/audio', f's{i}', s, .6)
             joins.append(([f'{p}/audio/s{i}.mp3' for i in range(1, len(x['segs']) + 1)], p + '/audio/full.mp3', 1.5))
@@ -443,7 +464,7 @@ if __name__ == '__main__':
     import mk; open(os.path.join(HERE, khoa.DIR, 'pics.txt'), 'w', encoding='utf-8').write(''.join(f'{p} {w}\n' for w, p in mk.PICS.items() if p != '-'))   # hình trên thẻ, tools/flash/apply.py đọc file này
     only = {int(x) for x in sys.argv[sys.argv.index('--only') + 1].split(',')} if '--only' in sys.argv else set()
     jobs, joins = [], []
-    made = [build(d, p, jobs, joins) for d in DAYS if not only or d['day'] in only for p in ('cls', 'hw')]
+    made = [build(d, p, jobs, joins) for d in DAYS if not only or d['day'] in only for p in (('hw',) if '--hw' in sys.argv else ('cls', 'hw'))]
     if '--audio' in sys.argv:
         os.makedirs('/tmp/i45_tts', exist_ok=True); os.environ.setdefault('SSL_CERT_FILE', os.path.expanduser('~/.ccr/ca-bundle.crt')); asyncio.run(PC.tts_jobs(jobs))
         for j in joins: concat(*j)

@@ -1,0 +1,534 @@
+=== 30
+--- use
+I like these biscuits, but there is too much plastic [[packaging]]. (PACK) :: <b>packaging</b>: bao bì.
+We had last night’s ___ for lunch. Cold pizza is the best! :: leftovers|landfill|litter :: <b>leftovers</b>: đồ ăn thừa.
+Everything in the green bin ends up in a [[landfill]] outside the town. (l…) :: <b>landfill</b>: bãi chôn lấp rác.
+Please don’t drop ___ in the park. :: litter|landfill|packaging :: <b>drop litter</b>: vứt rác bừa bãi.
+Nobody had to wash up after the party, because the cups were [[disposable]]. (DISPOSE) :: <b>disposable</b>: dùng một lần.
+Don’t throw that jar away. We can ___ it for the jam. :: reuse|reduce|restrict :: <b>reuse</b>: tái sử dụng.
+The city must [[tackle]] the problem of old cars in the streets. (t…) :: <b>tackle a problem</b>: giải quyết vấn đề.
+What ___ can be taken to save water? :: measures|campaigns|authorities :: <b>take measures</b>: thực hiện biện pháp.
+The local [[authorities]] have closed the beach. (AUTHORITY) :: <b>the local authorities</b>: chính quyền địa phương.
+The school started a ___ against plastic bottles. :: campaign|measure|leftover :: <b>start a campaign against</b>: mở chiến dịch chống.
+The film tries to raise [[awareness]] of the problem. (AWARE) :: <b>raise awareness of</b>: nâng cao nhận thức về.
+Is there an ___ to this plastic bag? A cloth one, perhaps? :: alternative|authority|awareness :: <b>an alternative to</b>: lựa chọn thay thế cho.
+--- gram Modal verbs | must, needn’t, might be, should have · 12 questions | “You mustn’t come” and “You don’t have to come” are very different invitations. Get them right, or you will eat alone!
+R Necessary or not? | **must / have to** + V · **needn’t / don’t have to** + V · **mustn’t** = forbidden | You **don’t have to** pay. You **mustn’t** smoke here.
+R A good idea | **should / ought to** + V | You **ought to** recycle it.
+R How sure? | **must be** (sure) · **might be** (perhaps) · **can’t be** (impossible) | He **can’t be** hungry. He has just eaten!
+R Look back | **should have** + V3 · **could have** + V3 · **must have** + V3 | I **should have brought** a bag.
+The museum is free. You don’t [[have]] to buy a ticket. :: don’t <b>have to</b>: không cần.
+You ___ put batteries in the normal bin. It is not allowed. :: mustn’t|don’t have to|needn’t :: Bị cấm: <b>mustn’t</b>.
+He has solar panels on every wall. He ___ be proud of his house! :: must|can’t|needn’t :: Chắc chắn đúng: <b>must be</b>.
+We should have [[acted]] (act) ten years ago. :: should have + V3: <b>acted</b>.
+That ___ be Tom. Tom is in Canada! :: can’t|must|should :: Không thể: <b>can’t be</b>.
+I’m not sure, but she [[might]] be at the recycling centre. (m…) :: Không chắc: <b>might be</b>.
+Find the mistake: “We must to use less plastic.” :: to use|less|We :: must + V, không có <b>to</b>.
+Find the mistake: “You should have tell me earlier.” :: tell|earlier|should :: should have + V3: <b>told</b>.
+You ought [[to]] take your own cup. :: ought <b>to</b> + V.
+The bins are empty. They must have ___ here this morning. :: been|be|being :: must have + <b>been</b>.
+~Shops should not give away free plastic bags. :: should not + V.
+~We could have walked instead of taking the car. :: could have + V3: đã có thể.
+--- build Build your writing – The full bin (ideas) | Step 2: sentences · Step 3: causes and solutions | Essay question: “In many countries, families throw away a third of the food that they buy. What are the causes of this, and what can be done to change it?” Ask why, and then ask why again!
+How many questions must you answer? :: two: the causes and the solutions|one: is it good or bad?|three: who, when and where? :: Nguyên nhân và giải pháp.
+Which one is a cause? :: Big packets are cheaper than small ones.|The bins are full every Monday.|Shops should sell smaller packets. :: Gói to rẻ hơn nên mua quá nhiều.
+People go shopping [[without]] a list. (w…) :: <b>without</b>: không có.
+Ask why: “They buy too much.” Why? Because they shop when they are ___. :: hungry|full|asleep :: Đói bụng thì mua nhiều.
+Many people don’t know what to do with [[leftovers]]. (l…) :: <b>leftovers</b>: đồ ăn thừa.
+Which solution fits this cause: “Big packets are cheaper”? :: Shops should sell single apples at the same price.|Schools should teach children how to cook.|Cities should collect the rubbish more often. :: Giải pháp phải khớp nguyên nhân.
+Who can teach children to cook with old bread? Schools [[could]] do it. (It is possible.) (c…) :: <b>could</b> + V: có thể.
+Find the mistake: “One cause is that people buying too much food.” :: buying|is|too much :: is that + câu đủ động từ: people <b>buy</b>.
+~A shopping list costs nothing and saves money. :: cost nothing: không tốn gì.
+~Restaurants should let their guests take leftovers home. :: let somebody + V.
+--- cloze Step 3 | Put the causes and solutions together · 12 gaps
+Cause 1: Many people buy [[more]] food [[than]] they need, [[because]] large packets are [[cheaper]]. Solution: Supermarkets [[should]] sell small amounts at a [[fair]] price.
+Cause 2: A lot of young people have never [[learned]] how to cook. [[When]] there is something left, they [[throw]] it away. Solution: [[Schools]] could teach them how to [[turn]] old vegetables [[into]] soup.
+--- para Your turn: litter in the park | 60
+T “In many towns, beaches and parks are full of litter. What are the causes, and what can be done?” Write two causes and a solution for each of them.
+S Cause 1 | **One cause is that** … | 14
+S Solution 1 | **The town should** … | 14
+S Cause 2 | **Another cause is that** … | 14
+S Solution 2 | … **could** … **so that** … | 16
+K Each solution fits its cause
+K You said WHO should do something
+K You used two different modal verbs
+M One cause is that there are not enough bins, especially at the weekend, when thousands of visitors come. The town should put a large bin at every entrance and empty it twice a day. / Another cause is that most snacks are sold in disposable packaging. Cafés in parks could use real cups and ask for one euro, which visitors get back when they return the cup, so that nobody leaves it on the grass.
+--- lnew The town without dustmen | Multiple choice, Table completion · 10 questions | In one small Japanese town, nobody takes your rubbish away. You have to carry it yourself, and there are forty-five different boxes waiting for it! Listen once.
+rub Questions 1–5: choose A, B or C. Questions 6–10: complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post Could your family live with forty-five different boxes? Which one would be the fullest?
+---
+H Questions 1–5
+C Why was Daniel in the town? | He was teaching English. | He was making a film. | He was visiting a friend. :: A :: Anh sang đó <b>dạy tiếng Anh</b> một năm.
+C What did the town do with its rubbish before? | It sent it to a big city. | It burned it in a hole. | It threw it into the river. :: B :: Trước đây <b>đốt trong hố</b>.
+C What was Daniel’s mistake in the first week? | He came on the wrong day. | He left his rubbish at the door. | He put a toothbrush into the wrong box. :: C :: Bỏ nhầm <b>bàn chải đánh răng</b>.
+C What do old people like about the recycling centre? | They can earn money there. | It is warm there. | They meet their neighbours there. :: C :: Ở đó họ <b>gặp hàng xóm</b>.
+C How has Daniel changed since he came home? | He buys fewer things. | He has moved to the country. | He has forty-five boxes, too. :: A :: Anh <b>mua ít đồ hơn</b>.
+H Questions 6–10
+N People in the town: only about [[1,500|1500]] :: chỉ khoảng <b>1.500</b> dân.
+N Bottles: must be washed, and the [[labels]] must be removed :: bóc <b>labels</b> (nhãn).
+N Kitchen waste: becomes compost in the [[garden]] :: ủ trong <b>garden</b>.
+N The free shop: weigh the things and write the weight in a [[book]] :: ghi cân nặng vào <b>book</b>.
+N Result: [[80|eighty]] per cent of the rubbish is recycled :: tái chế <b>80</b> phần trăm.
+---
+Host: Daniel, most of us put our bins outside on Tuesday and forget about them. You spent a year in a place where that’s impossible.
+Daniel: That’s right. I was an English teacher at a school in Kamikatsu. It’s a small town in the mountains of Japan. There are only about 1,500 people, and there is no rubbish lorry at all.
+Host: So what do you do with your rubbish?
+Daniel: You carry it to the recycling centre yourself. And then you sort it into forty-five boxes.
+Host: Forty-five! Why on earth did they do that?
+Daniel: Well, in the past, they simply burned everything in a big hole. The smoke was terrible. Then the government stopped that, and a proper oven was much too expensive. So they said, “Let’s have no waste at all.”
+Host: Was it difficult for you in the beginning?
+Daniel: Oh, I was a disaster! In the first week, I put my old toothbrush into the box for plastic toys. An old lady of eighty-five took it out again, in front of everybody, and carried it three boxes further. She didn’t say a word. I’ve never forgotten it.
+Host: I hope that you had clean bottles, at least.
+Daniel: Of course! Every bottle has to be washed, and the labels must come off. There’s even a special box for bottle tops, and another one for old mirrors.
+Host: What about banana skins and so on?
+Daniel: They never get to the centre. Everybody has a wooden box in the garden, and there the kitchen waste turns into compost.
+Host: It sounds like a lot of work, especially for old people.
+Daniel: That’s what I thought. But they love it! They don’t do it for money, because nobody gets paid. They come for the company. You stand there with your tins, and you hear all the news about your neighbours.
+Host: I’ve read that there’s a shop, too.
+Daniel: Yes, and everything in it is free! If you don’t want your teapot any more, you leave it there, and somebody else takes it home. You only have to weigh it and write the weight in a book. In that way, the town knows how much it has saved. I still wear a coat from that shop.
+Host: And does it all work?
+Daniel: They wanted to get down to zero, and they haven’t done that. Some things just can’t be recycled, like shoes and nappies. But eighty per cent is, and in the rest of the country, it’s about twenty.
+Host: Have you got forty-five boxes at home now?
+Daniel: No, my kitchen is too small. But I stand in the supermarket and ask myself, “Which box would that go into?” And then I often put it back. I buy about half as much as before.
+--- lex
+smoke | noun | the grey gas that comes from a fire | khói | a grey cloud above a fire | I can smell [[smoke]]. Is something burning?
+sort | verb | to put things into groups | phân loại | put into groups | Please [[sort]] the socks by colour.
+toothbrush | noun | a thing that you clean your teeth with | bàn chải đánh răng | you use it in the bathroom every day | I forgot my [[toothbrush]], so I bought a new one.
+toy | noun | a thing that children play with | đồ chơi | something to play with | The dog has eaten my favourite [[toy]].
+mirror | noun | a piece of glass in which you can see yourself | cái gương | you can see your face in it | He looked into the [[mirror]] and combed his hair.
+skin | noun | the outside part of a fruit, an animal or a person | vỏ, da | the outside of a banana | Don’t eat the [[skin]] of the orange!
+neighbour | noun | a person who lives next to you | hàng xóm | the person next door | Our [[neighbour]] plays the drums at midnight.
+teapot | noun | a pot for making and pouring tea | ấm trà | a pot for a hot drink | Grandma’s old [[teapot]] has blue flowers on it.
+weigh | verb | to find out how heavy something is | cân | find out how heavy it is | They [[weigh]] your bags at the airport.
+nappy | noun | a thing that a baby wears before it can use the toilet | cái tã, bỉm | something for a baby’s bottom | The baby needs a clean [[nappy]] again.
+--- lmiss
+Question 2 – “before” tells you to listen for ___. :: the past: “they used to”, “in the past”|the future: “next year”, “soon”|a place: “behind the school” :: Trước đây.
+Question 3 – Another word for “mistake” in the talk may be ___. :: “I was a disaster!”|“I was so happy!”|“I was early!” :: Nói về việc làm sai.
+Question 4 – The speaker may first say what is NOT the reason. Listen for ___. :: “They don’t do it for …”|“They always do it with …”|“They never talk about …” :: Loại trừ một lựa chọn.
+Question 5 – “since he came home” = ___ :: now, in his own country|when he was in Japan|before he travelled :: Từ khi về nhà.
+Gap 6 – “only about ___” people :: a number|a name|a street :: Con số.
+Gap 7 – “the ___ must be removed” :: a plural noun|a verb|an adverb :: the + danh từ.
+Gap 9 – “write the weight in a ___” :: a thing with paper|a room|a kind of food :: Nơi để ghi chép.
+Gap 10 – You will hear two percentages. Write the one for ___. :: this town|the whole country|the city :: 80 là của thị trấn, 20 là của cả nước.
+--- lseg
+5-6 :: Why didn’t the town buy a proper oven? :: It cost too much.|It was too big.|The smoke was terrible. :: much too expensive.
+7 :: How did Daniel feel about the old lady? :: a little ashamed|very angry|very proud :: in front of everybody … I’ve never forgotten it.
+9 :: What must people do before they bring a bottle? :: clean it|break it|weigh it :: Every bottle has to be washed.
+11 :: Where do banana skins go? :: They stay at home.|They go into box number one.|They are burned. :: a wooden box in the garden.
+13 :: What surprised Daniel? :: Old people enjoy the work.|Nobody helps the old people.|Old people are paid for it. :: That’s what I thought. But they love it!
+15 :: What did Daniel get from the shop? :: a coat|a teapot|a book :: I still wear a coat from that shop.
+17 :: What can’t be recycled? :: old shoes|bottle tops|mirrors :: shoes and nappies.
+19 :: What does Daniel often do in the supermarket? :: He puts things back.|He counts the boxes.|He talks to his neighbours. :: And then I often put it back.
+--- ldic
+Daniel :: There are only about 1,500 people, and there is no rubbish [[lorry]] at all.
+Daniel :: You [[carry]] it to the recycling centre yourself.
+Daniel :: The [[smoke]] was terrible.
+Daniel :: Oh, I was a [[disaster]]!
+Daniel :: There’s even a special box for bottle tops, and another one for old [[mirrors]].
+Daniel :: They come for the [[company]].
+Daniel :: They wanted to get down to [[zero]], and they haven’t done that.
+Daniel :: I buy about [[half]] as much as before.
+
+=== 31
+--- gram Cause and effect | because of, lead to, result in, as a result · 12 questions | Who ate the cake? That’s the cause. Why is the dog so fat? That’s the effect!
+R because or because of? | **because** + S + V · **because of / due to** + noun | It closed **because of** the rain.
+R A makes B | A **causes** B · A **leads to** B · A **results in** B | Litter **leads to** more litter.
+R B comes from A | B **is caused by** A · B **results from** A | The smell **is caused by** old food.
+R Link two sentences | **As a result,** … · …, **which means that** … | Bins are full. **As a result,** people drop things.
+The smell is caused [[by]] old milk. :: be caused <b>by</b>.
+The path was closed because ___ the erosion. :: of|for|by :: because <b>of</b> + danh từ.
+Cheap flights [[lead]] to more noise. (l…) :: <b>lead to</b>: dẫn đến.
+Bad packaging often ___ in broken eggs. :: results|causes|leads :: <b>result in</b>.
+The island was overcrowded. As a [[result]], many birds left. :: <b>As a result</b>: kết quả là.
+Nobody emptied the bins, ___ means that the rats had a party. :: which|that|what :: , <b>which</b> means that.
+Due ___ the storm, the clean-up was cancelled. :: to|of|by :: <b>due to</b> + danh từ.
+Find the mistake: “The fire was caused from a cigarette.” :: from|was|cigarette :: caused <b>by</b>.
+Find the mistake: “Because of it rained, nobody came.” :: Because of|rained|nobody :: Trước mệnh đề dùng <b>Because</b>.
+What is the [[reason]] for this change? (r…) :: <b>the reason for</b>: lý do của.
+~Plastic bags cause serious problems for sea animals. :: cause + danh từ.
+~The lack of bins is one reason for the litter. :: the lack of: sự thiếu.
+--- build Build your writing – The full bin (the causes) | Step 2: sentences · Step 3: the causes paragraph | One cause, one “why”, one example. Then do it again. That’s a paragraph!
+Which sentence opens the paragraph best? :: There are two main reasons for this problem.|In conclusion, food waste has many reasons.|My fridge is always full of old cheese. :: Câu mở đoạn nêu số nguyên nhân.
+The [[first]] is that supermarkets make us buy too much. (1) :: <b>The first is that</b> + câu.
+“Buy two, get one free” sounds like a bargain, ___ many people fall for it. :: so|because|although :: Kết quả: <b>so</b>.
+This is [[because]] large packets cost less per kilo. (b…) :: <b>This is because</b> + câu.
+For example, a family of two takes home a bag of ten onions and uses ___. :: three|ten|twelve :: Ví dụ về lãng phí: chỉ dùng ba.
+[[Another]] factor is that we no longer plan our meals. (A…) :: <b>Another factor is</b>: một yếu tố khác là.
+Which link shows a result? :: As a result,|For example,|First of all, :: <b>As a result</b>.
+Find the mistake: “The reason is because people are busy.” :: because|people|busy :: The reason is <b>that</b>.
+~Many people forget what is in their fridge. :: what is in: câu hỏi gián tiếp.
+~This problem is made worse by big fridges. :: make something worse.
+--- cloze Step 3 | Put the causes paragraph together · 12 gaps
+There are two main reasons [[for]] this problem. The [[first]] is [[that]] supermarkets want us to buy as [[much]] as possible. Large packets are cheaper, [[which]] means that even small families take them home. For [[example]], a couple who need two carrots often have to buy a whole kilo.
+[[Another]] factor is a lack of [[time]]. People come home late, so they [[order]] a pizza, and the fresh vegetables [[stay]] in the fridge. As a [[result]], a lot of good food [[goes]] bad before anybody has touched it.
+--- para Your turn: why is there litter everywhere? | 75
+T “In many towns, beaches and parks are full of litter. What are the causes, and what can be done?” Write only the causes paragraph.
+S Open | **There are two main reasons for** … | 10
+S Cause 1 and why | **The first is that** … **This is because** … | 25
+S Example | **For example,** … | 15
+S Cause 2 and result | **Another factor is** … **As a result,** … | 25
+K Both causes are explained, not only named
+K You used “because” and “as a result”
+K There is no solution in this paragraph
+M There are two main reasons for this problem. The first is that we eat and drink outside much more often than our parents did. This is because cafés and supermarkets sell food in disposable boxes, which are thrown away after ten minutes. For example, one warm Sunday can leave thousands of paper cups in a single park. Another factor is that visitors do not feel responsible for a place that belongs to everybody. As a result, they leave their rubbish next to a full bin and hope that somebody else will take it.
+--- rnew The voyage of the yellow ducks | Matching headings, Sentence completion · 12 questions · 20 minutes | One stormy night, 28,800 bath toys fell into the sea. They had no captain and no map, but they became very good scientists!
+rub Questions 1–6: the passage has six paragraphs, A–F. Choose the correct heading for each paragraph. Write i–viii. Questions 7–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post What would you write on a duck before you throw it into the sea? (Only in your imagination, please!)
+---
+H Questions 1–6
+P <b>List of headings</b><br>i A beach full of surprises<br>ii How to make a better bath toy<br>iii The night of the accident<br>iv What the toys have taught us about rubbish<br>v A cold detour and a long way round<br>vi A scientist who asks for help<br>vii Why ships are safer today<br>viii How the sea turned into a test
+M Paragraph A :: iii :: Đêm bão, <b>thùng hàng rơi xuống biển</b>.
+M Paragraph B :: i :: Người đi dạo ở Alaska thấy <b>đồ chơi dạt vào bờ</b>.
+M Paragraph C :: vi :: Nhà khoa học <b>nhờ mọi người</b> báo tin.
+M Paragraph D :: viii :: So lộ trình của vịt với <b>máy tính tính trước</b>.
+M Paragraph E :: v :: Một số đi lên phía bắc, <b>kẹt trong băng</b>, vòng sang đại dương khác.
+M Paragraph F :: iv :: Nhựa <b>không biến mất</b>, chỉ nhỏ dần.
+H Questions 7–12
+N The toys were on their way from Hong Kong to the United [[States]]. :: đi tới United <b>States</b>.
+N The packets opened because their [[cardboard]] became soft in the water. :: bìa <b>cardboard</b> mềm ra.
+N Before the ducks, Ebbesmeyer had followed thousands of lost sports [[shoes]]. :: trước đó ông theo dõi <b>shoes</b>.
+N When scientists want to study the sea, they often throw numbered [[bottles]] into it. :: thả <b>bottles</b> có đánh số.
+N After years in the sun, the yellow ducks had turned [[white]]. :: vịt vàng thành <b>white</b>.
+N Small pieces of plastic look like [[food]] to birds and fish. :: trông như <b>food</b>.
+---
+[A] {{1 In January 1992, a ship was crossing the Pacific Ocean in very bad weather.}} {{7 It had left Hong Kong a few days before and was on its way to the United States.}} The waves were as high as houses, and the ship rolled so heavily that twelve large containers fell into the water. One of them hit something and broke open. Inside were 28,800 plastic toys for the bath: yellow ducks, blue turtles, green frogs and red beavers. {{8 They were packed in fours, but the cardboard quickly became soft, and the animals were free.}} Nobody on the ship saw them go.
+[B] {{2 Ten months later, a woman was walking along a beach in Alaska when she found a duck in the sand. Then she found another one.}} Her neighbours had some, too. In the following weeks, hundreds of toys arrived on that coast, all of them in excellent health, and people put them on their windows and in their gardens. Nobody could explain it. Who had been having such a large bath?
+[C] The news reached a man in Seattle who had been waiting for something like this. Curtis Ebbesmeyer was a scientist who studied the movements of the sea. {{9 A few years earlier, a container full of sports shoes had been lost in the same ocean, and he had followed thousands of them from beach to beach.}} Shoes were good, but ducks were better: they are easy to see, and nobody forgets them. {{3 He could not be on every beach himself, so he asked newspapers, lighthouse keepers and people who walk their dogs to write to him whenever they found a toy.}} Hundreds of letters came back.
+[D] {{10 Normally, researchers who want to know where the water goes throw bottles with numbers into the sea. They throw in five hundred or a thousand, and perhaps ten or twenty are found again.}} {{4 Now, nearly thirty thousand objects had begun their journey at the same place and on the same day. It was the biggest experiment that had ever been done, and it had cost nothing.}} Ebbesmeyer and a colleague gave the facts to a computer that could calculate the movements of the water. It told them where the toys should arrive next, and when. Many of them did exactly as they were told.
+[E] Most of the toys went round and round in the North Pacific, and one circle took them about three years. {{5 But some swam north, slipped between Alaska and Russia and were caught in the ice. For years, they travelled with it, very slowly, across the top of the world}}, until the ice melted and let them go on the other side. They had reached the Atlantic Ocean. By then, {{11 the sun and the salt had taken away their colour. The yellow ducks were white}}, but they were still smiling.
+[F] It is a lovely story, and it has been told in many children’s books. Ebbesmeyer, however, never forgets the other half of it. {{6 If a duck can swim for fifteen years without being hurt, so can a bottle, a bag or a toothbrush.}} In the middle of the Pacific, there are places where the water turns in a slow circle and holds on to everything that is brought there. The plastic does not disappear. It only breaks into smaller and smaller pieces. {{12 To a bird or a fish, they look like food.}} The ducks were an accident. The rest was not.
+--- rlex
+voyage | noun | a long journey by ship | chuyến đi biển dài | a long trip on the sea | The [[voyage]] to Australia used to take three months.
+container | noun | a very large metal box for goods | thùng công-ten-nơ | a big box on a ship | The crane lifted the [[container]] onto the ship.
+duck | noun | a bird that swims and says “quack” | con vịt | a bird that swims | A [[duck]] with six babies crossed the road.
+frog | noun | a small green animal that jumps and lives near water | con ếch | a green animal that jumps | There is a [[frog]] in the pond, and it sings all night.
+cardboard | noun | thick, strong paper that boxes are made of | bìa các-tông | the material of a box | The children built a house out of [[cardboard]].
+coast | noun | the land next to the sea | bờ biển | land by the sea | They drove along the [[coast]] with the windows open.
+object | noun | a thing that you can see and touch | đồ vật | a thing | What is that strange [[object]] on the roof?
+calculate | verb | to find a number with the help of mathematics | tính toán | do the maths | Can you [[calculate]] how much paint we need?
+melt | verb | to turn from ice into water because it is warm | tan chảy | become liquid | Eat your ice cream before it starts to [[melt]]!
+slip | verb | to move quietly or easily through a small space | lẻn, trượt qua | move without being noticed | The cat can [[slip]] through the smallest hole.
+--- rtrans
+The waves were as high as houses, and the ship rolled so heavily that twelve large containers fell into the water. :: Sóng cao như nhà, và con tàu lắc mạnh tới mức mười hai thùng hàng lớn rơi xuống nước.|Sóng cao như nhà, nên người ta đã thả mười hai thùng hàng lớn xuống nước cho tàu nhẹ bớt.|Sóng cao hơn nhà, và con tàu lắc mạnh tới mức hai mươi người đã rơi xuống nước. :: so … that: tới mức.
+Nobody on the ship saw them go. :: Không ai trên tàu thấy chúng ra đi.|Không ai trên tàu muốn chúng ra đi.|Ai trên tàu cũng thấy chúng ra đi. :: see them go: thấy chúng đi.
+Her neighbours had some, too. :: Hàng xóm của bà cũng có vài con.|Hàng xóm của bà chẳng có con nào.|Hàng xóm của bà lấy mất vài con. :: some, too: cũng có vài.
+Nobody could explain it. :: Không ai giải thích được chuyện đó.|Không ai thích lời giải thích đó.|Không ai cần giải thích chuyện đó. :: explain: giải thích.
+The news reached a man in Seattle who had been waiting for something like this. :: Tin này đến tai một người ở Seattle vốn đang chờ đợi một chuyện như vậy.|Một người ở Seattle đã đưa tin này cho những ai đang chờ đợi nó.|Tin này nói về một người ở Seattle vốn đang chờ đợi ai đó ngoài biển. :: reach somebody: đến tai ai.
+Shoes were good, but ducks were better: they are easy to see, and nobody forgets them. :: Giày thì tốt, nhưng vịt còn tốt hơn: chúng dễ thấy, và chẳng ai quên được chúng.|Vịt thì tốt, nhưng giày còn tốt hơn: chúng dễ thấy, và chẳng ai bỏ quên chúng.|Giày thì tốt, nhưng vịt thì không: chúng khó thấy, và ai cũng quên mất chúng. :: easy to see: dễ nhìn thấy.
+Many of them did exactly as they were told. :: Nhiều con đã làm đúng y như được bảo.|Nhiều con đã làm ngược lại điều được bảo.|Nhiều con đã kể lại đúng chuyện của mình. :: do as you are told: làm theo lời bảo; cách nói đùa.
+Most of the toys went round and round in the North Pacific, and one circle took them about three years. :: Hầu hết đồ chơi trôi vòng quanh ở Bắc Thái Bình Dương, và mỗi vòng mất khoảng ba năm.|Hầu hết đồ chơi trôi khỏi Bắc Thái Bình Dương, và chuyến đi ấy kéo dài khoảng ba năm.|Hầu hết đồ chơi trôi ba vòng quanh Bắc Thái Bình Dương, và chỉ mất khoảng một năm. :: one circle: một vòng.
+They had reached the Atlantic Ocean. :: Chúng đã tới được Đại Tây Dương.|Chúng đã rời khỏi Đại Tây Dương.|Chúng đang hướng về Đại Tây Dương. :: had reached: đã tới.
+It is a lovely story, and it has been told in many children’s books. :: Đó là một câu chuyện dễ thương, đã được kể trong nhiều sách thiếu nhi.|Đó là một câu chuyện dễ thương do nhiều trẻ em cùng kể trong một cuốn sách.|Đó là một câu chuyện buồn, nên ít được kể trong sách thiếu nhi. :: has been told: đã được kể.
+It only breaks into smaller and smaller pieces. :: Nó chỉ vỡ thành những mảnh ngày càng nhỏ hơn.|Nó chỉ vỡ khi bị những mảnh nhỏ hơn đâm vào.|Chỉ có những mảnh nhỏ nhất mới bị vỡ ra. :: smaller and smaller: ngày càng nhỏ.
+The ducks were an accident. The rest was not. :: Lũ vịt là một tai nạn. Phần còn lại thì không.|Lũ vịt gặp tai nạn. Những con khác thì đang nghỉ.|Lũ vịt không phải là tai nạn. Phần còn lại mới là. :: the rest: phần còn lại.
+
+=== 32
+--- gram Advice in other words | recommend planting, encourage people to walk, prevent it from · 12 questions | “I suggest to eat cake” is wrong. “I suggest eating cake” is right. Eating cake is always right!
+R suggest / recommend | + **V-ing** · + **that** + S + should + V | Experts **recommend planting** trees.
+R Person + to V | **encourage / allow / advise / ask** somebody **to** V | We must **encourage** people **to walk**.
+R from + V-ing | **prevent / stop** something **from** V-ing | Shade **prevents** the room **from getting** hot.
+R make / let + V | **make / let** somebody + V (no “to”) | The rule **makes** companies **pay**.
+Doctors recommend [[drinking]] (drink) water before you feel thirsty. :: recommend + V-ing.
+The city should encourage residents ___ bicycles. :: to use|using|use :: encourage somebody <b>to V</b>.
+Thick walls prevent the heat [[from]] coming in. :: prevent … <b>from</b> + V-ing.
+I suggest that the school ___ a roof garden. :: should build|to build|building :: suggest that + S + should + V.
+The new law makes owners [[repair]] (repair) their windows. :: make somebody + V nguyên mẫu.
+We were not allowed ___ the cave. :: to enter|entering|enter :: allow somebody <b>to V</b>.
+Find the mistake: “The expert suggested to open the windows at night.” :: to open|at night|expert :: suggested <b>opening</b>.
+Find the mistake: “Curtains stop the sun to heat the room.” :: to heat|Curtains|the room :: stop … <b>from heating</b>.
+She advised us [[to]] paint the roof white. :: advise somebody <b>to</b> V.
+Let the fresh air ___ through the house! :: circulate|to circulate|circulating :: let + V.
+~I recommend turning off every appliance at night. :: recommend + V-ing.
+~Trees prevent the street from getting too hot. :: prevent … from + V-ing.
+--- build Build your writing – The full bin (the solutions) | Step 2: sentences · Step 3: the solutions paragraph | Name the person, say what, say how, say why it helps. “Somebody should do something” is not a solution!
+Which sentence opens the paragraph best? :: Several measures could be taken to tackle this problem.|The problem is caused by several different things.|This problem is very bad, and we must be sad. :: Câu mở đoạn giải pháp.
+First, supermarkets should be [[made]] (make) to sell smaller amounts. :: should be + V3: <b>made</b> to V.
+They could help ___ selling single onions and potatoes. :: by|with|for :: by + V-ing: bằng cách.
+In this [[way]], nobody would have to buy a whole bag. (w…) :: <b>In this way</b>: bằng cách này.
+Schools could encourage children ___ their own lunch. :: to cook|cooking|cook :: encourage somebody <b>to V</b>.
+If children learned to cook, they [[would]] know what to do with leftovers. :: If + quá khứ, <b>would</b> + V.
+Which solution names the person and the action? :: The government should tell shops to give unsold food to charities.|Something should be done about the food in the shops soon.|People everywhere need to be better and think more. :: Ai làm gì: rõ ràng.
+Find the mistake: “This would encourage families buy less.” :: buy|would|families :: encourage families <b>to buy</b>.
+~As a result, less food would end up in the bin. :: food không đếm được: less.
+~Charities could give the food to people in need. :: people in need: người khó khăn.
+--- cloze Step 3 | Put the solutions paragraph together · 12 gaps
+[[Several]] measures could be taken to [[tackle]] this problem. First, supermarkets [[should]] be made to sell small amounts, for example [[by]] offering single carrots and half loaves. In this [[way]], families [[would]] only buy what they really need.
+[[Secondly]], schools could [[teach]] children how to plan a meal and how to use leftovers. This would encourage them [[to]] cook at home, and [[fewer]] vegetables would be forgotten in the fridge. [[Finally]], shops should give food that they cannot sell to [[charities]].
+--- para Your turn: how can we get clean parks? | 75
+T “In many towns, beaches and parks are full of litter. What are the causes, and what can be done?” Your causes were: too much disposable packaging, and nobody feels responsible. Write only the solutions paragraph.
+S Open | **Several measures could be taken to** … | 11
+S Solution 1 and how | **First,** … **should** … **by** … | 22
+S Result | **In this way,** … | 15
+S Solution 2 and result | **Secondly,** … **This would encourage** … **to** … | 25
+K Solution 1 fits cause 1, and solution 2 fits cause 2
+K You used “by” + V-ing
+K You used “encourage somebody to”
+M Several measures could be taken to keep these places clean. First, the town should reduce the amount of packaging by asking cafés near the park to use cups that can be returned. In this way, visitors would have a good reason to bring them back. Secondly, schools could look after a small part of the park, and their pupils could plant flowers there. This would encourage children to feel responsible for the place, and a child who has planted a tree will not let anybody, not even Dad, drop a bottle next to it.
+--- lnew Who is heating this room? | Note completion · 10 questions | A train station in Sweden has found a wonderful new fuel: you! Listen once, and keep moving.
+rub Questions 1–10: complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post Where in your town do many people stand close together? What could their warmth be used for?
+---
+H Questions 1–5: The warm station
+N A person who is sitting still gives off as much heat as an old light [[bulb]]. :: toả nhiệt như một bóng đèn (<b>bulb</b>).
+N About 250,000 people walk through the station in Stockholm every [[day]]. :: 250.000 người mỗi <b>day</b>.
+N In the past, somebody opened the [[windows]], and the heat was lost. :: trước kia mở <b>windows</b>.
+N Today, the warm air is used to heat [[water]]. :: làm nóng <b>water</b>.
+N Pipes carry it to an office building on the other side of the [[street]]. :: sang bên kia <b>street</b>.
+H Questions 6–10: Other ideas, and problems
+N A shopping centre in America needs no [[heating]] in its halls in winter. :: không cần <b>heating</b>.
+N In London, warm air from an old underground [[tunnel]] heats more than a thousand homes. :: hơi ấm từ <b>tunnel</b> tàu điện.
+N Supermarkets can use the heat that comes from their [[fridges]]. :: nhiệt từ <b>fridges</b>.
+N The heat cannot travel far, so the [[distance]] must be short. :: <b>distance</b> phải ngắn.
+N At the weekend, there are fewer people, so a second [[system]] is necessary. :: cần một <b>system</b> thứ hai.
+---
+Lecturer: Good morning. Please look at the person next to you. Don’t be shy. You may think that you’re looking at a student. In fact, you’re looking at a small heater! A person who is just sitting there and listening gives off about a hundred watts. That’s the same as an old light bulb. And if I asked you to run around the room, it would be a lot more.
+Lecturer: So what happens if you put a quarter of a million of these heaters into one building? This isn’t a maths problem. It’s the central station in Stockholm. Around 250,000 people hurry through it every day, with coats, with coffee and with very warm feet.
+Lecturer: For many years, it simply got too hot in there, even in winter. And what did the station do? Somebody opened the windows. All that lovely heat flew out into the snow, while the people in the offices outside were paying to heat their rooms.
+Lecturer: Then a few engineers had an idea that was almost too simple. They took the warm air from the station and used it to heat water. The water goes through pipes to a tall office building just across the street. It doesn’t do the whole job, but the building needs up to a quarter less energy than before. And nobody has to do anything. You catch your train, and you’ve warmed somebody’s office.
+Lecturer: Is this new? Not completely. There’s a huge shopping centre in the American state of Minnesota, where the winters are terrible. Its halls were built without any heating at all. The shoppers do it themselves, together with the lamps and the sun that comes through the glass roof.
+Lecturer: And it doesn’t have to be people. In London, the trains make the old tunnels hot, as everybody knows who has ever travelled there in August. Now, a big fan stands at the end of an empty tunnel and pulls the warm air out, and more than a thousand homes are heated with it. Or think of a supermarket. Have you ever stood behind one of the fridges? It’s cold on the inside and hot at the back. In some towns, that heat goes straight to the flats upstairs.
+Lecturer: Now, before you all start to sell your body heat, let me tell you about two problems. The first one is distance. Warm water gets cold on a long journey. Fifty or a hundred metres are fine, but ten kilometres are not. So you need a neighbour who wants your heat.
+Lecturer: The second problem is the weekend. On Monday morning, the station is full. On Sunday evening, it’s nearly empty. The building still needs a second system for those hours. So body heat won’t save the world. But it teaches us to ask a good question: who is throwing something away that somebody else is buying?
+--- lex
+shy | adjective | nervous with people that you don’t know | nhút nhát | afraid to speak to new people | My brother is too [[shy]] to ask for help.
+bulb | noun | the glass part of a lamp that gives light | bóng đèn | the glass part of a lamp | The [[bulb]] is broken, so we ate in the dark.
+hurry | verb | to move quickly because you don’t have much time | vội vàng | move fast | [[Hurry]] up! The bus is coming.
+engineer | noun | a person who plans machines, roads or bridges | kỹ sư | somebody who builds machines or bridges | An [[engineer]] checked the bridge last week.
+across | preposition | on the other side of or from one side to the other | bên kia, ngang qua | on the other side of | There is a bakery [[across]] the street.
+huge | adjective | extremely big | khổng lồ | very, very big | A [[huge]] spider was sitting in the bath.
+hall | noun | a very large room or a long inside way in a building | sảnh, hội trường | a very big room | The concert takes place in the large [[hall]].
+fan | noun | a machine that moves the air | cái quạt | it moves the air in summer | Turn on the [[fan]]. It’s too hot to think.
+upstairs | adverb | on a higher floor of a building | ở tầng trên | on the floor above | Who is dancing [[upstairs]] at midnight?
+nearly | adverb | almost | gần như | almost | The bottle is [[nearly]] empty.
+--- lmiss
+Gap 1 – “an old light ___” :: a word that often follows “light”|a word for a person|a number :: light bulb.
+Gap 3 – “opened the ___, and the heat was lost” :: something in a building that you can open|a present|a bank account :: Mở ra thì mất nhiệt.
+Gap 4 – “is used to heat ___” :: a thing or a material|a time|a feeling :: heat + danh từ.
+Gap 5 – “the other side of the ___”. You may hear it as ___. :: “just across the …”|“under the …”|“far away from the …” :: across = on the other side of.
+Gap 6 – “needs no ___” may be said as ___. :: “without any …”|“with a lot of …”|“next to the …” :: no = without any.
+Gap 7 – “an old underground ___” :: a place where trains go|a kind of ticket|a person :: Nơi tàu chạy.
+Gap 8 – “their ___” :: machines in a supermarket|customers of a supermarket|prices :: Nhiệt tỏa ra từ máy.
+Gap 10 – “a second ___ is necessary” :: a singular noun|a plural noun|a verb :: a second + danh từ số ít.
+--- lseg
+0 :: When do people give off more heat? :: when they move|when they listen|when they are shy :: if I asked you to run …, it would be a lot more.
+1 :: How many people is “a quarter of a million”? :: 250,000|25,000|400,000 :: 1.000.000 : 4.
+2 :: What was silly about the old situation? :: Heat was thrown away while others were buying it.|The station was too cold in winter.|The offices were too hot in summer. :: heat flew out …, while the people … were paying.
+3 :: What do travellers have to do? :: nothing at all|pay a little more|walk faster :: nobody has to do anything.
+4 :: What helps the shoppers to warm the halls? :: lamps and sunlight|a big oven|warm water :: together with the lamps and the sun.
+5 :: What do we learn about London in August? :: The trains are uncomfortably hot.|The homes are cold.|The tunnels are closed. :: as everybody knows who has ever travelled there in August.
+6 :: Why do you need a neighbour? :: Warm water cools down on a long way.|A neighbour knows how to build pipes.|It is cheaper to share a house. :: Warm water gets cold on a long journey.
+7 :: What is the best question, according to the lecturer? :: Who wastes something that others need?|How can we sell body heat?|Why are stations empty on Sundays? :: who is throwing something away that somebody else is buying?
+--- ldic
+Lecturer :: You may think that you’re looking at a [[student]].
+Lecturer :: This isn’t a [[maths]] problem.
+Lecturer :: For many years, it [[simply]] got too hot in there, even in winter.
+Lecturer :: You catch your train, and you’ve [[warmed]] somebody’s office.
+Lecturer :: The [[shoppers]] do it themselves, together with the lamps and the sun that comes through the glass roof.
+Lecturer :: It’s cold on the [[inside]] and hot at the back.
+Lecturer :: So you need a [[neighbour]] who wants your heat.
+Lecturer :: On Sunday evening, it’s [[nearly]] empty.
+
+=== 33
+--- gram If we worked together | real and unreal conditions in essays · 12 questions | If cars could talk, they would say, “Please, not the city centre again!” Use “if” to show the reader a better world.
+R Possible | **If** + present, **will / can** + V | **If** we work together, the air **will improve**.
+R Not real (yet) | **If** + past, **would / could** + V | **If** buses **were** free, more people **would use** them.
+R Negative | **Unless** + positive = if … not | **Unless** we act, it will get worse.
+R In a conclusion | **As long as** … · **provided that** … | It can work **as long as** everybody helps.
+If parking were more expensive, fewer people [[would]] drive. :: If + quá khứ, <b>would</b> + V.
+If the city ___ more bus lanes, the buses will be faster. :: builds|built|will build :: Vế chính có will: If + <b>hiện tại</b>.
+___ we do something now, the air will get worse. :: Unless|If|As long as :: <b>Unless</b> = nếu không.
+If petrol [[were]] (be) cheaper, the roads would be even fuller. :: Giả định: <b>were</b> / was.
+The plan will work as ___ as the residents support it. :: long|far|much :: <b>as long as</b>: miễn là.
+If I were the mayor, I ___ close this street on Sundays. :: would|will|had :: If I were …, I <b>would</b>.
+Find the mistake: “If there would be more trees, the city would be cooler.” :: would be more trees|cooler|city :: Sau If dùng quá khứ: <b>were</b> more trees.
+Find the mistake: “Unless you don’t pay, you will get a fine.” :: don’t pay|will get|fine :: Unless đã có nghĩa phủ định: Unless you <b>pay</b>.
+If the fine is high enough, drivers will [[slow]] down. (s…) :: <b>slow down</b>: chạy chậm lại.
+What would happen if everybody ___ to work? :: walked|walks|will walk :: would … if + quá khứ.
+~If buses were free, the streets would be quieter. :: If + quá khứ, would + V.
+~Nothing will change unless the city acts. :: unless + S + V.
+--- build Build your writing – The full bin (open and close) | Step 2: sentences · Step 3: the introduction and the conclusion | A good essay says hello and goodbye. A bad one just stops in the middle of the
+In [[recent]] years, food waste has become a serious problem. (r…) :: <b>in recent years</b>: những năm gần đây.
+Which first sentence says the question in new words? :: In many countries, a large part of the food that families buy is never eaten.|In many countries, families throw away a third of the food that they buy.|Food is very important for families, and everybody has to buy it. :: Nói lại đề bằng từ mới.
+This essay will [[look]] at the main causes and suggest some solutions. (l…) :: <b>look at</b>: xem xét.
+In ___, the problem is mainly the result of large packets and busy lives. :: conclusion|the end of|finish :: <b>In conclusion</b>: kết luận.
+The problem is mainly the [[result]] of large packets. :: <b>the result of</b>: kết quả của.
+If shops and schools ___ together, the situation can be improved. :: work|worked|will work :: Vế chính có can: If + hiện tại.
+What should you NOT do in a conclusion? :: add a new reason|repeat your main idea|use new words :: Không thêm ý mới ở kết bài.
+Find the mistake: “In recent years, waste became a big problem everywhere.” :: became|In|everywhere :: In recent years + <b>has become</b>.
+~Our grandparents would never have thrown away bread. :: would never have + V3.
+~A full fridge is not the same as a good meal. :: the same as.
+--- cloze Step 3 | Put the introduction and the conclusion together · 12 gaps
+Introduction: In [[recent]] years, food waste has [[become]] a serious problem in many countries. Families [[buy]] more than they can eat, [[and]] a large part of it is thrown [[away]]. This essay will look at the main [[causes]] of this and [[suggest]] some solutions.
+Conclusion: In [[conclusion]], the problem is mainly the [[result]] of large packets and a lack of time. [[If]] supermarkets sold smaller amounts and schools taught children to cook, much [[less]] food [[would]] end up in the bin.
+--- para Your turn: open and close the litter essay | 70
+T “In many towns, beaches and parks are full of litter. What are the causes, and what can be done?” Your two body paragraphs are ready. Write the introduction and the conclusion.
+S The topic | **In recent years,** … | 16
+S What the essay does | **This essay will look at** … **and suggest** … | 15
+S Causes again, in new words | **In conclusion, the problem is mainly the result of** … | 18
+S Look ahead | **If** … | 18
+K You did not copy the question
+K The conclusion has no new ideas
+K There is a good “if” sentence at the end
+M In recent years, rubbish on the ground has become a common sight in many parks and on many beaches. This essay will look at the main reasons for this and suggest two solutions. / In conclusion, the problem is mainly the result of disposable packaging and of visitors who do not feel responsible. If cafés offered cups that can be returned, and if children helped to look after the parks, we would soon be able to sit on the grass again without looking first.
+--- rnew The river under the road | True / False / Not Given, Multiple choice, Summary completion · 13 questions · 20 minutes | There was a river, then a road, and then another road on top of it. And then somebody said, “Let’s take it all away.” Was he mad?
+rub Questions 1–5: choose TRUE, FALSE or NOT GIVEN. Questions 6–8: choose A, B or C. Questions 9–13: complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+post Which road in your town would you turn into a river or a park? What would people say?
+---
+H Questions 1–5
+T In the past, women washed clothes in the stream. :: TRUE :: Phụ nữ từng <b>giặt quần áo</b> ở đó.
+T The stream was covered because it was dirty. :: TRUE :: Nước <b>bẩn và hôi</b>, nên người ta đổ bê tông lên.
+T The mayor had lived near the road as a child. :: NOT GIVEN :: Không nói tuổi thơ của thị trưởng.
+T It took more than five years to take the road away and open the stream. :: FALSE :: Chỉ hơn <b>hai năm</b>.
+T The water flows into the stream without any help. :: FALSE :: Nước được <b>bơm</b> từ con sông lớn.
+H Questions 6–8
+C What did most people expect? | a traffic disaster | higher taxes | a new metro line :: A :: Ai cũng nghĩ <b>giao thông sẽ hỗn loạn</b>.
+C What happened to the traffic in the end? | It moved to the next street. | It became slower everywhere. | A part of it simply disappeared. :: C :: Một phần <b>biến mất</b> vì người ta đổi thói quen.
+C Who did not profit from the change? | the market sellers | the owners of cafés | the office workers :: A :: <b>Người bán ở chợ</b> phải dời đi.
+H Questions 9–13
+P Today, the area near the stream is several degrees [[cooler]] in summer than the streets around it. :: mát (<b>cooler</b>) hơn vài độ.
+P The air is cleaner, and [[fish]] and birds have come back. :: <b>fish</b> và chim quay lại.
+P Office workers put their feet into the water during their lunch [[break]]. :: giờ nghỉ trưa (<b>break</b>).
+P Critics say that the stream is only a very long [[fountain]]. :: chỉ là một cái <b>fountain</b> rất dài.
+P Three [[pillars]] of the old road were left standing, as a memory. :: giữ lại ba <b>pillars</b> (cột).
+---
+For hundreds of years, a stream ran through the middle of Seoul, the capital of South Korea. It had a long name, Cheonggyecheon, and a hard life. {{1 Women washed their clothes in it, children played in it}}, and when the city grew, everything that nobody wanted was thrown into it. After the war in the 1950s, poor families built wooden houses along its banks. {{2 The water was black, and it smelled terrible. So the city did what many cities did at that time: it covered the stream with concrete.}} Out of sight, out of mind. In the 1970s, a motorway on tall pillars was built above it. It was a symbol of success. The river was forgotten.
+By the year 2000, about 170,000 cars were using the two roads every day, and the motorway was falling apart. Engineers said that it was dangerous and that the repairs would cost a fortune. Everybody expected the city to build a new one. But a politician who wanted to become mayor had a different idea. If he won, he promised, he would take away both roads and bring back the stream. He won.
+{{6 The experts were horrified. Where would all those cars go? There would be chaos, they said, from one end of the city to the other.}} {{8 The people who sold shoes, tools and clothes in the markets along the road were afraid of losing their customers, and there were thousands of meetings.}} {{4 In the summer of 2003, the machines arrived, and just over two years later, the stream was opened.}} It is almost six kilometres long. On the first weekend, more than a million visitors came.
+And the chaos? It never came. {{7 Some drivers found other ways, but many left their cars at home and took the bus or the metro, which the city had improved at the same time. The traffic had not moved to the next street. A part of it had simply gone.}} Since then, planners from all over the world have travelled to Seoul to look at a traffic jam that isn’t there.
+Other things have changed as well. {{9 In summer, it is three to six degrees cooler at the stream than in the streets a few hundred metres away.}} The air contains less dust. {{10 Fish, birds and insects have returned by themselves.}} {{11 At lunchtime, hundreds of office workers sit on the stones, take off their shoes and hold their feet in the water during their break.}} The prices of the houses near the stream have gone up, and so have the prices in the cafés.
+Not everybody calls it a miracle. {{5 For most of the year, the stream would be dry, so the water has to be pumped from the big river several kilometres away, day and night.}} {{12 Some environmental groups say that this is not nature at all, but the longest fountain in the world.}} And many of the market sellers had to move to a building at the edge of the city, where few customers could find them. A better city is not always better for everyone.
+If you walk along the water today, you will come to a place where {{13 three pillars of the old motorway stand in the middle of the stream. They hold up nothing. The city left them there on purpose}}, so that people would remember what used to be above their heads. Birds sit on them.
+--- rlex
+stream | noun | a small river | con suối | a little river | The children built a bridge over the [[stream]].
+capital | noun | the city where the government of a country is | thủ đô | the most important city of a country | Rome is the [[capital]] of Italy.
+concrete | noun | a hard grey building material | bê tông | the grey material of many buildings | The new school is made of glass and [[concrete]].
+motorway | noun | a wide road where cars go very fast | đường cao tốc | a very fast road | There was an accident on the [[motorway]] this morning.
+fortune | noun | a very large amount of money | một khoản tiền lớn | a lot of money | That watch must have cost a [[fortune]]!
+horrified | adjective | very shocked | kinh hoàng | extremely shocked | She was [[horrified]] when she saw the price.
+chaos | noun | a situation with no order at all | sự hỗn loạn | no order at all | It was [[chaos]] in the kitchen: milk, eggs and a wet dog.
+dust | noun | very small, dry pieces of dirt | bụi | dry dirt in the air | There is a lot of [[dust]] under your bed.
+miracle | noun | a wonderful thing that nobody can explain | phép màu | something wonderful and surprising | It’s a [[miracle]] that nobody was hurt.
+edge | noun | the outside part of a place or a thing, far from the middle | rìa, mép | the outside line of something | Don’t put the glass on the [[edge]] of the table.
+--- rtrans
+After the war in the 1950s, poor families built wooden houses along its banks. :: Sau chiến tranh vào những năm 1950, các gia đình nghèo dựng nhà gỗ dọc hai bờ suối.|Sau chiến tranh vào những năm 1950, các ngân hàng xây nhà gỗ cho những gia đình nghèo.|Trước chiến tranh những năm 1950, các gia đình nghèo sống trong nhà gỗ trên mặt suối. :: bank (ở đây): bờ sông, không phải ngân hàng.
+Out of sight, out of mind. :: Khuất mắt thì quên luôn.|Nhìn lâu thì mỏi mắt.|Mắt thấy thì tai nghe. :: Thành ngữ: không thấy nữa thì không nghĩ tới nữa.
+It was a symbol of success. :: Nó là một biểu tượng của thành công.|Nó là một bài hát về thành công.|Nó đã thành công nhờ biểu tượng. :: symbol: biểu tượng.
+Everybody expected the city to build a new one. :: Ai cũng nghĩ thành phố sẽ xây một cái mới.|Ai cũng cấm thành phố xây một cái mới.|Ai cũng biết thành phố đã xây một cái mới. :: expect somebody to V: cho rằng ai sẽ làm gì.
+If he won, he promised, he would take away both roads and bring back the stream. :: Ông hứa nếu thắng cử sẽ dỡ bỏ cả hai con đường và trả lại dòng suối.|Ông hứa nếu thắng cử sẽ xây thêm hai con đường chạy dọc theo dòng suối.|Ông nói vì đã thắng cử nên sẽ giữ lại một con đường và lấp dòng suối. :: take away: dỡ bỏ · bring back: đem trở lại.
+Where would all those cars go? :: Tất cả những chiếc xe ấy sẽ đi đâu?|Tất cả những chiếc xe ấy đã đi đâu?|Ai sẽ lái tất cả những chiếc xe ấy? :: would go: sẽ đi (giả định).
+It is almost six kilometres long. :: Nó dài gần sáu cây số.|Nó cách đây gần sáu cây số.|Nó dài hơn sáu cây số. :: almost: gần.
+A part of it had simply gone. :: Một phần của nó đơn giản là đã biến mất.|Một phần của nó trở nên đơn giản hơn.|Một phần của nó đã đi sang phố khác. :: had gone: đã biến mất.
+The air contains less dust. :: Không khí có ít bụi hơn.|Không khí có nhiều bụi hơn.|Không khí làm sạch lớp bụi. :: contain: chứa.
+The prices of the houses near the stream have gone up, and so have the prices in the cafés. :: Giá nhà gần suối đã tăng, và giá trong các quán cà phê cũng vậy.|Giá nhà gần suối đã tăng, nhưng giá trong các quán cà phê thì không.|Giá nhà gần suối đã giảm, và giá trong các quán cà phê cũng vậy. :: so have …: … cũng vậy.
+A better city is not always better for everyone. :: Một thành phố tốt hơn không phải lúc nào cũng tốt hơn cho mọi người.|Một thành phố tốt hơn thì lúc nào cũng tốt hơn cho mọi người.|Mọi người không phải lúc nào cũng muốn có một thành phố tốt hơn. :: not always: không phải lúc nào cũng.
+They hold up nothing. :: Chúng chẳng đỡ thứ gì cả.|Chúng chẳng bị ai giữ lại.|Không gì đỡ được chúng. :: hold up: đỡ, chống.
+
+=== 34
+--- gram The essay grammar of Unit 18 | Modals, causes, advice, if · 14 questions | Your toolbox for every essay about problems: say why, say who, say what, and say “if”. Then go home!
+R Modals | **should / could** + V · **mustn’t** · **should have** + V3 | The city **should plant** more trees.
+R Causes | **because of** + noun · A **leads to** B · **is caused by** | It **is caused by** traffic.
+R Advice | recommend + **V-ing** · encourage somebody **to** V · prevent … **from** V-ing | We can **prevent** it **from getting** worse.
+R If | If + past, **would** + V · **unless** | **If** parks **were** safer, children **would** play there.
+You ___ bring food. There is a café at the lake. :: don’t have to|mustn’t|can’t be :: Không cần thiết: <b>don’t have to</b>.
+Parents [[should]] spend more time outside with their children. (It is a good idea.) (s…) :: <b>should</b> + V.
+Many children stay at home because [[of]] the traffic. :: because <b>of</b> + danh từ.
+A lack of parks leads ___ more hours in front of a screen. :: to|in|for :: lead <b>to</b>.
+This problem is mainly [[caused]] (cause) by parents who are afraid. :: is + V3 + by.
+I recommend ___ one lesson a week in the forest. :: having|to have|have :: recommend + V-ing.
+Schools should encourage pupils [[to]] grow their own vegetables. :: encourage somebody <b>to</b> V.
+Fences prevent children ___ falling into the pond. :: from|to|of :: prevent … <b>from</b> + V-ing.
+If there [[were]] (be) more trees, more birds would come. :: If + quá khứ giả định.
+Find the mistake: “We should to protect the forest.” :: to protect|forest|We :: should + V, không có <b>to</b>.
+Find the mistake: “If the park would be cleaner, people would use it.” :: would be cleaner|people|use :: Sau If: <b>were</b> cleaner.
+Children won’t love nature ___ they see it. :: unless|if|because :: <b>unless</b>: trừ khi.
+~We should have saved this old tree. :: should have + V3: đáng lẽ nên.
+~A garden makes children want to go outside. :: make somebody + V.
+--- build Build your writing – Why don’t we walk any more? | Step 2: sentences · Step 3: a very short essay | Essay question: “People walk much less than they used to. What are the causes of this, and what can be done?” Warm up with a mini-essay, and then improve your own!
+People today walk far [[less]] than their grandparents did. (little) :: little – <b>less</b>: so sánh hơn.
+Which one is a cause? :: Shops have moved to the edge of the town.|People become heavier and sleep badly.|Towns should build more benches. :: Cửa hàng ở xa nên phải đi xe.
+Which one is an effect? :: More people have problems with their hearts.|Streets are full of fast cars.|Offices are far away from homes. :: Hậu quả của việc ít đi bộ.
+This is mainly [[due]] to long distances and fast roads. (d…) :: <b>due to</b>: do.
+Towns could make walking safer ___ slowing down the cars. :: by|with|of :: by + V-ing.
+Companies could [[encourage]] their workers to walk to work. (e…) :: <b>encourage somebody to V</b>.
+Which sentence is a good solution for “the shops are too far away”? :: Towns should allow small shops in every area.|Towns should build a large car park.|Towns should close all the small shops. :: Cửa hàng nhỏ gần nhà thì đi bộ được.
+Find the mistake: “If the streets are safer, more people would walk.” :: are|more|walk :: Vế chính có would: If + <b>were</b>.
+~Some people drive to the gym and run on a machine. :: on a machine.
+~A short walk every day keeps the doctor away. :: keep somebody away.
+--- cloze Step 3 | Put the short essay together · 12 gaps
+People walk [[less]] than ever before. This essay will look at the causes and suggest [[two]] solutions.
+The first cause is [[distance]]. Shops, schools and offices are far away [[from]] people’s homes, [[so]] they take the car. Another reason is that many streets are not [[safe]]. Cars drive fast, and there is hardly [[any]] space for people on foot.
+To [[tackle]] the first problem, towns should [[allow]] small shops in every area. To solve the second one, they [[could]] make the streets calmer [[by]] planting trees and building wider paths. If walking were pleasant, most people [[would]] do it.
+--- lnew One Saturday for the river | Note completion · 10 questions | Hundreds of people will clean the river on Saturday, and there is a prize for the strangest thing in the water. One more helper is on the phone. Listen once!
+rub Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post What is the strangest thing that you have ever found outside? What did you do with it?
+---
+H The River Day – Notes
+N Name: Emma [[Whitlock]] :: họ đánh vần W-H-I-T-L-O-C-K.
+N Number of people in her group: [[seven|7]] :: nhóm có <b>seven</b> người.
+N Meeting point: the car park behind the [[theatre]] :: bãi xe sau <b>theatre</b>.
+N Start: at [[8.30|8:30|half past eight]] :: bắt đầu lúc <b>8.30</b>.
+N Her group will work near the old [[mill]]. :: làm gần <b>mill</b> (cối xay) cũ.
+N The town gives every helper bags and [[gloves]]. :: phát túi và <b>gloves</b>.
+N She should bring: rubber boots and a [[towel]] :: mang ủng và một <b>towel</b>.
+N Children must be at least [[10|ten]] years old. :: ít nhất <b>10</b> tuổi.
+N Lunch: soup from a local [[restaurant]], free :: súp của một <b>restaurant</b>.
+N Last year’s winner found a [[piano]] in the water. :: năm ngoái vớt được <b>piano</b>.
+---
+Clerk: Good morning, River Day office. How can I help you?
+Caller: Hello! I’d like to help on Saturday. Is it too late to sign up?
+Clerk: Not at all. We’ve got three hundred and twelve helpers, and you’ll be number three hundred and thirteen. What’s your name, please?
+Caller: Emma Whitlock. That’s W, H, I, T, L, O, C, K.
+Clerk: Thank you, Emma. Are you coming alone?
+Caller: No, I’m bringing some colleagues from the bank. There were nine of us, but two have to work on Saturday. So that’s seven, including me.
+Clerk: Wonderful. Now, everybody meets in the same place. Last year, it was the station, but there wasn’t enough room. This time, it’s the car park behind the theatre.
+Caller: Behind the theatre. And when do we have to be there?
+Clerk: The mayor will say a few words at nine, but please be there at half past eight. Then you won’t have to listen to the mayor in the last row.
+Caller: Half past eight. OK. Which part of the river will we clean?
+Clerk: Let me see. The area under the bridge is full, and the beach is for families. I’ll put you near the old mill. It’s a bit muddy there, but it’s very pretty.
+Caller: That’s fine. Do we need to bring anything? Bags, for example?
+Clerk: No, you’ll get bags from us, and gloves as well. But please wear rubber boots. And bring a towel. Somebody always falls in.
+Caller: I know exactly who that will be. One of my colleagues would like to bring her son. He’s nine. Is that all right?
+Clerk: I’m afraid not. In your area, they have to be ten. But he can join the group on the beach with his mum.
+Caller: OK, I’ll tell her. Is there anything to eat? I’m asking for a friend.
+Clerk: Of course! There’s hot soup for everybody at one o’clock. It’s from a restaurant in the High Street, and it doesn’t cost anything.
+Caller: And I’ve heard that there’s a prize for the strangest thing.
+Clerk: Yes, and it’ll be hard to beat last year’s winner. We’ve had bicycles and a fridge before, but last year, three students pulled out a piano! They even played on it. It sounded rather wet.
+Caller: Then we’ll look for a violin. See you on Saturday!
+--- lex
+mayor | noun | the head of a town or a city | thị trưởng | the head of a town | The [[mayor]] opened the new library.
+row | noun | a line of people or seats | hàng, dãy | a line of seats | We sat in the last [[row]] of the cinema.
+mill | noun | a building where grain is made into flour | cối xay, nhà máy xay | a place where flour is made | The old [[mill]] still makes flour for the village.
+muddy | adjective | covered with wet earth | lầy lội, đầy bùn | full of wet earth | Take off your [[muddy]] shoes before you come in!
+glove | noun | a thing that you wear on your hand | găng tay | something for your hand | I’ve lost one [[glove]], and my left hand is cold.
+rubber | noun | a soft material that water can’t go through | cao su | the material of a car’s wheels | The ball is made of [[rubber]].
+boot | noun | a strong shoe that covers part of your leg | ủng, giày ống | a tall shoe | There is a mouse in my left [[boot]].
+towel | noun | a piece of cloth that you dry yourself with | khăn tắm | you need it after a shower | She went to the beach without a [[towel]].
+join | verb | to become part of a group | tham gia | become a member of | Would you like to [[join]] us for lunch?
+beat | verb | to do better than somebody | đánh bại | win against | Nobody can [[beat]] my grandmother at chess.
+--- lmiss
+Gap 1 – A name follows. What should you be ready for? :: letters, one after the other|a long story|a phone number :: Tên được đánh vần.
+Gap 2 – You may hear two numbers. Why must you wait? :: The speaker may correct the first number.|The second number is always a price.|The first number is always too small. :: “There were nine …, but two …”
+Gap 3 – “the car park behind the ___” :: a building|a person|a month :: Sau một tòa nhà.
+Gap 4 – “Start: at ___” :: a time|a place|a price :: at + giờ.
+Gap 6 – “bags and ___” :: things for your work|food|people :: Đồ dùng để dọn rác.
+Gap 7 – “rubber boots and a ___” :: a thing that you can carry|a day|an adjective :: a + danh từ số ít.
+Gap 8 – “at least ___ years old” = ___ :: this age or older|younger than this age|exactly this age :: at least: ít nhất.
+Gap 9 – “soup from a local ___” :: a place that makes food|a kind of vegetable|a time :: Nơi nấu súp.
+--- lseg
+2 :: How many helpers were there before Emma called? :: 312|313|300 :: Emma là người số 313.
+4-5 :: Why are only seven people coming? :: Two colleagues can’t come.|Emma isn’t coming.|The bank is closed. :: two have to work on Saturday.
+6 :: What was wrong with last year’s meeting point? :: It was too small.|It was too far away.|It was too wet. :: there wasn’t enough room.
+8 :: What is the clerk’s joke about the mayor? :: You don’t want to miss his speech.|He is always late.|He speaks too quietly. :: Đùa: đến sớm để khỏi phải nghe từ hàng cuối.
+10 :: What does the clerk say about the place near the mill? :: dirty but beautiful|dangerous but quiet|dry but boring :: a bit muddy, but very pretty.
+12-13 :: What does Emma expect? :: One colleague will fall into the water.|Everybody will stay dry.|She will lose her gloves. :: I know exactly who that will be.
+14 :: What can the boy do? :: help in another place|come with Emma’s group|stay in the office :: join the group on the beach.
+18 :: What did the students do with the piano? :: They made music.|They sold it.|They threw it back. :: They even played on it.
+--- ldic
+Clerk :: Are you coming [[alone]]?
+Caller :: So that’s seven, [[including]] me.
+Clerk :: Last year, it was the station, but there wasn’t enough [[room]].
+Clerk :: The area under the [[bridge]] is full, and the beach is for families.
+Clerk :: Somebody always falls [[in]].
+Caller :: One of my colleagues would like to bring her [[son]].
+Clerk :: There’s hot [[soup]] for everybody at one o’clock.
+Clerk :: It sounded rather [[wet]].

@@ -81,6 +81,7 @@ def check(dirs):
     bad = []
     for f in [f for d in dirs for f in glob.glob(f'{ROOT}/{d}/**/index.html', recursive=True)]:
         s = open(f, encoding='utf-8').read()
+        s = re.sub(r'/\*vi\*/.*?/\*vi\*/', '', s)   # bước Post: học sinh chọn câu dịch tiếng Việt (cô yêu cầu)
         s = re.sub(r'const V=\[\[.*?\]\];\n', '', s); s = re.sub(r'"vi": "(?:[^"\\]|\\.)*"', '', s)   # nghĩa trên flashcard
         s = re.sub(r'window\.PKFAM=\{.*?\};\n', '', s); s = re.sub(r'<em lang="vi">.*?</em>', '', s)   # nghĩa tiếng Việt đứng cạnh họ từ, collocation, phrasal verb
         s = re.sub(r'"ex": "(?:[^"\\]|\\.)*"', '', s); s = re.sub(r'<div class="fb" hidden.*?</div>', '', s, flags=re.S); s = re.sub(r'<div class="exs".*?</div>', '', s, flags=re.S)

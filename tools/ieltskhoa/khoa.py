@@ -10,4 +10,4 @@ GIONG = {'Sam': 'en-US-AndrewNeural', 'Mia': 'en-AU-NatashaNeural', 'Guide': 'en
          'Caller': 'en-US-EmmaNeural', 'Clerk': 'en-NZ-MollyNeural', 'Host': 'en-GB-OliverNeural', 'Jack': 'en-US-GuyNeural', 'Oliver': 'en-US-GuyNeural', 'Zoe': 'en-US-JennyNeural', 'Leo': 'en-AU-WilliamNeural',
          'Kate': 'en-AU-NatashaNeural', 'Owner': 'en-GB-HollieNeural', 'Officer': 'en-NZ-MitchellNeural', 'Ella': 'en-GB-HollieNeural', 'Omar': 'en-GB-OliverNeural'}
 CU = 'Marco Woman Man Teacher Student Captain Ada Announcer Anna Daniel Ben Lena Mai Tom Mrs Green Reporter Rosa Nam Lucy Lily'.replace('Mrs Green', 'Mrs_Green').split()
-CO_GIONG = {x.replace('_', ' ') for x in CU} | set(GIONG)
+CO_GIONG = {x.replace('_', ' ') for x in CU} | set(GIONG) | {'Mrs Carver', 'Presenter', 'Nina'}

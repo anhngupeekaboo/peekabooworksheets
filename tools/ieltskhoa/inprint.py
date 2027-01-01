@@ -80,6 +80,7 @@ def block(b, K):
             n[0] += 1; key.append((n[0], m[3].split('|')[0])); return f'<b class="n">{n[0]}</b>{line(24)} <b>{e(m[2])}</b>'
         x = re.sub(r'\[\[(=?)([A-Z]+)>(.+?)\]\]', g, b['text']); K.append((t, key))
         return H(t) + note('Change the word in CAPITALS so that it fits the gap. Write ONE word. Gap 0 is an example.') + H(b['name']) + paras(x).replace('class="b ps"', 'class="b ps cz"')
+    if k == 'recap': return H(t) + note(b['tip']) + B(grid(['', 'Formula', 'Example'], [[f'<b>{j}</b>', f'<b>{e(a)}</b><br>{e(f)}', bold(x)] for j, (a, f, x) in enumerate(b['rows'], 1)], 'fbt'), 'w')
     if k == 'ways':
         key = []; out = []; n = 0
         for o, *two in b['rows']:
@@ -87,6 +88,18 @@ def block(b, K):
                 n += 1; a = re.search(r'\[\[(.+?)\]\]', tx)[1].split('|')[0]; key.append((n, a))
                 out.append(B(f'<b class="n">{n}</b> <i>{e(o)}</i><br>' + re.sub(r'\[\[.+?\]\]', lambda m: line(max(22, len(a) * 2.4)), e(tx)) + f' <b>{kw}</b>', 'q'))
         K.append((t, key)); return H(t) + note('Complete the new sentence so that it means the same as the sentence in italics. Use the word in CAPITALS and do not change it. Write 1–5 words.') + ''.join(out)
+    if k == 'vt': return H(t) + B(grid(['Word', 'Meaning', b['last']], [[f'<b>{e(w)}</b> <small>{e(p)}</small>', f'{e(d)}<br><em lang="vi">{e(v)}</em>', e(s)] for w, p, d, v, s in b['rows']], 'vo'), 'w')
+    if k == 'mt':
+        P = list(b['pairs']); random.Random(P[0][0]).shuffle(P); K.append((t, [(j, p[0]) for j, p in enumerate(P, 1)]))
+        return H(t) + B(' &nbsp;·&nbsp; '.join(e(w) for w in sorted((p[0] for p in P), key=str.lower)), 'w bk') + ''.join(B(f'<b class="n">{j}</b>{line(26)} {e(p[1])}', 'q') for j, p in enumerate(P, 1))
+    if k == 'trans':
+        key = []; h = H(t) + note('Choose the correct Vietnamese translation.') + re.sub(r'(<b>[A-E]</b>) ([^<]+)', r'\1 <em lang="vi">\2</em>', qs(b['qs'], key)); K.append((t, key)); return h
+    if k == 'seg':
+        key = []; h = H(t) + note('Listen to each part online, then choose A, B or C.') + qs([r[1:] for r in b['rows']], key); K.append((t, key)); return h
+    if k == 'dic':
+        n = [0]; key = []
+        def g(m): n[0] += 1; key.append((n[0], m[1].split('|')[0])); return f'<b class="n">{n[0]}</b>{line(20)}'
+        h = H(t) + note('Listen to each sentence online and write the missing words.') + ''.join(B(re.sub(r'\[\[(.+?)\]\]', g, e(s)), 'q cz') for _, s in b['rows']); K.append((t, key)); return h
     if k == 'chart': return B(chart(b['chart']), 'w')
     if k == 'text': return B(b['html'], 'w')
     if k == 'write':
@@ -130,13 +143,16 @@ def part_html(d, part, title_of):
             h = B(' &nbsp;·&nbsp; '.join(e(w) for w in sorted(w[0] for w in V)), 'w bk') + ''.join(B(f'<b class="n">{j}</b>{line(26)} {e(w[2])}', 'q') for j, w in enumerate(W, 1))
         elif t == 'page': h = ''.join(block(b, K) for b in x['blocks'])
         elif t in ('read', 'listen'):
-            Q = [(q[0], '|'.join([q[1][q[2]]] + [o for m, o in enumerate(q[1]) if m != q[2]]), '') for q in x['pre']]; key = []; h = H('Warm-up') + qs(Q, key); K.append(('Warm-up', key))
+            h = ''.join(block(b, K) for b in x.get('preb') or [])
+            if x.get('pre'):
+                Q = [(q[0], '|'.join([q[1][q[2]]] + [o for m, o in enumerate(q[1]) if m != q[2]]), '') for q in x['pre']]; key = []; h += H('Warm-up') + qs(Q, key); K.append(('Warm-up', key))
             if t == 'read':
                 h += H(x['ptitle']) + paras(re.sub(r'</?span[^>]*>', '', x['text'])) + H(x['qtitle']) + note(strip(x['rub'])); s = x['qs']
                 for c in re.split(r'(?=<div class="tfq">)|(?=<h3>)', s):
                     if c.strip(): h += B(ins(c), 'q' if 'tfq' in c[:20] else '')
             else: h += H('Listen and complete') + note(('Listen ONCE only. ' if True else '') + strip(x['rub'])) + B(ins(x['form']))
             K.append((x.get('qtitle', 'Answers') if t == 'listen' else 'Answers', [(j, a[0]) for j, a in enumerate(x['ans'], 1)]))
+            h += ''.join(block(b, K) for b in x.get('postb') or [])
         else:
             n = [0]; key = []; h = note('Listen and write the missing words.')
             def g(m): n[0] += 1; key.append((n[0], m[1].split('|')[0])); return f'<b class="n">{n[0]}</b>{line(22)}'

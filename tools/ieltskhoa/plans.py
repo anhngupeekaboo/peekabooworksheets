@@ -201,6 +201,43 @@ def school_yard(year):   # Day 36 (Mock test 9, Task 1): sân trường Fairfiel
             if new else T(123, 212, 'playground', 18, M) + T(344, 212, 'sports field', 18, M) + T(404, 66, 'P', 28, M + ' font-weight="900"') + T(404, 92, 'car park', 13, M)))
     return _svg(f'Map of Fairfield School in {year}', 480, 340, s + f'<g fill="#222">{t}</g>')
 
+def kelby(year):   # Day 28 (bài về nhà, xây câu): nông trại Kelby năm 2000 và 2025
+    new = year != 2000
+    s = ('<rect x="0" y="0" width="480" height="340" fill="#fbf8ee"/><rect x="0" y="240" width="480" height="24" fill="#e2e2e2"/><path d="M0 296C120 276 240 316 480 290" fill="none" stroke="#9ecbf0" stroke-width="16"/>'
+         + _box(24, 148, 104, 72))
+    if new:
+        s += (_box(24, 24, 260, 100, '#eaf5dc') + ''.join(f'<path d="M{42 + 46 * i} {74 + 40 * j}l8 -26h26l-8 26z" fill="#cfe0ff" stroke="#444" stroke-width="2"/>' for i in range(5) for j in range(2))
+              + _box(160, 148, 124, 72, '#fde7ef', ' rx="8"') + _box(316, 148, 140, 72, '#ececec') + ''.join(_tree(336 + 30 * i, 44 + 34 * j) for i in range(4) for j in range(2)))
+    else:
+        s += (_box(24, 24, 260, 100, '#eaf5dc', ' stroke-dasharray="7 5"') + ''.join(f'<path d="M{40 + 26 * i} {42 + 54 * j}l5 9l5 -9" fill="none" stroke="#5a8a3a" stroke-width="2.5"/>' for i in range(9) for j in range(2))
+              + _box(160, 148, 124, 72, '#e9e3da') + _box(316, 148, 140, 72, '#eaf5dc', ' stroke-dasharray="7 5"') + ''.join(_tree(336 + 30 * i, 44 + 34 * j) for i in range(4) for j in range(2)))
+    t = (T(76, 190, 'farmhouse', 16, M) + T(240, 257, 'Kelby Lane', 14, M) + T(70, 322, 'stream', 15, ' font-style="italic"' + M) + T(388, 116, 'wood', 15, M) + _north(456, 14)
+         + (T(154, 141, 'solar panels', 14, M) + T(222, 190, 'farm shop', 17, M) + T(386, 184, 'P', 28, M + ' font-weight="900"') + T(386, 208, 'car park', 13, M)
+            if new else T(154, 80, 'wheat field', 18, M) + T(222, 190, 'old barn', 17, M) + T(386, 190, 'vegetable field', 16, M)))
+    return _svg(f'Map of Kelby Farm in {year}', 480, 340, s + f'<g fill="#222">{t}</g>')
+
+def tanner(year):   # Day 28 (bài về nhà, xây đoạn): quảng trường Tanner’s Square năm 2000 và 2025
+    new = year != 2000
+    s = ('<rect x="0" y="0" width="480" height="340" fill="#fbf8ee"/>' + f'<rect x="0" y="100" width="480" height="28" fill="{"#dff3df" if new else "#e2e2e2"}"/>'
+         + _box(20, 18, 130, 66) + _box(330, 18, 130, 66, '#fde7ef' if new else '#e9e3da') + _box(190, 18, 100, 66) + _box(110, 150, 260, 130, '#eaf5dc' if new else '#ececec', ' rx="12"' if new else ''))
+    if new: s += ''.join(_tree(136 + 32 * i, 172 + 84 * j) for i in range(7) for j in range(2)) + '<circle cx="240" cy="212" r="24" fill="#d9ecfb" stroke="#444" stroke-width="2.5"/>'
+    t = (T(85, 57, 'library' if new else 'bank', 18, M) + T(240, 57, 'theatre', 18, M) + T(395, 57, 'bicycle shop' if new else 'petrol station', 17, M) + T(240, 119, 'cycle path' if new else 'Market Road', 14, M)
+         + _north(24, 284) + (T(302, 217, 'fountain', 14, M) + T(240, 304, 'small park', 15, M) if new else T(240, 210, 'P', 34, M + ' font-weight="900"') + T(240, 242, 'car park', 16, M)))
+    return _svg(f'Map of Tanner’s Square in {year}', 480, 340, s + f'<g fill="#222">{t}</g>')
+
+def camp(year):   # Day 36 (bài về nhà, xây câu): khu cắm trại Pine Lake năm 2010 và 2025
+    new = year != 2010
+    tent = lambda x, y: f'<path d="M{x} {y + 26}l17 -26l17 26z" fill="#ffe3a8" stroke="#444" stroke-width="2"/>'
+    s = ('<rect x="0" y="0" width="480" height="340" fill="#fbf8ee"/><ellipse cx="92" cy="150" rx="78" ry="116" fill="#d9ecfb" stroke="#444" stroke-width="2.5"/>'
+         + ('<path d="M196 300H480" stroke="#ccc" stroke-width="22"/>' if new else '<path d="M196 300H480" stroke="#7a5a3a" stroke-width="3" stroke-dasharray="6 5"/>')
+         + _box(206, 200, 104, 66))
+    if new: s += ''.join(_hs(216 + 50 * i, 40 + 54 * j) for i in range(3) for j in range(2)) + _box(376, 24, 92, 140, '#fde7ef', ' rx="10"') + _box(336, 200, 132, 66, '#ececec') + _box(150, 128, 40, 34, '#b98d5a')
+    else: s += ''.join(tent(212 + 50 * i, 36 + 54 * j) for i in range(3) for j in range(2)) + ''.join(_tree(392 + 30 * i, 44 + 38 * j) for i in range(3) for j in range(3)) + _box(336, 200, 132, 66, '#eaf5dc', ' stroke-dasharray="7 5"')
+    t = (T(88, 156, 'lake', 18, ' font-style="italic"' + M) + T(258, 238, 'kitchen', 17, M) + _north(24, 288) + T(338, 305 if new else 290, 'road' if new else 'footpath', 14, M)
+         + T(284, 164, 'wooden houses' if new else 'tents', 15, M)
+         + (T(422, 98, 'playground', 15, M) + T(402, 236, 'P', 28, M + ' font-weight="900"') + T(402, 258, 'car park', 13, M) + T(214, 183, 'boat house', 13, M) if new else T(424, 176, 'pine trees', 15, M) + T(402, 238, 'field', 17, M)))
+    return _svg(f'Map of Pine Lake campsite in {year}', 480, 340, s + f'<g fill="#222">{t}</g>')
+
 # ---- Khóa 6.0–6.5 ----
 def _floor(label, rooms, doors=(), extra='', h=340):
     """Mặt bằng một tầng: rooms = (x, y, rộng, cao, chữ [mỗi dòng cách nhau bằng /], màu); doors = (x, y, rộng, cao) che tường làm cửa."""

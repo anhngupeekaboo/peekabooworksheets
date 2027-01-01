@@ -1,0 +1,544 @@
+=== 18
+--- use
+I don’t get much [[spare]] time in the week before my exams. (s…) :: <b>spare time</b>: thời gian rảnh.
+There was no ___ on the ship, so the passengers sang all evening. :: entertainment|delivery|refund :: <b>entertainment</b>: sự giải trí.
+The last [[episode]] ends with a wedding and a fire. (e…) :: <b>episode</b>: tập phim.
+On Saturdays, they hang ___ at the skate park. :: out|on|over :: <b>hang out</b>: tụ tập, đi chơi.
+I never listen to [[gossip]] about my neighbours. Well, hardly ever! (g…) :: <b>gossip about</b>: chuyện phiếm về.
+We took a ___ tour of the palace from our kitchen. :: virtual|second-hand|fake :: <b>a virtual tour</b>: chuyến tham quan ảo.
+Keep the receipt. You will need it if you want to return your [[purchase]]. (p…) :: <b>purchase</b>: món hàng đã mua.
+This coat cost ten euros instead of ninety. What a ___! :: bargain|gossip|purchase :: <b>What a bargain!</b>: Hời quá!
+[[Delivery]] is free if you spend more than fifty pounds. (DELIVER) :: <b>delivery</b>: sự giao hàng.
+The lamp was broken, so the shop gave me a full ___. :: refund|bargain|episode :: <b>a full refund</b>: hoàn tiền đầy đủ.
+I buy [[second-hand]] books, because somebody has already done the exercises! (s…) :: <b>second-hand</b>: đã qua sử dụng.
+Be careful! That “gold” watch for five dollars must be ___. :: fake|virtual|spare :: <b>fake</b>: giả.
+--- gram Much bigger, not as small, too small | How big is the difference? · 12 questions | “It’s a bargain, it’s almost as good as new, and it’s only slightly broken!” Learn to compare, and nobody will ever sell you half a sofa.
+R How much? | **much / far / a lot / slightly** + comparative | It is **far cheaper** online.
+R Not the same | not **as** … **as** · **less** … than | The film is**n’t as good as** the book.
+R Result | **so** + adj + that · **such** (a) + noun + that | It was **such a** bargain **that** I bought two.
+R too / enough | **too** + adj + to V · adj + **enough** to V | It is **too** big **to** carry. It isn’t light **enough**.
+This phone is ___ cheaper than the old one. (a big difference) :: far|very|so :: <b>far</b> + so sánh hơn.
+The blue sofa is [[slightly]] longer than the red one: 201 cm and 200 cm. (s…) :: Khác rất ít: <b>slightly</b>.
+A virtual museum isn’t [[as]] exciting as a real one. :: not <b>as</b> … as.
+Online shops are often ___ expensive than shops in town. :: less|fewer|little :: <b>less</b> + tính từ + than.
+The delivery was [[so]] slow that the flowers were dead. :: <b>so</b> + tính từ + that.
+It was ___ long episode that I fell asleep twice. :: such a|so|such :: <b>such a</b> + tính từ + danh từ số ít.
+Find the mistake: “This computer is very better than mine.” :: very|than|mine :: <b>much</b> better.
+Find the mistake: “I am not enough rich to buy a boat.” :: enough rich|not|to buy :: tính từ + enough: <b>rich enough</b>.
+The box was too heavy [[to]] lift. :: too + tính từ + <b>to</b> V.
+His new flat is twice ___ big as his old one. :: as|so|more :: twice <b>as</b> big as.
+~The photos were much nicer than the real room. :: much + so sánh hơn.
+~This bag is not big enough for my laptop. :: big + enough + for.
+--- build Build your writing – Four shops in Milbury | Step 2: sentences · Step 3: introduction and overview | Twenty numbers in one table! Don’t panic. Find the biggest, find the smallest, and the table will tell you its story.
+C {"kind":"table","title":"Why customers in Milbury choose four shops, 2025 (% of customers)","cols":["Low prices","Near home","Friendly staff","Free delivery"],"rows":[["Brook’s",12,61,58,5],["Giant",72,20,14,38],["Nilo",65,8,6,81],["Corner Shop",9,84,70,2]]}
+What do the numbers in the table show? :: percentages of customers|numbers of shops|prices in pounds :: Đơn vị ở tiêu đề: % of customers.
+The table [[compares]] the reasons why people choose four shops in Milbury. (c…) :: <b>compare</b>: so sánh.
+Customers of Giant and Nilo are [[mainly]] interested in low prices. (MAIN) :: Cần trạng từ: <b>mainly</b>. Với Giant là 72%; Nilo là 65%.
+“Free delivery” is by ___ the most common reason for choosing Nilo. :: far|much|long :: <b>by far</b> + so sánh nhất.
+Which sentence belongs in the overview? :: Small shops are chosen because they are near, and big ones because they are cheap.|Brook’s has 12% for prices, 61% for near home and 58% for friendly staff.|The Corner Shop is in Milbury, and it has very friendly staff. :: Overview nói khuôn mẫu chung, không đọc từng số.
+Low prices matter less to the customers of the Corner Shop ___ to those of Giant. :: than|as|that :: less … <b>than</b>.
+The [[opposite]] is true of the two small shops. (o…) :: <b>the opposite is true of</b>: điều ngược lại đúng với.
+Find the mistake: “Overall, the big shops are much more cheaper.” :: more cheaper|the big shops|Overall :: much <b>cheaper</b>, không dùng more.
+~Only a few people choose Nilo because of its staff. :: because of + danh từ.
+~Friendly staff are more important in small shops. :: more important in …
+--- cloze Step 3 | Put the introduction and the overview together · 12 gaps
+The table [[shows]] the reasons [[why]] customers in Milbury choose four different shops. The [[figures]] are percentages and are for one year [[only]], 2025.
+Overall, there are two [[pairs]] of shops. People go to Giant and Nilo [[because]] the prices are low, and free delivery is [[also]] important, especially [[for]] Nilo. The [[opposite]] is true [[of]] Brook’s and the Corner Shop. Most of their customers live near the shop and like the friendly [[staff]], [[while]] only a few of them talk about prices.
+--- para Your turn: how four families spend their money online | 55
+C {"kind":"table","title":"What four families in Milbury bought online, 2025 (number of purchases)","cols":["Clothes","Food","Books","Toys"],"rows":[["Adams",34,6,3,21],["Bell",40,9,2,5],["Cole",28,4,8,3],["Diaz",7,62,5,4]]}
+T Write the introduction and the overview for this table. Say what it shows, and then tell the story in two or three sentences.
+S Introduction | **The table compares** … | 16
+S Overview 1 | **Overall,** … **by far the most popular** … | 16
+S Overview 2 | **The exception is** … | 12
+S Overview 3 | **Very few** … | 10
+K You did not copy the title word for word
+K The overview has no numbers
+K You wrote about the family that is different
+M The table compares how many purchases four families in Milbury made online in 2025, and it divides them into four groups of goods. / Overall, clothes were by far the most popular purchase in three of the four families. The Diaz family is the exception, as they ordered much more food than anything else. Books were not very important in any family, and only one of them bought a lot of toys.
+--- lnew Lucy’s living-room shop | Multiple choice, Table completion · 10 questions | Lucy is nineteen, and there are sixty pairs of old jeans under her bed. Somebody will pay good money for them! Listen once.
+rub Questions 1–5: choose A, B or C. Questions 6–10: complete the table. Write ONE WORD AND/OR A NUMBER for each answer.
+post What do you have at home that somebody else might want to buy? What would you write about it?
+---
+H Questions 1–5
+C Why did Lucy start to sell clothes? | Her wardrobe broke. | She needed money for a trip. | Her aunt asked her to. :: A :: <b>Tủ quần áo gãy</b> nên phải bớt đồ.
+C What was the first thing that she sold? | a pair of jeans | a yellow raincoat | a wedding dress :: B :: Món đầu tiên là <b>áo mưa vàng</b>.
+C Where does she find most of her clothes now? | in other online shops | in her friends’ cupboards | at a market early on Sundays :: C :: Chợ <b>sáng sớm Chủ nhật</b>.
+C What does she always show in her photos? | the worst part of the clothes | her own face | the price of a new one :: A :: Cô luôn chụp <b>chỗ hỏng</b> đầu tiên.
+C What did one customer do last month? | He sent back an empty box. | He asked for a smaller size. | He bought back his own jacket. :: C :: Khách <b>mua lại đúng áo của mình</b>.
+H Questions 6–10
+P <b>Lucy’s rules</b>
+N Photos: take them near a [[window]], never at night. :: chụp gần <b>window</b>.
+N Washing: put [[vinegar]] in the water for a bad smell. :: dùng <b>vinegar</b> khử mùi.
+N Prices: begin with [[20|twenty]] per cent more than you want. :: cao hơn <b>20</b> phần trăm.
+N Parcels: always add a small [[card]] with a few words. :: thêm một tấm <b>card</b>.
+N Time: answer every question within one [[hour]]. :: trả lời trong một <b>hour</b>.
+---
+Host: Lucy, you’re nineteen, and last year you sold more than eight hundred pieces of second-hand clothing. How did it all begin?
+Lucy: With an accident! I had so many clothes that my wardrobe broke. Really, in the middle of the night. I thought that it was an earthquake. So my mum said, “Half of it must go.”
+Host: And you put it online.
+Lucy: Only one thing at first, a yellow raincoat. I’d worn it once. I wanted five pounds, and two people started to fight over it. In the end, I got twenty-two. The jeans came later.
+Host: So where do you find your clothes now? You can’t have a second wardrobe.
+Lucy: My friends gave me some things in the beginning, but they’ve got nothing left. These days, I get up at five on Sunday and go to the big market by the river. By seven, the best things have gone.
+Host: There are thousands of sellers online. Why do people buy from you?
+Lucy: Because I’m honest. My first photo is always the hole, or the coffee stain. Then the nice side. I never show my face. People want to know how bad it is, and then they trust you.
+Host: Do you ever get strange customers?
+Lucy: Oh yes. Last month, I sold a leather jacket to a man in Leeds. He wrote to me, “There’s an old bus ticket in the pocket. It’s mine!” His wife had taken the jacket to the market in spring. He’d bought it back!
+Host: That’s wonderful! Now, you promised us your rules. Number one?
+Lucy: Good photos. Put the thing near a window and wait for the morning. With a lamp at night, everything looks grey.
+Host: And if something smells?
+Lucy: Old clothes often do. A cup of vinegar in the water, and the smell is gone. It’s much cheaper than the special stuff from the supermarket.
+Host: How do you choose the price?
+Lucy: Think of the price that you want, and then add twenty per cent, because everybody will ask for less. Then you can say yes, and both of you are happy.
+Host: Clever! And then you send it off.
+Lucy: In simple brown paper, but there’s always a small card inside. “Enjoy your jacket. It has danced before!” People love it, and they come back.
+Host: One last rule?
+Lucy: Be fast. If somebody asks a question, I answer within an hour. After a day, they’ve already bought something else.
+--- lex
+wardrobe | noun | a tall cupboard for clothes | tủ quần áo | a cupboard for your clothes | There is a monster in my [[wardrobe]], Mum!
+earthquake | noun | a sudden, strong movement of the ground | động đất | when the ground moves | The [[earthquake]] shook every house in the village.
+raincoat | noun | a coat that keeps you dry | áo mưa | a coat for wet days | Take your [[raincoat]]. The sky is very dark.
+honest | adjective | always telling the truth | thật thà, trung thực | never telling lies | Be [[honest]]! Did you eat my cake?
+hole | noun | an empty space in something | cái lỗ, chỗ thủng | an opening in something | I have a [[hole]] in my sock.
+stain | noun | a dirty mark that is hard to remove | vết bẩn, vết ố | a dirty mark | There was a tomato [[stain]] on his white shirt.
+trust | verb | to believe that somebody is honest | tin tưởng | believe in somebody | I [[trust]] my doctor completely.
+leather | noun | the skin of an animal, used for shoes and bags | da thuộc | material for shoes and bags | His shoes are made of brown [[leather]].
+smell | noun | what you notice with your nose | mùi | something for your nose | There is a wonderful [[smell]] of bread in the street.
+stuff | noun | a word for things or a material when the name is not important | đồ, thứ | things | What is this green [[stuff]] in my soup?
+--- lmiss
+Question 1 – You will hear several people and things. Listen for the ___ of the first sale. :: reason|colour|price :: Why hỏi lý do.
+Question 3 – “now” in the question means that the speaker may first tell you about ___. :: the past|the weather|the future :: Chỗ cũ là bẫy.
+Question 4 – “the worst part” can be ___. :: a hole or a stain|a smile|a discount :: Chỗ xấu nhất của quần áo.
+Question 5 – You must hear what the customer ___. :: did|looked like|paid :: What did … do?
+Gap 6 – “near a ___” :: a place with good light|a time of day|a kind of camera :: Nơi có ánh sáng.
+Gap 7 – “put ___ in the water” :: something from the kitchen or the bathroom|a piece of clothing|a person :: Một chất để giặt.
+Gap 8 – “___ per cent” :: a number|a name|a colour :: Trước per cent là con số.
+Gap 10 – “within one ___” :: a unit of time|a place|a message :: within + khoảng thời gian.
+--- lseg
+0-1 :: What did Lucy’s mother want? :: fewer clothes in the room|a new wardrobe|a quieter night :: Half of it must go.
+2-3 :: How did the price of the raincoat change? :: Two buyers pushed it up.|Lucy’s friend made it lower.|It stayed the same. :: Hai người tranh nhau: từ 5 lên 22 bảng.
+4-5 :: Why does Lucy get up so early? :: Good things are sold quickly.|The market closes at seven.|She has to walk there. :: By seven, the best things have gone.
+6-7 :: What is Lucy’s idea about trust? :: Tell people the bad news first.|Show them a friendly face.|Sell only new clothes. :: My first photo is always the hole.
+8-9 :: How did the man know that the jacket was his? :: He found something in it.|He saw his name on it.|His wife told him. :: an old bus ticket in the pocket.
+12-13 :: What does Lucy say about vinegar? :: It costs less than special products.|It is bad for old clothes.|It changes the colour. :: much cheaper than the special stuff.
+14-15 :: Why does she begin with a higher price? :: Buyers always want to pay less.|The parcels are expensive.|Rich people like high prices. :: everybody will ask for less.
+18-19 :: What happens if Lucy waits too long? :: People buy from somebody else.|People ask for a refund.|People get angry. :: they’ve already bought something else.
+--- ldic
+Lucy :: I had so many [[clothes]] that my wardrobe broke.
+Lucy :: I’d [[worn]] it once.
+Lucy :: By seven, the best things have [[gone]].
+Lucy :: My first photo is always the hole, or the coffee [[stain]].
+Lucy :: There’s an old bus [[ticket]] in the pocket.
+Lucy :: With a lamp at night, everything looks [[grey]].
+Lucy :: Then you can say yes, and [[both]] of you are happy.
+Lucy :: In simple brown [[paper]], but there’s always a small card inside.
+
+=== 19
+--- gram Numbers in words | a quarter, twice as many, nine out of ten · 12 questions | “0.98 of my family likes pizza” sounds like a robot. “Almost everybody” sounds like you!
+R Fractions | a quarter · a third · half · two thirds · three quarters **of** … | **Two thirds of** the users are women.
+R Times | **twice / three times as** many … **as** | We sold **three times as many** books **as** they did.
+R About | nearly · just over · just under · roughly | **Just under half** (48%) said yes.
+R Every | one **in** ten · nine **out of** ten | **One in ten** people has no profile.
+25% of the users left no comment. = A [[quarter]] of the users left no comment. :: 25% = a <b>quarter</b>.
+67% = about two ___ :: thirds|third|three :: Hai phần ba: two <b>thirds</b>.
+51% = just [[over]] half :: 51 hơn 50 một chút: just <b>over</b>.
+He has 300 friends online, and I have 100. He has ___ as many friends as me. :: three times|third times|three time :: <b>three times</b> as many.
+Nine out [[of]] ten students own a phone. :: nine out <b>of</b> ten.
+49% is ___ half. :: just under|just over|exactly :: 49 dưới 50 một chút.
+Find the mistake: “Three quarter of the class were bored.” :: quarter|were|the class :: Ba phần tư: three <b>quarters</b>.
+Find the mistake: “She gets twice as much messages as I do.” :: much|twice|as I do :: messages đếm được: twice as <b>many</b>.
+Only one [[in]] five people answered the question. (20%) :: one <b>in</b> five.
+Half ___ the shops now sell online. :: of|from|in :: half <b>of</b> the + danh từ.
+~A third of the group felt better without screens. :: A third of + danh từ.
+~She spends twice as much money as her brother. :: money không đếm được: as much.
+--- build Build your writing – Four shops in Milbury: the body | Step 2: sentences · Step 3: two body paragraphs | A good writer is like a good tourist: you can’t visit every street. Choose the numbers that are worth a photo!
+C {"kind":"table","title":"Why customers in Milbury choose four shops, 2025 (% of customers)","cols":["Low prices","Near home","Friendly staff","Free delivery"],"rows":[["Brook’s",12,61,58,5],["Giant",72,20,14,38],["Nilo",65,8,6,81],["Corner Shop",9,84,70,2]]}
+Which two numbers show that Nilo is not a shop for the neighbours? :: 81% and 8%|12% and 9%|61% and 58% :: 81% vì giao hàng, chỉ 8% vì gần nhà.
+Almost three [[quarters]] of Giant’s customers come because of the prices. (72%) (q…) :: 72% gần 75%: almost three <b>quarters</b>.
+Nilo attracts people with free delivery, ___ 81%. :: at|for|by :: …, <b>at</b> 81%.
+Free delivery is mentioned by 81% of Nilo’s customers, [[compared]] with only 38% at Giant. (COMPARE) :: <b>compared with</b>: so với.
+At Giant, free delivery is ___ half as important as low prices. :: roughly|twice|three times :: 38 so với 72: khoảng một nửa.
+How do we group these four shops? :: two big cheap shops · two small near shops|four shops in four paragraphs|the best shop · the three bad shops :: Nhóm những cửa hàng giống nhau.
+Find the mistake: “The Corner Shop is chosen by 84% customers because it is near.” :: 84% customers|is chosen|near :: 84% <b>of its</b> customers.
+Friendly staff come [[second]] at Brook’s, just behind “near home”. (2) :: <b>come second</b>: đứng thứ hai.
+~Hardly anybody chooses the small shops for free delivery. :: Hardly anybody + động từ số ít.
+~Seven out of ten customers like the staff there. :: Seven out of ten + danh từ số nhiều.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+Looking first at the big shops, low prices are mentioned [[by]] 72% of Giant’s customers and 65% [[of]] Nilo’s. Free [[delivery]] is the main reason for choosing Nilo, [[at]] 81%, which is more than [[twice]] the figure for Giant. By [[contrast]], friendly staff are hardly mentioned.
+The small shops have a very [[different]] profile. The Corner Shop is chosen mainly because it is [[near]], at 84%, and Brook’s [[follows]] with 61%. Friendly staff come [[second]] in both shops. Only about one in [[ten]] customers comes [[for]] the low prices.
+--- para Your turn: what four families bought | 75
+C {"kind":"table","title":"What four families in Milbury bought online, 2025 (number of purchases)","cols":["Clothes","Food","Books","Toys"],"rows":[["Adams",34,6,3,21],["Bell",40,9,2,5],["Cole",28,4,8,3],["Diaz",7,62,5,4]]}
+T Write two body paragraphs for this table. Put the three similar families in paragraph 1 and the Diaz family in paragraph 2.
+S What three families share | **Looking first at** … **, clothes** … | 18
+S One more detail | **The Adams family also** … | 14
+S The family that is different | **The Diaz family, by contrast,** … | 18
+S Compare | … **compared with only** … | 12
+K You used five to eight numbers, not all sixteen
+K There is one number in words (half, twice, a quarter)
+K You compared the families; you did not only list them
+M Looking first at the Adams, Bell and Cole families, clothes were clearly in first place, at between 28 and 40 purchases. The Adams family also ordered 21 toys, while the other families bought no more than five. Books never reached ten purchases in any home. / The Diaz family, by contrast, used the Internet mainly for food. They ordered food 62 times, compared with only nine times in the Bell family, which came second. Their figure for clothes, at seven, was just a quarter of the figure for the Cole family.
+--- rnew The first spam | True / False / Not Given, Sentence completion · 12 questions · 20 minutes | One man, one message, 393 angry readers. Who sent the very first junk email, and what does it have to do with meat in a tin?
+rub Questions 1–6: choose TRUE, FALSE or NOT GIVEN. Questions 7–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post What is the strangest message that you have ever received? What did you do with it?
+---
+H Questions 1–6
+T In 1978, only a few thousand people used the network called ARPANET. :: TRUE :: Cả mạng chỉ có khoảng <b>2.600 địa chỉ</b>.
+T Gary Thuerk wanted to sell computers. :: TRUE :: Ông làm <b>tiếp thị cho một hãng máy tính</b>.
+T The addresses were copied automatically from a computer file. :: FALSE :: Địa chỉ được <b>gõ tay từ danh bạ in</b>.
+T Everybody on the network was sent the message. :: FALSE :: Chỉ <b>393</b> người trong khoảng 2.600.
+T Thuerk lost his job because of the message. :: NOT GIVEN :: Chỉ nói sếp nhận điện thoại phàn nàn; không nói mất việc.
+T According to Thuerk, the message was good for business. :: TRUE :: Ông nói đã bán được hàng <b>hơn mười triệu đô</b>.
+H Questions 7–12
+N The names of the users were printed in a [[book]]. :: tên in trong một cuốn <b>book</b>.
+N Some computers stopped working because the message filled their [[memory]]. :: thư làm đầy <b>memory</b>.
+N Thuerk promised that he would never do it [[again]]. :: hứa không làm lại (<b>again</b>).
+N In the comedy show, all the dishes in a [[café]] contain the same tinned meat. :: trong một <b>café</b>.
+N The song of the [[Vikings]] is so loud that nobody can have a conversation. :: bài hát của <b>Vikings</b>.
+N Today, most junk mail is stopped by [[filters]] before we see it. :: bị <b>filters</b> chặn lại.
+---
+You probably received one this morning. “Dear friend, you have won a car!” Nobody likes junk email, and nobody knows a person who has ever answered it. But somebody had to send the first one. We know his name, and we even know the date: 3 May 1978.
+At that time, the Internet did not exist yet. There was only a network called ARPANET, which had been built for American universities and the army. {{1 It was a small world of about 2,600 addresses}}, and most of the users were scientists. They wrote to each other about their research, and they were polite. {{7 Every user’s name and address could be found in a printed book, like the telephone numbers of a village.}}
+{{2 Gary Thuerk worked in marketing for a company that made computers.}} The company had developed a new machine, and he wanted to show it to customers in California. He could have phoned them or written letters, but that would have taken weeks. Then he had an idea: why not send one message to all of them? {{3 A colleague sat down with the printed book and typed the addresses by hand, one after the other.}} There were so many that they did not fit into the space at the top, and the last ones appeared in the middle of the message. {{4 In the end, 393 people were invited to look at the new computer.}}
+The reaction was fast, and it was not friendly. Some readers were furious. One of them complained that {{8 the message had filled the memory of his computer, so that it stopped working.}} An officer who was responsible for the network phoned Thuerk’s boss. {{9 Thuerk had to promise that he would never do it again}}, and he kept his word. But he was not really sorry. {{6 Later, he told journalists that his company had sold computers for more than ten million dollars because of that one message.}} He still enjoys his title: some people call him “the father of spam”.
+The name “spam”, however, came later, and it comes from a lunch. Spam is a kind of cheap meat in a tin, which was eaten all over Britain after the war. In 1970, a famous comedy show on British television had some fun with it. {{10 A couple walk into a café and ask what there is to eat. There is egg and Spam, there is sausage and Spam, and there is Spam, Spam, Spam and egg.}} The woman does not like Spam, but there is nothing without it. To make things worse, {{11 a group of Vikings at the next table begin to sing “Spam, Spam, Spam”, louder and louder, until nobody can have a conversation any more.}}
+In the 1980s, young computer fans loved this show. When somebody wanted to make other people leave an online chat, he typed the word “spam” hundreds of times. The real conversation disappeared, just as it did in the café. Soon, everything that came in great numbers and that nobody had ordered was given the same name.
+Today, almost half of all emails in the world are spam. That is more than a hundred billion every day. {{12 Fortunately, clever filters throw most of them away before we open our mail.}} If one of them gets through, think of Gary Thuerk. He only wanted to show somebody his new computer.
+--- rlex
+junk | noun | things that nobody needs or wants | đồ bỏ đi, rác | rubbish | The garage is full of old [[junk]].
+network | noun | a group of connected computers or people | mạng lưới | many connected computers | The school [[network]] is very slow today.
+army | noun | the soldiers of a country who fight on land | quân đội | a country’s soldiers | My grandfather was a cook in the [[army]].
+marketing | noun | the work of making people want to buy a product | tiếp thị | the job of selling ideas and products | She works in [[marketing]] for a shoe company.
+colleague | noun | a person who works with you | đồng nghiệp | somebody at work | My [[colleague]] brings cake every Friday.
+furious | adjective | very angry | giận dữ | extremely angry | Dad was [[furious]] when he saw the broken window.
+complain | verb | to say that you are not happy about something | phàn nàn | say that something is bad | The guests want to [[complain]] about the noise.
+promise | verb | to say that you will certainly do something | hứa | give your word | I [[promise]] that I will call you tonight.
+comedy | noun | a funny film, play or show | hài kịch | a show that makes you laugh | We laughed for two hours at the [[comedy]].
+tin | noun | a metal box that keeps food fresh | hộp thiếc, đồ hộp | a metal food box | There is only one [[tin]] of fish in the cupboard.
+--- rtrans
+Nobody likes junk email, and nobody knows a person who has ever answered it. :: Không ai thích thư rác, và cũng chẳng ai biết người nào từng trả lời nó.|Không ai thích thư rác, nhưng ai cũng biết một người từng trả lời nó.|Không ai trả lời thư rác, vì chẳng ai biết người đã gửi nó cho mình. :: has ever answered: đã từng trả lời.
+They wrote to each other about their research, and they were polite. :: Họ viết cho nhau về nghiên cứu của mình, và họ rất lịch sự.|Họ viết cho nhau những nghiên cứu về phép lịch sự của con người.|Họ nghiên cứu cách người ta viết thư lịch sự cho nhau. :: each other: nhau · research: nghiên cứu.
+He could have phoned them or written letters, but that would have taken weeks. :: Ông có thể gọi điện hoặc viết thư cho họ, nhưng như vậy sẽ mất nhiều tuần.|Ông đã gọi điện và viết thư cho họ, và việc đó mất nhiều tuần liền.|Ông không thể gọi điện hay viết thư cho họ vì đã bận suốt nhiều tuần. :: could have + V3: đã có thể làm nhưng không làm.
+In the end, 393 people were invited to look at the new computer. :: Cuối cùng, 393 người đã được mời đến xem chiếc máy tính mới.|Cuối cùng, 393 người đã mời ông đến xem chiếc máy tính mới.|Cuối cùng, 393 người đã mua chiếc máy tính mới mà họ được xem. :: were invited: được mời.
+The reaction was fast, and it was not friendly. :: Phản ứng đến rất nhanh, và không hề thân thiện.|Phản ứng đến rất chậm, nhưng khá thân thiện.|Phản ứng đến nhanh vì mọi người rất thân thiện. :: reaction: phản ứng.
+Thuerk had to promise that he would never do it again :: Thuerk phải hứa rằng sẽ không bao giờ làm như vậy nữa|Thuerk được hứa rằng chuyện đó sẽ không xảy ra lần nữa|Thuerk từng hứa nhưng rồi vẫn làm như vậy thêm lần nữa :: had to promise: phải hứa.
+The woman does not like Spam, but there is nothing without it. :: Người phụ nữ không thích Spam, nhưng chẳng có món nào không có nó.|Người phụ nữ không thích Spam, nên quán đã làm một món không có nó.|Người phụ nữ rất thích Spam, nhưng quán đã hết món có Spam rồi. :: nothing without it: không có gì mà thiếu nó.
+In the 1980s, young computer fans loved this show. :: Vào những năm 1980, những bạn trẻ mê máy tính rất thích chương trình này.|Vào những năm 1980, chương trình này nói về những bạn trẻ mê máy tính.|Vào những năm 1980, những bạn trẻ thích chương trình này hơn máy tính. :: computer fans: người mê máy tính.
+When somebody wanted to make other people leave an online chat, he typed the word “spam” hundreds of times. :: Khi ai đó muốn làm người khác rời phòng chat, người ấy gõ chữ “spam” hàng trăm lần.|Khi ai đó muốn rời phòng chat, người ấy phải gõ chữ “spam” đến hàng trăm lần.|Khi ai đó gõ chữ “spam” trong phòng chat, hàng trăm người khác cũng gõ theo. :: make somebody leave: làm cho ai rời đi.
+The real conversation disappeared, just as it did in the café. :: Cuộc trò chuyện thật biến mất, y như trong quán cà phê kia.|Cuộc trò chuyện thật bắt đầu, y như trong quán cà phê kia.|Cuộc trò chuyện trong quán cà phê là thật nhưng rồi kết thúc. :: just as: y như.
+Today, almost half of all emails in the world are spam. :: Ngày nay, gần một nửa số email trên thế giới là thư rác.|Ngày nay, hơn một nửa số email trên thế giới là thư rác.|Ngày nay, một nửa thế giới nhận thư rác gần như mỗi ngày. :: almost half: gần một nửa.
+He only wanted to show somebody his new computer. :: Ông chỉ muốn cho ai đó xem chiếc máy tính mới của mình.|Chỉ có ông muốn xem chiếc máy tính mới của một người khác.|Ông muốn ai đó chỉ cho mình cách dùng chiếc máy tính mới. :: show somebody something: cho ai xem cái gì.
+
+=== 20
+--- gram Tell it in order | First, before long, by the time · 12 questions | A story without order is like a film without an ending: nobody knows who did it. Put the pieces in a row!
+R The beginning | **At first** (but later it changed) · **First,** (step 1) | **At first**, nobody ordered anything.
+R The middle | **before long** · **two years later** · **meanwhile** | **Before long**, the warehouse was too small.
+R The end | **in the end** · **eventually** | **In the end**, they sold the company.
+R Two events | **As soon as** + past · **By the time** + past, had + V3 | **By the time** we arrived, the sale **had finished**.
+[[At]] first, people were afraid to pay online. Later, they loved it. :: <b>At first</b>: lúc đầu, sau đó thay đổi.
+As ___ as the parcel arrived, the cat sat on it. :: soon|long|fast :: <b>As soon as</b>: ngay khi.
+By the time the police came, the thief [[had]] (have) left. :: By the time + quá khứ, <b>had</b> + V3.
+Before ___, the little shop had customers in ten countries. :: long|soon|late :: <b>Before long</b>: chẳng bao lâu sau.
+We waited for three hours. In the [[end]], we went home. :: <b>In the end</b>: cuối cùng.
+Two years ___, the company went bankrupt. (after that) :: later|ago|last :: Hai năm sau đó: two years <b>later</b>.
+Find the mistake: “First, I hated the city, but now I love it.” :: First|hated|but now :: Lúc đầu rồi thay đổi: <b>At first</b>.
+Find the mistake: “As soon as I will get home, I’ll call you.” :: will get|as soon as|call :: Sau as soon as dùng hiện tại: <b>get</b>.
+I was looking for a taxi. [[Meanwhile]], my friend was sleeping on a bench. (M…) :: <b>Meanwhile</b>: trong khi đó.
+He tried ten jobs and ___ became a baker. :: eventually|at first|by the time :: <b>eventually</b>: rốt cuộc.
+~After leaving school, she opened her own shop. :: After + V-ing.
+~They expanded quickly and then ran out of money. :: run out of: cạn, hết.
+--- build Build your writing – Parcels in Denby: open the report | Step 2: sentences · Step 3: introduction and overview for two charts | Two charts on one page, and they are good friends. What does each of them say, and why are they together?
+C {"kind":"multi","charts":[{"kind":"line","title":"Parcels delivered in Denby, 2013–2025 (thousands a month)","x":[2013,2016,2019,2022,2025],"series":[["To homes",[12,20,31,64,60]],["To shops",[18,17,15,9,8]]],"unit":""},{"kind":"pie","title":"Why parcels in Denby arrived late, 2025","data":[["nobody at home",42,"🚪"],["traffic",25,"🚗"],["wrong address",18,"📍"],["bad weather",9,"🌧️"],["other reasons",6,"❓"]]}]}
+What does the line graph show that the pie chart does not? :: a change over time|percentages|reasons :: Biểu đồ đường: thay đổi theo thời gian.
+The pie chart [[gives]] the reasons why some parcels were late. (g…) :: <b>give the reasons why</b>: nêu lý do.
+The line graph illustrates how many parcels were [[delivered]] in Denby. (DELIVER) :: were + V3: <b>delivered</b>.
+Deliveries to homes rose, ___ deliveries to shops fell. :: while|during|despite :: <b>while</b> nối hai vế trái ngược.
+As [[for]] the late parcels, the main problem was an empty house. :: <b>As for</b>: còn về.
+Which overview talks about BOTH charts? :: More parcels went to homes, but often nobody was there to open the door.|Deliveries to homes went up, and deliveries to shops went down.|Nobody at home, traffic and wrong addresses were the three main reasons. :: Phải có ý của cả hai biểu đồ.
+Find the mistake: “The pie chart shows why did parcels arrive late.” :: why did parcels arrive|The pie chart|late :: Câu hỏi gián tiếp: why parcels <b>arrived</b>.
+The number of parcels for homes was ___ times higher in 2025 than in 2013. :: five|two|ten :: 12 lên 60: gấp <b>năm</b> lần.
+~The two charts give information about parcels in Denby. :: give information about.
+~Homes overtook shops between 2013 and 2016. :: 2013: 12 so với 18; 2016: 20 so với 17.
+--- cloze Step 3 | Put the introduction and the overview together · 12 gaps
+The line graph [[illustrates]] how many parcels [[were]] delivered to homes and shops in Denby [[between]] 2013 and 2025, [[and]] the pie chart compares the [[reasons]] why some of them arrived late [[in]] 2025.
+[[Overall]], deliveries to homes rose [[rapidly]] and became far more common, [[while]] the figure for shops went down. As [[for]] the delays, the [[main]] problem was [[that]] nobody was at home.
+--- para Your turn: a new swimming pool | 60
+C {"kind":"multi","charts":[{"kind":"gbar","title":"Visitors to two pools in Denby, 2015 and 2025 (thousands a year)","x":[2015,2025],"series":[["Old Pool",[48,20]],["Blue Park",[15,75]]],"unit":""},{"kind":"pie","title":"What visitors to Blue Park like best, 2025","data":[["the slides",45,"🛝"],["warm water",30,"♨️"],["the café",15,"🍟"],["other",10,"❓"]]}]}
+T Write the introduction and the overview for these two charts.
+S Introduction, chart 1 | **The bar chart shows how many** … | 16
+S Introduction, chart 2 | …, **while the pie chart gives** … | 14
+S Overview, chart 1 | **Overall,** … | 15
+S Overview, chart 2 | **As for** … | 12
+K The introduction says what both charts show
+K There are no numbers in the overview
+K You used “while” or “whereas” once
+M The bar chart shows how many people visited two swimming pools in Denby in 2015 and 2025, while the pie chart gives the things that visitors to Blue Park like best. / Overall, Blue Park became much more popular during this period, whereas the Old Pool lost more than half of its visitors. As for the reasons, the slides and the warm water were clearly the main attractions.
+--- lnew The coffee pot that became a star | Note completion · 10 questions | What was the first thing that the whole world watched live on the Internet? Not a concert. Not a cat. Listen once!
+rub Questions 1–10: complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post What would you like to watch through a camera all day long? Why?
+---
+H Questions 1–5: The problem
+N The story takes place in a [[computer]] building at a British university. :: toà nhà <b>computer</b> ở Cambridge.
+N Fifteen scientists shared one coffee [[machine]] in a small room. :: dùng chung một <b>machine</b>.
+N Some of them had to climb several flights of [[stairs]]. :: phải leo nhiều tầng <b>stairs</b>.
+N In 1991, two men pointed an old [[camera]] at the coffee pot. :: chĩa <b>camera</b> vào bình.
+N The picture was small, and its colour was [[grey]]. :: ảnh màu <b>grey</b>.
+H Questions 6–10: The fame
+N In [[1993]], the picture could be seen by everybody on the Internet. :: năm <b>1993</b> lên mạng.
+N Visitors from Japan asked people in Cambridge the [[way]] to the coffee pot. :: hỏi <b>way</b> (đường) tới bình cà phê.
+N At night, the scientists left a [[lamp]] on for people in other countries. :: bật <b>lamp</b> ban đêm.
+N The camera was switched off in 2001, and the last picture showed some [[fingers]]. :: thấy <b>fingers</b> của người tắt máy.
+N A German [[magazine]] bought the broken pot for more than 3,000 pounds. :: một <b>magazine</b> Đức mua.
+---
+Lecturer: Good morning. Last week, we talked about satellites and very expensive machines. Today’s story begins with something much cheaper, and it smells better, too. It begins with coffee.
+Lecturer: The year is 1991. We are at the University of Cambridge, in the building where the computer scientists work. There were about fifteen people in one research group, but there was only one coffee machine, and it stood in a small room called the Trojan Room.
+Lecturer: Now, if your desk was next door, life was good. But some of the group worked on other floors. They had to climb several flights of stairs, with an empty cup and a lot of hope. And when they arrived, the pot was often empty. This was a serious problem for science!
+Lecturer: So two of them, Quentin Stafford-Fraser and Paul Jardetzky, did what computer scientists do. They didn’t buy a second pot. They found an old camera, pointed it at the coffee, and wrote a small program. After that, everybody in the group had a tiny picture of the pot on the screen. It wasn’t pretty. It was about the size of a stamp, it was grey, and there was a new one only about three times a minute. But coffee doesn’t move very fast, so that was enough.
+Lecturer: For two years, it was a private joke. Then, in 1993, the picture was put on the World Wide Web, which was still very young. Suddenly, anybody on the planet could look at the coffee in Cambridge. And they did! More than two million people have seen it.
+Lecturer: It is said that tourists from Japan came to the city, and at the information office they didn’t ask for the famous churches. They asked the way to the coffee pot. People in other time zones wrote to complain: when they were awake, it was night in England, and the picture was black. So the scientists left a lamp on for them, all night long.
+Lecturer: Everything has an end, even good coffee. In 2001, the group moved to a new building, and the camera was switched off. The very last picture is still online. You can see the fingers of the people who are just pressing the button.
+Lecturer: And the pot? It didn’t work any more, but it was offered for sale online. It was bought by a German magazine for more than three thousand pounds. They repaired it, and for some years they made coffee with it. Today it is in a museum. So the next time you watch a video call or a cute panda, remember: it all began because some clever people were too lazy to climb the stairs.
+--- lex
+satellite | noun | a machine in space that moves around the Earth | vệ tinh | a machine in space | The [[satellite]] sends photos of the clouds every hour.
+climb | verb | to go up something high | leo, trèo | go up | We had to [[climb]] to the top of the tower.
+serious | adjective | important and not funny | nghiêm trọng, nghiêm túc | not a joke | This is a [[serious]] illness. You must see a doctor.
+point at | phrasal verb | to turn something or your finger towards a thing | chĩa vào, chỉ vào | show with your finger | It is not polite to [[point at]] people in the street.
+tiny | adjective | very small | tí hon | extremely small | The baby has such [[tiny]] fingers!
+pretty | adjective | nice to look at | xinh xắn | beautiful | What a [[pretty]] garden! Look at the roses.
+private | adjective | only for one person or a small group | riêng tư | not for everybody | Don’t read this! It’s a [[private]] letter.
+planet | noun | a large round object that moves around a star | hành tinh | the Earth or Mars, for example | We only have one [[planet]], so let’s keep it clean.
+awake | adjective | not sleeping | thức, tỉnh | not asleep | The baby is [[awake]] again, and it’s only four o’clock!
+repair | verb | to make a broken thing work again | sửa chữa | fix | My uncle can [[repair]] any old radio.
+--- lmiss
+Gap 1 – “a ___ building” :: the subject or the job that belongs to the building|the name of a city|a number of floors :: Từ bổ nghĩa cho building.
+Gap 3 – “several flights of ___” :: a plural noun|a country|an airline :: flights of + danh từ số nhiều; không phải chuyến bay!
+Gap 4 – “pointed an old ___ at the coffee pot” :: a thing that takes pictures|a cup|a person :: point a camera at.
+Gap 5 – “its colour was ___” :: a colour|a number|a size :: Một màu.
+Gap 6 – “In ___, the picture could be seen” :: a year|a city|a room :: Một năm, sau 1991.
+Gap 7 – “asked people … the ___ to the coffee pot” :: a word for directions|a word for a price|a word for an opening time :: ask the way to.
+Gap 8 – “left a ___ on” :: something that gives light|something that you wear|something that you drink :: Ban đêm ảnh bị đen.
+Gap 10 – “A German ___ bought the broken pot” :: a person or a company|an amount of money|a date :: Chủ ngữ của bought.
+--- lseg
+0 :: What is today’s talk about? :: a simple thing with a famous story|a machine in space|a very expensive camera :: something much cheaper: coffee.
+1 :: What was the problem with the coffee machine? :: There was one for about fifteen people.|It was too old and too slow.|It was in a different building. :: only one coffee machine.
+2 :: When were people disappointed? :: when they had climbed the stairs for nothing|when the coffee was too strong|when their desk was next door :: the pot was often empty.
+3 :: Why was a slow picture good enough? :: Coffee does not move quickly.|The scientists were not in a hurry.|The pot was always full. :: coffee doesn’t move very fast.
+4 :: What changed in 1993? :: The picture was no longer only for the group.|The picture got a better colour.|The group bought a new pot. :: anybody on the planet could look.
+5 :: Why did some people complain? :: They could only see a dark picture.|They could not find the churches.|The coffee pot was always empty. :: the picture was black.
+6 :: What can you see in the last picture? :: a part of somebody’s hand|a full pot of coffee|the new building :: the fingers of the people.
+7 :: What does the lecturer say about the scientists, as a joke? :: They did not want to walk.|They did not like coffee.|They were not very clever. :: too lazy to climb the stairs.
+--- ldic
+Lecturer :: And when they arrived, the pot was often [[empty]].
+Lecturer :: They didn’t buy a [[second]] pot.
+Lecturer :: For two years, it was a private [[joke]].
+Lecturer :: Suddenly, anybody on the [[planet]] could look at the coffee in Cambridge.
+Lecturer :: They [[asked]] the way to the coffee pot.
+Lecturer :: Everything has an [[end]], even good coffee.
+Lecturer :: The very [[last]] picture is still online.
+Lecturer :: They [[repaired]] it, and for some years they made coffee with it.
+
+=== 21
+--- gram Then and now | used to, didn’t use to, no longer · 12 questions | My grandfather used to wait three weeks for a letter. I used to wait three seconds for a page, and I complained!
+R Past habit | **used to** + V · **did** … **use to** + V? | We **used to** rent films. **Did** you **use to** write letters?
+R Not in the past | **didn’t use to** + V | People **didn’t use to** shop at midnight.
+R Not now | **no longer** + V · not … **any more** | They **no longer** sell maps. They don’t sell maps **any more**.
+R Between then and now | has / have **become** · more and more · since | Life **has become** faster **since** then.
+My father [[used]] to send postcards from every trip. :: <b>used to</b> + V: thói quen trong quá khứ.
+People didn’t ___ to buy shoes online. :: use|used|using :: Sau didn’t: <b>use to</b>.
+Nobody writes long letters any [[more]]. :: not / nobody … any <b>more</b>.
+This shop ___ sells second-hand phones. It stopped last year. :: no longer|any more|no more than :: <b>no longer</b> đứng trước động từ.
+Did your mother [[use]] to play computer games? :: Did … <b>use to</b> + V?
+Since 2010, shopping ___ much easier. :: has become|became|becomes :: Since + mốc: hiện tại hoàn thành.
+Find the mistake: “I use to live near the sea when I was a child.” :: use to|near|when :: <b>used to</b> live.
+Find the mistake: “Nowadays, people spent most of their evenings online.” :: spent|Nowadays|most of :: Nowadays + hiện tại: <b>spend</b>.
+More and [[more]] people work from home these days. :: <b>more and more</b>: ngày càng nhiều.
+In the past, you had to go to the bank. Today, you ___. :: don’t have to|didn’t have to|mustn’t to :: Today: hiện tại.
+~We used to meet our friends in the park. :: used to + V.
+~Most families no longer have a telephone at home. :: no longer + động từ.
+--- build Build your writing – Parcels in Denby: two paragraphs that hold hands | Step 2: sentences · Step 3: two body paragraphs | Paragraph 1 takes the line graph, paragraph 2 takes the pie chart, and one small sentence builds the bridge!
+C {"kind":"multi","charts":[{"kind":"line","title":"Parcels delivered in Denby, 2013–2025 (thousands a month)","x":[2013,2016,2019,2022,2025],"series":[["To homes",[12,20,31,64,60]],["To shops",[18,17,15,9,8]]],"unit":""},{"kind":"pie","title":"Why parcels in Denby arrived late, 2025","data":[["nobody at home",42,"🚪"],["traffic",25,"🚗"],["wrong address",18,"📍"],["bad weather",9,"🌧️"],["other reasons",6,"❓"]]}]}
+[[Looking]] first at the line graph, deliveries to homes rose from 12,000 to 60,000 a month. (LOOK) :: <b>Looking first at</b>: trước hết nhìn vào.
+The sharpest rise was ___ 2019 and 2022. :: between|from|during :: <b>between</b> … and …
+The figure reached a [[peak]] of 64,000 in 2022. (p…) :: <b>reach a peak of</b>: đạt đỉnh.
+Which sentence is the bridge to the pie chart? :: Turning to the delays, the most common reason was an empty house.|In 2022, homes received 64,000 parcels a month.|In conclusion, parcels are very popular. :: <b>Turning to</b> dẫn sang ý mới.
+“Nobody at home” ___ for 42% of all delays. :: accounted|made up|was :: <b>account for</b>: chiếm.
+Traffic [[made]] up a quarter of the delays. (MAKE) :: <b>make up</b> – made up: chiếm.
+Find the mistake: “Deliveries to shops more than halved, from 18,000 in 8,000.” :: in|more than|Deliveries :: from … <b>to</b> …
+Bad weather was a small problem, at [[only]] 9%. (o…) :: <b>only</b>: chỉ.
+~Shops received fewer parcels every year of the survey. :: fewer + danh từ đếm được.
+~A wrong address caused almost one in five delays. :: 18%: almost one in five.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+Looking first [[at]] the line graph, deliveries to homes rose [[from]] 12,000 a month in 2013 to a [[peak]] of 64,000 in 2022, [[before]] falling slightly. The sharpest rise was [[between]] 2019 and 2022, when the figure more than [[doubled]]. Deliveries to shops went the other [[way]] and ended at only 8,000.
+[[Turning]] to the delays in 2025, an empty house [[accounted]] for 42%. Traffic was in second [[place]], at 25%, [[followed]] by wrong addresses. Bad weather was responsible for only a small [[part]] of the problem.
+--- para Your turn: the body about the two pools | 80
+C {"kind":"multi","charts":[{"kind":"gbar","title":"Visitors to two pools in Denby, 2015 and 2025 (thousands a year)","x":[2015,2025],"series":[["Old Pool",[48,20]],["Blue Park",[15,75]]],"unit":""},{"kind":"pie","title":"What visitors to Blue Park like best, 2025","data":[["the slides",45,"🛝"],["warm water",30,"♨️"],["the café",15,"🍟"],["other",10,"❓"]]}]}
+T Write two body paragraphs: one about the bar chart, and one about the pie chart. Build a bridge between them.
+S The bar chart | **Looking first at** … | 18
+S Compare the pools | … **, whereas** … | 15
+S The bridge | **Turning to** … | 15
+S The rest of the pie chart | …, **followed by** … | 12
+K Paragraph 2 begins with a bridge
+K You used “account for” or “make up”
+K The numbers are the same as in the charts
+M Looking first at the bar chart, the Old Pool was far more popular in 2015, with 48,000 visitors a year. By 2025, however, its figure had dropped to 20,000, whereas the number of visitors to Blue Park had risen from 15,000 to 75,000, which is five times as many. / Turning to the reasons for this success, the slides accounted for almost half of the answers, at 45%. They were followed by the warm water, which was chosen by 30%. The café made up 15%, and all other reasons together were mentioned by only one visitor in ten.
+--- rnew From a paperclip to a house | Matching information, True / False / Not Given · 12 questions · 20 minutes | Can you buy a house with a paperclip? One man tried it online, and it took him exactly one year.
+rub Questions 1–5: the passage has six paragraphs, A–F. Which paragraph contains the following information? Write the correct letter, A–F. Questions 6–12: choose TRUE, FALSE or NOT GIVEN.
+post What small thing on your desk could you swap? What would you ask for?
+---
+H Questions 1–5
+M an exchange that seemed like a mistake to many people :: E :: Ai cũng nghĩ ông <b>điên</b> khi đổi lấy quả cầu tuyết.
+M the children’s game that gave the man his idea :: B :: Trò chơi hồi nhỏ: <b>Bigger and Better</b>.
+M a problem with the fire service :: C :: Máy phát điện bị <b>lính cứu hỏa</b> giữ lại.
+M something very large that visitors can see today :: F :: Chiếc <b>kẹp giấy khổng lồ</b> ở Kipling.
+M what the man could see on his desk :: A :: Trên bàn có <b>một chiếc kẹp giấy đỏ</b>.
+H Questions 6–12
+T MacDonald had a regular job when he began. :: FALSE :: Lúc đó ông <b>không có việc ổn định</b>.
+T He met everybody that he exchanged things with. :: TRUE :: Ông <b>tự đi gặp từng người</b>.
+T The pen was made of silver. :: NOT GIVEN :: Chỉ nói bút có hình con cá.
+T The doorknob had a face on it. :: TRUE :: Tay nắm cửa có <b>khuôn mặt cười</b>.
+T The snow globe was worth more than the afternoon with the rock star. :: NOT GIVEN :: Không so giá trị hai thứ.
+T The actor owned a large number of snow globes. :: TRUE :: Diễn viên sưu tầm <b>hơn sáu nghìn quả cầu tuyết</b>.
+T The town of Kipling sold the house to MacDonald at a low price. :: FALSE :: Thị trấn <b>đổi nhà lấy vai diễn</b>, không bán.
+---
+[A] In the summer of 2005, Kyle MacDonald was sitting at his desk in Montreal. {{6 He was twenty-five years old, he had no regular job}}, and his girlfriend was paying the rent. He dreamed of a house of his own, but he did not even have enough money for the door. {{5 In front of him lay a few letters, a computer and one red paperclip.}} He looked at it for a long time.
+[B] {{2 As a boy, he had played a game called “Bigger and Better”. The children start with something small, go from house to house and ask the neighbours to swap it for something a little better.}} Some groups come home with a chair, and it is said that one group came home with a car. MacDonald wondered what would happen if he played the game with the whole Internet. He took a photo of the paperclip and put it on a website. “I want to trade this,” he wrote, “for something bigger or better.”
+[C] Two days later, two young women in Vancouver offered him a pen in the shape of a fish. {{7 MacDonald had one rule: he wanted to meet every person and shake hands.}} So he went there. On the same day, he swapped the pen for {{9 a doorknob with a smiling face}}, which had been made by an artist. The doorknob became a camping stove, and the stove became a machine that produces electricity. {{3 This machine caused some trouble in New York, because the fire service found it in his hotel and took it away for a while.}} He got it back and exchanged it for an “instant party”: an empty barrel, somebody’s promise to fill it with beer, and a neon sign.
+[D] By now, newspapers and television stations had heard about him, and every offer was bigger than the last. The party was swapped for a snowmobile, the snowmobile for a trip to the mountains, and the trip for a van. A musician needed the van and gave him time in a recording studio. A singer wanted to record her songs there, and she offered him a flat in Arizona, free for one year. He was very close to his dream. But a year is not for ever.
+[E] The flat went to a woman who worked for a famous rock star, and MacDonald received an afternoon with the star. {{1 Then he did something that nobody understood. He exchanged the afternoon for a snow globe, one of those glass balls with a little snowstorm inside. His fans were shocked. “You’ve lost your mind!” they wrote.}} But MacDonald knew something that they didn’t know. {{11 A film actor in Hollywood collected snow globes. He had more than six thousand of them, and he wanted this one badly.}} In return, he offered a part in his next film.
+[F] Kipling is a town of about a thousand people in the middle of Canada. The people there read about the film, and they had an idea. {{12 They offered a white wooden house with two floors on Main Street. In exchange, they wanted the part in the film, and they held a competition to decide which of them would get it.}} On 12 July 2006, exactly one year after the first photo, MacDonald received the key. He had made fourteen trades, and he had not paid one dollar for any of them. The house is still there. {{4 Not far from it stands a red paperclip that is more than four metres high.}}
+--- rlex
+paperclip | noun | a small bent wire that holds papers together | cái kẹp giấy | it keeps your papers together | Put a [[paperclip]] on these three pages.
+rent | noun | the money that you pay to live in somebody’s house | tiền thuê nhà | money for a flat every month | The [[rent]] for this room is very high.
+swap | verb | to give something and get something else for it | trao đổi | exchange | Let’s [[swap]] seats. I can’t see the screen.
+shake hands | phrase | to hold somebody’s hand when you meet | bắt tay | say hello with your hand | The two players [[shake hands]] before every match.
+doorknob | noun | the round thing that you turn to open a door | tay nắm cửa | you turn it to open the door | The [[doorknob]] came off in my hand!
+barrel | noun | a large round container for beer, wine or oil | cái thùng tròn | a big round container | The old wine [[barrel]] is a table now.
+studio | noun | a room where music, films or TV shows are made | phòng thu, trường quay | a room for recording | The band spent three weeks in the [[studio]].
+snowstorm | noun | bad weather with a lot of snow and wind | bão tuyết | wind and a lot of snow | The [[snowstorm]] closed all the roads.
+collect | verb | to bring together many things of one kind, as a hobby | sưu tầm | keep many things of one kind | My brothers [[collect]] old bottles.
+wooden | adjective | made of wood | bằng gỗ | made from trees | There is a [[wooden]] bridge over the river.
+--- rtrans
+He dreamed of a house of his own, but he did not even have enough money for the door. :: Anh mơ có một ngôi nhà riêng, nhưng thậm chí không đủ tiền mua cái cửa.|Anh mơ có một ngôi nhà riêng, nhưng chỉ đủ tiền để mua cái cửa thôi.|Anh mơ thấy nhà mình mất cửa, nhưng không đủ tiền để mua cái mới. :: of his own: của riêng mình · not even: thậm chí không.
+He looked at it for a long time. :: Anh nhìn nó thật lâu.|Anh tìm nó thật lâu.|Anh giữ nó thật lâu. :: look at: nhìn.
+MacDonald wondered what would happen if he played the game with the whole Internet. :: MacDonald tự hỏi điều gì sẽ xảy ra nếu anh chơi trò này với cả mạng Internet.|MacDonald ngạc nhiên về điều đã xảy ra khi anh chơi trò này trên cả mạng Internet.|MacDonald hỏi mọi người trên Internet xem họ có muốn chơi trò này không. :: wonder: tự hỏi.
+So he went there. :: Vì vậy, anh đã đến đó.|Vì vậy, họ đã đến chỗ anh.|Vì vậy, anh gửi nó đến đó. :: went: đã đi.
+The doorknob became a camping stove, and the stove became a machine that produces electricity. :: Tay nắm cửa được đổi thành bếp cắm trại, và bếp được đổi thành máy phát điện.|Tay nắm cửa được gắn vào bếp cắm trại, và bếp này có thể tự phát ra điện.|Bếp cắm trại được đổi lấy tay nắm cửa, rồi tay nắm cửa đổi lấy máy phát điện. :: a machine that produces electricity: máy phát điện.
+By now, newspapers and television stations had heard about him, and every offer was bigger than the last. :: Lúc này báo chí và đài truyền hình đã nghe nói về anh, và lời đề nghị sau luôn lớn hơn lời trước.|Lúc này anh đã nghe báo chí và đài truyền hình nói về mình, và lời đề nghị cuối cùng là lớn nhất.|Lúc này báo chí và đài truyền hình đã nghe anh kể chuyện, nhưng lời đề nghị sau lại nhỏ hơn lời trước. :: than the last: hơn cái trước đó.
+He was very close to his dream. :: Anh đã ở rất gần giấc mơ của mình.|Anh đã đóng lại giấc mơ của mình.|Anh đã ở rất xa giấc mơ của mình. :: close to: gần.
+But a year is not for ever. :: Nhưng một năm không phải là mãi mãi.|Nhưng một năm dài như mãi mãi.|Nhưng năm nào cũng như nhau mãi mãi. :: for ever: mãi mãi.
+But MacDonald knew something that they didn’t know. :: Nhưng MacDonald biết một điều mà họ không biết.|Nhưng MacDonald không biết điều mà họ biết.|Nhưng MacDonald và họ đều không biết điều đó. :: something that they didn’t know: điều họ không biết.
+In return, he offered a part in his next film. :: Đổi lại, ông đề nghị một vai trong bộ phim sắp tới của mình.|Khi trở về, ông mời mọi người xem bộ phim sắp tới của mình.|Đổi lại, ông muốn có một vai trong bộ phim tiếp theo. :: in return: đổi lại · a part: một vai diễn.
+On 12 July 2006, exactly one year after the first photo, MacDonald received the key. :: Ngày 12 tháng 7 năm 2006, đúng một năm sau bức ảnh đầu tiên, MacDonald nhận chìa khóa.|Ngày 12 tháng 7 năm 2006, MacDonald nhận chìa khóa và một năm sau thì chụp bức ảnh đầu tiên.|Ngày 12 tháng 7 năm 2006, gần một năm sau bức ảnh đầu tiên, MacDonald làm mất chìa khóa. :: exactly: đúng, chính xác.
+He had made fourteen trades, and he had not paid one dollar for any of them. :: Anh đã đổi mười bốn lần, và không trả một đô la nào cho lần nào cả.|Anh đã đổi mười bốn lần, và mỗi lần chỉ trả đúng một đô la.|Anh đã đổi bốn mươi lần, và không trả một đô la nào cho lần nào cả. :: fourteen: 14 · not … any of them: không lần nào.
+
+=== 22
+--- gram The report grammar of Unit 16 | Compare, count, tell it in order, then and now · 14 questions | Four tools, one box. Shake it, open it, and use every tool once before the big report!
+R How big is the difference? | **far / slightly** + comparative · **not as** … **as** | The figure is **far higher** in the city.
+R Numbers in words | a third **of** · twice **as many** … **as** · one **in** ten | **Two thirds of** homes are online.
+R Order | **At first** · **Before long** · **By the time** … had + V3 | **Before long**, the shop was famous.
+R Then and now | **used to** + V · **no longer** · has **become** | People **used to** wait for weeks.
+Online prices were ___ lower than prices in the shops. :: far|very|so :: <b>far</b> + so sánh hơn.
+Villages are not [[as]] well connected as cities. :: not <b>as</b> … as.
+It was [[such]] a good bargain that he bought three. :: <b>such a</b> + tính từ + danh từ.
+The parcel was ___ heavy for the cat to push off the table. :: too|enough|such :: <b>too</b> + tính từ + to V.
+33% = a [[third]] :: 33%: một phần ba.
+___ as many people used phones as computers: 60% and 30%. :: Twice|Half|Third :: 60 gấp đôi 30.
+Just [[under]] half of the group said yes. (48%) :: 48 dưới 50: just <b>under</b>.
+As soon as the film ___, everybody took out their phones. :: ended|has ended|will end :: Kể chuyện quá khứ: <b>ended</b>.
+By the time I logged in, the sale [[had]] finished. :: By the time + quá khứ, <b>had</b> + V3.
+Find the mistake: “People didn’t used to buy food online.” :: used|buy|online :: didn’t <b>use</b> to.
+Find the mistake: “The library no longer doesn’t lend films.” :: doesn’t lend|no longer|library :: no longer đã mang nghĩa phủ định: no longer <b>lends</b>.
+Shopping has [[become]] (become) much faster since 2010. :: become – became – <b>become</b>.
+~The café is less popular than the library. :: less + tính từ + than.
+~At first, nobody trusted the new website. :: At first: lúc đầu.
+--- build Build your writing – Fridays in Alby | Step 2: sentences · Step 3: a short report about two charts | In your homework, you write a better version of your big report. Warm up with two small charts about Friday evenings!
+C {"kind":"multi","charts":[{"kind":"gbar","title":"What teenagers in Alby did on Friday evenings, 2005 and 2025","x":[2005,2025],"series":[["Met friends",[62,35]],["Played online",[8,41]],["Watched TV",[30,24]]],"unit":"%"},{"kind":"pie","title":"Who teenagers in Alby play online with, 2025","data":[["friends from school",50,"🎒"],["strangers",28,"🎭"],["family",12,"👪"],["alone",10,"👤"]]}]}
+The bar chart [[compares]] what teenagers did on Friday evenings in two years. (c…) :: <b>compare</b>: so sánh.
+In 2005, meeting friends was ___ the most popular activity. :: by far|by much|by more :: <b>by far the most</b>.
+By 2025, online games had [[overtaken]] (overtake) all other activities. :: By + năm, had + V3: <b>overtaken</b>.
+Which sentence links the two charts? :: Teenagers play more online, but half of them still play with school friends.|In 2005, 62% met their friends, and 30% watched TV.|The pie chart has four parts, and the biggest part is 50%. :: Một ý lấy từ cả hai biểu đồ.
+Half [[of]] the players are friends from school. :: half <b>of</b> the + danh từ.
+More than a quarter play with ___. :: strangers|family|nobody :: Người lạ 28%: hơn một phần tư.
+Find the mistake: “The figure for online games was five times higher than in 2025.” :: than in 2025|five times|for :: Năm 2025 cao hơn 2005: “in 2025 <b>than in 2005</b>”.
+The figure for TV fell [[slightly]], from 30% to 24%. (SLIGHT) :: fall + trạng từ: <b>slightly</b>.
+Say it better: “Meeting friends went down a lot.” :: The share of teenagers who met friends fell sharply.|The meeting friends was go down very a lot.|The teenagers fell sharply on Friday evenings. :: The share of + danh từ + fell.
+~Only one in ten teenagers plays alone. :: 10%: one in ten.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The bar chart shows [[how]] teenagers in Alby spent their Friday evenings in 2005 and 2025, [[while]] the pie chart shows who they play online [[with]] now.
+Overall, teenagers meet [[less]] often than before and play much [[more]], but most of them do [[not]] play alone.
+In 2005, 62% of them met friends, which is [[twice]] the figure for TV. By 2025, this share had [[fallen]] to 35%, whereas the figure for online games had risen [[to]] 41%.
+Turning to the pie chart, friends from school [[account]] for half of the partners. Strangers come [[second]], at 28%, and family [[members]] make up only 12%.
+--- lnew A survey about Friday evenings | Multiple choice, Matching · 10 questions | Zoe and Omar asked sixty students about their phones, and one student answered from under a table. Listen once!
+rub Questions 1–5: choose A, B or C. Questions 6–10: what did the students find out about each group? Write the correct letter, A–G.
+post Ask five friends or family members how long they look at a screen every day. Who surprised you?
+---
+H Questions 1–5
+C Why did Zoe and Omar change their first question? | Nobody told the truth. | It was too long. | The tutor didn’t like it. :: A :: Hỏi “mấy giờ một ngày” thì <b>ai cũng nói hai tiếng</b>.
+C How did they get the real numbers? | They watched the students. | They looked at the phones’ own records. | They asked the parents. :: B :: Điện thoại <b>tự đếm giờ</b>.
+C What was the average time per day? | two hours | just under five hours | seven hours :: B :: Trung bình <b>gần năm tiếng</b>.
+C Which chart will they use for the reasons? | a table | a line graph | a pie chart :: C :: Lý do dùng <b>biểu đồ tròn</b>.
+C What does Mrs Green want them to add? | a question about sleep | an overview | more photos :: B :: Thiếu <b>overview</b>.
+H Questions 6–10
+P A use their phones mostly for maps<br>B spend less time online than they think<br>C read the news every morning<br>D use two screens at the same time<br>E never check their messages in lessons<br>F watch cooking videos at night<br>G have a day without screens
+M Football players :: G :: Chủ nhật <b>không dùng màn hình</b>.
+M Music students :: D :: Vừa xem phim vừa nhắn tin: <b>hai màn hình</b>.
+M Teachers :: F :: Giáo viên <b>xem video nấu ăn ban đêm</b>.
+M First-year students :: A :: Sinh viên mới dùng <b>bản đồ</b> nhiều nhất.
+M Older students :: B :: Đoán sáu tiếng, thật ra <b>ba tiếng</b>.
+---
+Mrs Green: Come in, Zoe. Hello, Omar. So, how is the survey going?
+Zoe: We’ve got sixty answers, but we had to begin again. Our first question was, “How many hours a day do you spend on your phone?”
+Mrs Green: That sounds fine. It’s short and clear.
+Omar: Yes, but everybody said, “Oh, about two hours.” Everybody! Even the boy who was answering from under the table because he was charging his phone there.
+Zoe: So we changed it. Now we say, “Can you open your settings and read the number to us?” The phone counts the hours itself, and it doesn’t lie.
+Mrs Green: Clever. And what’s the truth?
+Omar: The average is just under five hours. One person had nine, and she was so shocked that she gave me her phone. I had to give it back, of course.
+Mrs Green: Did you find differences between the groups?
+Zoe: A lot! The football players were a surprise. Their trainer has a rule: no screens on Sunday, not even television. And they love it.
+Omar: The music students are the opposite. They watch a series and send messages at the same time. One screen isn’t enough for them.
+Zoe: We asked eight teachers, too. I thought that they’d read the news. But no, at eleven at night, they’re watching people who bake bread!
+Mrs Green: Ah. Well. That’s very relaxing, you know.
+Omar: Then there are the first-year students. I expected games or messages. But in September, they use their phones mostly for maps. They simply can’t find their classrooms.
+Zoe: And the older students, who are over thirty, felt really guilty. They guessed six hours. In fact, it was only three.
+Mrs Green: Interesting. How are you going to show all this?
+Zoe: A bar chart for the hours, because we’ve got five groups.
+Omar: And for the reasons, I wanted a table, but Zoe says that a pie chart is better, because the parts make one hundred per cent.
+Mrs Green: She’s right. Now, I’ve read your first page. You give me forty numbers, one after the other. But what’s the big picture? I need an overview at the beginning: two sentences, and no numbers at all.
+Zoe: No numbers! That’s the hardest part.
+Mrs Green: It always is. See you on Thursday.
+--- lex
+survey | noun | a set of questions that you ask many people | cuộc khảo sát | asking many people questions | We did a [[survey]] about school food.
+charge | verb | to put electricity into a phone or battery | sạc pin | fill a battery | I must [[charge]] my phone before the trip.
+settings | noun | the part of a phone where you change how it works | phần cài đặt | where you change your phone | Open the [[settings]] and turn off the sound.
+lie | verb | to say something that is not true | nói dối | not tell the truth | Don’t [[lie]] to me! I can see the chocolate on your face.
+average | noun | the normal amount for a group of numbers | mức trung bình | the middle number of a group | Our class sleeps seven hours on [[average]].
+trainer | noun | a person who teaches a sport | huấn luyện viên | a sports teacher | The [[trainer]] shouts, but she is very kind.
+bake | verb | to cook bread or cakes in an oven | nướng bánh | cook in an oven | Let’s [[bake]] a cake for Grandma.
+relaxing | adjective | making you feel calm | thư giãn | helping you to rest | A hot bath is very [[relaxing]].
+guilty | adjective | feeling bad because you did something wrong | cảm thấy có lỗi | sorry about what you did | I feel [[guilty]] because I forgot her birthday.
+simply | adverb | just; only | đơn giản là | just | I [[simply]] can’t open this bottle.
+--- lmiss
+Question 1 – The change happened because something went ___ with the first question. :: wrong|well|faster :: Đổi câu hỏi vì có vấn đề.
+Question 2 – “the phones’ own records” = ___ :: numbers that the phone saves itself|songs on the phone|a list of calls to parents :: records: dữ liệu ghi lại.
+Question 3 – You may hear several numbers. You need the number for ___. :: the whole group|one person|the teachers :: average: trung bình cả nhóm.
+Question 4 – Two kinds of charts may be mentioned for the reasons. Listen for the ___ decision. :: final|first|worst :: Ý đầu có thể bị sửa.
+Questions 6–10 – There are five groups and ___ letters. :: seven|five|ten :: A–G: bảy chữ cái, thừa hai.
+Letter B – “less time online than they think” means that their guess was ___. :: too high|too low|correct :: Đoán nhiều hơn thật.
+Letter D – Another way to say “two screens at the same time”: ___ :: “One screen isn’t enough.”|“I lost my second phone.”|“The screen is too small.” :: Nói bằng cách khác.
+Letter G – Another way to say “a day without screens”: ___ :: “no phones on Sunday”|“a phone every Sunday”|“a new phone on Sunday” :: without = no.
+--- lseg
+1-2 :: What does Mrs Green think of the first question? :: It is good.|It is too personal.|It is too difficult. :: That sounds fine.
+3-4 :: Why was the boy under the table? :: His phone needed power.|He was hiding from Zoe.|He had lost his phone. :: he was charging his phone there.
+6 :: What did the girl with nine hours do? :: She wanted to get rid of her phone.|She bought a new phone.|She said that the number was wrong. :: she gave me her phone.
+8 :: How do the football players feel about the rule? :: They like it.|They don’t understand it.|They want to change it. :: And they love it.
+10-11 :: What can we guess about Mrs Green? :: She watches these videos, too.|She is angry with the teachers.|She bakes bread every day. :: “Ah. Well. That’s very relaxing.”
+12 :: What did Omar expect from the first-year students? :: games or messages|maps|news :: I expected games or messages.
+16-17 :: Why is a pie chart better for the reasons? :: All the parts together make 100%.|It is easier to draw.|It has more colours. :: the parts make one hundred per cent.
+18-19 :: What is difficult for Zoe? :: writing without numbers|counting to forty|finding more students :: No numbers! That’s the hardest part.
+--- ldic
+Omar :: Everybody! Even the boy who was answering from under the table because he was [[charging]] his phone there.
+Zoe :: The phone counts the hours [[itself]], and it doesn’t lie.
+Omar :: The [[average]] is just under five hours.
+Zoe :: The football players were a [[surprise]].
+Omar :: The music students are the [[opposite]].
+Omar :: One screen isn’t [[enough]] for them.
+Omar :: They [[simply]] can’t find their classrooms.
+Mrs Green :: But what’s the big [[picture]]?

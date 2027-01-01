@@ -310,9 +310,9 @@ async def tts_jobs(jobs):
         async with sem:
             for k in range(4):
                 try:
-                    await edge_tts.Communicate(text, voice, rate=rate).save(out); return
+                    await asyncio.wait_for(edge_tts.Communicate(text, voice, rate=rate).save(out + '.part'), 30); os.replace(out + '.part', out); return
                 except Exception as ex:
-                    if k == 3: raise
+                    if k == 3: print('LỖI TIẾNG', voice, text[:60], out); raise
                     await asyncio.sleep(2 + k * 2)
     await asyncio.gather(*[one(*j) for j in jobs])
 

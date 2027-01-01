@@ -1,0 +1,158 @@
+=== 35
+--- gram Which word do I need? | Word families for the exam · 12 questions | One word has many children. “Educate” has “education”, “educational” and “educated”. Call the right child to dinner!
+R Nouns | -tion, -ment, -ance, -ness, -ity | pollu**tion**, move**ment**, import**ance**, popular**ity**
+R Adjectives | -ful, -less, -able, -al, -ive, -ous | harm**ful**, home**less**, reli**able**, effect**ive**
+R Adverbs | adjective + **-ly** · with verbs and adjectives | It rose **rapid**ly.
+R Opposites | un-, in-, im-, dis-, ir- | **un**usual, **im**possible, **dis**agree
+The [[popularity]] of the app grew quickly. (POPULAR) :: Cần danh từ: <b>popularity</b>.
+This machine is very ___. It has never broken down. :: reliable|reliably|rely :: be + tính từ: <b>reliable</b>.
+The number of visitors rose [[rapidly]]. (RAPID) :: rose + trạng từ: <b>rapidly</b>.
+It is ___ to learn a language in one week. :: impossible|unpossible|inpossible :: im- + p: <b>impossible</b>.
+Plastic is [[harmful]] to fish. (HARM) :: <b>harmful to</b>: có hại cho.
+There has been a clear ___ in the quality of the water. :: improvement|improve|improving :: a + tính từ + danh từ.
+The new method was surprisingly [[effective]]. (EFFECT) :: was + tính từ: <b>effective</b>.
+Find the mistake: “The environment pollution is getting worse.” :: environment|getting|worse :: Cần tính từ: <b>environmental</b>.
+Find the mistake: “He answered the questions very careful.” :: careful|answered|questions :: answer + trạng từ: <b>carefully</b>.
+It is [[unusual]] to see a fox in the daytime. (USUAL) :: <b>un</b>usual: không thường gặp.
+~The importance of sleep is often forgotten. :: The importance of + danh từ.
+~Careless people leave their litter everywhere. :: careless: bất cẩn.
+--- build Build your writing – Towns are getting louder | Step 2: sentences · Step 3: a very short essay | Tomorrow you write two tasks. Here is a mini-essay for warm-up: “Many towns are getting louder. What are the causes, and what can be done?”
+Which plan fits the question? :: causes, then solutions|one view, then the other view|what was, then what will be :: Nguyên nhân rồi giải pháp.
+One reason is the growing [[number]] of cars and motorbikes. (n…) :: <b>the number of</b> + danh từ số nhiều.
+Another cause is ___ many restaurants put tables outside. :: that|because|of :: Another cause is <b>that</b> + câu.
+Which solution fits “loud motorbikes”? :: The police should check motorbikes more often.|Restaurants should close at ten.|People should buy thicker curtains. :: Giải pháp khớp với nguyên nhân.
+Loud motorbikes should be [[stopped]] (stop) by the police. :: should be + V3.
+Trees can prevent the noise ___ reaching the houses. :: from|of|to :: prevent … <b>from</b> + V-ing.
+If there [[were]] more electric buses, the streets would be quieter. (be) :: If + quá khứ giả định.
+Find the mistake: “Much people sleep badly because of the noise.” :: Much|badly|because of :: people đếm được: <b>Many</b>.
+~A quiet night is important for our health. :: important for.
+~The town could plant trees along the main road. :: along: dọc theo.
+--- cloze Step 3 | Put the short essay together · 12 gaps
+Many towns are [[louder]] today than ever before. There are two [[main]] reasons for this. The first is the large number [[of]] motorbikes, and the second is [[that]] life has moved outside. Restaurants put tables on the street, [[where]] people eat and sing until midnight.
+What can be [[done]]? First, the police should check motorbikes and take away [[those]] that are too loud. Secondly, restaurants could be [[allowed]] to serve guests outside only [[until]] ten o’clock. Trees also help, because they [[keep]] the noise away from the houses.
+In conclusion, if the police and the restaurants worked [[together]], everybody [[could]] sleep with an open window again.
+--- rnew The horse that could count | Matching information, True / False / Not Given, Summary completion · 13 questions · 20 minutes | “Hans, what is three plus two?” Knock, knock, knock, knock, knock! Was he the cleverest horse in the world, or something even better?
+rub Questions 1–4: the passage has six paragraphs, A–F. Which paragraph contains the following information? Write the correct letter, A–F. Questions 5–8: choose TRUE, FALSE or NOT GIVEN. Questions 9–13: complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+post Has an animal ever understood you without words? What did it notice?
+---
+H Questions 1–4
+M how the lesson from Hans is used today :: F :: Ngày nay bác sĩ và nhà nghiên cứu <b>không được biết trước</b>.
+M a description of the signals that the horse gave :: B :: Hans <b>gõ chân</b>: một lần là A, hai lần là B…
+M what a young researcher did differently from the others :: D :: Người hỏi <b>không biết đáp án</b>.
+M the experts’ first opinion :: C :: Nhóm chuyên gia: <b>không có trò lừa</b>.
+H Questions 5–8
+T Von Osten taught the horse in the same way as a school pupil. :: TRUE :: Ông dùng <b>bảng đen và sách học vần</b>.
+T Visitors had to buy a ticket. :: FALSE :: Ông không bao giờ <b>lấy tiền</b>.
+T There were thirteen people in the group of experts. :: TRUE :: Nhóm gồm <b>mười ba</b> người.
+T Von Osten bought another horse after the experiments. :: NOT GIVEN :: Không nói ông mua con ngựa khác.
+H Questions 9–13
+P Pfungst found out that Hans was usually wrong when the [[questioner]] did not know the answer. :: khi <b>questioner</b> không biết đáp án.
+P When somebody asked Hans a question, he or she looked down at his [[hoof]], and the horse began to knock. :: nhìn xuống <b>hoof</b> (móng).
+P When the right number was reached, the person’s [[head]] moved up a little, and Hans stopped. :: <b>head</b> nhích lên.
+P Pfungst knew all this, but he could not [[hide]] the signals himself. :: không <b>hide</b> được tín hiệu.
+P Hans could not do maths, but he could read [[people]]. :: đọc được <b>people</b>.
+---
+[A] In a narrow yard in the north of Berlin, something strange happened every day at noon. An old man in a big black hat came out of a door, and behind him walked a horse. {{5 For four years, Wilhelm von Osten, a retired maths teacher, had been giving lessons to this animal. He had used a blackboard, a reading book and a lot of carrots, just as if he had been teaching a class of six-year-olds.}} (Six-year-olds got fewer carrots.) In 1904, he thought that his pupil was ready, and he opened the gate.
+[B] The horse was called Hans, and he could do everything. What is seven plus five? He knocked on the ground twelve times with his front foot. {{2 He could also spell. One knock was A, two knocks were B, and so on, so that a long word took a long time.}} He told the time, he knew the days of the week, and he could say which of two musical notes was higher. Soon the yard was full every day. {{6 Von Osten never took any money for it.}} He wanted to prove that animals can think as we do if only somebody takes the trouble to teach them.
+[C] The newspapers loved Hans, but many readers thought that there must be a trick. {{7 So a group of thirteen people was put together, among them a professor, the director of the zoo, an animal doctor and a man from the circus, who knew every trick in the world.}} They watched the old man’s hands, his feet and his hat. They even sent him out of the yard. Hans still gave the right answers, no matter who asked him. {{4 In September, the group declared that there was no trick.}}
+[D] {{3 A young student called Oskar Pfungst was not satisfied. He had a new idea: he asked Hans questions that he could not answer himself.}} For example, one person whispered a number into the horse’s ear, and then a second person whispered another one. Nobody knew both numbers. {{9 Now the cleverest horse in the world was lost. When the questioner knew the answer, Hans was right in almost nine out of ten cases. When the questioner did not know it, he was wrong nearly every time.}} He also failed when he could not see the person in front of him.
+[E] So Pfungst stopped looking at the horse and began to look at the people. {{10 When they had asked their question, they all bent forward a tiny bit, in order to look at the horse’s hoof. For Hans, this meant: start!}} {{11 And when he had knocked often enough, they relaxed, and the head went up, by less than a millimetre. Stop!}} Nobody had noticed it, not even von Osten himself. The strangest thing was this: {{12 although Pfungst knew all about the signals, he could not hide them. Whenever he stood in front of Hans, the horse could still read him.}} Von Osten was bitterly disappointed, not in himself, but in Hans.
+[F] The story of Hans is still told to every student of psychology, and not only as a joke. {{1 When a new medicine is tested today, neither the patients nor the doctors are told who is getting the real one, because a hopeful face could change the result.}} The police have learned to be careful, too: a witness may choose the person at whom an officer is looking. We all send signals, all day long, and we don’t know it. Hans never understood what seven plus five is. {{13 But he understood people better than thirteen experts did.}}
+--- rlex
+yard | noun | a small area with walls around it next to a house | cái sân | the open place behind a house | The children are playing in the [[yard]].
+blackboard | noun | a dark board on the wall that a teacher writes on | bảng đen | a dark thing on a classroom wall | The answer is on the [[blackboard]].
+carrot | noun | a long orange vegetable | củ cà rốt | a rabbit’s favourite vegetable | The snowman has a [[carrot]] for a nose.
+knock | verb | to hit something several times to make a sound | gõ | make a sound on a door | Please [[knock]] before you come in.
+trick | noun | something that you do to make people believe a thing that is not true | mánh, trò lừa | what a magician does | He showed us a [[trick]] with three coins.
+whisper | verb | to speak very quietly | thì thầm | speak so that nobody else can hear | Don’t [[whisper]] in class! Tell us all.
+bend | verb | to move your body forward and down | cúi, gập người | move down | It hurts when I [[bend]] down.
+notice | verb | to see or hear something and think about it | nhận thấy | see | Did you [[notice]] my new haircut?
+hoof | noun | the hard foot of a horse or a cow | móng guốc | a horse’s foot | The horse has a stone in its [[hoof]].
+witness | noun | a person who saw a crime or an accident | nhân chứng | somebody who saw it happen | The only [[witness]] was a parrot.
+--- rtrans
+In a narrow yard in the north of Berlin, something strange happened every day at noon. :: Trong một cái sân hẹp ở phía bắc Berlin, trưa nào cũng có một chuyện lạ xảy ra.|Trong một cái sân rộng ở phía bắc Berlin, đêm nào cũng có một chuyện lạ xảy ra.|Trong một cái sân hẹp ở phía bắc Berlin, có lần đã xảy ra một chuyện lạ vào buổi trưa. :: narrow: hẹp · at noon: vào giữa trưa.
+An old man in a big black hat came out of a door, and behind him walked a horse. :: Một ông già đội mũ đen to bước ra từ một cánh cửa, và đi sau ông là một con ngựa.|Một ông già đội mũ đen to bước ra từ một cánh cửa, và ông đi sau một con ngựa.|Một ông già cưỡi con ngựa đen to đi qua cánh cửa, và cái mũ rơi lại phía sau. :: behind him walked a horse: đảo ngữ, con ngựa đi sau ông.
+What is seven plus five? :: Bảy cộng năm là mấy?|Bảy trừ năm là mấy?|Bảy nhân năm là mấy? :: plus: cộng.
+Soon the yard was full every day. :: Chẳng bao lâu, ngày nào sân cũng chật kín người.|Chẳng bao lâu, sân được quét sạch mỗi ngày.|Chẳng bao lâu, cả ngày sân không có một ai. :: full: đầy, chật kín.
+He wanted to prove that animals can think as we do if only somebody takes the trouble to teach them. :: Ông muốn chứng minh rằng động vật biết nghĩ như ta, miễn là có người chịu khó dạy chúng.|Ông muốn chứng minh rằng động vật biết nghĩ về ta, nhưng dạy chúng thì gặp rất nhiều rắc rối.|Ông muốn chứng minh rằng chỉ một số động vật biết nghĩ, nên không cần ai phải dạy chúng. :: take the trouble to V: chịu khó làm gì.
+They watched the old man’s hands, his feet and his hat. :: Họ quan sát tay, chân và cả cái mũ của ông già.|Họ giữ chặt tay, chân và lấy mũ của ông già.|Họ vẽ tay, chân và cả cái mũ của ông già. :: watch: quan sát.
+Hans still gave the right answers, no matter who asked him. :: Hans vẫn trả lời đúng, bất kể ai là người hỏi.|Hans chỉ trả lời đúng khi chủ của nó là người hỏi.|Hans vẫn trả lời đúng, nhưng không ai hỏi nó nữa. :: no matter who: bất kể ai.
+Nobody knew both numbers. :: Không ai biết cả hai con số.|Cả hai người đều biết con số.|Không ai biết con số nào cả. :: both: cả hai; mỗi người chỉ biết một số.
+He also failed when he could not see the person in front of him. :: Nó cũng trả lời sai khi không nhìn thấy người đứng trước mặt.|Nó cũng ngã khi không nhìn thấy người đứng trước mặt.|Nó cũng trả lời đúng khi không nhìn thấy người trước mặt. :: fail: thất bại, không làm được.
+So Pfungst stopped looking at the horse and began to look at the people. :: Vì vậy Pfungst thôi nhìn con ngựa và bắt đầu nhìn con người.|Vì vậy Pfungst dừng con ngựa lại và bắt đầu đi tìm người khác.|Vì vậy Pfungst thôi nhìn mọi người và bắt đầu nhìn con ngựa. :: stop + V-ing: thôi làm gì.
+Nobody had noticed it, not even von Osten himself. :: Không ai nhận ra điều đó, kể cả chính von Osten.|Không ai nhận ra điều đó, trừ chính von Osten.|Ai cũng nhận ra điều đó, kể cả chính von Osten. :: not even: ngay cả … cũng không.
+We all send signals, all day long, and we don’t know it. :: Tất cả chúng ta đều phát tín hiệu suốt cả ngày mà không biết.|Tất cả chúng ta đều nhận tín hiệu suốt cả ngày mà không biết.|Tất cả chúng ta đều biết mình đang phát tín hiệu suốt cả ngày. :: send signals: phát tín hiệu.
+
+=== 36
+--- gram Twelve last mistakes | The favourite mistakes of the whole course · 12 questions | This is the last grammar page of the course. Find these twelve mistakes, and never invite them into your writing again!
+R Task 1 | the **number of** + plural · rose **by / to** · **at** 40% · passive in a process | The number of visitors rose **by** 20 **to** 120.
+R Task 2 | I **agree** · because **of** + noun · lead **to** · **has become** | I **agree** that cars **lead to** noise.
+R Nouns | **information, advice, pollution**: no plural · **people are** | There is a lot of **information**.
+R Verbs | suggest + **V-ing** · make somebody **V** · used to **V** | They **suggest planting** trees.
+Find the mistake: “The number of tiger has fallen.” :: tiger|has|The number :: the number of <b>tigers</b>.
+Find the mistake: “I am agree with this idea.” :: am agree|with|this idea :: I <b>agree</b>.
+Find the mistake: “The teacher gave us many advices.” :: many advices|gave|teacher :: <b>a lot of advice</b>, không đếm được.
+Find the mistake: “Cars leads to air pollution.” :: leads|air|pollution :: Cars số nhiều: <b>lead</b>.
+The figure rose ___ 20, from 100 to 120. :: by|to|at :: Mức tăng: <b>by</b>.
+In recent years, many animals have [[become]] (become) rare. :: In recent years + have + V3.
+People [[are]] destroying the forests. (be) :: people: động từ số nhiều.
+The playground was turned [[into]] a garden. :: turn <b>into</b>.
+Hunters kill elephants because ___ their tusks. :: of|for|from :: because <b>of</b> + danh từ.
+Experts suggest [[protecting]] (protect) larger areas. :: suggest + V-ing.
+~There used to be lions in Europe. :: There used to be: từng có.
+~Many animals are losing their homes. :: lose: mất.
+--- build Build your writing – Pine Lake campsite | Step 2: sentences · Step 3: a short report about two maps | Your second version today is the essay. So let’s do a small map first, with a tent and a lake!
+C {"kind":"maps","title":"Pine Lake campsite in 2010 and 2025","maps":[["2010","camp:2010"],["2025","camp:2025"]]}
+The maps show how Pine Lake campsite ___ between 2010 and 2025. :: changed|has changed|changes :: between 2010 and 2025: quá khứ đơn.
+The tents have been [[replaced]] by wooden houses. (r…) :: <b>replaced by</b>.
+The footpath was turned ___ a road. :: into|to|in :: turn <b>into</b>.
+The pine trees in the north-east were [[cut]] (cut) down. :: cut – cut – <b>cut</b>.
+What is new on the lake? :: a boat house|a bridge|a beach :: Nhà thuyền bên bờ hồ.
+A car park has been built on the [[site]] of the field. (s…) :: <b>on the site of</b>.
+Which sentence is the best overview? :: Overall, the campsite has become more comfortable, but it has lost some of its nature.|Overall, there is a lake, a kitchen, a playground, a road and a car park on the second map.|Overall, I think that the campsite was much more beautiful in the past than it is today. :: Overview: thay đổi chung, không ý riêng.
+Find the mistake: “The kitchen hasn’t changed and it is still in the same place than before.” :: than|hasn’t|still :: the same … <b>as</b>.
+~Only the lake and the kitchen have not changed. :: chủ ngữ số nhiều: have.
+~A playground was built where the trees used to be. :: where … used to be.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The maps illustrate [[how]] Pine Lake campsite changed [[between]] 2010 and 2025.
+Overall, the campsite has become more [[comfortable]], but some of the nature [[around]] it has disappeared.
+In the north, the tents have been [[replaced]] by wooden houses. To the [[east]] of them, the pine trees were cut [[down]] in order [[to]] make space for a playground. Further south, there is now a car park on the [[site]] of the old field, and the footpath has been turned [[into]] a road.
+A boat house was [[added]] on the shore of the lake. The kitchen is the only building that is [[still]] the same.
+--- lex
+field | noun | an area of land where animals eat or plants grow | cánh đồng | an area of grass | The cows are standing in the [[field]].
+wave | verb | to move your hand or arm from side to side | vẫy | say hello with your arm | [[Wave]] to Grandma! She’s at the window.
+necklace | noun | something pretty that you wear around your neck | dây chuyền | a present for the neck | She wore a silver [[necklace]] at the wedding.
+annoyed | adjective | a little angry | bực bội | a bit angry | He was [[annoyed]] because the train was late again.
+proper | adjective | right, or as it should be | đàng hoàng, đúng nghĩa | real and right | Sit on a [[proper]] chair, not on the table!
+height | noun | how high something is | chiều cao | how high it is | The [[height]] of the tower is ninety metres.
+sunrise | noun | the time when the sun comes up | bình minh | early morning | We got up before [[sunrise]] to catch the boat.
+mild | adjective | not very cold | ôn hòa, ấm áp | not too cold | The weather is [[mild]] for January.
+council | noun | the group of people who make decisions for a town | hội đồng (thành phố) | the people who run a town | The [[council]] wants to close the swimming pool.
+argue | verb | to say that you do not agree | tranh cãi | say no and give reasons | Don’t [[argue]] with the referee!
+--- lmiss
+Gap 1 – “her husband had given her a ___” :: a present|a job|a day :: give + đồ vật.
+Gap 2 – “the same wooden ___” :: a thing that you can sit on|a kind of bird|a time :: sits on + vật.
+Gap 3 – “the first ___ after sunrise” :: a period of time|a place|an animal :: the first hour, day…
+Gap 4 – “does not need to see the birds, because she knows their ___” :: something that you can hear|something that you can eat|something that you can wear :: Không cần nhìn: nhận ra bằng tai.
+Gap 6 – “has fallen by ___” :: an amount|a place|a person :: by + mức giảm.
+Gap 7 – “the ___ are warmer” :: a plural noun|a singular noun|a verb :: Sau đó là are.
+Gap 8 – “stop the construction of a ___” :: something that you can build|something that you can sing|something that you can eat :: construction: việc xây dựng.
+Gap 10 – “sit still and be ___” :: an adjective|a noun|a number :: be + tính từ.
+--- lseg
+3 :: What had Mrs Green wanted for her birthday? :: something to wear|a notebook|a walk with her husband :: I’d hoped for a necklace.
+5 :: Why does she always come back to the box? :: It is comfortable for her.|It is new.|It belongs to her husband. :: It’s just the right height.
+7 :: What do birds do in the first hour, as Mrs Green sees it? :: They talk.|They eat.|They sleep. :: when they tell each other the news.
+9 :: Why does she talk about her sister? :: You recognise a voice without seeing the person.|Her sister loves birds.|Her sister phones too often. :: You don’t ask who it is.
+11 :: What does Mrs Green say about cuckoos in the past? :: They were loud.|They were rare.|They were friendly. :: You couldn’t sleep for the noise.
+13 :: How does she feel about the white heron? :: both happy and worried|only happy|only worried :: pleased to see him, and worried to see him.
+15 :: What helped her at the meeting? :: her old notebooks|her loud voice|her shopping :: thirty years of notebooks.
+17 :: What does she say about her own way of counting? :: Her notebook gets dirty.|Her notebook draws maps.|Her notebook is too heavy. :: Mine only drops in the mud.
+--- ldic
+Mrs Green :: You may speak, dear, but don’t [[wave]] your arms.
+Mrs Green :: It’s a box for [[apples]].
+Mrs Green :: My [[eyes]] aren’t what they used to be.
+Mrs Green :: In my first [[spring]], there was a cuckoo in every wood.
+Mrs Green :: And then the council wanted to build a [[road]], right here where you’re standing.
+Mrs Green :: Nobody could [[argue]] with that.
+Mrs Green :: She uses a phone for it, and it draws lovely [[maps]].
+Mrs Green :: For the first ten minutes, there’s [[nothing]].

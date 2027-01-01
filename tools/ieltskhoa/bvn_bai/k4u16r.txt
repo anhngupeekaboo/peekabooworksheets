@@ -1,0 +1,176 @@
+=== 23
+--- gram Glue for short sentences | who, which, although, so that, before sharing · 12 questions | “I have a dog. It is big. It eats shoes.” Three short sentences, one long sigh. Get the glue out!
+R People, things, places | person + **who** · thing + **which** · place + **where** | A hacker is a person **who** breaks into computers.
+R The whole idea | …, **which** + V | Libraries are free, **which** helps poor families.
+R Two ideas | **although** / while / because + S + V | **Although** it was late, she answered.
+R Why? Before what? | **so that** + S + can · **before / without** + V-ing | Check the source **before sharing** it.
+Anna has a neighbour [[who]] repairs old radios. :: Người: <b>who</b>.
+The village has no phone signal, ___ makes some people happy. :: which|what|that it :: Thay cho cả ý trước: , <b>which</b>.
+This is the café [[where]] the first chat club met. :: Nơi chốn: <b>where</b>.
+___ the photo was fake, thousands of people shared it. :: Although|Despite|But :: <b>Although</b> + S + V.
+Never buy anything online without [[reading]] (read) the reviews. :: without + V-ing: <b>reading</b>.
+He turned off his phone so ___ he could sleep. :: that|as|than :: <b>so that</b>: để.
+Find the mistake: “Because the price was low, so everybody bought it.” :: so|Because|was :: Đã có Because thì bỏ <b>so</b>.
+Find the mistake: “The man which invented it was a cook.” :: which|invented|was :: Người: <b>who</b>.
+I know a girl [[whose]] (who) mother works for a newspaper. :: Sở hữu: <b>whose</b> + danh từ.
+Which sentence is correct? :: While some people read online, others prefer paper.|While some people read online, but others prefer paper.|Some people while read online, others paper prefer. :: While A, B: không thêm but.
+~She wrote everything down so that she could remember it. :: so that + S + could.
+~Before sharing a story, you should check the source. :: Before + V-ing.
+--- build Build your writing – Where four villages get their news | Step 2: sentences · Step 3: a short report | In your homework, you write a full report about a table. Here is a smaller table first, and a lot of glue!
+C {"kind":"table","title":"Main source of news in four villages, 2025 (% of adults)","cols":["TV","Internet","Radio","Newspaper"],"rows":[["Ashdown",42,38,12,8],["Birley",25,61,9,5],["Coombe",48,30,14,8],["Dalton",20,18,55,7]]}
+The table compares the [[main]] source of news in four villages. (m…) :: <b>the main source</b>: nguồn chính.
+Dalton, ___ most adults listen to the radio, is different from the others. :: where|which|who :: Nơi chốn: <b>where</b>.
+In Birley, 61% of the adults [[get]] their news from the Internet. (g…) :: <b>get news from</b>: lấy tin từ.
+Television is in first place in ___ villages. :: two|three|all four :: Ashdown 42% và Coombe 48%.
+Newspapers are the least popular [[source]] in all four villages. (s…) :: <b>source</b>: nguồn tin.
+Join: “Ashdown is small. It likes television. Coombe likes television, too.” :: Both Ashdown and Coombe prefer television.|Ashdown and Coombe which prefer television.|Ashdown likes television, and likes Coombe. :: <b>Both A and B</b> + động từ.
+The figure for newspapers is ___ 10% everywhere. :: below|above|between :: Mọi con số đều dưới 10%.
+Find the mistake: “More than half of adults in Dalton listens to the radio.” :: listens|half|to :: half of adults: số nhiều, <b>listen</b>.
+~Dalton is the only village where the radio comes first. :: the only village where.
+~The Internet is much less important in Dalton than in Birley. :: much less important than.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The table compares [[where]] adults in four villages got their news in 2025.
+Overall, there is no single [[winner]]. Television comes first in two villages, while the Internet and the radio win in [[one]] village each. Newspapers are the [[least]] important source everywhere.
+In Ashdown and Coombe, television is the main source, [[at]] 42% and 48%. The Internet is not [[far]] behind in Ashdown, with 38%. Birley, by [[contrast]], is the only village in which [[more]] than half of the adults [[use]] the Internet for news.
+Dalton is different [[from]] the others. 55% of the people there listen to the radio, [[which]] is almost four times as [[many]] as in Coombe.
+--- lnew An afternoon at Radio Seven | Multiple choice, Matching · 10 questions | A radio station opens its doors for one afternoon. Somebody is always needed to scream like a ghost. Listen once!
+rub Questions 1–5: choose A, B or C. Questions 6–10: what happens in each room? Write the correct letter, A–G.
+post Which room would you go to first? What sound could you make there?
+---
+H Questions 1–5
+C Where did the first programme come from? | a kitchen | a school | a boat :: C :: Chương trình đầu tiên phát từ một <b>chiếc thuyền cũ</b>.
+C What is different today? | The news will be read by visitors. | There is no music. | The café is closed. :: A :: Hôm nay <b>khách tham quan</b> đọc bản tin.
+C When must visitors be silent? | when a phone rings | when a red light is on | when the door is open :: B :: <b>Đèn đỏ</b> sáng là phải im lặng.
+C What can visitors get for free? | a cup | a T-shirt | a recording of their voice :: C :: Được tặng <b>bản ghi giọng nói</b>.
+C Where should visitors go if they lose a friend? | to the front desk | to the car park | to the garden :: A :: Quay lại <b>quầy ở lối vào</b>, sẽ gọi tên trên sóng.
+H Questions 6–10
+P A answer calls from listeners<br>B make sounds for a story<br>C learn how to cut a recording<br>D choose the music for tonight<br>E meet a famous singer<br>F see very old radios<br>G read the weather report
+M Studio One :: G :: Studio Một: <b>đọc dự báo thời tiết</b>.
+M Studio Two :: B :: Studio Hai: <b>làm tiếng động</b> cho truyện ma.
+M The Green Room :: D :: Phòng Xanh: <b>chọn bài hát</b> cho tối nay.
+M The cellar :: F :: Tầng hầm: <b>radio cổ</b>.
+M The office :: C :: Văn phòng: <b>cắt bỏ</b> tiếng ho, tiếng “ờ”.
+---
+Mai: Good afternoon, everybody, and welcome to Radio Seven. I’m Mai, and I read the news here every morning at six, so please forgive me if I fall asleep.
+Mai: A few words about our history first. People think that we began in the old school, because there’s a photo of it at the entrance. In fact, our first programme was sent out from a boat on the river. It was winter, the boat was leaking, and you can hear the water on the recording.
+Mai: Now, today is special. On a normal day, visitors stand behind the glass and watch us. This afternoon, it’s the other way round. We’ll sit down with a cup of tea, and you’ll read the four o’clock news. So put your hand up if you have a nice, clear voice!
+Mai: There’s one rule, and it’s a strict one. Above every door, there’s a red light. When it’s on, somebody is on air, and you must not say a word. If the door is open but the light is off, that’s fine, just walk in.
+Mai: In the shop, you can buy cups and T-shirts with our logo. But there’s also something that costs nothing. Everybody who speaks into a microphone today can take the recording home. Your grandmother will love it.
+Mai: So, where can you go? Studio One is on your left. We need people who can read the weather report, and it doesn’t matter if you get it wrong. We often do.
+Mai: Next door, in Studio Two, we’re recording a ghost story. We need wind, footsteps and a door that hasn’t been opened for a hundred years. You make all the sounds yourselves, with shoes, paper and an old gate.
+Mai: If you like something quieter, go upstairs to the Green Room. There are two thousand songs on the computer, and you can choose ten of them for tonight’s programme. No, sir, not ten times the same one.
+Mai: Down in the cellar, we keep our collection. We’ve got radios from the 1920s that are as big as a fridge. Please don’t sit on them.
+Mai: And in the office, Tom will show you how to cut a recording. He takes out every cough and every “er”. It took him three hours to clean my last interview. I was quite hurt.
+Mai: One last thing. It’s a big building. If you lose your friends, come back to the front desk, here, and we’ll call their names on the radio. The whole city will help you to find them. Have fun!
+--- lex
+forgive | verb | to stop being angry with somebody | tha thứ | stop being angry | Please [[forgive]] me! I forgot your name.
+entrance | noun | the door or gate where you go in | lối vào | the way in | We’ll meet at the [[entrance]] of the cinema.
+leak | verb | to let water in or out through a small hole | rò rỉ | lose water through a hole | These old boots [[leak]] when it rains.
+strict | adjective | that must be followed exactly | nghiêm ngặt | not relaxed | There is a [[strict]] rule about phones in the library.
+microphone | noun | a thing that you speak into to make your voice louder or to record it | micro | you speak into it | Speak into the [[microphone]], please.
+ghost | noun | a dead person who appears again, in stories | con ma | something scary in a white sheet | Do you believe that there is a [[ghost]] in this castle?
+footstep | noun | the sound of somebody walking | tiếng bước chân | the sound of a shoe | I heard a [[footstep]] behind me and turned around.
+gate | noun | a door in a fence or a wall outside | cổng | a garden door | Close the [[gate]], or the sheep will come in!
+cellar | noun | a room under a house | tầng hầm | a room under the ground | They keep the potatoes in the [[cellar]].
+cough | noun | the noise you make when you have a cold | tiếng ho | a noise from your throat | That [[cough]] sounds bad. Have some hot tea.
+--- lmiss
+Question 1 – You see a kitchen, a school and a boat. How many of them may be mentioned? :: more than one|none of them|exactly one :: Bẫy: nơi khác cũng được nhắc.
+Question 2 – “What is different today?” Listen for a contrast such as ___. :: “On a normal day …, but this afternoon …”|“Every day, we always …”|“Last year, in winter, …” :: So sánh ngày thường và hôm nay.
+Question 3 – Which word means “be silent”? :: not say a word|speak up|sing along :: not say a word = im lặng.
+Question 4 – “for free” = ___ :: it costs nothing|it costs very little|it is free only on Sundays :: for free: miễn phí.
+Question 5 – “lose a friend” here means ___. :: you can’t find your friend|your friend is angry|your friend has moved away :: Lạc nhau trong tòa nhà.
+Questions 6–10 – The rooms are mentioned ___. :: in the same order as the questions|in alphabetical order|from the last one to the first :: Thông tin theo thứ tự câu hỏi.
+Letter B – “make sounds” could be shoes that sound like ___. :: footsteps|songs|news :: Giày tạo tiếng bước chân.
+Letter C – “cut a recording” = ___ :: take parts out of it|break it with a knife|play it very loudly :: cut: cắt bỏ đoạn.
+--- lseg
+0 :: Why may Mai fall asleep? :: She gets up very early.|She finds visitors boring.|She worked all night. :: I read the news every morning at six.
+1 :: What was wrong with the boat? :: Water was coming in.|It was too loud.|It had no radio. :: the boat was leaking.
+2 :: What do visitors usually do? :: They only watch.|They read the news.|They make tea. :: visitors stand behind the glass.
+3 :: The door is open, and the light is off. What can you do? :: go in|wait outside|call Mai :: just walk in.
+5 :: What does Mai say about the weather report? :: It is often wrong.|It is the most important part.|It is always sunny. :: We often do (get it wrong).
+7 :: What did one visitor probably want? :: to hear one song again and again|to bring his own songs|to sing on the radio :: not ten times the same one.
+9 :: Why was Mai a little hurt? :: Tom had to cut so much out of her interview.|Tom forgot to record her.|Tom coughed during her interview. :: It took him three hours to clean my last interview.
+10 :: How will the station find a lost friend? :: It will say the name on air.|It will phone the police.|It will send Tom. :: we’ll call their names on the radio.
+--- ldic
+Mai :: It was winter, the boat was [[leaking]], and you can hear the water on the recording.
+Mai :: On a normal day, visitors stand behind the [[glass]] and watch us.
+Mai :: Above every door, there’s a red [[light]].
+Mai :: Your [[grandmother]] will love it.
+Mai :: Next door, in Studio Two, we’re recording a [[ghost]] story.
+Mai :: If you like something [[quieter]], go upstairs to the Green Room.
+Mai :: Please don’t [[sit]] on them.
+Mai :: The whole city will [[help]] you to find them.
+
+=== 24
+--- gram Say how strongly you mean it | completely, largely, to some extent, hardly · 12 questions | The test is over. Breathe! Now turn the volume of your opinion up and down, like a radio.
+R 100% | **completely / strongly** agree · **without doubt** | I **completely agree** that towns need shops.
+R 70% | **largely / mainly** · **to a large extent** | I agree **to a large extent**.
+R Careful | **may / might / can** + V · **tend to** · **in many cases** | Small shops **may** disappear.
+R Almost nothing | **hardly any** + noun · **hardly ever** + V | There are **hardly any** bookshops left.
+I agree with this idea to a large [[extent]]. (e…) :: <b>to a large extent</b>: phần lớn.
+I ___ agree with this view. (70%) :: largely|large|mostly of :: Cần trạng từ: <b>largely</b>.
+There is hardly [[any]] difference between the two prices. :: <b>hardly any</b> + danh từ: hầu như không có.
+Older people tend ___ shops where they can talk to somebody. :: to prefer|prefer|preferring :: tend <b>to</b> + V.
+Some small shops [[may]] have to close. (It is possible.) (m…) :: <b>may</b> + V: có thể.
+Which sentence is the strongest? :: Without doubt, towns would be poorer without shops.|In some cases, towns might be poorer without shops.|Towns could perhaps be a little poorer without shops. :: without doubt: không nghi ngờ gì.
+Find the mistake: “I strongly disagree to this opinion.” :: to|strongly|opinion :: disagree <b>with</b>.
+Find the mistake: “I am completely agree that online shopping saves time.” :: am|completely|saves :: I completely agree, bỏ <b>am</b>.
+He hardly [[ever]] goes into a real shop. (= almost never) :: <b>hardly ever</b>: hầu như không bao giờ.
+In many ___, it is cheaper to repair than to buy. :: cases|case|times of :: <b>in many cases</b>: trong nhiều trường hợp.
+~Online shopping can be very lonely. :: can + be + tính từ.
+~This argument is only true to some extent. :: to some extent: ở mức độ nào đó.
+--- build Build your writing – Four sports at Redmoor | Step 2: sentences · Step 3: a short report | At home today, you write a report about five clubs. Warm up with a smaller table that changes over time!
+C {"kind":"table","title":"Students who did four sports at Redmoor College, 2015–2025","cols":["2015","2020","2025"],"rows":[["Swimming",60,30,75],["Running",20,70,85],["Tennis",40,38,41],["Climbing",5,15,45]]}
+This table has three years. So you can write about ___. :: changes over time|the highest figure only|one year only :: Có nhiều mốc năm: viết về thay đổi.
+Overall, all four sports had [[more]] students at the end than at the beginning. :: 75 > 60, 85 > 20, 41 > 40, 45 > 5.
+Climbing became nine ___ as popular as before. (5 → 45) :: times|time|twice :: nine <b>times</b> as … as.
+The number of runners [[rose]] (rise) from 20 to 70 in five years. :: rise – <b>rose</b>.
+The figure for swimming ___ in 2020, but it had recovered by 2025. :: halved|doubled|remained stable :: 60 xuống 30: giảm một nửa.
+Tennis hardly [[changed]] (change) during the whole period. :: hardly + V: hầu như không đổi.
+Which sentence has the best numbers? :: Running rose from 20 to 85 students and ended in first place.|Running was 20, tennis was 40, climbing was 5, swimming was 60.|Running had a lot of students, and then it had even more. :: Chọn số đầu, số cuối và vị trí.
+Find the mistake: “In 2025, running was popular than swimming.” :: popular|was|In :: So sánh hơn: <b>more popular</b>.
+~In 2015, swimming was by far the most common sport. :: by far + so sánh nhất.
+~Only tennis stayed at about the same level. :: stay at the same level.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The table gives the number of students [[who]] did four different sports at Redmoor College in 2015, 2020 [[and]] 2025.
+Overall, all the sports gained students, [[although]] the increase in tennis was very [[small]]. Running [[replaced]] swimming as the most popular sport.
+In 2015, swimming was [[clearly]] in first place, with 60 students. This number [[fell]] to 30 in 2020, but it had risen to 75 [[by]] 2025. Running became more popular [[throughout]] the period and reached 85.
+Climbing started with [[only]] five students, but the figure tripled in five years and then tripled [[again]]. Tennis, [[however]], stayed at about 40.
+--- lex
+frighten | verb | to make somebody afraid | làm sợ hãi | scare | Loud noises [[frighten]] the baby.
+low | adjective | not high | thấp | near the ground | Mind your head! The ceiling is very [[low]].
+stove | noun | a thing in a kitchen that you cook on or that heats a room | bếp lò | it heats a room | Sit next to the [[stove]] and warm your feet.
+remind | verb | to help somebody to remember something | nhắc nhở | help to remember | Please [[remind]] me to buy milk.
+press | verb | to push something with your finger | nhấn, ấn | push with a finger | Don’t [[press]] the red button!
+silence | noun | when there is no sound at all | sự im lặng | no noise at all | There was a long [[silence]] after his joke.
+post | noun | letters and parcels that are sent to you | thư từ, bưu phẩm | letters and parcels | Is there any [[post]] for me today?
+captain | noun | the person who is in charge of a ship | thuyền trưởng | the boss of a ship | The [[captain]] was the last person to leave the ship.
+station | noun | an organisation that makes radio or TV programmes | đài phát thanh | a company that broadcasts | This [[station]] only plays jazz.
+by heart | phrase | from memory, without reading | thuộc lòng | from memory | She knows all his songs [[by heart]].
+--- lmiss
+Gap 1 – “lives in an old ___ on an island” :: a kind of building|a kind of animal|a kind of weather :: lives in + nơi ở.
+Gap 2 – “used to work as a ___” :: a job|a city|a hobby :: work as a + nghề.
+Gap 3 – “missed his sister’s ___” :: an event or a special day|a part of the body|a colour :: miss: bỏ lỡ một dịp.
+Gap 5 – “comes every ___” :: a day of the week|a day and a month|a plural noun :: every + danh từ số ít.
+Gap 6 – “gets his news from a small ___”. The speaker has no phone, so it may be ___. :: a radio|an app|a website :: Loại trừ thiết bị hiện đại.
+Gap 7 – The speaker will first name things that he does NOT miss. Listen for the word ___. :: “but”|“because”|“before” :: Sau <b>but</b> mới là đáp án.
+Gap 8 – “repairs ___ for people” :: a plural noun|a verb|an adjective :: Nhiều đồ vật được gửi tới.
+Gap 10 – “eat every meal without a ___” :: a singular noun|a plural noun|a verb with -ing :: without a + danh từ số ít.
+--- lseg
+0-1 :: How did the host get to the island? :: by boat|by plane|over a bridge :: I had to come here by boat.
+2 :: What do we learn about the lighthouse? :: Its light no longer works.|It is thirty years old.|It has a modern kitchen. :: It hasn’t had a light for thirty years.
+3 :: Why is Leo’s old job funny? :: His app told people to use more apps.|He had no phone in the city.|He made apps for boats. :: reminded people to look at their other apps.
+5 :: Why didn’t he call his sister? :: He always wanted to do it later.|His phone did not remind him.|He did not know her number. :: each time, I pressed “later”.
+7 :: What does Leo say about problems in letters? :: They become shorter.|They become bigger.|They come too late. :: how much shorter a problem becomes.
+9 :: Why is once a day enough for the news? :: Important things are still important tomorrow.|The radio has no battery.|There is no news at noon. :: it’s still important the next day.
+13 :: Why does Leo like clocks? :: They are simple.|They are expensive.|They are very old. :: They only do one thing.
+16-17 :: What is his advice for busy families? :: Begin with one small change.|Move to a quiet place.|Turn off the phone for a week. :: Just start with something small.
+--- ldic
+Leo :: Mind your head. The door is quite [[low]].
+Leo :: I lived in the city, and I made [[apps]].
+Leo :: At midnight, I [[realised]] that I’d never called her.
+Leo :: So I switched it off, and I liked the [[silence]].
+Leo :: I listen to the news once a day, at [[noon]].
+Leo :: The radio only gets one [[station]], and they like brass bands.
+Leo :: I like clocks. They only do one [[thing]].
+Leo :: After a week, you’ll find out who you [[live]] with.

@@ -1,0 +1,535 @@
+=== 25
+--- use
+We must protect the [[environment]], not only talk about it. (e…) :: <b>protect the environment</b>: bảo vệ môi trường.
+Some gases keep the heat in the ___ of the Earth. :: atmosphere|landscape|emission :: <b>atmosphere</b>: khí quyển.
+Global [[warming]] makes the summers longer and drier. (WARM) :: <b>global warming</b>: sự nóng lên toàn cầu.
+Water and wood are natural ___. :: resources|emissions|panels :: <b>natural resources</b>: tài nguyên thiên nhiên.
+This bird is [[extinct]]. The last one died in 1914. (e…) :: <b>extinct</b>: tuyệt chủng.
+Plastic in the sea ___ thousands of animals. :: threatens|recycles|rids :: <b>threaten</b>: đe dọa.
+The city wants to cut [[emissions]] from cars and lorries. (e…) :: <b>cut emissions</b>: giảm khí thải.
+Wind and sunlight are ___ sources of energy. :: renewable|extinct|second-hand :: <b>renewable energy</b>: năng lượng tái tạo.
+On sunny days, the solar [[panels]] on our roof make enough electricity for three houses. (p…) :: <b>solar panel</b>: tấm pin mặt trời.
+You can recycle this bottle, so don’t ___ it away. :: throw|get|cut :: <b>throw away</b>: vứt đi. Trái với recycle.
+How can we get [[rid]] of this horrible sofa? :: <b>get rid of</b>: vứt bỏ.
+Fishing here is ___: for every fish that is caught, two are born. :: sustainable|harmful|extinct :: <b>sustainable</b>: bền vững.
+--- gram The passive | is made, has been made, must be made · 12 questions | “My homework was eaten.” By whom? You don’t say, and that is the beauty of the passive!
+R Present and past | am / is / are + V3 · was / were + V3 | Glass **is made** of sand. The bridge **was built** in 1890.
+R Since then, in the future | has / have **been** + V3 · will **be** + V3 | The lake **has been cleaned**.
+R can, must, should | **must be** + V3 · **can be** + V3 | Batteries **must be kept** dry.
+R by or with? | **by** + who or what does it · **with** + tool or material | It was cut **by** a cook **with** a knife.
+Tons of food are [[thrown]] (throw) away every day. :: throw – threw – <b>thrown</b>.
+The old tree ___ down last winter. :: was cut|is cut|has cut :: last winter: quá khứ bị động.
+The river has [[been]] cleaned twice since 2010. :: has <b>been</b> + V3.
+Old phones should not ___ into the bin. :: be thrown|throw|been thrown :: should (not) be + V3.
+The hole was filled ___ sand. :: with|by|from :: Vật liệu: <b>with</b>.
+This photo was [[taken]] (take) from a balloon. :: take – took – <b>taken</b>.
+The village was destroyed [[by]] a storm. :: Tác nhân gây ra: <b>by</b>.
+Find the mistake: “The bottles is collected on Mondays.” :: is|collected|on :: bottles số nhiều: <b>are</b> collected.
+Find the mistake: “The trees were planting by children.” :: planting|were|by :: were + V3: <b>planted</b>.
+Which sentence is passive? :: Most of the plastic is never recycled.|Most people never recycle plastic.|We recycled all of the plastic. :: is + V3.
+~Paper can be recycled up to seven times. :: can be + V3.
+~The results will be published next week. :: will be + V3.
+--- build Build your writing – Old paper, new paper | Step 2: sentences · Step 3: the first steps of a process | Yesterday’s news is tomorrow’s notebook! Nobody does anything in a process. Everything is done.
+C {"kind":"flow","title":"How old paper becomes new paper","steps":[["📰","collect used paper in blue bins"],["🚛","take it to a factory"],["📎","remove metal and plastic"],["🌀","mix the paper with warm water"],["🧼","wash the ink out"],["📄","press the grey mixture into thin sheets"],["🔥","dry the sheets on hot rollers"],["🧻","cut the paper and sell it to printers"]]}
+First, used paper [[is]] collected in blue bins. :: paper không đếm được: <b>is</b> collected.
+Next, it is ___ to a factory. :: taken|took|taking :: take – took – <b>taken</b>.
+Metal and plastic [[are]] removed by hand. :: Hai thứ: <b>are</b>.
+___ the metal has been removed, the paper is mixed with warm water. :: Once|During|Before that :: <b>Once</b> + S + has been V3.
+The paper is mixed ___ warm water in a big machine. :: with|by|to :: mix something <b>with</b>.
+After that, the ink is washed [[out]]. :: wash <b>out</b>: rửa sạch ra.
+Find the mistake: “The paper is mix with water.” :: mix|with|The paper :: is + V3: <b>mixed</b>.
+Why do we use the passive here? :: The steps are important, not the workers.|Nobody works in the factory.|The story is in the past. :: Quy trình quan trọng, người làm không quan trọng.
+~The paper is taken to a factory by lorry. :: by + phương tiện.
+~Metal parts are removed before the paper is washed. :: before + S + is + V3.
+--- cloze Step 3 | Put the first part of the process together · 12 gaps
+[[First]], used paper is collected [[in]] blue bins. Next, it is [[taken]] to a factory [[by]] lorry. There, all pieces of metal and plastic [[are]] removed, because they would [[damage]] the machines.
+[[Once]] the paper is clean, it is [[mixed]] with warm water [[until]] it looks like grey soup. After [[that]], the ink has to [[be]] washed out. This is the reason [[why]] recycled paper is sometimes a little darker.
+--- para Your turn: from an old bottle to a new one (the first steps) | 55
+C {"kind":"flow","title":"How old glass bottles become new ones","steps":[["🍾","collect empty bottles"],["🎨","sort them by colour"],["🚿","wash them"],["🔨","break them into small pieces"],["🔥","melt the pieces at 1,500°C"],["💨","blow the hot glass into a new shape"],["🌬️","cool the bottles slowly for one hour"],["🚚","send the new bottles to drinks companies"]]}
+T Describe steps 1 to 5 of this process. Use the passive in every sentence.
+S Steps 1 and 2 | **First,** … **are collected and** … | 14
+S Step 3 | **Next,** … | 10
+S Step 4 | **Once they have been** … **,** … | 16
+S Step 5 | **After that,** … **at** … | 12
+K Every verb has “is” or “are” + V3
+K You used “once” or “before” one time
+K You said how hot the oven is
+M First, empty glass bottles are collected in large containers and sorted by colour. Next, they are washed with hot water, so that all the old labels and the last drops of juice are removed. / Once they have been cleaned, the bottles are broken into very small pieces by a heavy machine. After that, the pieces are melted in an oven at a temperature of 1,500°C.
+--- lnew Saturday at the repair café | Multiple choice, Note completion · 10 questions | Your toaster is dead? Don’t throw it away! Take it to Rosa, and have a cup of coffee while it comes back to life. Listen once!
+rub Questions 1–5: choose A, B or C. Questions 6–10: complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post What broken thing do you still have at home? Why didn’t you throw it away?
+---
+H Questions 1–5
+C What made Rosa open the repair café? | a broken vacuum cleaner | a visit to another country | a letter from the city :: A :: Cửa hàng bảo mua <b>máy hút bụi</b> mới rẻ hơn sửa.
+C Who repaired the first thing in the café? | Rosa herself | a retired engineer | a schoolgirl :: C :: Một <b>nữ sinh mười bốn tuổi</b>.
+C What do visitors have to do? | pay for the repair | help with the repair | leave their address :: B :: Khách phải <b>cùng ngồi sửa</b>.
+C Which things are brought most often? | lamps | clothes | coffee machines :: C :: Nhiều nhất là <b>máy pha cà phê</b>.
+C What did one man bring last year? | a violin | a wooden leg | a talking doll :: B :: Ông cụ mang tới <b>một cái chân gỗ</b>.
+H Questions 6–10
+N Opening times: every Saturday from 10 to [[2|two]] :: từ 10 giờ tới <b>2</b> giờ.
+N Place: in the old [[fire]] station :: trạm cứu hỏa (<b>fire</b> station) cũ.
+N Success: about [[70|seventy]] per cent of the things can be saved :: khoảng <b>70</b> phần trăm.
+N Visitors pay with coins or a [[cake]] :: trả bằng bánh (<b>cake</b>).
+N Next month: a course about repairing [[bicycles]] :: khóa sửa <b>bicycles</b>.
+---
+Host: This morning, I’m in a room with twelve tables, forty people and a strong smell of coffee and hot metal. Rosa, what is going on here?
+Rosa: It’s a repair café! People bring things that don’t work any more, and we try to bring them back to life.
+Host: How did it start? Were you an engineer?
+Rosa: Me? I was a music teacher! Six years ago, my vacuum cleaner stopped. I took it to the shop, and the young man looked at me as if I’d brought a dead horse. He said, “A new one is cheaper.” I was so cross that I carried it home again.
+Host: And you opened a café.
+Rosa: I put a paper on the wall of the supermarket: “Who can repair things?” Nineteen people phoned me. I’d expected retired engineers, and we’ve got some of those now. But the first thing that was ever repaired here was my own vacuum cleaner, and it was done by a girl of fourteen. There was a sock in it.
+Host: So I bring you my toaster, and I go shopping for an hour?
+Rosa: Oh no! That’s our only rule. You sit down next to the expert, and you hold the lamp or the screws. We don’t work for you. We work with you. Next time, you can do it alone.
+Host: What do people bring? Clothes, lamps?
+Rosa: Both, but the number one is coffee machines. It’s nearly always the same little pipe, and it’s always full of chalk. We’ve had violins, and a doll that said “I love you” in a very deep voice. The strangest thing was last year. An old gentleman put his wooden leg on the table and said, “It’s too loud.”
+Host: Could you help him?
+Rosa: Of course! A little oil, and he danced out of the door. Well, almost.
+Host: If our listeners want to come, when are you open?
+Rosa: Every Saturday at ten. We used to stay until four, but everybody was so tired that we now close at two. We’re in the old fire station, behind the library.
+Host: Can you save everything?
+Rosa: No. Three out of ten things can’t be helped. But seventy per cent go home again, and that’s a lot of rubbish that nobody has to get rid of.
+Host: And what does it cost?
+Rosa: There’s a box for coins on the piano. If you haven’t got any money, bring a cake. Our engineers prefer that anyway.
+Host: Any plans for the spring?
+Rosa: Yes, we’re starting a course next month. Everybody wants to learn how bicycles are repaired. There are only four places left, so hurry up!
+--- lex
+metal | noun | a hard material such as iron or gold | kim loại | iron or gold, for example | This chair is made of [[metal]], so it is very heavy.
+vacuum cleaner | noun | a machine that sucks dirt from the floor | máy hút bụi | a machine for dirty floors | The cat is afraid of the [[vacuum cleaner]].
+cross | adjective | a little angry | bực mình | a bit angry | Mum was [[cross]] because we came home late.
+retired | adjective | no longer working because of your age | đã nghỉ hưu | too old to work | My [[retired]] neighbour is busier than I am.
+sock | noun | a thing that you wear on your foot inside a shoe | chiếc tất | something for your foot | Where is my other [[sock]]?
+toaster | noun | a machine that makes bread hot and brown | máy nướng bánh mì | it makes bread brown | Two slices of bread jumped out of the [[toaster]].
+screw | noun | a small metal thing that holds parts together | con ốc, đinh vít | a small metal thing that you turn | One little [[screw]] is missing, and now the chair falls over.
+pipe | noun | a long tube for water or gas | ống dẫn | a long tube | Water is coming out of a [[pipe]] in the kitchen.
+chalk | noun | soft white stone, also used to write on a board | đá phấn, cặn vôi | white stone | The teacher wrote the word with white [[chalk]].
+coin | noun | a piece of money made of metal | đồng xu | metal money | I found an old [[coin]] in the garden.
+--- lmiss
+Question 1 – “What made Rosa open …?” asks for ___. :: a cause|a place|a date :: Điều gì khiến: nguyên nhân.
+Question 2 – You may hear about engineers first. Why must you wait? :: The speaker may say who it really was later.|Engineers always speak very fast.|The first answer is always right. :: “I’d expected …, but …”.
+Question 4 – “most often” = ___ :: “the number one”|“the strangest thing”|“the last one” :: number one: nhiều nhất.
+Question 5 – There will be a little story about ___. :: one special visitor|all the visitors|the price of repairs :: one man.
+Gap 6 – “from 10 to ___” :: a time|a price|a name :: Giờ đóng cửa.
+Gap 7 – “the old ___ station” :: a word that says what kind of station|a city|a number :: Ví dụ police, bus.
+Gap 8 – “about ___ per cent” :: a number|a colour|a person :: Con số phần trăm.
+Gap 10 – “a course about repairing ___” :: things that can break|people who are ill|days of the week :: repair + đồ vật.
+--- lseg
+2-3 :: Why does Rosa talk about a dead horse? :: The man in the shop looked at her in a strange way.|Her vacuum cleaner was very heavy.|She used to have a horse. :: as if I’d brought a dead horse.
+5 :: What was the problem with the vacuum cleaner? :: Something was inside it.|It was too old.|The girl had broken it. :: There was a sock in it.
+6-7 :: Why do visitors have to stay? :: They should learn to do it themselves.|They must pay at the end.|The experts want to drink coffee. :: Next time, you can do it alone.
+9 :: What was the old gentleman’s problem? :: His leg made a noise.|His leg was too short.|His leg was lost. :: “It’s too loud.”
+10-11 :: What helped the old gentleman? :: some oil|a new leg|a dance lesson :: A little oil.
+13 :: Why do they close earlier now? :: The helpers were too tired.|The library closes at two.|There were not enough visitors. :: everybody was so tired.
+15 :: What can we say about three out of ten things? :: They stay broken.|They are repaired twice.|They are sold. :: Three out of ten things can’t be helped.
+16-17 :: What do the engineers like best? :: something sweet|money|piano music :: bring a cake. Our engineers prefer that.
+--- ldic
+Rosa :: It’s a [[repair]] café!
+Rosa :: I took it to the shop, and the young man looked at me as if I’d brought a dead [[horse]].
+Rosa :: There was a [[sock]] in it.
+Rosa :: We don’t work [[for]] you. We work [[with]] you.
+Rosa :: It’s nearly always the same little [[pipe]], and it’s always full of chalk.
+Rosa :: A little [[oil]], and he danced out of the door.
+Rosa :: There’s a box for [[coins]] on the piano.
+Rosa :: There are only four [[places]] left, so hurry up!
+
+=== 26
+--- gram Nature, countryside, environment | Words that people mix up, and too much of everything · 12 questions | A cow lives in the countryside, a bear lives in nature, and a plastic bag is bad for the environment. Who lives where?
+R nature | no “the” · animals, plants, mountains | I love walking in **nature**.
+R the countryside | fields, farms and villages | They moved to **the countryside**.
+R the environment | air, water and land that we must protect | Cars are bad for **the environment**.
+R Word families | nature → **natural** · environment → **environmental** · pollute → **pollution** | **environmental** problems, air **pollution**
+There are forty cows and one bus a day. Welcome to the ___! :: countryside|nature|environment :: Cánh đồng, nông trại: <b>countryside</b>.
+Plastic bags are harmful to the [[environment]]. (e…) :: <b>harmful to the environment</b>.
+Find the mistake: “Children should spend more time in the nature.” :: the nature|more|should :: <b>nature</b> không có the.
+Air [[pollution]] is a problem in many large cities. (POLLUTE) :: Danh từ: <b>pollution</b>.
+Global warming is an ___ problem. :: environmental|environment|environmentally :: Cần tính từ: <b>environmental</b>.
+The valley is so quiet and [[natural]] that deer walk past the door. (NATURE) :: Tính từ: <b>natural</b>.
+The beach was lovely, but it was [[overcrowded]]. (CROWD, too many people) :: <b>over</b>crowded: quá đông.
+We left the trail and got ___ in the forest. :: lost|losing|lose :: <b>get lost</b>: bị lạc.
+The view from the top was ___. My mouth stayed open! :: breathtaking|breathing|breathless :: <b>breathtaking</b>: đẹp nghẹt thở.
+Which place is unspoilt? :: a beach that looks the same as 500 years ago|a beach with twelve new hotels|a beach that is closed on Sundays :: <b>unspoilt</b>: còn nguyên sơ.
+~The lodge is far away from the nearest road. :: far away from.
+~Old leaves are turned into compost in six months. :: be turned into: được biến thành.
+--- build Build your writing – Old paper, new paper: the overview | Step 2: sentences · Step 3: introduction and overview | How many steps, where does it start, where does it end? Three answers, and your overview is ready!
+C {"kind":"flow","title":"How old paper becomes new paper","steps":[["📰","collect used paper in blue bins"],["🚛","take it to a factory"],["📎","remove metal and plastic"],["🌀","mix the paper with warm water"],["🧼","wash the ink out"],["📄","press the grey mixture into thin sheets"],["🔥","dry the sheets on hot rollers"],["🧻","cut the paper and sell it to printers"]]}
+How many [[stages]] are there in the process? Eight. (s…) :: <b>stage</b>: giai đoạn.
+The diagram illustrates ___ new paper is made from old paper. :: how|what|which :: illustrate <b>how</b> + câu.
+The process begins ___ the collecting of used paper. :: with|by|from :: <b>begin with</b>.
+It ends with the [[sale]] of the new paper to printers. (SELL) :: Danh từ: <b>sale</b>.
+Is this a natural or a man-made process? :: a man-made process|a natural cycle|both of them :: Con người làm ra: <b>man-made</b>.
+The process can be [[divided]] into two main parts. (DIVIDE) :: can be + V3: <b>divided</b>.
+Which overview is best? :: There are eight stages, from the collecting of old paper to the sale of new paper.|First, the paper is collected, then it is taken to a factory, and then it is washed.|The process is very long, very interesting and very good for the environment. :: Overview: số bước, bước đầu, bước cuối.
+Find the mistake: “There is eight stages in the process.” :: is|stages|in the process :: eight stages: There <b>are</b>.
+~Most of the work is done inside the factory. :: is done: được làm.
+~The first part ends when the paper is clean. :: when + S + is.
+--- cloze Step 3 | Put the introduction and the overview together · 12 gaps
+The diagram shows the different [[stages]] in the recycling of paper, [[from]] used newspapers to [[clean]] new sheets.
+[[Overall]], this is a [[man-made]] process with eight stages. It [[begins]] with the collecting of old paper and [[ends]] with the sale of the new product. It can be divided [[into]] two main parts. In the first one, the paper is cleaned, [[and]] in the [[second]] one, it is given [[its]] new form. Most of the steps take [[place]] in a factory.
+--- para Your turn: old bottles, new bottles (open the report) | 55
+C {"kind":"flow","title":"How old glass bottles become new ones","steps":[["🍾","collect empty bottles"],["🎨","sort them by colour"],["🚿","wash them"],["🔨","break them into small pieces"],["🔥","melt the pieces at 1,500°C"],["💨","blow the hot glass into a new shape"],["🌬️","cool the bottles slowly for one hour"],["🚚","send the new bottles to drinks companies"]]}
+T Write the introduction and the overview for this diagram.
+S Introduction | **The diagram illustrates how** … | 14
+S Number and both ends | **Overall, there are** … **stages, beginning with** … **and ending with** … | 20
+S Two parts | **The process can be divided into two main parts:** … | 20
+K You did not copy the title
+K You counted the stages correctly
+K There are no details, such as 1,500°C
+M The diagram illustrates how used glass bottles are recycled and turned into new ones. / Overall, there are eight stages in this man-made process, beginning with the collecting of empty bottles and ending with the delivery of new ones to drinks companies. The process can be divided into two main parts: in the first four stages, the old glass is prepared, and in the last four, it is melted and given a new shape.
+--- rnew The boy who planted a forest | True / False / Not Given, Summary completion · 13 questions · 20 minutes | He was sixteen, he had a stick and a few plants, and everybody said that nothing would grow there. Then the elephants came!
+rub Questions 1–7: choose TRUE, FALSE or NOT GIVEN. Questions 8–13: complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+post What could you plant near your home? What might it look like in forty years?
+---
+H Questions 1–7
+T Payeng found the dead snakes after a flood. :: TRUE :: Nước <b>lũ</b> rút đi để lại hàng trăm con rắn.
+T The snakes had been killed by people from the village. :: FALSE :: Chúng chết vì <b>nóng, không có bóng cây</b>.
+T The forest officials told Payeng that large trees would grow on the sand. :: FALSE :: Họ nói <b>không gì mọc được</b>, có lẽ chỉ tre.
+T The red ants bit Payeng when he carried them. :: TRUE :: Kiến <b>đốt</b>, tay ông sưng mấy ngày.
+T The forest is larger than Central Park in New York. :: TRUE :: Khoảng 550 hecta, <b>lớn hơn Central Park</b>.
+T Payeng’s children also work in the forest. :: NOT GIVEN :: Bài không nói các con có làm ở rừng.
+T The officials learned about the forest from a newspaper. :: FALSE :: Họ tìm ra khi <b>đuổi theo đàn voi</b>.
+H Questions 8–13
+P Payeng began with [[bamboo]], because it was the only plant that had a chance. :: bắt đầu với <b>bamboo</b>.
+P He brought ants to the island in order to improve the [[soil]]. :: kiến làm tốt <b>soil</b>.
+P After some years, he could plant real trees, and he collected the [[seeds]] himself. :: tự nhặt <b>seeds</b>.
+P Animals returned. The elephants stay for about three [[months]] every year. :: voi ở khoảng ba <b>months</b>.
+P When they destroyed some houses, the [[villagers]] wanted to cut down the forest. :: <b>villagers</b> muốn chặt rừng.
+P Today, Payeng still earns his living by selling [[milk]]. :: sống bằng nghề bán <b>milk</b>.
+---
+In the north-east of India, there is a river that cannot sit still. Every summer, the Brahmaputra rises, carries away pieces of land and leaves long islands of sand somewhere else. {{1 In 1979, after a great flood, a boy called Jadav Payeng walked across one of these islands and found hundreds of dead snakes.}} {{2 They had been carried there by the water, and then the sun had killed them, because there was not a single tree that could give them shade.}} Payeng was sixteen. He sat down next to the snakes and cried. What would happen to people, he thought, if all the trees disappeared?
+He went to the local forest officials and asked them to plant trees on the island. {{3 They told him that nothing would grow there.}} {{8 “Try bamboo, perhaps,” somebody said.}} It was not meant very seriously, but the boy took it seriously. He left school, went to live on the sand and began to plant bamboo, every day, with a stick and his bare hands. There was nobody who helped him.
+The bamboo grew, but for real trees the ground was too poor. {{9 Then Payeng remembered something that the old people used to say: red ants make the soil better.}} So he collected thousands of ants in his village and brought them to the island in a bag. {{4 They bit him so badly that his hands were swollen for days}}, and he still laughs when he tells the story. {{10 A few years later, he could begin with trees, whose seeds he collected himself.}} In the beginning, he watered each one. Later, the trees did the work for him, because their own seeds fell to the ground and grew.
+Today, the island is a green world. {{5 The forest covers about 550 hectares, which is much more than Central Park in New York.}} Birds were the first animals that came. They were followed by deer and wild pigs, and then, to everybody’s surprise, by rhinos and even tigers. {{11 A herd of about a hundred elephants visits the forest every year and stays for around three months.}}
+It was the elephants that made the forest famous. {{7 For almost thirty years, hardly anybody outside the area had heard of it. In 2008, some officials were following a herd that had destroyed houses in a village, and they suddenly stood in front of a thick, tall forest that was not on any of their maps.}} {{12 The villagers were angry about their houses and wanted to cut all the trees down.}} Payeng stood in front of them. “Kill me first,” he said. The trees stayed where they were.
+Since then, journalists and film-makers have come from all over the world, and Payeng has received one of the highest prizes of his country. His life, however, has hardly changed. {{13 He keeps cows and buffaloes and lives by selling their milk.}} Tigers have eaten more than eighty of his animals, but he does not blame them. Nobody, he says, has ever taught a tiger how to be a farmer. Every morning, he still gets up at three o’clock, rows across the river and plants something. When he is asked how long he will go on, he answers, “Until my last breath.”
+--- rlex
+flood | noun | a lot of water that covers dry land | trận lũ | too much water everywhere | The [[flood]] carried our car into the next street.
+snake | noun | a long animal without legs | con rắn | a long animal without legs | There was a green [[snake]] under the chair.
+shade | noun | a cool, dark place out of the sun | bóng râm | a place out of the sun | Let’s sit in the [[shade]]. It’s too hot here.
+bare | adjective | not covered by anything | trần, không che | with nothing on | The sand was hot under my [[bare]] feet.
+ant | noun | a small insect that lives in large groups | con kiến | a very small, busy insect | An [[ant]] can carry things that are heavier than its own body.
+swollen | adjective | bigger than normal because of an illness or an injury | bị sưng | thicker than normal | My foot was so [[swollen]] that I couldn’t wear a shoe.
+herd | noun | a large group of animals of one kind | bầy, đàn | a big group of cows, for example | A [[herd]] of cows stood in the middle of the road.
+blame | verb | to say that somebody is responsible for something bad | đổ lỗi | say that it is somebody’s fault | Don’t [[blame]] the dog! You left the cake on the chair.
+row | verb | to move a boat through the water with long pieces of wood | chèo thuyền | move a small boat | We had to [[row]] back because there was no wind.
+breath | noun | the air that goes in and out of your body | hơi thở | air that you take in | Take a deep [[breath]] and jump!
+--- rtrans
+In the north-east of India, there is a river that cannot sit still. :: Ở đông bắc Ấn Độ có một dòng sông không chịu nằm yên.|Ở đông bắc Ấn Độ có một dòng sông mà không ai được ngồi cạnh.|Ở đông bắc Ấn Độ có một dòng sông đã ngừng chảy từ lâu. :: sit still: ngồi yên, ở yên.
+Payeng was sixteen. He sat down next to the snakes and cried. :: Payeng mười sáu tuổi. Cậu ngồi xuống cạnh lũ rắn và khóc.|Payeng sáu mươi tuổi. Ông ngồi xuống cạnh lũ rắn và khóc.|Payeng mười sáu tuổi. Cậu thấy lũ rắn bên cạnh và kêu cứu. :: sixteen: 16 · cry: khóc.
+What would happen to people, he thought, if all the trees disappeared? :: Cậu nghĩ, chuyện gì sẽ xảy ra với con người nếu mọi cái cây biến mất?|Cậu nghĩ, con người sẽ làm gì để mọi cái cây biến mất khỏi nơi này?|Cậu nghĩ, chuyện gì đã xảy ra với những người từng trồng các cây này? :: disappear: biến mất.
+It was not meant very seriously, but the boy took it seriously. :: Lời đó không hẳn là nghiêm túc, nhưng cậu bé lại nghe rất nghiêm túc.|Lời đó rất nghiêm túc, nhưng cậu bé lại nghĩ rằng đó chỉ là lời đùa.|Cậu bé không nghiêm túc, nhưng người kia lại nghĩ rằng cậu nói thật. :: take something seriously: coi là nghiêm túc.
+There was nobody who helped him. :: Không có ai giúp cậu.|Cậu không giúp được ai.|Không ai cần cậu giúp. :: nobody who helped him: không người nào giúp cậu.
+The bamboo grew, but for real trees the ground was too poor. :: Tre mọc được, nhưng với cây to thật sự thì đất quá cằn.|Tre mọc được, nhưng người dân quá nghèo để mua cây to.|Tre không mọc được, vì đất ở đó chỉ hợp với cây to. :: poor ground: đất cằn.
+In the beginning, he watered each one. :: Ban đầu, ông tưới nước cho từng cây.|Ban đầu, ông chỉ tưới nước cho một cây.|Ban đầu, cây nào cũng mọc ngay dưới nước. :: water (động từ): tưới · each one: từng cái.
+Birds were the first animals that came. :: Chim là loài vật đầu tiên tìm đến.|Loài vật đầu tiên bắt được chim.|Lúc đầu chỉ có chim là không đến. :: the first animals that came: loài đầu tiên đến.
+It was the elephants that made the forest famous. :: Chính đàn voi đã làm khu rừng nổi tiếng.|Khu rừng nổi tiếng đã thu hút đàn voi đến.|Đàn voi nổi tiếng vì đã tạo ra khu rừng. :: It was … that: chính … đã.
+The trees stayed where they were. :: Cây cối vẫn ở nguyên chỗ của chúng.|Cây cối được chuyển sang chỗ khác.|Cây cối ở đâu thì không ai biết. :: stay where they were: ở nguyên chỗ cũ.
+His life, however, has hardly changed. :: Tuy vậy, cuộc sống của ông hầu như không thay đổi.|Tuy vậy, cuộc sống của ông thay đổi rất vất vả.|Vì vậy, cuộc sống của ông đã hoàn toàn thay đổi. :: hardly: hầu như không.
+Tigers have eaten more than eighty of his animals, but he does not blame them. :: Hổ đã ăn hơn tám mươi con vật của ông, nhưng ông không trách chúng.|Hổ đã ăn gần tám mươi con vật của ông, nên ông rất giận chúng.|Ông đã giết hơn tám mươi con hổ, nhưng không ai trách ông cả. :: blame: trách, đổ lỗi.
+
+=== 27
+--- gram Let somebody else do it | have something done, It is said that · 12 questions | “I had my hair cut.” Good idea! “I cut my hair.” Oh. That explains the photo.
+R Present | have / has + **thing** + V3 | She **has** her car **washed** every week.
+R Past | had + **thing** + V3 | We **had** the roof **repaired** last May.
+R Future | will have · am going to have + **thing** + V3 | They**’re going to have** the walls **painted**.
+R People say | It is **said / believed / estimated** that … | **It is estimated that** 2,000 bears live here.
+I don’t cut my own hair. I [[have]] it cut. :: <b>have</b> it cut: nhờ người cắt.
+We had solar panels ___ on the roof last year. (A company did it.) :: put|putting|to put :: had + vật + V3; put – put – <b>put</b>.
+She is going to have her bike [[repaired]] (repair). :: have + vật + <b>repaired</b>.
+He had his house ___ green, and now the cows like it. :: painted|paint|painting :: had + vật + V3.
+Who cleaned the carpet? “We had it cleaned.” → ___ :: somebody else|we ourselves|nobody :: Người khác làm.
+It is [[estimated]] (estimate) that the desert grows every year. :: It is + V3 + that.
+Find the mistake: “I had repaired my phone in a shop in town.” :: had repaired my phone|in town|a shop :: had my phone <b>repaired</b>.
+Find the mistake: “She has the letters translate by a friend.” :: translate|has|by :: has the letters <b>translated</b>.
+I must get my eyes [[tested]] (test). I walked into a door again! :: get + vật + V3.
+It is ___ that this is the driest place on Earth. :: said|say|saying :: It is <b>said</b> that.
+~We have the windows cleaned twice a year. :: have + vật + V3.
+~It is believed that turtles can feel the north. :: It is believed that + câu.
+--- build Build your writing – Old paper, new paper: the whole body | Step 2: sentences · Step 3: two body paragraphs | You know the first five steps. Now walk to the end of the line, and don’t lose a sheet on the way!
+C {"kind":"flow","title":"How old paper becomes new paper","steps":[["📰","collect used paper in blue bins"],["🚛","take it to a factory"],["📎","remove metal and plastic"],["🌀","mix the paper with warm water"],["🧼","wash the ink out"],["📄","press the grey mixture into thin sheets"],["🔥","dry the sheets on hot rollers"],["🧻","cut the paper and sell it to printers"]]}
+At the [[first]] stage of the process, used paper is collected. (1) :: <b>at the first stage</b>: ở giai đoạn đầu.
+It is taken to a factory, ___ metal and plastic are removed. :: where|which|there :: Nơi chốn: …, <b>where</b>.
+The second part begins ___ the grey mixture is pressed into sheets. :: when|during|while that :: begins <b>when</b> + câu.
+The sheets are dried on hot rollers before [[being]] cut. (be) :: before + V-ing bị động: <b>being</b> cut.
+The ink is washed out, which ___ the mixture lighter. :: makes|make|is made :: which + động từ số ít.
+The paper is cut, and [[finally]], it is sold to printers. (FINAL) :: Trạng từ: <b>finally</b>.
+Where is the best place for a new paragraph? :: after the ink has been washed out|after every single step|in the middle of step 3 :: Khi giấy sạch, phần hai bắt đầu.
+Find the mistake: “After it is being washed, the paper is pressed.” :: is being washed|After|pressed :: After it <b>has been washed</b>.
+~The new paper is ready to be sold. :: ready to be + V3.
+~The whole process can then begin again. :: then đứng sau can.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+At the first stage, used paper is collected and taken to a factory, [[where]] metal and plastic are [[removed]]. The paper is then mixed [[with]] warm water, and the ink is washed [[out]].
+The [[second]] part begins [[when]] the grey mixture is clean. It is pressed [[into]] thin sheets, [[which]] are dried on hot rollers. At the [[final]] stage, the paper is cut to the right size [[before]] being sold to printers. When the newspapers [[have]] been read, they can be collected, and the process starts [[again]].
+--- para Your turn: old bottles, new bottles (the body) | 85
+C {"kind":"flow","title":"How old glass bottles become new ones","steps":[["🍾","collect empty bottles"],["🎨","sort them by colour"],["🚿","wash them"],["🔨","break them into small pieces"],["🔥","melt the pieces at 1,500°C"],["💨","blow the hot glass into a new shape"],["🌬️","cool the bottles slowly for one hour"],["🚚","send the new bottles to drinks companies"]]}
+T Write the two body paragraphs: steps 1 to 4, and steps 5 to 8.
+S Steps 1 and 2 | **At the first stage,** … | 15
+S Steps 3 and 4 | … **before being** … | 15
+S Steps 5 and 6 | **The second part begins when** … | 20
+S Steps 7 and 8 | **Finally,** … | 15
+K You used “before being” or “where” or “which”
+K Paragraph 2 begins at the right place
+K All eight steps are there, in the right order
+M At the first stage, empty bottles are collected and sorted by colour, because green and brown glass must not be mixed with clear glass. The bottles are then washed with hot water before being broken into small pieces. / The second part begins when these pieces are melted in an oven at 1,500°C. The hot glass is blown into a new shape by a machine. After that, the new bottles have to be cooled slowly, which takes about one hour. Finally, they are sent to drinks companies, where they are filled again.
+--- lnew The end of the night | Note completion · 10 questions | One evening, the lights went out in a big city, and frightened people called the police about a strange cloud. What had they seen? Listen once!
+rub Questions 1–10: complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post When did you last see thousands of stars? Where were you?
+---
+H Questions 1–5: What we have lost
+N In 1994, an [[earthquake]] turned off the lights in Los Angeles. :: <b>earthquake</b> làm mất điện.
+N The strange silver cloud was made of [[stars]]. :: đám mây là dải <b>stars</b>.
+N One [[third]] of all people can never see the Milky Way from their homes. :: một phần ba (<b>third</b>).
+N Too much light at night is called light [[pollution]]. :: gọi là ô nhiễm (<b>pollution</b>) ánh sáng.
+N A lot of energy is wasted because lamps shine into the [[sky]]. :: đèn chiếu lên <b>sky</b>.
+H Questions 6–10: Who suffers, and what can be done
+N Young turtles run towards the [[hotels]] and not towards the sea. :: rùa con chạy về phía <b>hotels</b>.
+N Birds that travel at night fly into [[glass]] buildings. :: chim đâm vào nhà <b>glass</b>.
+N People who sleep with a light on often [[feel]] tired the next day. :: thấy (<b>feel</b>) mệt.
+N Street lamps should have a [[hat]], so that the light falls on the ground. :: đèn nên đội <b>hat</b>.
+N The best colour for lamps at night is [[orange]], not white. :: màu tốt nhất: <b>orange</b>.
+---
+Professor: Good morning. I’d like to begin with a true story. In January 1994, at half past four in the morning, a strong earthquake shook the city of Los Angeles. Houses moved, people ran into the streets, and all the electric lights went out.
+Professor: And then, in the dark, some of them looked up. Above the city, there was something that they’d never seen before: a huge, silver cloud. A few were so worried that they picked up the phone and asked what it was. Did it have something to do with the earthquake?
+Professor: It was the Milky Way. Our own galaxy! Those people were looking at billions of stars, which had been there every night of their lives. They simply hadn’t been able to see them.
+Professor: They’re not alone. It is estimated that one third of all the people on Earth can’t see the Milky Way from where they live. In Europe, it’s more than half. We have a name for this problem. We speak of air pollution and water pollution, and this is light pollution.
+Professor: Now, you may say, “I need light when I walk home.” Of course you do. But look at our street lamps. A large part of their light doesn’t fall on the street at all. It goes sideways and up into the sky. Nobody walks there. We pay for it, and it’s wasted.
+Professor: And it isn’t only sad for people who love the stars. Think of a beach where turtles come out of the sand. For millions of years, the brightest thing at night was the sea, so they run towards the light. Today, the brightest thing is a row of hotels. Many of them never reach the water.
+Professor: Birds have the same trouble. Many of them travel at night, and they’re attracted by tall glass buildings in which the lamps are left on. In some cities, volunteers collect them in the morning.
+Professor: And you? Your body has a clock, too. If there’s a bright lamp outside your window, or a screen on your pillow, your body believes that it’s still afternoon. You may sleep for eight hours and still feel tired when you get up.
+Professor: The good news is that no other kind of pollution is so easy to stop. You can’t clean a river in one evening, but you can turn off a lamp. And if we need the lamp, we give it a hat! I mean it. A simple metal cover, and the light goes down to the ground, where our feet are.
+Professor: The colour is important as well. White light looks modern, but it’s the worst for animals and for sleep. Warm orange light is much kinder. So go home tonight, close the curtains, and leave the night outside. It was there first.
+--- lex
+shake | verb | to move quickly from side to side | rung, lắc | move from side to side | [[Shake]] the bottle before you open it.
+silver | adjective | having the colour of a shiny grey metal | màu bạc | shiny grey | Grandma has beautiful [[silver]] hair.
+galaxy | noun | a very large group of stars in space | thiên hà | billions of stars | There are more than a hundred billion stars in our [[galaxy]].
+sideways | adverb | to the left or to the right | sang ngang | to one side | Crabs walk [[sideways]].
+waste | verb | to use more than you need, for no good reason | lãng phí | use too much for nothing | Don’t [[waste]] water! Turn it off while you brush your teeth.
+bright | adjective | full of light | sáng, chói | full of light | The sun is so [[bright]] that I need my hat.
+attract | verb | to make somebody or something come closer | thu hút | pull closer | Flowers [[attract]] bees.
+curtain | noun | a piece of cloth that covers a window | rèm cửa | cloth in front of a window | Close the [[curtain]]! The neighbours can see us.
+cover | noun | something that you put over a thing | nắp, vật che | something on top | Put the [[cover]] on the pot, and wait ten minutes.
+kind | adjective | friendly and not harmful | tử tế, dịu nhẹ | friendly | The nurse was very [[kind]] to me.
+--- lmiss
+Gap 1 – “an ___ turned off the lights” :: a noun that begins with a vowel sound|a plural noun|a verb :: an + danh từ bắt đầu bằng nguyên âm.
+Gap 2 – “was made of ___” :: a plural or uncountable noun|a time|a person’s name :: made of + danh từ.
+Gap 3 – “One ___ of all people” :: a fraction|a country|an adjective :: One third, one quarter, one half…
+Gap 4 – “light ___” :: a noun that names a problem|a verb in the past|a colour :: Ví dụ air pollution.
+Gap 6 – “towards the ___ and not towards the sea” :: a bright place on land|a place under water|a time of day :: Trái với biển.
+Gap 7 – “fly into ___ buildings” :: a material|a feeling|a number :: Tòa nhà bằng chất liệu gì?
+Gap 9 – “should have a ___” :: The answer may be a funny comparison.|The answer must be a long scientific word.|The answer is a person. :: Giảng viên có thể dùng hình ảnh.
+Gap 10 – You may hear two colours. The one that you need is ___. :: the better one|the first one|the darker one :: The best colour.
+--- lseg
+0 :: When did the earthquake happen? :: when most people were asleep|in the middle of the day|early in the evening :: half past four in the morning.
+1 :: Why did some people phone? :: They were afraid of the cloud.|Their house was broken.|They could not find their children. :: so worried that they picked up the phone.
+3 :: Where is the problem worse than in the world as a whole? :: in Europe|in the desert|on the sea :: In Europe, it’s more than half.
+4 :: What is the professor’s joke? :: Nobody walks in the sky.|Street lamps are too tall.|Walking home is boring. :: It goes up into the sky. Nobody walks there.
+5 :: Why do young turtles run to the light? :: In the past, the sea was the brightest place.|They are looking for food.|They are afraid of the dark. :: the brightest thing at night was the sea.
+7 :: What does a bright lamp do to your body? :: It tells your body the wrong time.|It makes your body colder.|It helps you to get up early. :: your body believes that it’s still afternoon.
+8 :: Why is light pollution easier to stop than other kinds? :: You only need to turn something off.|It is not very old.|It costs nothing to make lamps. :: you can turn off a lamp.
+9 :: What does the professor say about white light? :: It is fashionable but harmful.|It is old but useful.|It is cheap but ugly. :: looks modern, but it’s the worst.
+--- ldic
+Professor :: Houses [[moved]], people ran into the streets, and all the electric lights went out.
+Professor :: It was the Milky Way. Our own [[galaxy]]!
+Professor :: Of course you do. But look at our [[street]] lamps.
+Professor :: We pay for it, and it’s [[wasted]].
+Professor :: Many of them never [[reach]] the water.
+Professor :: In some cities, [[volunteers]] collect them in the morning.
+Professor :: Your body has a [[clock]], too.
+Professor :: White light looks [[modern]], but it’s the worst for animals and for sleep.
+
+=== 28
+--- gram How a place has changed | has been replaced by, was turned into, there used to be · 12 questions | There used to be a cinema here. Now there is a car park, and the only film is the one from the security camera.
+R Gone | There **used to be** … · … **was knocked down** | There **used to be** a cinema here.
+R Something new | … **has been built / added / opened** | A bridge **has been built**.
+R A becomes B | … **has been replaced by** · … **was turned into** | The bank **was turned into** a library.
+R Where? | **in the** north **of** · **to the** north **of** · on the **site of** · opposite | The park is **on the site of** the old school.
+There [[used]] to be a factory near the river. :: <b>There used to be</b>: từng có.
+The factory was ___ down in 2010. :: knocked|broken|taken off :: <b>knock down</b>: phá bỏ.
+The fields have been replaced [[by]] houses. :: replaced <b>by</b>.
+The old mill was turned ___ a hotel. :: into|to|for :: turn <b>into</b>.
+A new footbridge has [[been]] built over the stream. :: has <b>been</b> + V3.
+The beach is ___ the south of the island. (part of the island) :: in|on|at :: Nằm trong đảo: <b>in</b> the south of.
+The village lies ___ the south of the mountain. (outside it) :: to|in|at :: Nằm ngoài: <b>to</b> the south of.
+The library stands on the [[site]] of the old bank. (s…) :: <b>on the site of</b>: trên nền cũ của.
+Find the mistake: “The trees have been cutting down.” :: cutting|trees|down :: have been + V3: <b>cut</b>.
+Find the mistake: “There used to be two farm near the lake.” :: farm|used to be|near :: two <b>farms</b>.
+~The area has changed considerably since 2000. :: considerably: đáng kể.
+~Only the church has not changed at all. :: not … at all: hoàn toàn không.
+--- build Build your writing – Kelby Farm: two maps | Step 2: sentences · Step 3: overview and a body paragraph | One farm, twenty-five years, and not a single potato left. What happened?
+C {"kind":"maps","title":"Kelby Farm in 2000 and 2025","maps":[["2000","kelby:2000"],["2025","kelby:2025"]]}
+Which two things have NOT changed? :: the farmhouse and the wood|the barn and the fields|the car park and the shop :: Nhà chính và khu rừng vẫn còn.
+The old barn has been turned [[into]] a farm shop. :: turn <b>into</b>.
+The wheat field has been ___ by solar panels. :: replaced|changed to|moved :: <b>replaced by</b>.
+Where is the car park? :: to the east of the shop|to the west of the farmhouse|in the north of the map :: Bên phải cửa hàng: phía đông.
+There [[used]] to be a vegetable field next to the barn. :: <b>used to be</b>: từng có.
+A car park has been [[built]] (build) on the site of the vegetable field. :: has been + V3: <b>built</b>.
+Which sentence is the best overview? :: Overall, the farm has changed from a place for growing food to a place for energy and visitors.|Overall, there is a farmhouse, a shop, a car park, a wood and some solar panels on the map.|Overall, the farm is much nicer and more modern today than it was in the past. :: Overview: thay đổi chính, không ý kiến cá nhân.
+Find the mistake: “The stream is still in the south from the farm.” :: from|still|stream :: in the south <b>of</b>.
+~The farmhouse is still in the same place. :: still đứng sau is.
+~No food is grown on the farm today. :: is grown: được trồng.
+--- cloze Step 3 | Put the overview and the body paragraph together · 12 gaps
+Overall, Kelby Farm has changed [[considerably]]. In 2000, it was a [[normal]] farm with fields, [[whereas]] today it produces [[electricity]] and welcomes customers.
+The most noticeable change is in the [[north-west]], where the wheat field has been [[replaced]] by a large number of solar panels. The old barn, which [[stood]] next to the farmhouse, has been turned [[into]] a shop. To the east of it, there used to [[be]] a vegetable field, but a car park has been built on its [[site]]. The farmhouse, the wood and the stream, [[however]], have not changed [[at]] all.
+--- para Your turn: Tanner’s Square | 80
+C {"kind":"maps","title":"Tanner’s Square in 2000 and 2025","maps":[["2000","tanner:2000"],["2025","tanner:2025"]]}
+T Write the overview and one body paragraph about the changes in this square.
+S Overview | **Overall, the square has changed from** … **to** … | 18
+S The centre | **The most noticeable change is** … | 18
+S The buildings | … **has been turned into / replaced by** … | 18
+S No change | **Only** … **has not changed** | 10
+K You used “has been” + V3 at least three times
+K You said where things are (north, next to, on the site of)
+K You named the thing that has stayed the same
+M Overall, Tanner’s Square has changed from a place for cars to a place for people on foot and on bicycles. / The most noticeable change is in the centre, where the large car park has been replaced by a small park with trees and a fountain. Market Road, which used to run past it, has been turned into a cycle path. The petrol station in the north-east was knocked down, and a bicycle shop has been built on its site. The bank on the other side is now a library. Only the theatre has not changed.
+--- rnew The church that went for a walk | True / False / Not Given, Matching sentence endings, Short answer · 13 questions · 20 minutes | It weighs as much as a hundred elephants, it is more than a hundred years old, and it has just moved house. On wheels!
+rub Questions 1–5: choose TRUE, FALSE or NOT GIVEN. Questions 6–9: complete each sentence with the correct ending, A–G. Questions 10–13: answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer.
+post If your town had to move, which building would you take with you? Why?
+---
+H Questions 1–5
+T Kiruna was built because of the iron in the mountain. :: TRUE :: Thành phố ra đời <b>vì quặng sắt</b>.
+T The mine belongs to a company from another country. :: NOT GIVEN :: Không nói công ty thuộc nước nào.
+T The church had been planned to look like a castle. :: FALSE :: Hình dáng lấy ý tưởng từ <b>lều của người Sami</b>.
+T The church was taken apart before it was moved. :: FALSE :: Người ta chở <b>nguyên cả ngôi nhà thờ</b>.
+T The journey of the church took two days. :: TRUE :: Hai ngày, <b>19 và 20 tháng Tám</b>.
+H Questions 6–9
+P A because the ground was becoming dangerous.<br>B because it was too narrow.<br>C because nobody visited it any more.<br>D because they wanted to see every metre of the journey.<br>E because its roof was broken.<br>F because they had grown up there.<br>G because the old one had burned down.
+M The town had to move :: A :: Vết nứt xuất hiện, <b>đất có thể sụt</b>.
+M A road in the town was changed :: B :: Đường <b>không đủ rộng</b> nên được mở rộng.
+M Many people watched television for hours :: D :: Xem truyền hình trực tiếp <b>từng mét đường</b>.
+M Some people do not like the new centre :: F :: Họ nhớ con phố <b>tuổi thơ</b>.
+H Questions 10–13
+N What covered the large painting inside the church? [[plastic]] :: bức tranh được bọc bằng <b>plastic</b>.
+N How far was the church moved? [[five kilometres|5 kilometres|five km|5 km]] :: đi <b>five kilometres</b>.
+N Who travelled to Kiruna to see the move? [[the king|king]] :: cả <b>the king</b> cũng tới.
+N What was given to people along the road? [[coffee]] :: người dân uống <b>coffee</b> miễn phí.
+---
+In the far north of Sweden, where the sun does not rise for three weeks in December, lies the town of Kiruna. {{1 It exists for one reason only: there is iron in the mountain next to it.}} Around 1900, a mining company built a railway, some houses, a school and a church, and workers came from all over the country. Today, the mine is the largest of its kind in the world. Every day, enough iron is taken out of it to build more than six towers like the one in Paris.
+But the iron lies under the town. The deeper the miners go, the more the ground above them moves. In 2004, the company sent a letter that nobody will ever forget. {{6 Cracks had been found, it said, and in the future, the streets might sink into the earth.}} There were two possibilities: close the mine, or move the town. Without the mine, there would be no town. So it was decided that Kiruna would pack its bags.
+Since then, thousands of people have been given new homes a few kilometres to the east. Many of the old buildings were knocked down. But what should be done with the church? The people of Kiruna love it. It is made of wood, it is painted dark red, and it was opened in 1912. {{3 The architect took the idea for its shape from the tents of the Sami, the people who have lived in the north with their reindeer for thousands of years.}} Once, it was even chosen as the most beautiful old building in Sweden.
+{{4 The engineers could have taken it apart, as they had done with smaller houses. Instead, they decided to lift up the whole church and drive it through the town.}} The preparations took years. {{7 One road was not wide enough, so it was made much wider, and a bridge was knocked down.}} Inside, {{10 the big painting behind the altar was covered with plastic}}, and a thousand pipes of the organ were protected. Then strong beams were pushed under the floor, and long trucks with more than two hundred wheels drove under the beams.
+{{5 The journey began on the morning of 19 August 2025 and ended the next afternoon.}} The church weighs 672 tons, and it travelled at the speed of a small child who is tired of walking. {{11 It had to go five kilometres}}, and sometimes there was only a hand’s width between the roof and the next lamp. {{13 Thousands of people stood along the road with flags and free coffee.}} {{12 Even the king came.}} {{8 All over the country, people sat in front of their televisions for hours, because they did not want to miss a single metre.}} A building that moves very slowly was the most exciting programme of the summer.
+Now the church stands in its new place, near the modern town centre, and it looks as if nothing had happened. Not everybody is happy. {{9 The new streets are practical, some people say, but the streets in which they learned to ride a bicycle have gone.}} An old woman told a reporter that she had been baptised, married and nearly buried in that church. “I never thought,” she said, “that it would leave the house before me.”
+--- rlex
+iron | noun | a hard, heavy metal | sắt | a strong metal | The gate is made of [[iron]].
+mine | noun | a place under the ground where metal or coal is taken out | hầm mỏ | a deep hole with gold or coal | His father worked in a gold [[mine]].
+crack | noun | a thin line where something is beginning to break | vết nứt | a thin broken line | There is a [[crack]] in my favourite cup.
+sink | verb | to go down into water or earth | chìm, lún | go down | Stones [[sink]], but wood stays on top of the water.
+tent | noun | a house made of cloth that you can carry | cái lều | a house for camping | We slept in a small [[tent]] on the beach.
+lift | verb | to move something up | nâng lên | pick up | I can’t [[lift]] this box. It’s full of books.
+beam | noun | a long, strong piece of wood or metal in a building | xà, dầm | a long piece of wood that holds the roof | He hit his head on a low [[beam]].
+flag | noun | a piece of cloth with the colours of a country | lá cờ | a country’s colours on cloth | There was a [[flag]] on every roof.
+width | noun | how wide something is | chiều rộng | how wide it is | The [[width]] of the door is ninety centimetres.
+bury | verb | to put a dead person or a thing in the ground | chôn | put into the ground | Dogs like to [[bury]] bones in the garden.
+--- rtrans
+Every day, enough iron is taken out of it to build more than six towers like the one in Paris. :: Mỗi ngày, lượng sắt lấy ra đủ để dựng hơn sáu tòa tháp như tháp ở Paris.|Mỗi ngày, người ta chở sắt từ đó đến Paris để xây sáu tòa tháp mới.|Mỗi sáu ngày, lượng sắt lấy ra đủ để dựng một tòa tháp như ở Paris. :: enough … to V: đủ để.
+But the iron lies under the town. :: Nhưng quặng sắt lại nằm bên dưới thị trấn.|Nhưng thị trấn lại nằm bên dưới quặng sắt.|Nhưng quặng sắt lại nằm bên ngoài thị trấn. :: lie under: nằm dưới.
+The deeper the miners go, the more the ground above them moves. :: Thợ mỏ càng xuống sâu, mặt đất phía trên càng dịch chuyển.|Mặt đất càng dịch chuyển, thợ mỏ càng phải lên cao hơn.|Thợ mỏ càng đi xa, mặt đất phía dưới càng vững hơn. :: The + so sánh hơn, the + so sánh hơn: càng … càng.
+Without the mine, there would be no town. :: Nếu không có mỏ thì sẽ không có thị trấn.|Nếu không có thị trấn thì sẽ không có mỏ.|Nếu không đóng mỏ thì thị trấn sẽ biến mất. :: without: nếu không có.
+Since then, thousands of people have been given new homes a few kilometres to the east. :: Từ đó, hàng nghìn người đã được cấp nhà mới cách vài cây số về phía đông.|Từ đó, hàng nghìn người đã tặng nhà của mình cho người ở phía đông.|Từ đó, hàng nghìn người phải đi vài cây số về phía đông để làm việc. :: have been given: đã được cho.
+But what should be done with the church? :: Nhưng nên làm gì với nhà thờ đây?|Nhưng nhà thờ đã làm được gì?|Nhưng ai sẽ làm việc ở nhà thờ? :: should be done: nên được làm.
+The preparations took years. :: Việc chuẩn bị mất nhiều năm.|Việc chuẩn bị mất một năm.|Việc chuẩn bị bị bỏ từ nhiều năm. :: take years: mất nhiều năm.
+Once, it was even chosen as the most beautiful old building in Sweden. :: Nó thậm chí từng được chọn là tòa nhà cổ đẹp nhất Thụy Điển.|Nó thậm chí từng được chọn là tòa nhà cổ nhất ở Thụy Điển.|Nó thậm chí chưa từng được chọn là tòa nhà đẹp ở Thụy Điển. :: once: từng · was chosen: được chọn.
+The church weighs 672 tons, and it travelled at the speed of a small child who is tired of walking. :: Nhà thờ nặng 672 tấn, và đi với tốc độ của một em bé đã chán đi bộ.|Nhà thờ nặng 672 tấn, và một em bé mệt mỏi đã đi bộ theo suốt đường.|Nhà thờ nặng 672 tấn, và đi nhanh tới mức em bé nào cũng mệt khi theo. :: at the speed of: với tốc độ của.
+A building that moves very slowly was the most exciting programme of the summer. :: Một tòa nhà di chuyển rất chậm lại là chương trình hấp dẫn nhất mùa hè.|Một chương trình rất chậm về mùa hè được quay trong một tòa nhà đẹp.|Một tòa nhà di chuyển rất nhanh là chương trình đáng sợ nhất mùa hè. :: the most exciting: hấp dẫn nhất.
+it looks as if nothing had happened :: trông như thể chưa có chuyện gì xảy ra|trông như thể có chuyện gì sắp xảy ra|trông không giống như chuyện đã xảy ra :: as if: như thể.
+“I never thought,” she said, “that it would leave the house before me.” :: “Tôi chưa từng nghĩ,” bà nói, “là nó sẽ rời nhà trước cả tôi.”|“Tôi luôn nghĩ,” bà nói, “là tôi sẽ rời nhà trước nó.”|“Tôi chưa từng nghĩ,” bà nói, “là nó không cho tôi vào nhà.” :: before me: trước tôi; bà đùa về tuổi của mình.
+
+=== 29
+--- gram The report grammar of Unit 17 | The passive, processes, maps · 14 questions | First, the coffee is made. Next, the book is opened. Once the coffee has been drunk, the grammar is understood!
+R The passive | be + V3 · **must be** + V3 · has **been** + V3 | The leaves **are dried**.
+R Link the steps | **Once** + has been V3 · **before being** + V3 · …, **where** … | They are washed **before being cut**.
+R Have it done | have + thing + V3 | We **had** the roof **repaired**.
+R Maps | **has been replaced by** · **was turned into** · **on the site of** | The bank **was turned into** a café.
+The beans are [[dried]] (dry) in the sun for a week. :: dry – <b>dried</b>.
+Once the fruit ___ picked, it is opened. :: has been|have been|is being :: Once + has been + V3.
+The pieces are washed before being [[melted]] (melt). :: before being + V3.
+The tea is taken to a factory, ___ it is packed. :: where|which|when that :: …, <b>where</b> + câu.
+The mixture [[must]] be kept warm. (It is necessary.) (m…) :: <b>must be</b> + V3.
+The process ends ___ the packing of the boxes. :: with|by|at :: end <b>with</b>.
+The leaves are dried ___ 18 hours. :: for|since|during :: Khoảng thời gian: <b>for</b>.
+She had her old coat [[turned]] (turn) into a bag. :: had + vật + V3.
+Find the mistake: “The bottles are collected, and then they sorted.” :: sorted|collected|then :: they <b>are sorted</b>.
+Find the mistake: “The factory has replaced by a park.” :: has replaced|factory|by :: has <b>been</b> replaced by.
+There ___ to be a farm here, but it was knocked down. :: used|use|was used :: There <b>used</b> to be.
+The new school stands on the [[site]] of the old one. (s…) :: <b>on the site of</b>.
+~The chocolate is mixed with milk and sugar. :: be mixed with.
+~The cycle then begins again in spring. :: begin again.
+--- build Build your writing – How honey is made | Step 2: sentences · Step 3: a short report | Bees never write reports, so you have to do it for them. Warm up here, and then improve your report about tea!
+C {"kind":"flow","title":"From the flower to the honey jar","steps":[["🌸","bees visit flowers and collect sweet juice"],["🐝","they carry it home and put it into small cells"],["🌬️","they dry it with their wings"],["🧑‍🌾","the farmer takes the frames out"],["🌀","a machine turns the frames very fast: the honey flies out"],["🧽","clean the honey"],["🍯","fill it into jars"]]}
+The diagram illustrates how honey is [[produced]] (produce). :: is + V3: <b>produced</b>.
+There are ___ stages in the process. :: seven|eight|six :: Đếm hình: bảy bước.
+The first part is natural, ___ the second part is done by people. :: while|during|despite :: <b>while</b>: trong khi.
+The juice is carried home and put [[into]] small cells. :: put something <b>into</b>.
+It is dried by the bees ___ their wings. :: with|by|from :: Dụng cụ: <b>with</b>.
+Once the frames have [[been]] taken out, they are put into a machine. :: have <b>been</b> + V3.
+Which sentence is the best overview? :: There are seven stages, beginning with the work of the bees and ending with the filling of the jars.|First, bees visit flowers, and then they go home, and then the farmer comes with a machine.|Honey is very healthy, and bees are extremely important for our environment. :: Overview: số bước, đầu và cuối.
+Find the mistake: “The frames are turn very fast.” :: turn|very|frames :: are + V3: <b>turned</b>.
+~The honey is cleaned before being filled into jars. :: before being + V3.
+~The work is shared between bees and people. :: is shared between A and B.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The diagram illustrates [[how]] honey is produced. Overall, there [[are]] seven stages, beginning [[with]] the visit to the flowers and [[ending]] with the jars. The first three stages are [[natural]], [[whereas]] the last four are done by people.
+First, sweet juice is [[collected]] from flowers by bees. It is taken home and put into small cells, [[where]] it is dried with their wings.
+The second part begins [[when]] the farmer takes the frames [[out]]. They are turned very fast [[by]] a machine, so that the honey flies out. Finally, it is cleaned before [[being]] filled into jars.
+--- lnew Helpers wanted on Turtle Beach | Multiple choice, Sentence completion · 10 questions | No lamps, no loud songs and a lot of sand in your shoes. Ada explains how to help a hundred baby turtles. Listen once!
+rub Questions 1–5: choose A, B or C. Questions 6–10: complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.
+post Would you like to work on Turtle Beach for two weeks? What would be difficult for you?
+---
+H Questions 1–5
+C What is the most important job of the helpers? | to count the tourists | to guard the nests | to feed the turtles :: B :: Việc chính là <b>canh tổ trứng</b>.
+C When does the work begin? | at sunrise | in the afternoon | after dark :: C :: Làm việc <b>ban đêm</b>, từ chín giờ.
+C Which animal is the biggest problem for the eggs? | dogs | birds | crabs :: A :: <b>Chó</b> trong làng đào trứng.
+C What must nobody do with the young turtles? | look at them | carry them to the water | count them :: B :: Không được <b>bế ra biển</b>; chúng phải tự đi.
+C Where do the helpers sleep? | in tents | in a hotel | in a former school :: C :: Ngủ trong <b>trường học cũ</b>.
+H Questions 6–10
+N Only lamps with [[red]] light are allowed on the beach. :: chỉ dùng đèn <b>red</b>.
+N A female turtle lays about [[100|a hundred|one hundred]] eggs in one night. :: khoảng <b>100</b> trứng.
+N The eggs need [[60|sixty]] days until they open. :: cần <b>60</b> ngày.
+N Helpers fill in the holes that children make, because small turtles [[fall]] into them. :: rùa con rơi (<b>fall</b>) xuống hố.
+N Everybody should bring good shoes and a warm [[jacket]]. :: mang <b>jacket</b> ấm.
+---
+Ada: Welcome to the island, everybody! My name is Ada, and I’ve worked with turtles for eleven years. They’re slow, they’re silent and they never complain. I wish that I could say the same about people.
+Ada: Let me explain what you’ll do here. Some of you have told me that you’d like to feed the turtles. Sorry! They find their own dinner. Your main job is to guard the nests. There are forty of them on this beach at the moment, and each one is worth more than gold.
+Ada: We don’t work in the daytime. The afternoons are yours, so swim, read or sleep. We meet here at nine in the evening, when it’s dark, and we walk up and down until the sun comes up.
+Ada: Who do we have to guard the nests against? The crabs take a few eggs, and the birds do, too. That’s nature, and we don’t stop them. The real trouble is the dogs from the village. One dog can dig up a whole nest in five minutes. So you’ll be given a whistle.
+Ada: Now, the rules. Light is the first one. Turtles hate white lamps, so please leave your torches and your phones in your bags. We’ve got small red ones for everybody. Red light doesn’t disturb them.
+Ada: If you’re lucky, you’ll see a mother. She comes out of the water, digs a hole and lays about a hundred eggs. It takes her two hours, and she cries while she’s working. No, she isn’t sad. It’s just salt water that comes out of her eyes.
+Ada: Then the sand does the rest. After sixty days, the eggs open, all of them in one night. And here’s the hardest rule of all. The little ones are as big as a biscuit, they’re tired and they’re very, very sweet. But you mustn’t pick them up and carry them to the sea! They have to walk on their own, because in this way, they learn the smell of the beach. In twenty-five years, they’ll need it to find their way back.
+Ada: What you can do is clear the road for them. In the daytime, children build castles and dig holes, and a small turtle can fall into a hole and never get out. So every evening, we fill them all in.
+Ada: You’ll sleep in the building behind me. It used to be a school, so you may find some old maths on the wall. The hotel is for tourists, and tents aren’t allowed here.
+Ada: One last thing. You’ll walk about ten kilometres every night. So I hope that you’ve brought good shoes. And don’t forget a warm jacket, because at four in the morning, even a beach in paradise is cold. Any questions?
+--- lex
+silent | adjective | not making any sound | im lặng | very quiet | The whole class was [[silent]] when the director came in.
+guard | verb | to watch over something and keep it safe | canh gác | keep safe | Two big dogs [[guard]] the house at night.
+nest | noun | a place where birds or other animals lay eggs | cái tổ | a home for eggs | There is a [[nest]] in the tree with three blue eggs.
+crab | noun | a sea animal with a hard shell and ten legs | con cua | a sea animal that walks sideways | A [[crab]] has stolen my sandwich!
+dig | verb | to make a hole in the ground | đào | make a hole | The children [[dig]] deep holes in the sand.
+whistle | noun | a small thing that you blow to make a loud, high sound | cái còi | a thing that makes a high sound | The teacher blew her [[whistle]], and everybody stopped.
+torch | noun | a small lamp that you carry in your hand | đèn pin | a lamp in your hand | Take a [[torch]]. There are no lights on the path.
+disturb | verb | to stop somebody from resting or working | làm phiền | make somebody stop what they are doing | Please don’t [[disturb]] me before ten o’clock.
+salt | noun | the white stuff that you put on food and that is also in the sea | muối | it makes soup taste better | There is too much [[salt]] in this soup.
+biscuit | noun | a small, flat, dry cake | bánh quy | a small dry cake | Who ate the last [[biscuit]]?
+--- lmiss
+Question 1 – “the most important job” = ___ :: “your main job”|“your first evening”|“your favourite job” :: main = most important.
+Question 3 – Three animals may be mentioned. Listen for the words “the real ___”. :: trouble|animal|name :: trouble = problem.
+Question 4 – “must nobody do” = ___ :: it is not allowed|it is necessary|it is free :: mustn’t: cấm.
+Question 5 – “a former school” = ___ :: a building that used to be a school|a very big school|a school for farmers :: former = used to be.
+Gap 6 – “lamps with ___ light” :: a colour|a number of hours|a place :: Trước light là màu.
+Gap 8 – “need ___ days” :: a number|an animal|a month :: Con số.
+Gap 9 – “small turtles ___ into them” :: a verb|a noun|an adjective :: Chủ ngữ số nhiều + động từ.
+Gap 10 – “a warm ___” :: something that you wear|something that you read|a kind of fish :: Đồ mặc.
+--- lseg
+0 :: What does Ada like about turtles? :: They are quiet and patient.|They are fast and funny.|They talk like people. :: slow, silent, never complain.
+1 :: Why won’t the helpers feed the turtles? :: Turtles find food themselves.|The food is too expensive.|Ada wants to do it alone. :: They find their own dinner.
+2 :: What can helpers do in the afternoon? :: whatever they like|watch the beach|clean the school :: The afternoons are yours.
+3 :: What is the whistle for? :: to frighten the dogs|to call the birds|to wake up the others :: The real trouble is the dogs … you’ll be given a whistle.
+5 :: Why do the eyes of the mother look wet? :: Salt water comes out of them.|She is sad.|She has sand in her eyes. :: It’s just salt water.
+6 :: Why must the young turtles walk by themselves? :: They must remember the smell of the beach.|They are too heavy.|They must get strong legs. :: they learn the smell of the beach.
+7 :: Why are the children’s holes dangerous? :: Small turtles can’t climb out.|Helpers may break a leg.|Dogs sleep in them. :: fall into a hole and never get out.
+8 :: What may the helpers see in their room? :: numbers on the wall|a tourist|a baby turtle :: some old maths on the wall.
+--- ldic
+Ada :: They’re slow, they’re [[silent]] and they never complain.
+Ada :: They find their own [[dinner]].
+Ada :: One dog can [[dig]] up a whole nest in five minutes.
+Ada :: Red light doesn’t [[disturb]] them.
+Ada :: She comes out of the water, [[digs]] a hole and lays about a hundred eggs.
+Ada :: Then the [[sand]] does the rest.
+Ada :: So every evening, we [[fill]] them all in.
+Ada :: The hotel is for tourists, and [[tents]] aren’t allowed here.
