@@ -38,7 +38,7 @@ const sheet=(id,D,pane)=>{const R=$(id);R.querySelectorAll('.ex').forEach(X=>{co
      x.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();c.soat();if(!x.classList.contains('bad')){const A=[...R.querySelectorAll('.it input')].filter(y=>y.offsetParent),z=A[A.indexOf(x)+1];z&&z.focus()}});I.push(x);return G};
    const dau=(x,t)=>{x.classList.remove('ok','bad');t&&x.classList.add(t)};
    c.v=()=>c.tt?norm(I[0].value):'';const trung=v=>d.u&&C.some(o=>o!==c&&o.d.u===d.u&&o.v&&o.v()===v);
-   c.soat=()=>{let du=true;I.forEach((x,j)=>{const v=norm(x.value),ok=v&&d.g[j].some(y=>norm(y)===v)&&!trung(v);dau(x,v?ok?'ok':'bad':'');if(!ok)du=false});if(du&&c.tt!=='mo')xong('ok')};
+   c.soat=()=>{let du=true;I.forEach((x,j)=>{const v=norm(x.value),ok=v&&d.g[j].some(y=>norm(y)===v)&&!trung(v)&&!(d.w&&I.some((y,q)=>q<j&&norm(y.value)===v));dau(x,v?ok?'ok':'bad':'');if(!ok)du=false});if(du&&c.tt!=='mo')xong('ok')};
    c.hien=()=>{if(c.tt)return;c.lo&&c.lo();I.forEach((x,j)=>{const v=x.value.trim(),ok=d.g[j].some(y=>norm(y)===norm(v));if(!ok){const s=x.nextSibling;if(v&&v!==d.m){s.textContent=v;s.hidden=false}x.value=cong(d.g[j].find(y=>!trung(norm(y)))||d.g[j][0])}dau(x,'ok')});xong('mo')};
    c.dat=()=>{I.forEach(x=>{x.value='';dau(x);x.nextSibling.hidden=true});c.an&&c.an();xoa()};
    if(d.m){const g=mk(0),b=h('button',{type:'button',class:'loi'},d.m);g.hidden=true;c.lo=()=>{g.hidden=false;b.hidden=true;I[0].value=d.m};c.an=()=>{g.hidden=true;b.hidden=false};b.onclick=()=>{c.lo();I[0].focus();I[0].select()};el.append(b,g)}
