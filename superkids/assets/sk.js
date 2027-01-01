@@ -3,12 +3,13 @@
    Kết thúc bài phát sự kiện pk:score để chế độ Giao bài gửi điểm về Sheet. */
 (function () {
   const C = window.SK, $ = (s, r = document) => r.querySelector(s);
-  const A = id => ((C.topic ? /^[flivne]-/ : /^[fline]-/).test(id) ? C.root + 'assets/audio/' : C.aud) + id + '.mp3', I = id => /\.(png|jpe?g|webp|svg)$/.test(id) ? C.img + id : C.img + id + '.png';
+  const A = id => ((C.topic ? /^[flivne]-/ : /^[fline]-/).test(id) ? C.root + 'assets/audio/' : C.aud) + id.replace(/^l-/, 'chu-') + '.mp3', I = id => /\.(png|jpe?g|webp|svg)$/.test(id) ? C.img + id : C.img + id + '.png';
   const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [x, v] of Object.entries(a)) { if (x === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (x === 'html') e.innerHTML = v; else e.setAttribute(x, v); } k.flat().forEach(c => c != null && e.append(c)); return e; };
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   /* ---------- âm thanh ---------- */
+  /* tên chữ cái (l-a … l-z) phát file chu-a … chu-z: bộ l- cũ bị thu rỗng, đổi tên để máy đã nhớ file cũ không im nữa */
   const player = new Audio(); let playBtn = null;
   function play(src, btn) {
     return new Promise(res => {
