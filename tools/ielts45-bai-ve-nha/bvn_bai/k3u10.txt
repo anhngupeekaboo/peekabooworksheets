@@ -1,0 +1,512 @@
+=== 7
+--- use
+We have breakfast on the [[balcony]] and watch the boats on the river. (b…) :: <b>balcony</b>: ban công.
+He is so tall that he can touch the ___ with his hand. :: ceiling|basement|suburb :: <b>ceiling</b>: trần nhà.
+The washing machine is down in the [[basement]], under the kitchen. (b…) :: <b>basement</b>: tầng hầm.
+The ___ is broken, so we have to walk up nine floors. :: lift|brick|ceiling :: <b>lift</b>: thang máy.
+We bought two new pieces [[of]] furniture for the bedroom. :: furniture không đếm được: <b>a piece of furniture</b>.
+The old school is made of red [[bricks]]. (b…) :: <b>brick</b>: viên gạch; nhiều viên nên thêm s.
+The living room is so ___ that forty people can dance in it. :: spacious|cosy|humid :: <b>spacious</b>: rộng rãi.
+It’s a small room, but with the fire and the soft chairs, it’s really ___. :: cosy|steep|spacious :: <b>cosy</b>: ấm cúng.
+From the top of the [[skyscraper]], the cars look like ants. (s…) :: <b>skyscraper</b>: nhà chọc trời.
+They live in a quiet ___ and take the train to the centre every day. :: suburb|balcony|ceiling :: <b>suburb</b>: vùng ngoại ô.
+The [[architect]] showed us her drawings of the new library. (a…) :: <b>architect</b>: kiến trúc sư.
+The children ___ their room with paper stars. :: decorated|demolished|supplied :: <b>decorate … with</b>: trang trí bằng.
+--- gram Must, have to, can, might | Rules, advice, possibility · 12 questions | A house needs rules, and so does an essay. Pick the right small word, and your idea stands up straight!
+R It is necessary | **must / have to** + V | Every new house **must have** two exits.
+R Not allowed, not necessary | **mustn’t** ≠ **don’t have to** | You **mustn’t** smoke. You **don’t have to** pay.
+R Possible | **can** = often true · **might / may / could** = perhaps | Old houses **can be** cold. It **might rain**.
+R In the passive | modal + **be** + V3 | Old houses **should be repaired**.
+You ___ use the lift in a fire. It’s dangerous. :: mustn’t|don’t have to|might :: Không được phép: <b>mustn’t</b>.
+It’s Sunday, so we ___ get up early. :: don’t have to|mustn’t|can’t :: Không cần thiết: <b>don’t have to</b>.
+Take a coat. It [[might|may|could]] be cold up there. (perhaps) :: Có lẽ: <b>might / may / could</b> + V.
+The old bridge must [[be]] repaired this year. :: modal + <b>be</b> + V3.
+Find the mistake: “People should to keep old houses.” :: to|should|old :: should + V, không có <b>to</b>.
+Find the mistake: “She musts pay the rent on Friday.” :: musts|pay|on :: Modal không thêm s: <b>must</b>.
+My grandfather [[has]] to climb 90 steps, because there is no lift. (have) :: Chủ ngữ số ít: <b>has to</b>.
+The lights are on, and I can hear music. They ___ be at home. :: must|can’t|shouldn’t :: Gần như chắc chắn: <b>must be</b>.
+This tiny door ___ be the main entrance! It’s only one metre high. :: can’t|must|has to :: Chắc chắn không phải: <b>can’t be</b>.
+In the past, you [[could]] buy a house here for very little money. (can, past) :: can, quá khứ là <b>could</b>.
+~Old buildings can be very expensive to repair. :: can be + tính từ: có khi, thường hay.
+~This door must not be opened at night. :: must not be + V3: không được mở.
+--- build Build your writing – Tall towers or low houses? (the question) | Step 2: sentences · Step 3: two views in one paragraph | One half of the town wants to touch the clouds. The other half wants to see the sun. Listen to both!
+The question says: “Some people think that cities should build more skyscrapers. Others believe that buildings should be low. Discuss both views and give your own opinion.” How many jobs do you have? :: three|two|one :: View 1, view 2 và ý kiến của em.
+View 1 wants more [[skyscrapers|towers]]. (tall buildings) :: View 1: cities should build more <b>skyscrapers</b>.
+Which reason belongs to view 1? :: Many people can live on a small piece of land.|The streets get more sun and wind.|Neighbours meet each other in the garden. :: Nhà cao tầng tiết kiệm đất.
+Which reason belongs to view 2? :: People don’t have to wait for a lift.|A tower is good for tourism.|Offices can be close together. :: Nhà thấp không cần thang máy.
+~Some people believe that cities need more towers. :: Some people believe that + câu.
+Some people like tall buildings, while [[others]] prefer low ones. (o…) :: <b>Some … others …</b>
+They argue ___ a tower saves land. :: that|about|for :: argue <b>that</b> + câu.
+From their [[point]] of view, a city has to grow up, not out. :: <b>from their point of view</b>: theo quan điểm của họ.
+Find the mistake: “Others think that buildings should low.” :: should|think|that :: should + <b>be</b> + tính từ: should be low.
+~Towers can make the streets dark and windy. :: can + V: có thể, thường hay.
+--- cloze Step 3 | Put the two views together · 12 gaps
+Some people think that cities [[should]] build more skyscrapers, because hundreds of families [[can]] live on a small piece of [[land]]. They also [[argue]] that shops and offices are close together in a tall building, so people [[do]] not have to drive.
+[[Others]] believe [[that]] buildings should be [[low]]. From their [[point]] of view, a tower [[makes]] the street dark and windy. They also say that people who live on the thirtieth [[floor]] hardly know their [[neighbours]].
+--- para Your turn: paint it yourself or pay a painter? | 50
+T Some people like to paint their home themselves. Others think that it is better to pay a painter. Write four sentences: two about the first view and two about the second.
+S View 1 | **Some people like to** … **because** … | 11
+S One more reason | **They also argue that** … | 11
+S View 2 | **Others think that** … | 11
+S One more reason | **From their point of view,** … | 11
+K You used <b>can</b>, <b>might</b> or <b>don’t have to</b>
+K You did not write your own opinion yet
+K Each view has two different reasons
+M Some people like to paint their home themselves because it is much cheaper. They also argue that it can be fun for the whole family. Others think that it is better to pay a painter, because the work is done in two days. From their point of view, people who have never held a brush might paint the cat as well.
+--- lex
+fit | adjective | healthy and strong | khỏe mạnh, dẻo dai | healthy and strong | You must be [[fit]] to climb that mountain.
+on second thoughts | phrase | used when you change your mind | nghĩ lại thì | I’ve changed my mind | I’ll have tea. [[On second thoughts]], make it coffee.
+worse | adjective | more bad | tệ hơn | more bad | The weather today is [[worse]] than yesterday.
+light | adjective | pale, not dark (about a colour) | nhạt (màu) | pale | She wore a [[light]] blue dress, not a dark one.
+leave | verb | to not change or move something | để nguyên | not change | Please [[leave]] the window open. I like fresh air.
+holiday | noun | a day when people do not work | ngày nghỉ, ngày lễ | a day without work | The bank is closed tomorrow because it’s a [[holiday]].
+deal | noun | an agreement, for example about a price | thỏa thuận | an agreement | You cook and I’ll wash the plates. It’s a [[deal]]!
+be careful of | phrase | to pay attention so that nothing bad happens to or because of something | cẩn thận với | watch out for | Please [[be careful of]] the dog. It doesn’t like visitors.
+bite | verb | to cut something with the teeth | cắn | hurt with the teeth | Don’t touch that horse. It can [[bite]].
+repeat | verb | to say or do something again | lặp lại | say again | Could you [[repeat]] your address, please?
+--- lmiss
+Gap 1 – “Mr ___”. In spelling, “double L” means ___. :: LL|L2|a big L :: double L: hai chữ L liền nhau.
+Gap 3 – “a flat on the ___ floor” :: a word like second or third|a word like two or three|a colour :: Tầng lầu dùng số thứ tự.
+Gap 4 – “living room and ___”. The man may ___ his mind. :: change|lose|paint :: Người nói có thể đổi ý: on second thoughts.
+Gap 5 – “light ___” :: a colour|a room|a number :: Colour of the walls: light + màu.
+Gap 7 – “Start on the ___ of June”. The first date may be ___. :: impossible|cheaper|in May :: Ngày đầu tiên rơi vào ngày nghỉ.
+Gap 8 – “Number of days ___” :: a number|a date|a name of a day :: Number of days: con số.
+Gap 9 – “Price £ ___”. You may hear a price and then a ___ one. :: lower|longer|later :: Khách xin giảm giá.
+Gap 10 – “Be careful of his ___” :: a noun|a verb|an adjective :: his + danh từ.
+--- lseg
+1 :: What does the man want? :: new paint in two rooms|two new flats|a room with a view :: I’d like you to paint two rooms in my flat.
+5-6 :: What does the man say sorry about? :: the missing lift|the house number|the old kitchen :: I’m sorry, but there’s no lift.
+7 :: Why does he choose the kitchen? :: It looks really bad.|It is the biggest room.|His daughter likes it. :: The kitchen looks much worse.
+8-9 :: Who didn’t like light blue? :: his daughter|his mother|the painter :: my daughter says that it looks like a hospital.
+10-11 :: What will happen to the ceiling? :: It won’t change.|It will be green, too.|It will be light blue. :: please leave that white.
+12-13 :: Why can’t the work start on the 5th? :: It’s a holiday.|The painters are ill.|The man is away. :: sorry, that’s a holiday.
+14-16 :: How can the man save £50? :: He moves the furniture.|He buys the paint.|He paints one room. :: If you move the furniture yourself, it’s 450.
+17-19 :: What is the problem with the parrot? :: It learns bad words.|It bites visitors.|It hates his mother. :: The last painter said some terrible words.
+--- ldic
+Woman :: Our painters are [[fit]].
+Man :: Well, on second [[thoughts]], the bedroom is fine.
+Man :: The kitchen looks much [[worse]].
+Man :: I wanted [[light]] blue, but my daughter says that it looks like a [[hospital]].
+Man :: No, please [[leave]] that white.
+Man :: Could you make it a little [[cheaper]]?
+Woman :: If you move the [[furniture]] yourself, it’s 450.
+Man :: No, but he [[repeats]] everything.
+
+=== 8
+--- use
+It took three years to [[construct]] the bridge. (c…) :: <b>construct</b>: xây dựng.
+The Eiffel Tower is a metal ___ which is 330 metres high. :: structure|balcony|basement :: <b>structure</b>: công trình, kết cấu.
+The frame of the tower is made of [[steel]], a very strong metal. (s…) :: <b>steel</b>: thép.
+Some people love the new museum, but my father thinks that it is ___. :: ugly|impressive|cosy :: but: ý trái ngược với love: <b>ugly</b>.
+The hall is really [[impressive]]. Everybody stops and looks up. (i…) :: <b>impressive</b>: ấn tượng.
+The plan is ___. Half of the town loves it, and the other half hates it. :: controversial|impressive|spacious :: <b>controversial</b>: gây tranh cãi.
+Thousands of visitors come to ___ the glass roof. :: admire|construct|refuse :: <b>admire</b>: ngưỡng mộ, chiêm ngưỡng.
+The stadium was [[completed]] in 2012, after four years of work. (c…) :: <b>complete</b>: hoàn thành; was + V3.
+The [[architect]] of this house hates straight lines. (a…) :: <b>architect</b>: kiến trúc sư.
+The clock tower is the most famous ___ in the city. :: landmark|lift|suburb :: <b>landmark</b>: địa danh nổi tiếng.
+She grows tomatoes on her small [[balcony]]. (b…) :: <b>balcony</b>: ban công.
+It’s always cool in the ___, because it is under the ground. :: basement|ceiling|skyscraper :: <b>basement</b>: tầng hầm.
+--- gram Because, because of, another reason is | Give reasons like an architect · 12 questions | A reason is a column. Without it, your opinion falls down!
+R Because | **because** + sentence | They love it **because it is** old.
+R Because of | **because of** + noun | They love it **because of its history**.
+R First and second reason | The most obvious reason **is that** … · Another reason **is that** … | **Another reason is that** it is cheap.
+R Examples | **For example,** + sentence · **such as** + nouns | old buildings, **such as** temples and markets
+Many tourists come here ___ the old temple. :: because of|because|such as :: Sau đó là danh từ: <b>because of</b>.
+People like the library [[because]] it is open at night. :: Sau đó là câu: <b>because</b>.
+Find the mistake: “Another reason is because rents are low.” :: because|Another|low :: Viết chuẩn: Another reason is <b>that</b> …
+The most [[obvious]] reason is money. (o…, easy to see) :: <b>obvious</b>: rõ ràng nhất.
+Old buildings, [[such]] as castles and temples, attract tourists. :: <b>such as</b> + ví dụ.
+___, my grandmother has lived in the same house for 70 years. :: For example|Such as|Because of :: Đứng đầu câu, có dấu phẩy, sau đó là câu.
+Find the mistake: “The building is famous because its roof.” :: because|famous|roof :: its roof là danh từ: <b>because of</b> its roof.
+There are good reasons [[why]] people love old streets. :: reasons <b>why</b> + câu.
+In ___, old houses are often close to the centre. :: addition|example|another :: <b>In addition,</b>: thêm vào đó.
+Same meaning: “The museum is popular because of its design.” :: The museum is popular because its design is good.|The museum has a design because it is popular.|The design is popular because of the museum. :: because of + danh từ = because + câu.
+~One reason is that wood is cheap. :: One reason is that + câu.
+~The streets are quiet because of the new rules. :: because of + cụm danh từ.
+--- build Build your writing – Tall towers or low houses? (Body 1) | Step 2: sentences · Step 3: view 1 as a paragraph | Today, you speak for the people who love towers, even if you are afraid of heights!
+On the one [[hand]], there are good reasons why cities build towers. :: <b>On the one hand,</b>: mở thân bài 1.
+The most obvious one ___ that they save land. :: is|are|has :: The most obvious one (số ít) + <b>is</b>.
+~A hundred families can live in one building. :: can + V.
+This means ___ there is more space for parks. :: that|for|because of :: <b>This means that</b> + câu.
+Which sentence is the best example? :: For example, my uncle’s block has 200 flats and a large garden around it.|For example, towers are very good and very useful for everybody in the city.|For example, I like towers very much, and my friends like them, too. :: Ví dụ tốt phải cụ thể: ai, ở đâu, bao nhiêu.
+Another [[reason]] is that offices can be close together. :: <b>Another reason is that</b> …
+Find the mistake: “People do not have drive to work.” :: drive|People|work :: do not have <b>to drive</b>.
+In [[addition]], a beautiful tower can become a landmark. (a…) :: <b>In addition,</b>: thêm một lý do.
+Body 1 is about other people’s view. Which sentence does NOT belong here? :: In my opinion, towers are ugly.|They argue that towers save land.|Towers are good for business. :: Ý kiến của em để ở cuối thân bài 2.
+~Those who love towers argue that they save energy. :: Those who … argue that …
+--- cloze Step 3 | Put Body 1 together · 12 gaps
+On the one [[hand]], there are good reasons [[why]] many cities build skyscrapers. The most [[obvious]] one is that they [[save]] land. A hundred families can live in one building, so there is more [[space]] for parks and schools. [[For]] example, my uncle lives in a block with 200 flats, and there is a large garden around it.
+[[Another]] reason is [[that]] shops, offices and homes can be close [[together]]. People do not [[have]] to drive, so there is [[less]] traffic in the streets. In [[addition]], an impressive tower can become a landmark and attract tourists.
+--- para Your turn: paint your home yourself | 55
+T “It is better to paint your home yourself.” Write a short Body 1 for this view: two reasons and one example.
+S Start | **On the one hand, there are good reasons why** … | 14
+S Reason 1 | **The most obvious one is that** … | 10
+S Example | **For example,** … | 12
+S Reason 2 | **Another reason is that** … | 10
+K Your example has a person, a place or a number
+K You wrote <b>is that</b>, not “is because”
+K You did not write <b>I think</b>
+M On the one hand, there are good reasons why many people paint their home themselves. The most obvious one is that it saves money. For example, my neighbour painted four rooms last summer, and she only paid for the paint and a pizza. Another reason is that people can take their time and choose every colour. They feel proud when they look at the walls.
+--- lex
+model | noun | a small copy of something, for example of a building | mô hình | a small copy | The architect made a paper [[model]] of the school.
+push | verb | to move something away from you with your hands | đẩy | move with your hands | Don’t pull the door. You have to [[push]] it.
+gentle | adjective | not steep or strong | thoai thoải, nhẹ nhàng | not steep | My grandmother can walk up this [[gentle]] hill.
+slope | noun | ground that goes up or down | con dốc, lối dốc | a way that goes up or down | The children rolled the ball down the [[slope]].
+wheelchair | noun | a chair with wheels for a person who can’t walk | xe lăn | a chair with wheels | There is a lift for people in a [[wheelchair]].
+quite | adverb | more than a little, but not very | khá | fairly | The exam was [[quite]] easy, but not very easy.
+judge | noun | a person who decides who wins | giám khảo | a person who chooses the winner | Every [[judge]] gave the singer ten points.
+winner | noun | the person who is first in a competition | người thắng cuộc | the person who comes first | The [[winner]] of the race got a gold cup.
+trip | noun | a short journey to a place and back | chuyến đi | a short journey | Our class is going on a [[trip]] to the zoo.
+ready | adjective | finished and able to be used | xong, sẵn sàng | finished | Dinner will be [[ready]] in ten minutes.
+--- lmiss
+Questions 1–5 – “What is special about it?” There are five buildings but only ___ letters, so you need some letters twice. :: three|five|six :: Ba chữ cái A, B, C cho năm tòa nhà.
+“I can push this wall with one finger” means that the walls can ___. :: move|break|talk :: Tường di chuyển được.
+“In his hospital, there aren’t any.” The word before this sentence will tell you ___. :: what is missing|what is new|who is ill :: any thay cho danh từ vừa nhắc tới.
+Question 6 – “Who chooses the winner?” You may hear the architects first, but the answer may be ___. :: different|longer|the same :: Người phỏng vấn đoán, người kia sửa lại.
+Question 7 – “What do the judges like about Mai’s design?” Listen after the word ___. :: because|but|when :: because: nêu lý do.
+Question 8 – “What is the problem with Lena’s design?” Listen for something that she ___. :: forgot|liked|bought :: she’d forgotten …
+Question 9 – “What does the winner get?” The reporter will probably ___ first. :: guess wrong|tell the truth|laugh :: A lot of money? – I’m afraid not.
+Question 10 – “next year” or “in two years”? “It takes a bit longer than that” means ___. :: not next year|this year|never :: Lâu hơn sang năm.
+--- lseg
+0 :: Who is waiting for the prize? :: five students|five architects|five children :: five students are waiting for the design prize.
+1 :: How does Anna’s school change in the afternoon? :: It becomes one large room.|It gets eight new rooms.|It closes its doors. :: in the afternoon, it’s one big hall.
+2-3 :: Why did Ben design a hospital without stairs? :: He had a bad time on stairs.|Stairs cost too much money.|His mother is a doctor. :: Ben broke his leg last year, and he hated the stairs.
+4-5 :: What can people buy at Mai’s bus station? :: honey|flowers|bread :: People can buy the honey.
+6-7 :: What does Daniel say about Tom’s office? :: It uses Anna’s idea.|It is too normal.|It has no meeting rooms. :: It’s Anna’s idea, really.
+8-9 :: Where can people read in Lena’s library? :: under a tree on the roof|in a garden behind it|on a bench downstairs :: read on the roof, under an apple tree.
+12-13 :: Who noticed the problem with the library? :: a nine-year-old boy|a famous architect|the reporter :: a boy of nine noticed …
+14-17 :: What is better than the trip? :: The design will be built.|The prize is a lot of money.|The winner gets a job. :: the city is going to build the design!
+--- ldic
+Reporter :: Can you show us their [[models]]?
+Daniel :: You go up on a long, [[gentle]] slope, even in a [[wheelchair]].
+Daniel :: She’s put flowers and bees on [[top]] of it.
+Reporter :: Tom’s office looks [[quite]] normal.
+Reporter :: Who’s going to [[choose]] the winner?
+Daniel :: This year, the [[judges]] are twelve children from the local school.
+Daniel :: She uses the old buses as [[walls]].
+Daniel :: But there’s something better: the city is going to [[build]] the [[design]]!
+
+=== 9
+--- use
+Tall white [[columns]] hold up the roof of the temple. (c…) :: <b>column</b>: cột trụ; nhiều cột nên thêm s.
+The tower is ___, so there are no corners in any room. :: circular|solid|temporary :: <b>circular</b>: hình tròn.
+It’s hot. Let’s sit in the [[shade]] of that tree. (s…) :: <b>in the shade</b>: trong bóng râm.
+The wall is made of ___ rock. You can’t break it with a hammer. :: solid|indoor|circular :: <b>solid</b>: rắn chắc.
+This is only a [[temporary]] bridge. The new one will open in June. (t…) :: <b>temporary</b>: tạm thời.
+There is an ___ pool, so you can swim in winter. :: indoor|outdoors|insider :: <b>indoor</b> + danh từ: trong nhà.
+The house is [[surrounded]] by high trees. (s…) :: <b>be surrounded by</b>: được bao quanh bởi.
+Every ___ in the stadium has a good view of the grass. :: seat|column|shade :: <b>seat</b>: chỗ ngồi.
+The ice hotel is a strange [[structure]]. It melts every spring. (s…) :: <b>structure</b>: công trình.
+There are paintings of birds on the ___, so bring a pillow and look up. :: ceiling|seat|basement :: <b>ceiling</b>: trần nhà.
+The view from the roof is ___. :: impressive|impress|impression :: is + tính từ: <b>impressive</b>.
+The [[architect]] wanted every room to have sunlight. (a…) :: <b>architect</b>: kiến trúc sư.
+--- gram If and would rather | First and second conditional, your opinion · 12 questions | If you learn this page, your essay will grow. If essays had lifts, this page would be the button!
+R Really possible | **If** + present, … **will / can** + V | **If you buy** a flat, you **will need** money.
+R Only imagination | **If** + past, … **would** + V | **If I had** a castle, I **would invite** you.
+R What I prefer | **would rather** + V + **than** + V | I **would rather rent than buy**.
+R Advice | **If I were you**, I **would** + V | **If I were you**, I **would ask** the owner.
+If you live in the centre, you ___ need a car. :: won’t|wouldn’t|didn’t :: If + hiện tại, … will / <b>won’t</b>.
+If I [[had]] (have) a million dollars, I would buy an island. :: Điều tưởng tượng: If + quá khứ.
+If houses could talk, they ___ tell funny stories. :: would|will|must :: If + could, … <b>would</b> + V.
+I would rather live in a small house [[than]] share a big one. :: would rather … <b>than</b> …
+Find the mistake: “I would rather to live by the sea.” :: to|would|by :: would rather + V, không có <b>to</b>.
+Find the mistake: “If it will rain, we will stay indoors.” :: will rain|stay|indoors :: Sau If dùng hiện tại: <b>rains</b>.
+If I [[were]] you, I would paint the door red. (be) :: <b>If I were you,</b>: nếu tôi là bạn.
+If the lift ___ broken, take the stairs. :: is|will be|would be :: Sau If dùng thì hiện tại.
+Old houses will fall down if nobody [[repairs]] (repair) them. :: nobody là số ít: <b>repairs</b>.
+Which one is only imagination? :: If I were a bird, I would sleep on your roof.|If I see a bird, I will open the window.|If you feed the birds, they will come back. :: Tôi không thể là chim: dùng were, would.
+~If I had a garden, I would grow lemons. :: If + quá khứ, would + V.
+~I would rather walk than wait for the lift. :: would rather + V + than + V.
+--- build Build your writing – Tall towers or low houses? (Body 2) | Step 2: sentences · Step 3: view 2 and your opinion | Now cross the street and speak for the other side. Then, at last, tell us what YOU think!
+On the [[other]] hand, there are also strong arguments for low buildings. :: <b>On the other hand,</b>: mở thân bài 2.
+First of [[all]], low houses are more human. (a…) :: <b>First of all,</b>: trước hết.
+In low houses, neighbours meet in the street, ___ people in towers only meet in the lift. :: whereas|because of|such as :: So sánh trái ngược: <b>whereas</b>.
+~Although towers save land, they cost more to build. :: Although + câu, câu.
+Find the mistake: “Although low houses need more land, but they are safer in a fire.” :: but|more|safer :: Đã có Although thì bỏ <b>but</b>.
+If the power goes off, people on the fortieth floor ___ walk down. :: will have to|would had to|having to :: If + hiện tại, … <b>will have to</b>.
+In my [[opinion]], a city needs both. (o…) :: <b>In my opinion,</b>: theo ý em.
+Personally, I would rather ___ in a low house with a garden. :: live|to live|living :: would rather + V.
+Which opinion is clear AND has a reason? :: I prefer low houses, because children can play outside.|I think both views are interesting and very good for people.|Some people agree, and some people do not agree with this. :: Ý kiến cần rõ ràng và có lý do.
+~Towers should only be built near the station. :: should + be + V3.
+--- cloze Step 3 | Put Body 2 and the opinion together · 12 gaps
+On the other hand, there are also [[strong]] arguments [[for]] low buildings. First of [[all]], people feel closer to each other. In a low house, neighbours meet in the garden, [[whereas]] in a tower, they only meet in the [[lift]]. What is [[more]], tall buildings make the streets dark and windy. [[Although]] they save land, they also need a [[lot]] of energy.
+In my [[opinion]], a city needs both types. If towers are [[built]] near the station, the old streets [[can]] stay as they are. Personally, I would rather live in a low house [[than]] on the fortieth floor.
+--- para Your turn: pay a painter, and your opinion | 60
+T “It is better to pay a painter.” Write a short Body 2: view 2 with one reason and one example, then your own opinion.
+S Turn | **On the other hand,** … | 12
+S Example with “if” | **If** …, **they** … | 12
+S Opinion | **In my opinion,** … | 10
+S What you prefer | **I would rather** … **than** … | 10
+K You used <b>although</b> or <b>whereas</b> once
+K After <b>would rather</b>, you wrote the verb without “to”
+K Your opinion has a reason
+M On the other hand, a painter does the work better and faster. If people have never painted a ceiling, they will need a week, whereas a painter finishes it in an hour. In my opinion, it depends on the room. I would rather paint my bedroom myself than pay for it, because nobody looks at the corners. For the living room, however, I would call a painter.
+--- lex
+decide | verb | to choose after you think | quyết định | choose | We must [[decide]] where to eat before we get too hungry.
+fair enough | phrase | used to say that you understand and accept an idea | hợp lý, được thôi | OK, I accept that | “I’m too tired to go out.” “[[Fair enough]]. Let’s watch a film.”
+instead | adverb | in the place of something else | thay vào đó | in its place | There was no fish, so we had chicken [[instead]].
+heater | noun | a machine that makes a room warm | máy sưởi | a machine for warm air | Turn on the [[heater]]. It’s only ten degrees in here.
+outside | adverb | not in a building | ở ngoài trời | in the open air | It’s a warm evening, so let’s eat [[outside]].
+opposite | preposition | on the other side and facing something | đối diện | across from | The bank is [[opposite]] the cinema, across the street.
+lorry | noun | a large vehicle for carrying heavy things | xe tải | a truck | The [[lorry]] carried twenty tonnes of bricks.
+next door | phrase | in the next house or flat | nhà kế bên | in the next house | The people [[next door]] have four dogs.
+pot | noun | a deep container for cooking | cái nồi | something for cooking soup | The soup is in the big [[pot]] on the cooker.
+order | verb | to ask for food or other things and pay for them | đặt, gọi món | ask for and buy | I’m too tired to cook, so let’s [[order]] some noodles.
+--- lmiss
+Questions 1–5 – “Where will it go?” One letter may be right for two or more things, so ___. :: you can use a letter again|you must use each letter once|you need more letters :: Năm đồ vật, chỉ ba chỗ.
+“I’d love that, but …” Listen carefully, because the first idea is probably ___. :: wrong|right|old :: Sau but mới là quyết định cuối.
+“Yes, then I can reach my books at night.” The bookcase will go near the ___. :: bed|cooker|door :: reach my books at night: gần giường.
+“We can drink our coffee there.” The table will go ___. :: outside on the balcony|under the bed|next to the bath :: Uống cà phê ngoài ban công.
+Gap 6 – “The sofa came from their ___.” :: a person, for example|a time|an adjective :: their + danh từ.
+Gap 7 – “the lift … is too ___” :: an adjective|a noun|a verb :: too + tính từ.
+Gap 8 – “Tom will bring a ___.” :: a thing that helps to move furniture|a kind of weather|a person’s name :: bring a + danh từ.
+Gap 9 – “They must be quiet, because there is a ___ next door.” :: somebody who may be asleep|something that is broken|a loud noise :: Phải giữ yên lặng vì có người cần ngủ.
+--- lseg
+1-2 :: Why will the desk go in the bedroom? :: Anna needs a quiet place.|It is too big for the door.|Lena wants the window. :: I have to study in the evening, and you’ll be watching films there.
+4-5 :: Why can’t the bookcase go next to the sofa? :: There isn’t enough space.|The books are too heavy.|The sofa is too old. :: It won’t fit.
+6-7 :: What do they already have in the kitchen? :: a table|a heater|a desk :: We’ve already got a table in the kitchen.
+8-9 :: What does Lena think about the piano? :: They may not need it.|It is her favourite thing.|It should be red. :: Do we really need a piano?
+11-12 :: How will the boys bring everything up? :: on the stairs|in the lift|through the window :: We’ll have to use the stairs.
+12 :: Who owns the lorry? :: Tom’s father|Tom|one of his friends :: his father’s lorry.
+13 :: When did Lena meet the neighbour? :: this morning|last week|at three o’clock :: I met the mother this morning.
+14-15 :: Why don’t they cook? :: The pots are in a box.|The cooker is broken.|They have no food. :: All our pots are at the bottom of a box.
+--- ldic
+Anna :: Let’s [[decide]] where everything goes before the boys [[arrive]].
+Anna :: It’s better in the [[bedroom]].
+Lena :: Shall we put it at the end of your bed [[instead]]?
+Lena :: Let’s have it [[outside]] on the balcony.
+Anna :: It can’t go in the bedroom, because there’s no [[room]] left.
+Anna :: So it has to go [[opposite]] the sofa.
+Lena :: And they mustn’t [[shout]] on the stairs.
+Lena :: Let’s just [[order]] pizza.
+
+=== 10
+--- use
+The old cinema was ___ last week. Now there is only dust. :: demolished|preserved|restored :: <b>demolish</b>: phá dỡ.
+We must [[preserve]] these wall paintings for our children. (p…) :: <b>preserve</b>: bảo tồn.
+Workers spent five years ___ the palace, and now it looks new again. :: restoring|refusing|demolishing :: <b>restore</b>: phục chế.
+The owner [[refused]] to sell, even for a million dollars. (r…) :: <b>refuse to</b> + V: từ chối.
+The company made her a very good [[offer]] for the house. (o…) :: <b>make an offer</b>: đưa ra giá.
+The walls are made of grey ___. :: concrete|landmark|developer :: <b>concrete</b>: bê tông.
+A ___ wants to build forty flats on the football field. :: developer|neighbourhood|column :: <b>developer</b>: chủ đầu tư.
+My uncle never changes his mind. He is as [[stubborn]] as a donkey. (s…) :: <b>stubborn</b>: bướng bỉnh.
+The island is [[surrounded]] by clear blue water. (s…) :: <b>be surrounded by</b>: được bao quanh bởi.
+The lighthouse is a ___ that every sailor knows. :: landmark|offer|suburb :: <b>landmark</b>: địa danh ai cũng biết.
+The door is made of ___ wood and weighs 80 kilos. :: solid|circular|temporary :: <b>solid</b>: đặc, chắc.
+It’s a friendly [[neighbourhood]]. Everybody says hello. (n…) :: <b>neighbourhood</b>: khu phố.
+--- gram Its or it’s? Commas and small words | The checks that save your essay · 12 questions | A tiny comma can save a big building. Put on your helmet and check every sentence!
+R its / it’s | **its** = of it · **it’s** = it is, it has | **It’s** old, but **its** walls are strong.
+R their / there / they’re | of them · place, there is · they are | **They’re** selling **their** house over **there**.
+R Comma | first words**,** + sentence · **Although** …**,** … | **In my opinion,** it is ugly.
+R Two sentences | full stop, or **and / but / so** | ~~It is old, we love it.~~ It is old**, but** we love it.
+The house is famous for [[its]] blue door. (its / it’s) :: Cửa của ngôi nhà: <b>its</b>.
+I like this street because ___ quiet. :: it’s|its|it :: it is quiet = <b>it’s</b>.
+Many people paint [[their]] houses before the festival. (their / there) :: Nhà của họ: <b>their</b>.
+___ are three old theatres in the city. :: There|Their|They’re :: <b>There are</b>: có.
+Where does the comma go? “Although it was cold we slept outside.” :: after “cold”|after “Although”|after “slept” :: Hết vế Although mới đặt dấu phẩy.
+Which one is correct? :: The flat is small, but it is cosy.|The flat is small, it is cosy.|The flat is small but, it is cosy. :: Hai câu nối bằng dấu phẩy + but.
+Find the mistake: “In my opinion the house should be saved, because it is a landmark.” :: no comma after “opinion”|“be saved” is wrong|“because” is wrong :: <b>In my opinion,</b> cần dấu phẩy.
+Find the spelling mistake: “The goverment wants to restore the temple.” :: goverment|restore|temple :: Đúng là <b>government</b>, có chữ n.
+Find the spelling mistake: “We beleive that the building is important.” :: beleive|building|important :: Đúng là <b>believe</b>.
+The owners say that [[they’re]] going to move. (they’re / their) :: they are going to = <b>they’re</b>.
+~It’s beautiful, and its garden is huge. :: It’s = it is; its garden = vườn của nó.
+~There are people who love their old street. :: There are + người; their + danh từ.
+--- build Build your writing – Tall towers or low houses? (first and last paragraph) | Step 2: sentences · Step 3: an introduction and a conclusion | Your essay has two strong floors. Now give it a front door and a roof!
+People have different opinions [[about]] how tall a city should be. :: opinions <b>about</b> + how …
+“Cities should build more skyscrapers” = “cities need more ___ buildings” :: tall|tower|height :: skyscrapers = <b>tall buildings</b>.
+While some want to see more towers, [[others]] think that buildings should be low. (o…) :: <b>While some …, others …</b>
+~This essay will discuss both views. :: Câu báo trước nội dung bài.
+Which introduction is better? :: The one with new words and a clear opinion.|The one that copies every word of the question.|The one that gives three reasons and an example. :: Mở bài: viết lại đề bằng lời của mình và nêu ý kiến.
+Is this from the introduction or the conclusion? “In conclusion, both types of building have their advantages.” :: the conclusion|the introduction|Body 1 :: In conclusion: mở kết bài.
+[[While]] towers save land, low houses are better for families. (W…) :: <b>While</b> + câu, câu: nhắc lại hai phía.
+What must you NOT do in a conclusion? :: add a completely new reason|repeat your opinion in new words|look back at both views :: Kết bài không thêm ý mới.
+Find the mistake: “In conclusion I believe that, a city needs both.” :: the comma is in the wrong place|“believe” is wrong|“needs” is wrong :: Đúng: In conclusion<b>,</b> I believe that a city needs both.
+~I believe that a city needs both types. :: I believe that + câu.
+--- cloze Step 3 | Put the first and the last paragraph together · 12 gaps
+People have [[different]] opinions [[about]] how tall a city should be. [[While]] some want to see more skyscrapers, [[others]] think that buildings should be [[low]]. This [[essay]] will discuss both [[views]], and I will [[explain]] why I believe that a city needs a good mix.
+In [[conclusion]], both types of building have [[their]] advantages. Although towers [[save]] land, low houses are better for families and for old people. The best [[solution]] is to build tall towers near the station and to keep the other streets as they are.
+--- para Your turn: the painter essay, first and last | 65
+T Some people like to paint their home themselves. Others think that it is better to pay a painter. Write the introduction (two sentences) and the conclusion (two sentences).
+S Different opinions | **People have different opinions about** … | 10
+S Two views | **While some** …, **others** … | 14
+S Conclusion | **In conclusion, both** … **have** … | 9
+S Opinion | **I believe that** … | 12
+K You used other words, not the words of the task
+K There is a comma after <b>In conclusion</b>
+K The conclusion has no new reason
+M People have different opinions about who should paint a house. While some enjoy doing it themselves, others would rather pay for a good job. This essay will look at both sides. In conclusion, both ways have their advantages. While it is cheaper to do the work yourself, a painter is faster. I believe that small rooms are a nice family project, but that big ceilings should be left to a person with a long ladder.
+--- lex
+closer | adverb | at a shorter distance | gần hơn | nearer | Come [[closer]]. I want to tell you a secret.
+nap | noun | a short sleep during the day | giấc ngủ trưa, chợp mắt | a short sleep | My grandfather has a [[nap]] after lunch.
+narrow | adjective | not wide | hẹp | not wide | The street is so [[narrow]] that a car can’t go through it.
+tax | noun | money that people must pay to the government | thuế | money for the government | There is a high [[tax]] on cigarettes in our country.
+medicine | noun | something you take when you are ill | thuốc | something for ill people | Take this [[medicine]] twice a day for a week.
+smell | verb | to have or notice a smell | có mùi, ngửi | have an odour | The kitchen still [[smells]] of fish.
+ghost | noun | the spirit of a dead person that some people believe they see | con ma | a spirit | Children say that a [[ghost]] lives in the empty house.
+tiny | adjective | very small | nhỏ xíu | very small | The baby has [[tiny]] hands.
+collect | verb | to get money or things from many people | quyên góp, thu gom | get together | We want to [[collect]] money for the animal hospital.
+lit | adjective | with a light or flame | được thắp sáng | with lights on | At night, the bridge is [[lit]] by hundreds of lamps.
+--- lmiss
+Question 1 – “Why are the houses so narrow?” The guide says, “It wasn’t because people were poor.” This reason is ___. :: wrong|right|new :: It wasn’t because …: loại lý do này.
+Question 2 – “What did the first house sell?” The speaker may talk about a ___ that is still there. :: smell|queue|price :: Gỗ vẫn còn mùi thảo dược.
+Question 3 – “What is behind the green door?” Children have one story, but the guide ___. :: has been inside|has lost the key|believes them :: I’ve been inside: cô biết sự thật.
+Question 4 – “Who saved the last house?” You will hear about three groups. Two of them did ___ for the house. :: nothing good|the painting|everything :: Chính quyền không có tiền, chủ đầu tư muốn phá.
+Gap 7 – “it is only ___ metres wide” :: a number that may have a point|a date|a colour :: Có thể là số thập phân: 2.8.
+Gap 8 – “the roof was damaged by a ___” :: something that happened|a place|an adjective :: damaged by a + sự việc.
+Gap 9 – “people still live on the ___ floor” :: a word like first or second|a word like big or old|a word like one or two :: Số thứ tự.
+Gap 10 – “the best time to come” is a time of the ___. :: day|year|week :: Buổi trong ngày.
+--- lseg
+0 :: Why does the guide speak quietly? :: People are sleeping.|She has lost her voice.|There is a class next door. :: some of the people who live here are having a nap.
+1 :: How did shopkeepers pay less tax? :: They built narrow houses.|They built short houses.|They sold cheap things. :: a tax for every metre at the front.
+2 :: What is longer than the front of the oldest house? :: the guide’s car|the guide’s street|the next house :: My car is longer than that.
+3 :: What do people often believe about the roof? :: There was a fire.|There was a flood.|It is 180 years old. :: People often think that there was a fire.
+4 :: What is special about the grandmother? :: She was born in the house.|She owns the gallery.|She built the house. :: She was born in that room.
+5 :: What is the air like in the garden? :: always cool|always dry|very smoky :: the air there is always cool.
+6 :: What did the developer want? :: a hotel|a school|a market :: a developer wanted to build a hotel.
+7 :: When are the lanterns lit? :: at six|at one|at nine :: The lanterns are lit at six.
+--- ldic
+Woman :: You’ve probably [[noticed]] how narrow the houses are.
+Woman :: In the past, [[shopkeepers]] paid a tax for every metre at the front.
+Woman :: This was a [[medicine]] shop, and the wood still [[smells]] of herbs.
+Woman :: The ground floor is a [[gallery]] now, but there’s a family on the second floor.
+Woman :: Children say that there’s a [[ghost]] behind it.
+Woman :: The last house in the street was nearly [[demolished]] in 2012.
+Woman :: They [[collected]] enough money in six weeks, and it was [[restored]].
+Woman :: You can take as many [[photos]] as you like.
+
+=== 11
+--- gram All the tools of Unit 10 | Modals, reasons, conditionals · 14 questions | Today is a test day. Check your toolbox before you climb the ladder!
+R Modals | **must / should / can / might** + V or **be** + V3 | Repairs **must be paid** by the owner.
+R Reasons | **because** + sentence · **because of** + noun | **because of** high rents
+R Two sides | **Although** …, … · …, **whereas** … | **Although** it is small, it is mine.
+R Conditionals | If + present, **will** · If + past, **would** | If I **bought** a flat, I **would stay** here.
+People who rent ___ pay for repairs. The owner pays. :: don’t have to|mustn’t|might :: Không cần phải trả: <b>don’t have to</b>.
+You [[mustn’t]] paint the walls. It is not allowed. (must + not) :: Không được phép: <b>mustn’t</b>.
+Rents should [[be]] lower in big cities. :: should + <b>be</b> + tính từ.
+Many people rent ___ high house prices. :: because of|because|although :: Sau đó là cụm danh từ.
+If you rent a flat, you [[can]] move whenever you like. (c…, it is possible) :: If + hiện tại, … <b>can</b> + V.
+If I ___ rich, I would buy the whole street. :: were|am|will be :: Điều tưởng tượng: If I <b>were</b>.
+I would rather rent a big flat than [[buy]] (buy) a small one. :: than + V nguyên mẫu.
+Find the mistake: “Although renting is easy, but it is expensive.” :: but|easy|expensive :: Bỏ <b>but</b>.
+Find the mistake: “Another reason is that owners can to decorate their home.” :: to|that|their :: can + V, không có <b>to</b>.
+Owners pay once, ___ tenants pay every month. :: whereas|because of|unless of :: So sánh trái ngược: <b>whereas</b>.
+A home of your own can make you feel [[safe]]. (not in danger) :: feel + tính từ: <b>safe</b>.
+The flat is small, but ___ balcony is huge. :: its|it’s|their :: Ban công của căn hộ: <b>its</b>.
+~If the rent goes up, we will have to move. :: If + hiện tại, will have to.
+~Young people might prefer to rent a room. :: might + V.
+--- build Build your writing – Rent or buy? (ideas for Body 2) | Step 2: sentences · Step 3: a paragraph for buying a home | In your homework today, you write for the people who rent. Tonight, meet the people who want their own front door!
+Which reason is FOR buying a home? :: You can change anything you like.|You can move to a new city quickly.|The owner pays for the repairs. :: Nhà của mình thì muốn sửa gì cũng được.
+On the other hand, there are strong arguments [[for]] buying a home. :: arguments <b>for</b> + V-ing.
+First of all, the money is not ___. :: lost|lose|losing :: is not + V3: <b>lost</b>.
+~Owners can paint the walls in any colour. :: can + V.
+People with their own home do not have to ask ___ for permission. :: anybody|nobody|somebody else’s :: Câu phủ định: <b>anybody</b>.
+For [[instance]], my aunt built a small library under her stairs. (i…) :: <b>For instance,</b> = For example,
+Although it is hard at the beginning, it ___ easier later. :: gets|is getting to|get :: it + <b>gets</b> + so sánh hơn: trở nên.
+What is [[more]], a home can be passed on to your children. :: <b>What is more,</b>: hơn nữa.
+Find the mistake: “If they will lose their job, they still have a home.” :: will lose|still|have :: Sau If dùng hiện tại: <b>lose</b>.
+~A home of your own makes you feel safe. :: make + người + V.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+On the [[other]] hand, there are also strong [[arguments]] for buying a home. First of all, the money is not [[lost]]. People who rent pay every month, [[whereas]] owners pay for something that will be [[theirs]] one day. They can also [[change]] everything without asking anybody.
+For [[instance]], my aunt took out a wall and built a small library [[under]] her stairs. What is [[more]], a home can be passed [[on]] to the children. [[Although]] the first years are hard, many owners say that they [[sleep]] better than before.
+--- lex
+open to the public | phrase | that everyone can visit | mở cửa cho công chúng | that anyone can visit | The palace is [[open to the public]] every Sunday.
+normally | adverb | usually | thông thường | usually | [[Normally]], the shop closes at six, but today it’s open late.
+climb | verb | to go up something | leo lên | go up | You have to [[climb]] 300 steps to see the view.
+view | noun | what you can see from a place | quang cảnh | what you see from a place | We had a wonderful [[view]] of the lake from our window.
+cotton | noun | a soft white material for clothes that comes from a plant | bông, vải bông | a plant material for clothes | This shirt is made of soft [[cotton]].
+stand | verb | to be in a place (about a building or thing) | tọa lạc, đứng | be in a place | The statue will [[stand]] in front of the museum.
+change your mind | phrase | to have a new opinion or decision | đổi ý | think differently | If you [[change your mind]], phone me before five.
+practical | adjective | useful in real life | thiết thực, thực tế | useful | The guide gave us some [[practical]] information about buses.
+guided tour | noun | a visit with a person who explains things | chuyến tham quan có hướng dẫn | a visit with a guide | We joined a [[guided tour]] of the old town.
+comfortable | adjective | nice to wear or use | thoải mái | nice to wear | These shoes are so [[comfortable]] that I can walk all day.
+--- lmiss
+Questions 1–5 – There are six sentences and five buildings, so ___. :: one sentence is extra|one building has two answers|you need a letter twice :: Dư một đáp án.
+“It used to be a factory.” The speaker may say: “For a hundred years, ___.” :: it was a cotton factory|it will be a factory|it had no factory :: used to be: ngày trước từng là.
+“It is the oldest building in the city.” The speaker may say: “nothing in the city is ___.” :: older|newer|as tall :: Không gì cũ hơn = cũ nhất.
+“It is closed to visitors for the rest of the year.” The speaker may say: “This is the ___ weekend when you can go inside.” :: only|first|best :: Chỉ cuối tuần này mới mở.
+Gap 6 – “dates: 20 and ___ September” :: a date|a month|a time :: Cuối tuần: hai ngày liền nhau.
+Gap 7 – “10 a.m. to ___ p.m.” :: a time|a price|a day :: Giờ đóng cửa.
+Gap 8 – “all visits are ___” :: an adjective|a plural noun|a place :: are + tính từ.
+Gap 10 – “wear comfortable ___” :: a plural noun|a singular noun|a verb :: wear comfortable + danh từ số nhiều.
+--- lseg
+0 :: How many buildings will the speaker talk about? :: five|three|eight :: Here are five that you shouldn’t miss.
+1 :: Who used the Fire Tower in the past? :: firemen|visitors|soldiers :: Firemen used to watch over the city from it.
+2 :: What is special about the hall in the bank? :: its glass ceiling|its old columns|its gold doors :: with its glass ceiling.
+3 :: Who works in the Mill Arts Centre today? :: artists|cotton workers|developers :: today, artists work where the machines used to stand.
+4 :: What do some people think about the Central Library? :: It is ugly.|It is too old.|It is too small. :: Some people call it ugly.
+5 :: What happened to St Anne’s Hall last year? :: The roof was repaired.|A wall fell down.|It was closed for ever. :: The roof was restored last year.
+7 :: Why must people book a guided tour? :: The groups are small.|The tours are expensive.|The guides are new. :: each group is limited to fifteen people.
+8 :: What is the problem for some visitors? :: There are many stairs.|There are no toilets.|There is no café. :: There are a lot of stairs, and not every building has a lift.
+--- ldic
+Announcer :: This weekend is Open Doors Weekend, when some of the most interesting buildings in our city open to the [[public]].
+Announcer :: This weekend, you can [[climb]] the 190 steps to the top.
+Announcer :: The view is [[spectacular]].
+Announcer :: The developer wanted to [[demolish]] it, but the city [[refused]].
+Announcer :: The Central Library is our newest building, and it’s still [[controversial]].
+Announcer :: You may change your [[mind]].
+Announcer :: Now, some [[practical]] information.
+Announcer :: There are a lot of stairs, and not every building has a [[lift]].
+--- rlex
+by hand | phrase | by a person, without a machine | bằng tay | without a machine | My grandmother made this dress [[by hand]].
+science fiction | noun | stories about the future, space and robots | khoa học viễn tưởng | stories about the future | I love [[science fiction]] films about other planets.
+rail | noun | a metal bar that something can move along | thanh ray | a metal bar | The train moves slowly along the [[rail]].
+mixture | noun | two or more things put together | hỗn hợp | things put together | Pour the [[mixture]] of eggs and milk into the pan.
+layer | noun | something flat that lies on top of another thing | lớp | a flat piece on top of another | There was a thin [[layer]] of snow on the car.
+wasted | adjective | used badly or thrown away | bị lãng phí | not used well | Cook less, and no food will be [[wasted]].
+replace | verb | to take the place of somebody or something | thay thế | take the place of | Will robots [[replace]] teachers one day?
+crowded | adjective | full of people | đông đúc | full of people | The beach is too [[crowded]] in July.
+pollution | noun | dirty air, water or land | sự ô nhiễm | dirty air or water | Cars cause a lot of air [[pollution]] in big cities.
+recycled | adjective | used again to make something new | tái chế | used again | This notebook is made of [[recycled]] paper.
+--- rtrans
+Imagine a house that is not built by hand but printed, like a page from your computer. :: Hãy tưởng tượng một ngôi nhà không xây bằng tay mà được in ra, như một trang giấy từ máy tính của bạn.|Hãy tưởng tượng một ngôi nhà được xây bằng tay rồi vẽ lại thật đẹp, như một trang giấy trong máy tính của bạn.|Hãy tưởng tượng một ngôi nhà không có người ở mà chỉ có máy in và máy tính. :: not … but …: không phải … mà …
+It sounds like science fiction, but thousands of people already live in such homes. :: Nghe như chuyện viễn tưởng, nhưng đã có hàng ngàn người sống trong những ngôi nhà như vậy.|Nghe như chuyện viễn tưởng, và hiện giờ vẫn chưa có người nào dám sống trong những ngôi nhà như vậy.|Hàng ngàn người đã đọc chuyện viễn tưởng trong những ngôi nhà như vậy. :: already: đã · such homes: những ngôi nhà như vậy.
+Next, a huge printer is taken to the place where the house will stand, and it is set up on metal rails. :: Tiếp theo, một máy in khổng lồ được đưa tới nơi sẽ dựng nhà và lắp trên đường ray kim loại.|Tiếp theo, ngôi nhà được chở trên đường ray kim loại tới nơi đặt một cái máy in khổng lồ.|Tiếp theo, một máy in khổng lồ được chở tới nhà máy để làm ra những thanh ray kim loại. :: is set up: được lắp đặt.
+It lays down a thin layer of concrete, then another on top, and another, until the walls are complete. :: Nó trải một lớp bê tông mỏng, rồi thêm một lớp lên trên, rồi lớp nữa, cho tới khi tường xong.|Nó trải một lớp bê tông thật dày một lần duy nhất, rồi người thợ xây tiếp cho tới khi tường xong.|Nó gỡ từng lớp bê tông mỏng ra khỏi tường, hết lớp này tới lớp khác, cho tới khi xong. :: thin layer: lớp mỏng · until: cho tới khi.
+Finally, workers add the roof, the windows and the doors by hand, because the machine cannot print those. :: Cuối cùng, thợ lắp mái, cửa sổ và cửa ra vào bằng tay, vì máy không in được những thứ đó.|Cuối cùng, máy in luôn cả mái, cửa sổ và cửa ra vào, nên thợ không phải làm gì bằng tay.|Cuối cùng, thợ tháo mái, cửa sổ và cửa ra vào bằng tay, vì máy in chúng bị sai. :: add: lắp thêm · those: những thứ đó.
+It also uses exactly as much concrete as the walls need, so very little is wasted. :: Nó cũng dùng đúng lượng bê tông mà tường cần, nên lãng phí rất ít.|Nó cũng dùng nhiều bê tông hơn lượng mà tường cần, nên lãng phí rất nhiều.|Nó cũng dùng ít bê tông hơn lượng mà tường cần, nên tường không được chắc. :: as much … as: đúng bằng lượng · wasted: bị lãng phí.
+However, I do not believe that printers will replace builders soon. :: Tuy nhiên, tôi không tin rằng máy in sẽ sớm thay thế thợ xây.|Tuy nhiên, tôi không tin rằng thợ xây biết dùng máy in.|Vì vậy, tôi tin chắc rằng máy in sẽ sớm thay thế hết thợ xây. :: replace: thay thế · soon: sớm.
+Most of them can only print one or two floors, so they are no solution for crowded cities, where people need tall buildings. :: Phần lớn chỉ in được một hoặc hai tầng, nên không phải là giải pháp cho thành phố đông đúc cần nhà cao.|Phần lớn in được rất nhiều tầng, nên là giải pháp tốt cho những thành phố đông đúc đang cần nhà cao.|Phần lớn chỉ in được một hoặc hai căn nhà mỗi năm, nên các thành phố đông đúc phải chờ lâu. :: floor: tầng · solution: giải pháp.
+Besides, concrete is not a green material: producing it causes a great deal of pollution. :: Ngoài ra, bê tông không phải vật liệu xanh: làm ra nó gây ô nhiễm rất nhiều.|Ngoài ra, bê tông không có màu xanh lá: khi sơn nó, người ta gây ô nhiễm rất nhiều.|Ngoài ra, bê tông là vật liệu xanh: làm ra nó giúp giảm ô nhiễm rất nhiều. :: green: thân thiện môi trường · a great deal of: rất nhiều.
+Some architects say that printed houses all look the same and have no soul. :: Một số kiến trúc sư nói nhà in trông giống hệt nhau và không có hồn.|Một số kiến trúc sư nói mỗi ngôi nhà in trông một khác và rất có hồn.|Một số kiến trúc sư nói rằng họ in những ngôi nhà giống hệt nhà của mình. :: look the same: trông giống nhau · soul: hồn.
+The real question is not how the walls are made. :: Câu hỏi thật sự không phải là tường được làm ra thế nào.|Câu hỏi thật sự là ai đã làm ra những bức tường này.|Không ai thật sự hỏi tường được làm bằng gì và ở đâu. :: how … are made: được làm ra thế nào.
+If printing makes good homes cheaper, we should welcome it. :: Nếu in nhà giúp nhà tốt rẻ hơn, chúng ta nên hoan nghênh.|Nếu in nhà làm cho nhà đắt hơn, chúng ta vẫn nên hoan nghênh nó.|Nếu in nhà giúp nhà tốt rẻ hơn, chúng ta nên mời khách tới chơi. :: welcome it: hoan nghênh, đón nhận.
+
+=== 12
+--- lex
+unusual | adjective | different from what is normal | khác thường | not normal | A house on a rock is an [[unusual]] place to live.
+step | noun | one of the flat parts of a staircase | bậc thang | a part of the stairs | Be careful! The last [[step]] is broken.
+be allowed to | phrase | to have permission to do something | được phép | may, have permission to | You will [[be allowed to]] go in at ten o’clock, not before.
+lamp | noun | a thing that gives light | đèn | a thing that gives light | The [[lamp]] on my desk gives a soft yellow light.
+salt | noun | something white that you put on food and that is in sea water | muối | white stuff in sea water | There is too much [[salt]] in this soup.
+rough | adjective | with big waves (about the sea) | động, có sóng lớn | with big waves | The sea was so [[rough]] that the boat couldn’t leave.
+suddenly | adverb | quickly and when you don’t expect it | đột nhiên | without warning | [[Suddenly]], all the lights went out.
+engine | noun | the part of a machine that makes it move | động cơ | the part that makes a machine move | The car stopped because the [[engine]] was too hot.
+miss | verb | to feel sad because something is not there any more | nhớ | feel sad without | I love my new city, but I [[miss]] my old friends.
+coast | noun | the land next to the sea | bờ biển | the land by the sea | We drove along the [[coast]] and stopped at every beach.
+--- lmiss
+Gap 1 – “lived there for ___ years”. You may hear two ages and have to ___. :: find the difference|add them|choose the bigger one :: Từ 3 tuổi tới 12 tuổi.
+Gap 2 – “number of steps to the top”. You may also hear the step where ___ was. :: her bedroom|the boat|the shop :: Có hai con số: phòng ngủ và đỉnh tháp.
+Gap 3 – “her job as a child: to clean the ___” :: a plural or uncountable noun|a verb|an adjective :: clean the + danh từ.
+Gap 4 – “problem with circular rooms: the ___”. What doesn’t fit against a round wall? :: cupboards and beds|lamps and light|food and water :: Đồ đạc trong nhà.
+Gap 5 – “food came by boat every ___” :: a day of the week|a number|a person :: every + ngày trong tuần.
+Gap 6 – “learned her lessons by ___” :: a way to hear a teacher far away|a kind of boat|a time :: Học từ xa.
+Gap 8 – “turned the lamp by ___” :: a way of doing it without a machine|a way of travelling|a day :: Máy hỏng nên phải dùng tay.
+Gap 10 – “misses the sound of the ___”. Be careful: the first thing that you hear may be ___. :: wrong|louder|older :: People think that …, but …
+--- lseg
+1 :: How old was Rosa when she left the lighthouse? :: twelve|nine|three :: we left when I was twelve.
+3 :: Where was her bedroom? :: at step number 90|at the top|next to the sea :: My bedroom was at step number 90.
+4-5 :: What was Rosa not allowed to do? :: touch the lamp|clean the windows|climb the stairs :: I wasn’t allowed to touch the lamp.
+6-7 :: Who made their furniture? :: her father|her brother|a shop on the coast :: My father had to build everything himself.
+8-9 :: What happened when the sea was rough? :: They ate beans.|They walked to a shop.|They had no food. :: we ate beans for another week.
+10-11 :: When did the lessons start? :: at nine|at ten|at eight :: at nine o’clock every morning.
+12-13 :: Who turned the lamp that night? :: the whole family|the computer|her father alone :: My parents, my brother and I.
+14-15 :: What did Rosa do last year? :: She slept in the hotel.|She bought the building.|She repaired the light. :: I spent a night there last year.
+--- ldic
+Reporter :: My guest today is Rosa Lind, who [[grew]] up in a very unusual home.
+Reporter :: How many [[steps]] did you have to climb?
+Rosa :: I wasn’t [[allowed]] to touch the lamp, but I cleaned the windows around it.
+Rosa :: After a storm, they were white with [[salt]].
+Rosa :: Normal [[furniture]] doesn’t [[fit]].
+Rosa :: If the sea was too [[rough]], we ate beans for another week.
+Rosa :: It wasn’t the lamp, it was the [[engine]] that turned it.
+Rosa :: It used to [[sing]] in the stairs.

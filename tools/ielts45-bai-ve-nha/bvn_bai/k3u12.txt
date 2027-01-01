@@ -1,0 +1,503 @@
+=== 22
+--- use
+A balanced [[diet]] has a lot of vegetables and not much sugar. (d…) :: <b>diet</b>: chế độ ăn.
+Tomatoes are the main ___ in this sauce. :: ingredient|portion|treatment :: <b>ingredient</b>: nguyên liệu.
+The [[portions]] are so big here that we always share one. (p…) :: <b>portion</b>: khẩu phần; động từ are nên dùng số nhiều.
+I usually have a ___ at four o’clock, such as a banana or some nuts. :: snack|diet|medicine :: <b>snack</b>: món ăn vặt.
+Oranges are full of [[vitamin]] C. (v…) :: <b>vitamin</b> C: không thêm s khi có chữ cái theo sau.
+Beans are cheap and very ___. :: nutritious|harmful|overweight :: <b>nutritious</b>: bổ dưỡng.
+Sushi is often made with [[raw]] fish. (r…, not cooked) :: <b>raw</b>: sống, chưa nấu.
+Our cat is ___ because three neighbours give it breakfast. :: overweight|nutritious|raw :: <b>overweight</b>: thừa cân.
+Too much sun can be [[harmful]] to your skin. (harm) :: <b>harmful to</b>: có hại cho.
+Washing your hands can ___ many illnesses. :: prevent|treat|cook :: <b>prevent</b>: ngăn ngừa trước khi xảy ra.
+The [[treatment]] took six weeks, and now he can walk again. (treat) :: <b>treatment</b>: quá trình điều trị.
+Take this ___ twice a day, after your meals. :: medicine|snack|portion :: <b>take medicine</b>: uống thuốc.
+--- gram A few or few? A little or little? | Small words, big difference · 12 questions | “I have a few friends” and “I have few friends.” One letter, and the party is over!
+R Enough, positive | **a few** + plural · **a little** + uncountable | I have **a few** eggs. We can make a cake!
+R Not enough, negative | **few** + plural · **little** + uncountable | There is **little** time. Hurry up!
+R Count the uncountable | a **piece** of · a **slice** of · a **bottle** of · a **bar** of | two **slices of bread**
+R Only with uncountable | an **amount** of, **less** · countable: a **number** of, **fewer** | a large **amount of** salt
+There’s ___ milk left, so we can make pancakes. :: a little|a few|few :: milk không đếm được, còn đủ dùng: <b>a little</b>.
+He has ___ free time, so he can’t cook during the week. :: little|a little|few :: Gần như không có: <b>little</b>.
+Only a [[few]] people in my class eat breakfast. (not many) :: people đếm được: <b>a few</b>.
+Let me give you a [[piece]] of advice. (p…) :: advice không đếm được: <b>a piece of</b> advice.
+Could I have two [[slices]] of bread, please? (s…) :: <b>a slice of</b>: lát; two nên thêm s.
+A large ___ of sugar is hidden in this drink. :: amount|number|piece :: sugar không đếm được: <b>amount</b>.
+A growing ___ of people are allergic to nuts. :: number|amount|slice :: people đếm được: <b>number</b>.
+Find the mistake: “The doctor gave me some useful advices.” :: advices|some|gave :: advice không có số nhiều.
+Find the mistake: “You should eat less biscuits.” :: less|should|eat :: biscuits đếm được: <b>fewer</b>.
+How [[much]] salt do you put in your soup? :: salt không đếm được: How <b>much</b>.
+~There is very little fruit in the canteen. :: very little + không đếm được.
+~Few children like raw onions. :: Few + số nhiều: rất ít.
+--- build Build your writing – Not enough sleep (type and ideas) | Step 2: sentences · Step 3: your first ideas | Essay question: “In many cities, more and more people do not get enough sleep. Why is this happening? What can be done to change it?” Don’t fall asleep over it!
+Which type of question is it? :: two questions|both views|opinion :: Why …? What …?: hai câu hỏi.
+What goes into Body 1? :: why people sleep too little|what can be done about it|whether I like to sleep :: Body 1 trả lời câu hỏi thứ nhất.
+There are [[several]] reasons for this trend, but there are also ways to change it. (s…) :: <b>several</b>: một vài, nhiều.
+Which idea is a reason? :: Many people work late in the evening.|Companies should close at five o’clock.|People could go to bed at ten. :: should, could: giải pháp; câu nêu sự thật là lý do.
+Which idea is a solution? :: Cities could turn off the bright adverts at night.|Many streets are as bright at night as they are in the day.|People watch films until midnight. :: <b>could</b> + V: gợi ý giải pháp.
+~Many people look at a screen in bed. :: look at a screen: nhìn màn hình.
+People work ___ hours, so they go to bed late. :: long|much|large :: <b>work long hours</b>: làm việc nhiều giờ.
+Another [[reason]] is the noise in big cities. :: <b>Another reason is</b> + danh từ.
+Find the mistake: “There are several reason for this trend.” :: reason|There are|trend :: several + số nhiều: <b>reasons</b>.
+~There are also ways to change this. :: ways to + V.
+--- cloze Step 3 | Put your first ideas together · 12 gaps
+More and [[more]] people in big cities do not get [[enough]] sleep. There are several [[reasons]] for this. Firstly, many people work long [[hours]], so they have dinner late and go to bed even [[later]]. Secondly, they look at a [[screen]] in bed. One short film becomes three, and [[suddenly]] it is two in the morning. A [[third]] reason is the noise of the traffic.
+However, there are also [[ways]] to change this. People could leave their phones in the kitchen, companies [[could]] stop sending messages in the evening, and cities could make the streets [[quieter]] at night. Then everybody would be in a better [[mood]] at breakfast.
+--- para Your turn: no time for lunch | 50
+T Essay question: “Many office workers never take a real lunch break. Why is this happening? What can be done to change it?” Write your first ideas: two reasons and one solution.
+S Start | **There are several reasons why** … | 12
+S Reason 1 | **Firstly,** … | 12
+S Reason 2 | **Another reason is** … | 10
+S Solution | **However,** … **could** … | 12
+K You have two different reasons
+K Your solution has <b>could</b> or <b>should</b>
+K You used at least two words from today’s word list
+M There are several reasons why office workers never take a real lunch break. Firstly, they have too much work, so they eat a snack in front of their computer. Another reason is the price of a meal in the city. However, companies could open a small canteen with nutritious food and turn off all the computers for half an hour.
+--- lex
+canteen | noun | a place where people eat at school or at work | căng tin | a place to eat at school | The [[canteen]] serves 300 lunches every day.
+questionnaire | noun | a list of questions to find out what people think | bảng câu hỏi | a list of questions | Please answer all ten questions in the [[questionnaire]].
+twice a week | phrase | two times every week | hai lần một tuần | two times in seven days | She plays tennis [[twice a week]], on Monday and Friday.
+balloon | noun | a small bag of air, often at children’s parties | bóng bay | a bag of air for parties | The red [[balloon]] flew over the roof and away.
+hungry | adjective | needing to eat | đói | needing food | I’m so [[hungry]] that I could eat the menu.
+label | noun | a small paper on a product that gives information | nhãn mác | a paper on a bottle or a box | The [[label]] says that this drink has nine spoons of sugar.
+queue | noun | a line of people who are waiting | hàng người chờ | a line of waiting people | There was a long [[queue]] in front of the ice cream shop.
+break | noun | a short time when you stop working | giờ nghỉ | a short rest | We have a 30-minute [[break]] at noon.
+sandwich | noun | two pieces of bread with something between them | bánh mì kẹp | bread with something in it | I made a cheese [[sandwich]] for the train.
+pound | noun | the money that people use in the UK | đồng bảng Anh | British money | This apple costs one [[pound]]. Is it made of gold?
+--- lmiss
+Gap 1 – “Student Daniel, class ___”. A class name can have a number and ___. :: a letter|a colour|a date :: 10C, 9A: số và chữ cái.
+Gap 2 – “Eats here ___ times a week”. “It used to be …” gives you ___ information. :: old|new|secret :: used to: chỉ quá khứ, không phải đáp án.
+Gap 3 – “chicken with ___”. “Not the one with A, the one with B.” The answer is ___. :: B|A|both :: Not A: loại A.
+Gap 4 – “Does not eat ___”. Another way to say this is “I’m ___ to it.” :: allergic|hungry|happy :: allergic to = không ăn được.
+Gap 5 – “The portions are too ___.” :: an adjective|a noun|a number :: too + tính từ.
+Gap 7 – “the ___ at the desk” :: a noun|an adjective|a verb :: the + danh từ.
+Gap 8 – “more fresh ___” :: something to eat|a person|a day of the week :: fresh + đồ ăn.
+Gap 9 – “Would pay £ ___”. “Three pounds fifty” is written ___. :: 3.50|350|53 :: Ba bảng năm mươi xu: 3.50.
+--- lseg
+0-1 :: What is Daniel doing? :: eating|cooking|waiting for a friend :: if I can eat my sandwich at the same time.
+4-5 :: Why does he come more often now? :: There is a new cook.|The meals are cheaper.|His class is bigger. :: since they changed the cook.
+8-9 :: What happens if he eats fish? :: His face gets bigger.|He falls asleep.|He loses weight. :: my face looks like a balloon.
+10-11 :: Why does he have a sandwich with him? :: The meals don’t fill him.|The canteen is closed.|He doesn’t like the chicken. :: I’m hungry again after an hour.
+12-13 :: Why did he stop drinking orange juice? :: It has too much sugar.|It is too expensive.|It is always warm. :: So much sugar!
+14-15 :: How long is the break? :: half an hour|a quarter of an hour|one hour :: the break is only 30.
+16-17 :: What is wrong with the bananas? :: They are old.|They are too small.|They cost too much. :: they’re always brown.
+20-21 :: Why did he change his answer? :: because of today’s soup|because of the queue|because of his class :: the soup was really good today.
+--- ldic
+Anna :: I’m asking [[students]] about the new canteen.
+Daniel :: But since they changed the [[cook]], I’ve come four times a week.
+Daniel :: If I eat it, my face looks like a [[balloon]].
+Daniel :: I’m [[hungry]] again after an hour.
+Daniel :: I always had orange juice until I read the [[label]].
+Anna :: What’s the biggest [[problem]], in your opinion?
+Daniel :: Yesterday, I [[waited]] for 15 minutes, and the break is only 30.
+Daniel :: Three pounds [[fifty]], but not four.
+
+=== 23
+--- use
+These apples are [[organic]]. The farmer uses no chemicals. (o…) :: <b>organic</b>: hữu cơ.
+Some farmers use ___ to kill insects. :: chemicals|labels|consumers :: <b>chemical</b>: hóa chất.
+Carrots grow best in soft, deep [[soil]]. (s…) :: <b>soil</b>: đất trồng.
+Read the ___ before you buy a product. :: label|crop|soil :: <b>label</b>: nhãn mác.
+[[Consumers]] want cheap food, but they also want good food. (c…, people who buy things) :: <b>consumer</b>: người tiêu dùng.
+There is no scientific ___ that carrots help you to see in the dark. :: evidence|label|crop :: <b>evidence</b>: bằng chứng, không đếm được.
+I [[doubt]] that he cooked this himself. The bag from the restaurant is still on the table. (d…) :: <b>doubt</b>: nghi ngờ; chữ b câm.
+Why don’t you ___ the chips for a salad? :: swap|prove|doubt :: <b>swap A for B</b>: đổi A lấy B.
+Rice is the most important [[crop]] in this region. (c…) :: <b>crop</b>: cây trồng.
+Fresh fish is ___, but many people can’t pay for it. :: nutritious|affordable|harmful :: <b>nutritious</b>: bổ dưỡng.
+The shop sells fruit at [[affordable]] prices. Even students can buy it. (afford) :: <b>affordable</b>: giá phải chăng.
+Can you ___ that this water is clean? :: prove|swap|grow :: <b>prove</b>: chứng minh.
+--- gram A, an, the or nothing? | The smallest words in English · 12 questions | Three letters can change a story. “A man came in. The man was my father!”
+R First time, one of many | **a** / **an** + singular | I bought **a** carrot and **an** egg.
+R We both know which one | **the** | **The** carrot was orange. **The** egg was broken.
+R In general | **no article** + plural / uncountable | **Vegetables** are healthy. **Sugar** isn’t.
+R Fixed phrases | at **the** supermarket · in **the** morning · **the** same · at school · for lunch | He had soup **for lunch** **at school**.
+I ate ___ apple and some nuts. :: an|a|the :: apple bắt đầu bằng nguyên âm: <b>an</b>.
+___ water is important for your body. :: Water|The water|A water :: Nói chung: không có mạo từ.
+I bought a pizza. [[The]] pizza was cold. :: Lần thứ hai nhắc tới: <b>The</b>.
+It takes ___ hour to cook this soup. :: an|a|the :: hour có h câm: <b>an</b> hour.
+Is there [[a]] supermarket near here? :: Một cái bất kỳ: <b>a</b>.
+Find the mistake: “The children need a healthy food.” :: a healthy|need|children :: food nói chung không đếm được: bỏ <b>a</b>.
+Find the mistake: “We have the lunch at noon.” :: the lunch|at noon|have :: have lunch, không có <b>the</b>.
+Both shops sell the [[same]] bread. (s…) :: <b>the same</b> + danh từ.
+Who is ___ owner of this dog? :: the|a|an :: Chỉ có một chủ: <b>the</b>.
+She is ___ European farmer. :: a|an|one :: European đọc bắt đầu bằng /j/: <b>a</b>.
+~Organic vegetables are more expensive in the city. :: Nói chung, số nhiều, không mạo từ.
+~The soup on the table is cold. :: The soup: món đã xác định.
+--- build Build your writing – Not enough sleep (one reason) | Step 2: sentences · Step 3: Idea, Explanation, Example | One idea is a seed. Give it water, and it becomes a paragraph. Today, we grow a reason!
+Which sentence gives the IDEA? :: One of the main reasons is that people take their phones to bed.|For example, my brother watches ten short films every night.|This means that their brain stays awake. :: One of the main reasons …: câu nêu ý.
+One of the main [[reasons]] is that people look at a screen until midnight. :: One of + số nhiều.
+This ___ that their brain thinks that it is still daytime. :: means|mean|meaning :: This + <b>means</b> that.
+~The light of the screen keeps them awake. :: keep + người + tính từ.
+For [[example]], my flatmate says “just one more video” every night. :: <b>For example,</b> + câu.
+Which example is the best? :: My sister went to bed at ten, but she was still reading messages at one.|Some people do some things at night, and this is often not good.|For example, sleep is very good and important for everybody. :: Ví dụ tốt có người, thời gian, chi tiết.
+As a ___, she fell asleep in her maths test. :: result|reason|cause :: <b>As a result</b>: kết quả là.
+Find the mistake: “One of the main reason is that people work late.” :: reason|work|main :: One of the main <b>reasons</b>.
+People work late, [[so]] they have dinner at nine or ten. (a result) :: <b>so</b>: nên.
+~She is always tired in the morning. :: always đứng sau is.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+One of the [[main]] reasons is [[that]] people take their phones to bed. This [[means]] that they look at a bright [[light]] until midnight, and their [[brain]] thinks that it is still daytime. For [[example]], my sister goes to bed at ten, [[but]] she reads messages and watches funny cats until one. In the morning, she needs three alarm clocks. Last week, she [[even]] fell asleep in a maths test. As a [[result]], her teacher phoned our parents.
+[[Another]] reason is work. Many people do not leave the office [[before]] eight, [[so]] they have no quiet time in the evening.
+--- para Your turn: no time for lunch, one reason | 55
+T Essay question: “Many office workers never take a real lunch break. Why is this happening? What can be done to change it?” Write ONE reason with an explanation and an example.
+S Idea | **One of the main reasons is that** … | 14
+S Explanation | **This means that** … | 12
+S Example | **For example,** … (a person, a place or a number) | 16
+S Result | **As a result,** … | 9
+K Your example has a person, a place or a number
+K You wrote <b>One of the main reasons</b> with s
+K You have only one idea in the paragraph
+M One of the main reasons is that office workers have too much to do. This means that they eat quickly in front of their computer and answer messages at the same time. For example, my aunt has a sandwich at her desk every day, and last week she put the sauce on her keyboard. As a result, she needed a new keyboard and a new lunch.
+--- lex
+talk | noun | a speech in front of a group | bài nói, bài thuyết trình | a speech | Her [[talk]] about sharks was so good that nobody looked at the clock.
+shelf | noun | a long, flat board where you put things | kệ | a board for books or products | The sugar is on the top [[shelf]], where the children can’t reach it.
+thief | noun | a person who steals | kẻ trộm | a person who steals | The [[thief]] ran away with my bike.
+trolley | noun | a big basket on wheels in a supermarket | xe đẩy hàng | a basket on wheels | My [[trolley]] always goes to the left.
+missing | adjective | that is not there but should be | bị thiếu | not there | One page of my book is [[missing]], and now I don’t know the end.
+past | preposition | from one side of something to the other | đi ngang qua | by, along the side of | We walked [[past]] the school and turned left.
+kind | noun | a type | loại | a type | What [[kind]] of music do you like?
+cash desk | noun | the place in a shop where you pay | quầy thu ngân | the place where you pay | Please pay at the [[cash desk]] near the door.
+damaged | adjective | broken or not perfect any more | bị hư, bị dập | broken, not perfect | The box fell off the lorry, and the eggs were [[damaged]].
+quiz | noun | a game with questions | trò chơi câu hỏi | a game with questions | Our team won the [[quiz]], because Tom knows every river.
+--- lmiss
+Question 1 – “Why did they choose this topic?” Mai says “It was my mother’s, really.” She means her mother’s ___. :: idea|shop|book :: It was your idea … It was my mother’s.
+Question 2 – “What did they do first?” Listen for “The first thing ___ …”. :: was|will|must :: The first thing was …
+Question 3 – “People stay longer” is the same as “They ___ leave quickly.” :: don’t|always|must :: stay longer, ngược với leave quickly.
+Question 4 – “What surprised Tom?” “I knew about A, but not about that.” A was ___ for her. :: not new|a surprise|a mistake :: Đã biết thì không bất ngờ.
+Question 5 – “I’d ___ give them a quiz” means “I want to give them a quiz more than a cake.” :: rather|never|already :: would rather: thích hơn.
+Questions 6–10 – Labels on a plan. “right at the back” is ___ the entrance. :: far from|next to|above :: at the back: cuối cửa hàng.
+Questions 6–10 – “at eye level” means ___. :: not high and not low|near the floor|behind the door :: Ngang tầm mắt.
+Questions 6–10 – Two answers can be the same letter. Listen for the word ___. :: too|never|only :: it’s at the door, too.
+--- lseg
+2 :: What does Mai’s mother want to buy? :: only milk|three bags|a new phone :: She goes out to buy milk.
+4-5 :: What did the manager think about Tom? :: He wanted to steal something.|He drew very well.|He wanted a job. :: The manager thought that I was a thief.
+6 :: How do people walk when the music is slow? :: slowly|quickly|in a line :: people walk slowly.
+7 :: What does Tom say about the trolleys? :: They have doubled in size.|They are forty years old.|They are difficult to push. :: twice as big as they were 40 years ago.
+8-9 :: Why is the milk at the back? :: You must pass everything else.|It is cold there.|Nobody needs it. :: You have to walk past everything else.
+11 :: What do the flowers make people think? :: All the products are fresh.|The shop is expensive.|It is somebody’s birthday. :: you think that everything in the shop is fresh.
+14 :: Who wants the sweets? :: a bored child|a tired manager|an old customer :: You’re waiting, your child is bored …
+15-16 :: Why do people buy crisps after fruit? :: They feel good about themselves.|They are still hungry.|The crisps are cheaper. :: you’ve bought something healthy, so you feel good.
+--- ldic
+Mai :: She goes out to buy milk, and she [[comes]] back with three bags.
+Tom :: Yes, I drew every [[shelf]].
+Mai :: When it’s slow, people walk slowly, and they stay [[longer]].
+Tom :: If you only put in two things, you feel that something is [[missing]].
+Tom :: You have to walk [[past]] everything else.
+Tom :: The [[cheap]] ones are near the floor.
+Tom :: It gets [[damaged]] under the other things.
+Tom :: And I’ll bring a very [[small]] trolley.
+
+=== 24
+--- use
+I have an [[appointment]] with the dentist at nine. (a…) :: <b>appointment</b>: cuộc hẹn với bác sĩ, nha sĩ.
+You should go for a ___ once a year, even when you feel well. :: check-up|stretch|muscle :: <b>check-up</b>: khám tổng quát.
+After the match, every [[muscle]] in my body hurt. (m…) :: <b>muscle</b>: cơ bắp; chữ c câm.
+I sang all evening, and now I have a ___ throat. :: sore|regular|harmful :: <b>a sore throat</b>: đau họng.
+Cats [[stretch]] their legs every time they wake up. (s…) :: <b>stretch</b>: duỗi, căng cơ.
+Take a deep ___ and count to ten. :: breath|breathe|habit :: <b>take a deep breath</b>: hít một hơi sâu. breathe là động từ.
+Please be quiet. I can’t [[concentrate]] on my homework. (c…) :: <b>concentrate on</b>: tập trung vào.
+She swims ___, every Monday and every Thursday. :: regularly|regular|rarely :: Bổ nghĩa cho swims: trạng từ <b>regularly</b>.
+Eating in front of the TV is a bad [[habit]]. (h…) :: <b>habit</b>: thói quen.
+My evening ___ is always the same: tea, book, bed. :: routine|appointment|breath :: <b>routine</b>: nếp sinh hoạt.
+Smoking is ___ to everybody in the room. :: harmful|harmless|harmfully :: <b>harmful to</b>: có hại cho.
+The [[treatment]] for a cold is simple: sleep and hot tea. (treat) :: <b>treatment for</b>: cách điều trị.
+--- gram Because, because of, so that, as a result | Reasons and results in an essay · 12 questions | Why? Because. So what? As a result. Two small questions carry the whole essay!
+R Reason + clause | **because** + subject + verb | I was late **because it rained**.
+R Reason + noun | **because of / due to** + noun | I was late **because of the rain**.
+R Aim | **so that** + subject + can / could · **to** + verb | He left early **so that he could** catch the bus.
+R Result | **so** · **As a result,** · **so** + adjective + **that** | It was **so hot that** we couldn’t sleep.
+He couldn’t sleep ___ the noise. :: because of|because|so :: the noise là danh từ: <b>because of</b>.
+She went to bed early ___ she had a test. :: because|because of|due to :: Theo sau là câu: <b>because</b>.
+The class was so boring [[that]] the teacher fell asleep. :: so + tính từ + <b>that</b>.
+I turned off my phone so that I [[could]] sleep. (can, past) :: so that + could (quá khứ).
+The flight was late [[due]] to bad weather. (d…) :: <b>due to</b> + danh từ.
+Find the mistake: “I stayed at home because of I was ill.” :: because of|stayed|ill :: Theo sau là câu: <b>because</b>.
+Find the mistake: “People sit all day. As result, they have a sore back.” :: As result|all day|have :: As <b>a</b> result.
+We opened the window ___ some fresh air. :: to get|for get|so that get :: Mục đích: <b>to</b> + V.
+It was such a [[small]] room that the bed touched both walls. (the opposite of “big”) :: such a + tính từ + danh từ + that.
+Many people are overweight, ___ doctors are worried. :: so|because|that :: Kết quả: <b>so</b>.
+~He was so tired that he slept in his shoes. :: so + adj + that.
+~She walks to work to stay healthy. :: to + V chỉ mục đích.
+--- build Build your writing – Not enough sleep (introduction and a solution) | Step 2: sentences · Step 3: two short paragraphs | You know the reasons. Now be the hero with the solution. Capes are optional!
+It is [[true]] that many people sleep less than their grandparents did. (t…) :: <b>It is true that</b>: đúng là.
+There are several reasons for this, ___ there are also ways to change it. :: but|because|so that :: Hai ý trái nhau: <b>but</b>.
+Which sentence is better for the introduction? :: In big cities, an increasing number of people do not sleep enough.|I am writing this essay because my teacher gave me this question.|Sleep, sleep, sleep: who does not love it? :: Viết lại đề bằng từ khác, giọng trang trọng.
+~As for the solutions, one effective way would be to start work later. :: As for the solutions, one effective way would be to + V.
+Companies [[should]] not send messages after six o’clock. (s…) :: <b>should not</b> + V.
+As a result, people ___ have a quiet evening. :: would|will had|are :: Kết quả tưởng tượng: <b>would</b> + V.
+What is [[more]], schools could teach children about sleep. :: <b>What is more,</b>: hơn nữa.
+Which example is the best? :: A good example of this is a school in my town, where lessons now start at nine.|A good example of this is many schools in many places, where many things are better.|A good example of this is that it is a good example. :: Ví dụ có nơi chốn và con số cụ thể.
+Find the mistake: “One effective way would be turn off the phone.” :: turn off|effective|would :: would be <b>to</b> turn off.
+~Since then, far fewer students have come late. :: Since then + hiện tại hoàn thành.
+--- cloze Step 3 | Put the two paragraphs together · 12 gaps
+It is [[true]] that an increasing [[number]] of people in big cities do not get enough sleep. There are [[several]] reasons for this, such as screens and long working hours, [[but]] there are also ways to change it.
+As [[for]] the solutions, one effective [[way]] would be to start the day later. A good [[example]] of this is a school in my town, [[where]] lessons now begin at nine. Since then, the students [[have]] been less tired, and their marks are better. What is [[more]], companies should not send any messages [[after]] six o’clock. As a [[result]], people would have a quiet evening and a better night.
+--- para Your turn: no time for lunch, one solution | 55
+T Essay question: “Many office workers never take a real lunch break. Why is this happening? What can be done to change it?” Write ONE solution with an example and a result.
+S Solution | **As for the solutions, one effective way would be to** … | 18
+S Example | **A good example of this is** …, **where** … | 18
+S Result | **As a result,** … | 10
+S One more idea | **What is more,** … **could** … | 9
+K After <b>would be to</b>, you used a verb
+K Your example is about a real place or person
+K You used <b>As a result,</b> with a comma
+M As for the solutions, one effective way would be to close the office for half an hour at noon. A good example of this is my uncle’s company, where all the lights go out at twelve. As a result, everybody eats together, and nobody works in the dark. What is more, companies could give their workers free fruit and a comfortable room.
+--- lex
+experiment | noun | a test to find out if something is true | thí nghiệm | a scientific test | The [[experiment]] showed that plants like light.
+volunteer | noun | a person who offers to do something | người tình nguyện | a person who offers to help | We need one [[volunteer]] to hold the snake.
+laboratory | noun | a room where scientists work | phòng thí nghiệm | a room for scientists | There are 40 mice in the [[laboratory]].
+comfortable | adjective | nice to sit or sleep in | thoải mái | nice to sit in | This chair is so [[comfortable]] that I never want to get up.
+daytime | noun | the time when it is light outside | ban ngày | not the night | Bats sleep in the [[daytime]] and fly at night.
+assistant | noun | a person who helps somebody in their work | trợ lý | a person who helps the boss | My [[assistant]] will give you the key.
+wire | noun | a long, thin piece of metal | dây điện, dây kim loại | a thin piece of metal | A mouse has eaten the [[wire]] of my lamp.
+press | verb | to push with your finger | ấn, nhấn | push with a finger | [[Press]] the green button to open the door.
+memory | noun | the ability to remember things | trí nhớ | the ability to remember | My [[memory]] is terrible. What was your name again?
+deep | adjective | (of sleep) from which it is hard to wake up | (ngủ) sâu | not light | He was in a [[deep]] sleep and didn’t hear the storm.
+--- lmiss
+Gap 1 – “number of volunteers tonight: ___” :: a number|a name|a time :: number of … : con số.
+Gap 2 – “a bed, a lamp and a ___” :: a singular noun|a plural noun|a verb :: a + danh từ số ít.
+Gap 3 – “no coffee and no ___ after 6 p.m.” :: something that can keep you awake|something that helps you to sleep|a kind of bed :: Cùng nhóm với coffee: làm khó ngủ.
+Gap 4 – “lights out at ___”. “Half past ten” is ___. :: 10.30|9.30|10.50 :: half past ten: 10.30.
+Gap 5 – “16 small wires on the ___” :: a part of the body|a colour|a room :: Thí nghiệm về giấc ngủ, dây gắn lên cơ thể.
+Gap 6 – “press the ___ button”. You may hear two colours. One is for ___. :: a fire|breakfast|a dream :: The red one is for a fire.
+Gap 8 – “quiet sounds of ___”. “Not music, and not my voice.” These words are ___. :: not the answer|the answer|the title :: Not …: loại đi.
+Gap 10 – “everybody gets £ ___”. “Sixty” and “sixteen” sound similar. In “sixty”, the ___ part is strong. :: first|last|middle :: SIXty nhấn đầu, sixTEEN nhấn cuối.
+--- lseg
+0 :: What do the volunteers have to do? :: sleep|stay awake all night|look after Doctor Green :: help us just by sleeping.
+1 :: What does the camera show? :: when people move|what people read|who is at the door :: we only want to see when you move.
+2 :: What did one man have? :: two phones|a cup of coffee|two letters :: Yes, the second one, too, sir!
+3 :: What can they do before half past ten? :: read|watch a film|drink coffee :: You can read a book if you like.
+4 :: What is true about the wires? :: They don’t hurt.|They look beautiful.|They are red and green. :: It looks terrible, but it doesn’t hurt.
+5 :: What does the doctor say about dreams? :: We all have them.|They last all night.|Only some people have them. :: everybody does it about five times a night.
+6 :: Why do they use the sound of rain? :: They think that it helps people to sleep.|They want to wake the people up.|They like music at work. :: We think that it makes sleep deeper.
+7-8 :: When do the volunteers see the pictures for the first time? :: tonight|tomorrow at seven|after breakfast :: You’ll see fifty pictures tonight.
+--- ldic
+Mrs Green :: There are twelve of you, and you’ll all have your [[own]] room.
+Mrs Green :: There’s a [[comfortable]] bed, a lamp and a small camera above the door.
+Mrs Green :: The light from the screen tells your [[brain]] that it’s daytime.
+Mrs Green :: So please give them to my [[assistant]] now.
+Mrs Green :: If you need something during the night, there are two [[buttons]] next to your bed.
+Mrs Green :: We just [[forget]] it.
+Mrs Green :: We think that it makes sleep [[deeper]], and we want to know if that’s true.
+Mrs Green :: You already look [[tired]].
+
+=== 25
+--- use
+It’s a [[myth]] that we lose most of our heat through the head. It isn’t true. (m…) :: <b>myth</b>: lầm tưởng.
+The government put a ___ on sugary drinks, so they cost more now. :: tax|ban|myth :: <b>put a tax on</b>: đánh thuế.
+My parents always [[encouraged]] me to try new things. (e…) :: <b>encourage sb to do</b>: khuyến khích ai làm gì.
+Companies ___ sweets on children’s TV. :: advertise|digest|prevent :: <b>advertise</b>: quảng cáo.
+Your stomach needs about three hours to [[digest]] a big meal. (d…) :: <b>digest</b>: tiêu hóa.
+A ___ diet has a little of everything. :: balanced|mental|raw :: <b>a balanced diet</b>: chế độ ăn cân bằng.
+Having friends is important for our [[well-being]]. (w…) :: <b>well-being</b>: sức khỏe thể chất và tinh thần.
+We talk about our body, but we often forget our ___ health. :: mental|balanced|sugary :: <b>mental health</b>: sức khỏe tinh thần.
+Is there any [[evidence]] that this tea makes you slim? (e…) :: <b>evidence</b>: bằng chứng.
+Our school has decided to ___ mobile phones in class. :: ban|advertise|encourage :: <b>ban</b>: cấm.
+Clean water prevents many [[diseases]]. (d…) :: <b>disease</b>: bệnh tật; many + số nhiều.
+Friends can ___ what we eat and how much we eat. :: influence|digest|treat :: <b>influence</b>: ảnh hưởng, không có giới từ on khi là động từ.
+--- gram It is caused by, it can be changed if | Passive with can, and real conditionals · 12 questions | The conclusion is your last chance to shine. Two grammar tools, one strong ending!
+R Cause in the passive | noun + **is caused by** + noun | The problem **is caused by** stress.
+R Possible in the passive | **can / could / should be** + V3 | It **can be changed**. More trees **should be planted**.
+R Real condition | **if** + present, … **will / can** | **If** we **eat** well, we **will** feel better.
+R Unless = if not | **unless** + positive verb | Nothing will change **unless** we act.
+Many diseases are caused [[by]] dirty water. :: <b>caused by</b>: do … gây ra.
+This problem can ___ easily. :: be solved|solve|be solving :: can be + V3.
+If schools [[sell]] (sell) fruit, children will eat more of it. :: if + hiện tại đơn.
+If people walk more, they ___ healthier. :: will be|would been|are being :: Câu điều kiện loại 1: <b>will</b> + V.
+Sugary drinks should be [[banned]] (ban) from schools. :: should be + V3: <b>banned</b>, gấp đôi n.
+Find the mistake: “If the price will fall, more people will buy vegetables.” :: will fall|more|buy :: Sau if không dùng will: <b>falls</b>.
+Find the mistake: “The illness can prevented by a vaccine.” :: can prevented|by|illness :: can <b>be</b> prevented.
+You won’t sleep well ___ you turn off your phone. :: unless|if|because :: <b>unless</b> = if not.
+More bike lanes should be [[built]] (build) in the city. :: build, built, <b>built</b>.
+Unhealthy eating is mainly ___ by a lack of time. :: caused|causing|cause :: is + V3.
+~It can be changed if schools help. :: can be + V3, if + hiện tại.
+~More trees should be planted in this street. :: should be + V3.
+--- build Build your writing – Not enough sleep (conclusion) | Step 2: sentences · Step 3: the full essay, but short | A good conclusion is like a good dessert: small, sweet and with no new vegetables in it!
+What does a conclusion do? :: It answers the question once more.|It gives two new examples.|It asks the examiner a question. :: Kết bài trả lời lại câu hỏi, không có ý mới.
+In [[conclusion]], the lack of sleep is mainly caused by screens and long working hours. :: <b>In conclusion,</b>
+The lack ___ sleep makes people ill. :: of|from|in :: <b>the lack of</b> + danh từ.
+…, but it can be [[changed]] (change) if companies and schools help. :: can be + V3.
+~People will sleep better if they leave their phones in the kitchen. :: will …, if + hiện tại.
+Which sentence should NOT be in the conclusion? :: Another reason is that coffee is very cheap now.|In conclusion, there are two main reasons for this problem.|It can be changed if people really want to change it. :: Another reason …: ý mới, phải nằm ở thân bài.
+Find the mistake: “In conclusion, the problem is mainly cause by screens.” :: cause|problem|mainly :: is + V3: <b>caused</b>.
+“Companies should stop sending messages at night” = “People need a ___ evening.” :: quiet|busy|short :: Cùng ý: buổi tối yên tĩnh.
+A conclusion has one or two [[sentences]]. (s…) :: Kết bài khoảng 30–45 từ.
+~A good night is the best medicine. :: the best + danh từ.
+--- cloze Step 3 | The full essay, but short · 12 gaps
+It is true that many people do not sleep enough these days. There are several reasons for this, but it can be [[changed]].
+One of the main [[reasons]] is that people take their phones to bed. This [[means]] that they look at a bright screen until midnight. [[Another]] reason is work. Some people get messages from their boss at eleven, and they cannot [[relax]].
+As for the [[solutions]], one effective way would be to [[leave]] all the phones in the kitchen at night. My family has done this [[since]] March, and now we even talk at breakfast. What is more, companies [[should]] respect the free time of their workers.
+In [[conclusion]], the lack of sleep is mainly [[caused]] by screens and work, but things will get better [[if]] families and companies change a few simple habits.
+--- lex
+caller | noun | a person who phones, for example a radio programme | người gọi điện | a person on the phone | The next [[caller]] is Peter from York.
+shade | noun | a dark, cool place out of the sun | bóng râm | a cool place out of the sun | Let’s sit in the [[shade]] under that tree.
+degree | noun | a unit for measuring temperature (°) | độ (nhiệt độ) | a unit for temperature | It’s 35 [[degrees]] today. Where’s my ice cream?
+water | verb | to give water to plants | tưới cây | give a drink to plants | Can you [[water]] my flowers while I’m away?
+pavement | noun | the path at the side of a road for people who walk | vỉa hè | the path next to the road | Don’t ride your bike on the [[pavement]].
+offer | noun | words that say you are ready to do or give something | lời đề nghị giúp | a promise to help | Thank you for your kind [[offer]], but I can carry it myself.
+bother | verb | to make somebody feel worried or angry | làm phiền | make somebody angry | Does the smoke [[bother]] you? I can close the window.
+make sense | phrase | to be easy to understand, to be reasonable | hợp lý, có lý | be reasonable | It doesn’t [[make sense]] to buy an umbrella for a fish.
+exercise | noun | sport or movement that keeps you healthy | sự vận động, tập thể dục | sport, movement | I get my [[exercise]] from running after the bus.
+studio | noun | a room where radio or TV programmes are made | phòng thu | a room for radio programmes | There are two guests in our [[studio]] today.
+--- lmiss
+Questions 1–5 – What does each caller want? The answer may be at the ___ of what they say. :: end|title|door :: Thường kể vấn đề trước, ý muốn sau.
+“There isn’t any shade!” Mrs Green probably wants ___. :: trees|more sun|a car :: Thiếu bóng râm.
+“My son was hit by a bike.” Marco is probably worried about ___. :: safety|money|noise :: Con bị xe đạp đụng.
+“Nobody has to pay” means “It’s ___.” :: free|expensive|late :: Không phải trả tiền: miễn phí.
+Gap 6 – “___ degrees hotter than the park” :: a number|an adjective|a place :: … degrees: con số.
+Gap 8 – “it costs £ ___ a month now”. The word “now” tells you that the price was ___ before. :: different|the same|written :: now: giá mới.
+Gap 9 – “Daniel lives above a ___.” :: a place in a building|a season|an animal :: lives above a + nơi.
+Gap 10 – “in the studio on ___”. “She couldn’t come on A, so she’ll be here on B.” The answer is ___. :: B|A|A and B :: couldn’t come on A: loại A.
+--- lseg
+1 :: Why doesn’t Mrs Green go out in July? :: Her street is too hot.|She is often ill.|The park is closed. :: There isn’t any shade!
+1-2 :: What does Mrs Green offer to do? :: look after the trees|measure the street|walk with the children :: I’ll water them myself.
+3 :: How is Marco’s son now? :: He is fine.|He is in hospital.|He can’t walk. :: He’s all right now.
+5 :: Why did Lucy stop going to the gym? :: It is too expensive for her.|It is too far away.|She has no time. :: it costs £45 a month, and I’m a student.
+6-7 :: What is Daniel’s problem? :: He can’t sleep.|He can’t eat chips.|He can’t find a job. :: You can’t be healthy if you can’t sleep.
+7 :: What does Daniel say about the smell of chips? :: It is no problem for him.|It makes him hungry.|It makes him ill. :: I’ve got used to that.
+9 :: What does Rosa think is strange? :: The lessons and the lunch don’t fit together.|The children know nothing about food.|The lunch is at twelve. :: vitamins in the morning … chips and cola.
+10 :: What will the reporter do on Friday? :: ask the mayor some questions|phone Daniel again|plant a tree :: I’ll ask her all your questions.
+--- ldic
+Mrs Green :: My street is six [[degrees]] hotter than the park.
+Mrs Green :: I’ll [[water]] them myself.
+Marco :: We need wider [[pavements]] and slower traffic.
+Marco :: Parents have to know that their children are [[safe]].
+Lucy :: Everybody tells us to do more [[exercise]].
+Daniel :: The smell of chips doesn’t [[bother]] me, I’ve got used to that.
+Rosa :: We talk to the children about [[vitamins]] in the morning, and at twelve, they get chips and cola.
+Rosa :: Start with their lunch, and the rest will [[follow]].
+
+=== 26
+--- gram All the tools of Unit 12 | Quantifiers, articles, reasons, passive · 14 questions | Your toolbox is full. Today is a test day, so check every tool before you open the door!
+R How much? | **a few / few / fewer** + plural · **a little / little / less** + uncountable | **few** parks, **little** space
+R a, an, the, nothing | first time · we know which one · in general | **Children** need **a** place to play. **The** place must be safe.
+R Why? | **because** + clause · **because of** + noun · **so that** + can | They stay inside **because of** the traffic.
+R Cause and change | **is caused by** · **can be** + V3 · **if** + present | It **can be changed if** we act.
+There are very ___ parks in our city, so children play in the street. :: few|little|a few :: parks đếm được, gần như không có: <b>few</b>.
+Children have [[less]] free time than we had. (not as much) :: time không đếm được: <b>less</b>.
+___ fresh air is good for everybody. :: Fresh air|A fresh air|The fresh air :: Nói chung, không đếm được: không mạo từ.
+The park near my house has [[a]] small lake. :: Lần đầu nhắc tới: <b>a</b>.
+Many parents say no because [[of]] the traffic. :: because of + danh từ.
+The gate is open so ___ the children can go in. :: that|as|of :: <b>so that</b> + câu.
+Find the mistake: “Accidents are often cause by fast cars.” :: cause|often|fast :: are + V3: <b>caused</b>.
+Find the mistake: “A large amount of children never climb a tree.” :: amount|never|climb :: children đếm được: <b>number</b>.
+The street could be [[closed]] (close) on Sundays. :: could be + V3.
+If the city ___ the street, children will play there. :: closes|will close|closed :: if + hiện tại đơn.
+He gave me a useful [[piece]] of information. (p…) :: <b>a piece of</b> information.
+It was so cold [[that]] nobody wanted to play outside. :: so … <b>that</b>.
+~More playgrounds should be built. :: should be + V3.
+~Few children walk to school these days. :: Few + số nhiều.
+--- build Build your writing – Children who never play outside (one more reason) | Step 2: sentences · Step 3: a paragraph with a third reason | In your homework today, you write about screens, traffic or your own ideas. Here is one more reason: the diary of a busy child!
+One more [[reason]] is that children have too many lessons after school. :: <b>One more reason is that</b>: thêm một lý do.
+This means that there is ___ time for playing. :: little|few|a few :: time không đếm được, gần như không có: <b>little</b>.
+Which sentence is the best explanation? :: This means that their day is as full as the day of a manager.|This means that lessons are lessons and children are children.|This means that I had a piano when I was young. :: Giải thích rõ hơn cho ý “quá nhiều lớp học thêm”.
+~She has English on Monday and piano on Tuesday. :: on + thứ.
+For example, a girl in my street has a lesson ___ day after school. :: every|all|each of :: <b>every day</b>.
+She has a beautiful bike, but she has [[never]] ridden it to the park. (n…, not once) :: has never + V3.
+Parents do this because they want the [[best]] for their children. (good) :: <b>the best</b>: điều tốt nhất.
+However, many parents forget that playing is ___ kind of learning. :: a|an|the :: a kind of: một kiểu.
+Find the mistake: “Childrens learn a lot when they build a tree house.” :: Childrens|when|build :: children đã là số nhiều.
+~As a result, the playground is empty after school. :: As a result, + câu.
+--- cloze Step 3 | Put the third reason together · 12 gaps
+One [[more]] reason is that many children have too many [[lessons]] after school. This means [[that]] their day is as full [[as]] the day of a manager, and there is [[little]] time for playing. [[For]] example, a ten-year-old girl in my street has English on Monday, piano on Tuesday, and maths on Wednesday and Thursday. She has a beautiful red bike, [[but]] she has [[never]] ridden it to the park. Her parents do this [[because]] they want the [[best]] for her. However, they forget that children also learn a lot [[when]] they build a tree house or argue about a ball. As a [[result]], the playground near our house is empty at four o’clock.
+--- lex
+pocket | noun | a small bag in your trousers or coat | túi (quần áo) | a small bag in your coat | I found ten pounds in the [[pocket]] of my old coat.
+step | noun | one movement of your foot when you walk | bước chân | one movement of the foot | The baby took her first [[step]] yesterday.
+advert | noun | a picture or a short film that wants you to buy something | quảng cáo | words and pictures that sell something | I saw an [[advert]] for shoes that can fly.
+machine | noun | a thing with parts that move and do a job | cái máy | a thing that does a job | This [[machine]] makes coffee in ten seconds.
+count | verb | to find out how many there are | đếm | find out how many | [[Count]] the children before the bus leaves.
+decade | noun | ten years | thập kỷ | ten years | I haven’t seen him for a [[decade]], but he still wears the same hat.
+benefit | noun | something good that helps you | lợi ích | something that helps you | The main [[benefit]] of walking is that it costs nothing.
+speed | noun | how fast something moves | tốc độ | how fast something is | The [[speed]] of this train is 300 kilometres an hour.
+goal | noun | something that you want to reach | mục tiêu | something you want to reach | My [[goal]] is to read one book a month.
+give up | phrasal verb | to stop trying | bỏ cuộc | stop trying | Don’t [[give up]]! You’re nearly at the top.
+--- lmiss
+Gap 1 – “first used in ___ in the 1960s” :: a place|a year|a person :: in + nơi; năm đã có sẵn.
+Gap 2 – “a small ___ that counted steps” :: a thing|a person|a number :: that counted steps: một thiết bị.
+Gap 3 – “the number was easy to ___” :: a verb|a noun|an adjective :: easy to + động từ.
+Gap 4 – “16,000 older ___” :: a group of people|a group of machines|a period of time :: followed + nhóm người.
+Gap 5 – “people lived ___ than with 2,700 steps” :: a comparative|a number|a past verb :: … than: so sánh hơn.
+Gap 7 – “the ___ of walking made little difference” :: a noun|a verb|an adjective :: the … of: danh từ.
+Gap 8 – “take the ___, not the lift”. This is something that you use to go ___. :: up and down|to sleep|shopping :: Thay cho thang máy.
+Gap 10 – “walk around while you are on the ___” :: a thing for talking to friends|a part of a street|a kind of food :: be on the …: đang nói chuyện.
+--- lseg
+0 :: Where does the number really come from? :: from an advert|from a doctor|from a phone :: In fact, it comes from an advert.
+1 :: When did the company start to sell the machine? :: after the Olympic Games|before the Olympic Games|during the Olympic Games :: soon after the Olympic Games in Tokyo.
+1 :: What did research say about the number at that time? :: nothing|It was too low.|It was perfect. :: There was no research behind the number.
+2 :: How long did each woman wear a counter? :: seven days|four years|one month :: for a week.
+3 :: Who lived the shortest time? :: the women with the fewest steps|the women with the most steps|the women with 7,500 steps :: lived longer than those who walked only 2,700.
+4 :: What does the speaker say about a slow walk? :: It is as good as a fast one.|It is better than a fast one.|It does nothing for you. :: counted as much as a fast walk.
+5 :: What is the advice about ten thousand steps? :: It is fine as a goal, but not necessary.|Everybody must reach it.|It is dangerous for old people. :: isn’t a magic number. It’s a good goal if you enjoy it.
+6 :: What did the company in Japan want? :: to make money|to help doctors|to organise the Olympic Games :: wanted to sell machines.
+--- ldic
+Woman :: Today’s talk is about a number that many of you carry in your [[pocket]].
+Woman :: There was no [[research]] behind the number.
+Woman :: For [[decades]], nobody tested it.
+Woman :: The results were [[surprising]].
+Woman :: At about 7,500 steps, the benefits [[stopped]] growing.
+Woman :: A [[slow]] walk to the shops counted as much as a fast walk in the park.
+Woman :: First, ten thousand isn’t a [[magic]] number.
+Woman :: Second, [[small]] changes count.
+--- rlex
+childhood | noun | the time when you are a child | thời thơ ấu | the time when you are young | I spent my [[childhood]] in a small house by the sea.
+pine | noun | a tall tree that is green all year | cây thông | a tree that is always green | We sat under an old [[pine]] and listened to the wind.
+records | noun | written information that is kept | hồ sơ, sổ lưu | written information | The [[records]] of the school show that he was never late.
+brick | noun | a hard block that is used for building walls | gạch | a block for building | The house is made of red [[brick]].
+operation | noun | when a doctor cuts a body open to repair something | ca phẫu thuật | when a doctor cuts and repairs | The [[operation]] on his knee took two hours.
+upset | adjective | sad and worried | buồn bã, khó chịu | sad and worried | She was [[upset]] because her cat was missing.
+effect | noun | a change that is caused by something | tác động, hiệu quả | a result, a change | Coffee has a strong [[effect]] on me. I can’t sleep for two days.
+argue | verb | to disagree and discuss | tranh luận | disagree with words | They [[argue]] about the remote control every evening.
+landscape | noun | everything you can see in an area of land | phong cảnh | a view of the countryside | The [[landscape]] is beautiful, with hills and small lakes.
+replace | verb | to take the place of | thay thế | take the place of | A computer can’t [[replace]] a good friend.
+--- rtrans
+As a boy, he had often been ill, and he had spent long weeks in bed at home. :: Hồi nhỏ, ông hay ốm và phải nằm trên giường ở nhà nhiều tuần dài.|Hồi nhỏ, ông ít khi ốm, nhưng thích nằm trên giường ở nhà suốt nhiều tuần liền.|Con trai ông hay ốm nên ông phải ở nhà chăm con nhiều tuần liền bên giường bệnh. :: As a boy: khi còn là cậu bé.
+What had helped him most, he felt, was not a medicine but a tree. :: Ông cảm thấy thứ giúp mình nhiều nhất không phải thuốc mà là một cái cây.|Ông cảm thấy thứ giúp mình nhiều nhất là một loại thuốc làm từ cây.|Ông cảm thấy cả thuốc và cái cây đều không giúp gì cho mình lúc ốm. :: not … but …: không phải … mà là …
+On one floor, some of the rooms looked out on a small group of trees, while the others faced a brown brick wall. :: Ở một tầng, vài phòng nhìn ra một nhóm cây nhỏ, còn các phòng khác đối diện bức tường gạch nâu.|Ở một tầng, vài phòng có trồng cây nhỏ bên trong, còn các phòng khác được sơn tường màu nâu.|Ở một tầng, mọi phòng đều nhìn ra cây nhỏ, và sau hàng cây là một bức tường gạch nâu. :: look out on: nhìn ra · face: đối diện.
+The rooms were the same in every other way, and the nurses did not choose who got which room. :: Các phòng giống nhau ở mọi điểm khác, và y tá không chọn ai nằm phòng nào.|Các phòng khác nhau ở mọi điểm, và y tá chọn phòng đẹp nhất cho người mình quý.|Các phòng giống nhau ở mọi điểm, nên bệnh nhân được tự chọn phòng mình thích nằm. :: in every other way: ở mọi điểm còn lại.
+The patients with the trees went home almost a day earlier than the others. :: Bệnh nhân có cây để nhìn về nhà sớm hơn người khác gần một ngày.|Bệnh nhân có cây để nhìn về nhà muộn hơn những người khác gần một ngày.|Bệnh nhân có cây trong vườn nhà chỉ nằm viện đúng một ngày rồi được về. :: almost a day earlier: sớm hơn gần một ngày.
+They had always thought of a hospital as a kind of machine for repairing bodies. :: Họ luôn xem bệnh viện như một loại máy để sửa chữa cơ thể.|Họ luôn nghĩ bệnh viện cần thêm nhiều máy móc để chữa bệnh.|Họ chưa bao giờ nghĩ bệnh viện lại là nơi sửa chữa các loại máy móc. :: think of A as B: xem A là B.
+Nobody had asked what the patients could see. :: Chưa ai hỏi bệnh nhân nhìn thấy gì.|Không bệnh nhân nào hỏi mình được phép nhìn cái gì.|Không ai hỏi bệnh nhân là mắt họ có còn nhìn rõ không. :: what the patients could see: bệnh nhân nhìn thấy gì.
+Not all of them have found such a strong effect, and researchers still argue about the reasons. :: Không phải nghiên cứu nào cũng thấy tác động mạnh như vậy, và các nhà nghiên cứu vẫn tranh luận về lý do.|Tất cả các nghiên cứu đều thấy tác động mạnh như vậy, và các nhà nghiên cứu đã thống nhất về lý do.|Không nghiên cứu nào thấy có tác động, nên các nhà nghiên cứu không còn tranh luận về lý do nữa. :: Not all: không phải tất cả · argue about: tranh luận về.
+Others think that a view simply takes the mind of the patient off the pain. :: Người khác nghĩ rằng khung cảnh chỉ đơn giản làm bệnh nhân quên đi cơn đau.|Người khác nghĩ rằng khung cảnh làm bệnh nhân tập trung hơn vào cơn đau của mình.|Người khác nghĩ rằng bệnh nhân đau tới mức không để ý gì tới khung cảnh bên ngoài. :: take your mind off: làm quên đi.
+It seems that even a picture of a landscape on the wall helps a little, although a real window works better. :: Có vẻ ngay cả một bức tranh phong cảnh trên tường cũng giúp được chút ít, dù cửa sổ thật hiệu quả hơn.|Có vẻ một bức tranh phong cảnh trên tường giúp được nhiều hơn một cửa sổ thật, dù nó nhỏ hơn.|Có vẻ tranh phong cảnh trên tường không giúp được gì, vì bệnh nhân chỉ cần một cửa sổ thật mà thôi. :: work better: hiệu quả hơn.
+Of course, a tree cannot replace a good doctor, and no hospital should spend its money on flowers and save on staff. :: Tất nhiên cây không thay được bác sĩ giỏi, và không bệnh viện nào nên tiêu tiền vào hoa mà bớt tiền nhân viên.|Tất nhiên cây có thể thay cho bác sĩ giỏi, nên bệnh viện cần tiêu tiền vào hoa và giảm bớt số nhân viên.|Tất nhiên bác sĩ giỏi không thể trồng cây, và bệnh viện không nên bắt nhân viên bỏ tiền mua hoa tặng. :: save on: tiết kiệm khoản … · staff: nhân viên.
+But the idea of Ulrich is cheap, and it has no harmful effects. :: Nhưng ý tưởng của Ulrich ít tốn kém và không có tác hại nào.|Nhưng ý tưởng của Ulrich rẻ tiền nên có khá nhiều tác hại.|Nhưng ý tưởng của Ulrich tốn kém, dù nó không gây hại cho ai cả. :: harmful effects: tác hại.
+
+=== 27
+--- lex
+month | noun | about 30 days | tháng | about 30 days | I read one book every [[month]].
+dream about | phrase | to see something in your mind while you sleep | mơ về | see while you sleep | Last night I [[dreamed about]] a talking cat.
+to be honest | phrase | used before you say what you really think | thật lòng mà nói | I’m telling you the truth | [[To be honest]], I don’t like your new hat.
+forgive | verb | to stop being angry with somebody | tha thứ | stop being angry | I can [[forgive]] you, but don’t eat my cake again.
+alarm | noun | a clock that wakes you up | đồng hồ báo thức | a clock that wakes you | I didn’t hear the [[alarm]], so I came late.
+successful | adjective | having got what you wanted to get | thành công | doing very well | She is a [[successful]] writer. Her books are in every shop.
+trick | noun | a clever way to do something | mẹo | a clever way | Do you know the [[trick]] for opening this box?
+lie | verb | to have your body flat, for example in bed | nằm | be flat on a bed | The dog likes to [[lie]] in front of the door.
+hopeless | adjective | very bad at something | dở tệ, hết thuốc chữa | very bad at something | I’m [[hopeless]] at drawing. My horse looks like a table.
+habit | noun | something that you do often, without thinking | thói quen | something you always do | It’s my [[habit]] to drink a glass of water when I wake up.
+--- lmiss
+Questions 1–6 – “Who …?” You hear three people. It helps to write down ___. :: each name and one key word|every word that they say|only the longest sentence :: Ghi tên và từ khóa.
+Question 4 – “was helped by a pet”. Listen for ___. :: an animal|a friend|a teacher :: pet: thú cưng, ví dụ cat, dog.
+Question 5 – “gave up in the first week”. Listen for a number of ___. :: days|months|hours :: Dưới bảy ngày.
+Question 6 – “broke the rules once”. Listen for “I had one ___.” :: piece|idea|class :: I had one piece. One!
+Question 7 – “What did Mai do with her phone?” The reporter’s wrong options are about the phone, too, but Mai says where she ___ it. :: put|bought|lost :: I put it …
+Question 8 – “the most difficult moment” is the same as “the ___ moment”. :: hardest|funniest|last :: difficult = hard.
+Question 9 – “He started with something too big” is the same as “It was much too big for a ___.” :: beginning|finger|suitcase :: start = beginning.
+Question 10 – “What will they do next month?” You hear three ideas. The answer is the idea that everybody ___. :: likes|hates|forgets :: Perfect. = đồng ý.
+--- lseg
+0-1 :: How does Tom feel about apples now? :: They are sweet enough for him.|They are worse than chocolate.|He can’t eat them. :: now an apple tastes really sweet to me.
+2-3 :: What did Tom eat at the party? :: one piece of cake|the whole cake|only an apple :: I had one piece. One!
+4-5 :: What happened on the fifth day? :: Nam slept too long.|Nam got up at five.|Nam bought a new clock. :: I turned off the alarm and slept until eight.
+6-7 :: Why did Nam choose five o’clock? :: He had read about it.|His father told him to.|His bus leaves at six. :: I had read that successful people get up at five.
+7 :: What does Nam think he should have done? :: got up a little earlier each day|got up at four|slept until eight :: I should have started with ten minutes.
+8-10 :: What was Mai’s trick? :: The phone was in another room.|The phone was broken.|The book was very short. :: I put it in the kitchen at night.
+12 :: Why did the cat like the evenings? :: Mai sat still.|Mai gave it milk.|Mai read to it. :: because I didn’t move.
+15-18 :: Why don’t they go swimming? :: It is too early for Nam.|The cat hates water.|The pool is closed. :: Before school? Did you listen to my story?
+--- ldic
+Tom :: I [[dreamed]] about chocolate.
+Tom :: It was my sister’s birthday, and there was a [[huge]] cake.
+Mai :: We’ll [[forgive]] you.
+Nam :: On the fifth day, I turned off the [[alarm]] and slept until eight.
+Nam :: I had read that [[successful]] people get up at five.
+Nam :: It was much too big for a [[beginning]].
+Mai :: No, that was the [[trick]].
+Nam :: Something together, please. Alone, I’m [[hopeless]].

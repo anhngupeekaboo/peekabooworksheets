@@ -1,0 +1,237 @@
+=== 28
+--- gram The report grammar of Units 7–12 | The last look at Task 1 · 12 questions | Two suitcases for tomorrow: one for the report, one for the essay. Let’s close the first one!
+R Process | **is / are** + V3 · **After being** + V3 | The fish **is cleaned**. **After being washed**, it is dried.
+R Map | **has been replaced by** · **was built** · **to the north of** | The car park **has been replaced by** a garden.
+R Charts | **rose from … to …** · **stood at** · **twice as many … as** | It **stood at** 40%.
+R Two charts | **The first chart … , while the second one …** · **As for** | **As for** the reasons, …
+The glass [[is]] melted in a very hot oven. :: Quy trình: is + V3.
+After ___ cut, the fruit is put in the sun. :: being|be|been :: After <b>being</b> + V3.
+The old factory has been replaced [[by]] a library. :: replaced <b>by</b>.
+A new bridge ___ built in 2015. :: was|has been|is :: in 2015: quá khứ đơn bị động.
+The lake is [[to]] the north of the village. :: <b>to</b> the north of.
+In 2025, the figure [[stood]] at 60%. (s…) :: <b>stood at</b> + con số.
+Find the mistake: “Three times as many people cycled than in 2005.” :: than|many|cycled :: as many … <b>as</b>.
+By 2025, the number of cyclists ___ doubled. :: had|has|is :: By + năm quá khứ: <b>had</b> + V3.
+Find the mistake: “As the reasons, health was in first place.” :: As the|health|first :: As <b>for</b> the reasons.
+The first chart shows the numbers, while the second [[one]] shows the reasons. :: Thay cho chart: <b>one</b>.
+~Overall, the village became much bigger. :: Overall + xu hướng chung.
+~The bottles are then taken to the shops. :: are then + V3.
+--- build Build your writing – Cycling to work in Ashton (the whole plan) | Step 2: sentences · Step 3: a short report | Tomorrow is the big day. Today, one small report with every part in the right place!
+C {"kind":"multi","title":"Cycling to work in Ashton","charts":[{"kind":"gbar","unit":"","title":"Chart 1: People who cycle to work","x":[2005,2015,2025],"series":[["Men",[400,500,600]],["Women",[100,300,700]]]},{"kind":"gbar","unit":"%","title":"Chart 2: Main reason for cycling, 2025 (%)","x":["Health","Money","Speed","Nature"],"series":[["Men",[30,20,40,10]],["Women",[45,25,15,15]]]}]}
+What comes first in a report? :: the introduction|Body 1|my opinion :: Thứ tự: introduction, overview, Body 1, Body 2.
+The first chart compares how [[many]] men and women cycled to work between 2005 and 2025. :: how many + số đếm được.
+Which sentence is the overview? :: Overall, cycling became more popular, especially among women.|In 2005, 400 men and 100 women cycled to work.|In my opinion, everybody should have a bike. :: Overview: xu hướng chung, không số liệu.
+In 2005, men were ahead, with four ___ as many cyclists as women. :: times|time|more :: 400 so với 100: four <b>times</b>.
+~By 2025, the number of women had overtaken the number of men. :: By 2025 + had + V3.
+As [[for]] the reasons, the two groups were quite different. :: <b>As for</b>: còn về.
+Speed was the main reason for men, [[whereas]] women cycled mainly for their health. (w…) :: <b>whereas</b>: trong khi; while cũng cùng nghĩa.
+Find the mistake: “Only 15% of women cycled because the speed.” :: because the|Only|cycled :: because <b>of</b> the speed.
+How much time should you spend on Task 1? :: 20 minutes|40 minutes|one hour :: Task 1: 20 phút; Task 2: 40 phút.
+~Money was the second reason for women. :: Nữ: Health 45%, Money 25%.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The first chart [[compares]] how many men and women cycled to work in Ashton [[between]] 2005 and 2025, while the [[second]] one shows their reasons in 2025. [[Overall]], cycling became more popular, especially [[among]] women, and the two groups had different reasons for it.
+In 2005, four [[times]] as many men as women cycled to work. Over the [[next]] twenty years, both figures rose, but by 2025, women [[had]] overtaken men, with 700 cyclists.
+As [[for]] the reasons, speed was the most [[important]] one for men, at 40%. In [[contrast]], nearly [[half]] of the women cycled for their health.
+--- lex
+examiner | noun | a person who gives you marks in a test | giám khảo | a person who tests you | The [[examiner]] smiled and asked me to sit down.
+secret | noun | something that only a few people know | bí mật | something you don’t tell everybody | Can you keep a [[secret]]? I don’t like my birthday present.
+midnight | noun | twelve o’clock at night | nửa đêm | twelve at night | He came home at [[midnight]] with one shoe.
+at the last minute | phrase | as late as possible | vào phút chót | as late as possible | She bought the tickets [[at the last minute]].
+silly | adjective | not serious, stupid | ngớ ngẩn | not clever | It was a [[silly]] mistake. I wrote my name wrong.
+spelling | noun | the right letters in a word | chính tả | the right letters in a word | The [[spelling]] of this word is difficult: two c’s and two m’s.
+guess | noun | an answer when you are not sure | sự phỏng đoán | an answer without knowing | I don’t know the answer, but I’ll make a [[guess]].
+score | noun | the number of points in a test | điểm số | the points that you get | Her [[score]] in the listening test was 7.
+by heart | phrase | so that you can say it without reading | thuộc lòng | from memory | He knows all the songs [[by heart]].
+panic | verb | to become so afraid that you can’t think | hoảng loạn | be too afraid to think | If you get lost, don’t [[panic]]. Ask somebody.
+--- lmiss
+Gap 1 – “has been an examiner for ___ years” :: a number|a place|an adjective :: for … years.
+Gap 2 – “do not study on the last ___” :: a part of the day|a person|a book :: the last evening, morning …
+Gap 3 – “bring your ___”. “A student card isn’t enough.” So the student card is ___. :: not the answer|the answer|in the bag of the examiner :: isn’t enough: chưa đủ, loại.
+Gap 4 – “be there ___ minutes early”. The test starts at nine, and you come at half past eight. That’s ___ minutes. :: 30|15|90 :: 9.00 trừ 8.30.
+Gap 5 – “check your ___: ‘accommodation’ is a dangerous word” :: how you write a word|how you say your name|how you hold your pen :: Từ khó viết.
+Gap 6 – “never leave an answer ___” :: an adjective|a number|a person :: leave + tân ngữ + tính từ.
+Gap 9 – “the same story about a ___ six times” :: a singular noun|a plural noun|a verb :: a + danh từ số ít.
+Gap 10 – “when you do not understand, ___” :: a verb|a noun|a date :: Lời khuyên: động từ nguyên mẫu.
+--- lseg
+0 :: What is the secret? :: Examiners want the students to do well.|Examiners write the questions at night.|Examiners don’t like their job. :: We want you to do well!
+1 :: What should you do on the last evening? :: watch something funny|study until midnight|phone the examiner :: watch a funny film, and go to bed early.
+2 :: What are the thirty minutes for? :: a late bus|a second breakfast|a quick test :: for the bus that didn’t come.
+3 :: Why do many students lose points in Listening? :: They write the right word wrongly.|They hear nothing.|They arrive too late. :: writes it with one letter missing.
+4 :: What should you do if you don’t know an answer? :: write something|leave it empty|ask the teacher :: A guess can be right.
+5 :: What is wrong with some beautiful essays? :: They don’t answer the question.|They are too short.|They have no title. :: essays about the wrong topic.
+6 :: What does she check in the Speaking test? :: the student’s English|the student’s opinion|the student’s music :: I’m checking your English.
+7-8 :: Why did six students tell the same story? :: They had learned it from a website.|They had the same grandfather.|They were good friends. :: they had all read the same website.
+--- ldic
+Mrs Green :: Some students study until [[midnight]].
+Mrs Green :: On the last evening, close your books, watch a [[funny]] film, and go to bed early.
+Mrs Green :: And don’t [[arrive]] at the last minute.
+Mrs Green :: In the Listening test, many points are [[lost]] for silly reasons.
+Mrs Green :: A [[guess]] can be right.
+Mrs Green :: It [[hurts]] me to give them a low score.
+Mrs Green :: Please don’t learn your answers by [[heart]].
+Mrs Green :: Most of us have cold tea and [[tired]] feet.
+
+=== 29
+--- gram The essay grammar of Units 7–12 | Agree, compare, explain and finish · 12 questions | The test is over, but your pen is still warm. One last look at the grammar of a good essay!
+R Opinion | **I strongly agree that** · **In my view,** · **I believe that** | **In my view,** sport is important.
+R Two sides | **On the one hand,** … **On the other hand,** · **although** + clause | **Although** it is hard, it is useful.
+R Example | **such as** + noun · **For example,** + clause | sports **such as** tennis
+R Formal words | a lot of ➜ **many** · get ➜ **receive** · I think that ➜ **It is believed that** | **Many** students **receive** help.
+[[Although]] sport is healthy, some children hate it. (A…) :: <b>Although</b> + câu, không dùng but.
+Some children like team sports ___ football. :: such as|for example that|as such :: <b>such as</b> + danh từ.
+On the one [[hand]], sport is good for the body. :: <b>On the one hand</b>.
+Find the mistake: “Although it was raining, but we played.” :: but|raining|played :: Đã có although thì bỏ <b>but</b>.
+Find the mistake: “I am agree with the second view.” :: am agree|second|with :: I <b>agree</b>, agree là động từ.
+Which phrase is more formal? :: a large number of pupils|lots of kids|tons of people :: Bài luận dùng từ trang trọng.
+While some people think that sport is fun, [[others]] are afraid of the ball. (o…) :: some …, <b>others</b> …
+It ___ often said that exercise makes us happy. :: is|has|was being :: <b>It is often said that</b>.
+In my [[view]], both sides have good points. (v…) :: <b>In my view</b>: theo tôi.
+There should be a choice, ___ nobody is afraid of the lesson. :: so that|such as|although :: Mục đích: <b>so that</b>.
+~I strongly agree with this idea. :: strongly agree with.
+~Both views have some good points. :: Both + danh từ số nhiều.
+--- build Build your writing – Sport every day at school? (both views) | Step 2: sentences · Step 3: the second view and my opinion | Essay question: “Some people think that all pupils should have sport every day. Others believe that there is no time for it. Discuss both views and give your own opinion.” On your marks …!
+Which type of question is it? :: both views and an opinion|two questions|advantages and disadvantages :: Discuss both views and give your own opinion.
+On the one hand, there are good reasons [[why]] some people are against daily sport. :: reasons <b>why</b> + câu.
+They argue ___ pupils already have too many subjects. :: that|about|for :: argue <b>that</b> + câu.
+On the other hand, others believe that the brain works [[better]] after exercise. (good) :: work + trạng từ so sánh: <b>better</b>.
+~Pupils who move more can concentrate longer. :: who + động từ; can + V.
+Which example fits? :: At my old school, we ran for ten minutes before the first lesson, and nobody slept in maths.|At my old school, there was a maths teacher with a long beard and a blue car.|At many schools, there are many pupils, and they have many different hobbies. :: Ví dụ phải chứng minh ý “vận động giúp tập trung”.
+I agree with the second view, as [[long]] as pupils can choose their sport. :: <b>as long as</b>: miễn là.
+Find the mistake: “Sport makes children to feel happier.” :: to feel|Sport|happier :: make + người + V, không có <b>to</b>.
+Which sentence finishes the essay? :: In conclusion, although time is short, daily sport is worth it.|Another reason is that sports shoes are expensive.|For example, I can swim very well. :: In conclusion + trả lời lại, không có ý mới.
+~Even ten minutes a day would make a difference. :: make a difference: tạo ra khác biệt.
+--- cloze Step 3 | The second view and my opinion · 12 gaps
+On the [[other]] hand, others [[believe]] that pupils should move every day. They [[argue]] that the brain works better [[after]] exercise, and that pupils who run and jump can [[concentrate]] longer. For [[example]], at my old school, we ran for ten minutes [[before]] the first lesson. At first, everybody complained, [[but]] after a month, nobody slept in maths any more.
+In my [[view]], daily sport is a good idea, as [[long]] as pupils can choose what they do. Some love football, while [[others]] are happier with dancing or a fast walk. In [[conclusion]], time is short, but even ten minutes a day would make a difference.
+--- lex
+nurse | noun | a person who looks after ill people | y tá, điều dưỡng | a person who works in a hospital | The [[nurse]] gave me a glass of water and a smile.
+lovely | adjective | very nice | đáng yêu, rất dễ thương | very nice | What a [[lovely]] day! Let’s have a picnic.
+fail | verb | to not pass a test | trượt, rớt | not pass | If you don’t study, you will [[fail]] the test.
+design | noun | planning how things look and work | ngành thiết kế | planning how things look | My cousin studies [[design]] and draws chairs all day.
+bamboo | noun | a tall plant with hard, empty sticks | tre | a plant that is used for chairs and houses | The house is made of [[bamboo]].
+customer | noun | a person who buys something | khách hàng | a person who buys | The first [[customer]] of the day gets a free coffee.
+proud | adjective | happy about what you or your friends have done | tự hào | happy about a success | We are so [[proud]] of you!
+island | noun | land with water all around it | hòn đảo | land in the sea | There are no cars on this [[island]], only bikes.
+look after | phrasal verb | to take care of | chăm sóc | take care of | Who will [[look after]] the dog when we’re away?
+nest | noun | the place where birds or some animals have their eggs | tổ | a home for eggs | There are three blue eggs in the [[nest]].
+--- lmiss
+Questions 1–5 – Five friends and their jobs. People often ___ the name of the person they speak to. :: say|sell|forget :: Ben, you’ve come … Nam, you always …
+“I work in a hospital” – the person is probably a ___. :: nurse|lamp|customer :: Làm ở bệnh viện.
+“I’ve got two people working for me” – the person probably has a ___. :: business|test|cold :: Có nhân viên: có công việc kinh doanh.
+“I look after sea turtles” – the person works with ___. :: animals|computers|old people :: turtle: rùa.
+Gap 6 – “Ben’s hospital is in ___.” :: a country or a city|a day|a job :: is in + nơi chốn.
+Gap 7 – “Lena got band ___.” :: a number|a colour|a name of a friend :: band + số, ví dụ 5.5.
+Gap 9 – “Rosa’s oldest student is ___ years old.” You may also hear the number 60. It is for ___. :: all her students|Rosa|the bank :: people who are over 60: cả nhóm.
+Gap 10 – “They will meet again next ___.” “Not in winter” tells you that the answer is ___. :: another season|a person|an island :: Loại winter.
+--- lseg
+0-1 :: When did the friends last see each other? :: twelve months ago|last week|five years ago :: Exactly a year.
+2 :: What was difficult for Ben at first? :: the way people spoke|the work in the hospital|the food :: I didn’t understand a word.
+5 :: Why did Lena’s mother think that she had failed? :: Lena was crying.|Lena was late.|Lena was silent. :: I cried so much that my mother thought I’d failed.
+7 :: How did Nam’s business start? :: with a present for his sister|with a job in Canada|with money from the bank :: I made a bamboo lamp for my sister.
+9-10 :: Why would the teacher be proud of Nam? :: He uses a good linking word.|He sells many lamps.|He is the boss. :: I use “although” in every message.
+11 :: Why does the oldest student learn English? :: to understand songs|to find a job|to travel to Canada :: She wants to understand the songs.
+13 :: What does Tom do in the morning? :: He talks to visitors.|He protects the nests.|He sleeps on the beach. :: in the morning, I explain everything to the visitors.
+16-17 :: Where will they sleep next summer? :: on the beach|in a hotel|in Ireland :: you’ll have to sleep on the beach.
+--- ldic
+Lena :: All five of us at one [[table]].
+Ben :: It rains a lot, but the people are [[lovely]].
+Ben :: I thought that they were [[speaking]] another language.
+Lena :: I’m in my first year at [[university]] now.
+Nam :: I made a [[bamboo]] lamp for my sister and put a photo of it on the internet.
+Lena :: And you write to your [[customers]] in English?
+Rosa :: I teach English in the evenings, to people who are [[over]] 60.
+Tom :: At night, we [[protect]] the nests, and in the morning, I explain everything to the visitors.
+
+=== 30
+--- gram Your top twelve | The grammar that you will use in every test · 12 questions | Day 1 was a long time ago. Look how big your toolbox is now!
+R Numbers | **twice as many … as** · **fewer / less** · **the number of** + singular verb | **The number of** parks **has** fallen.
+R Time | **By 2025,** + had + V3 · **Since** + have + V3 | **Since** then, I **have** slept better.
+R Passive | **is caused by** · **could be** + V3 | Streets **could be closed**.
+R Linking | **although** · **because of** · **so that** · **As for** | They play here **so that** they are safe.
+The number of cars [[has]] (have) grown since 2010. :: The number of … + động từ số ít.
+Since the street was closed, fifty children ___ there every day. :: have played|played|play yesterday :: Since + mốc quá khứ: hiện tại hoàn thành.
+School playgrounds could be [[opened]] (open) at weekends. :: could be + V3.
+There are ___ trees in our street than before. :: fewer|less|little :: trees đếm được: <b>fewer</b>.
+[[Although]] the park is small, it is always full. (A…) :: <b>Although</b> + câu.
+Find the mistake: “The most of children like water.” :: The most of|like|water :: <b>Most</b> children.
+Find the mistake: “We need more parks so that children can to play.” :: can to|need|so that :: can + V, không có <b>to</b>.
+As [[for]] the solutions, parents can start today. :: <b>As for</b>.
+This is the park ___ I learned to ride a bike. :: where|which|who :: Nơi chốn: <b>where</b>.
+If children play together, they ___ friends. :: will make|made|would made :: if + hiện tại, will + V.
+~Twice as many children play there now. :: Twice as many + danh từ.
+~Cities could close some streets on Sundays. :: could + V.
+--- build Build your writing – Children who never play outside (one more solution) | Step 2: sentences · Step 3: a paragraph with a third solution | In your homework today, you finish the essay of Day 26. Here is one more idea for Body 2: give parents a job!
+[[Finally]], parents can do a lot, too. (F…) :: <b>Finally,</b>: cuối cùng.
+One simple way ___ be to have one day a week without lessons. :: would|will been|is :: would be to + V: gợi ý.
+~Parents could go outside with their children. :: could + V.
+This would not ___ any money. :: cost|pay|spend :: <b>cost</b> money: chủ ngữ là sự việc.
+A good [[example]] of this is my uncle’s family. :: <b>A good example of this is</b>
+On Saturdays, they [[put]] (put) all their phones in a box and walk to the river. :: Thói quen hiện tại, chủ ngữ they.
+Which sentence gives a RESULT? :: As a result, the children know the names of twenty birds.|For example, my uncle has a brown box.|One of the reasons is that the river is long. :: <b>As a result,</b>: kết quả.
+Find the mistake: “They enjoy to play near the water.” :: to play|near|They :: enjoy + V-ing: <b>playing</b>.
+At first, the children were bored, [[but]] now they ask for it every week. (b…, a contrast) :: Hai ý trái nhau: <b>but</b>.
+~It is more fun than any game on a screen. :: more fun than.
+--- cloze Step 3 | Put the third solution together · 12 gaps
+[[Finally]], parents can do a lot, [[too]]. One simple way would be to have one day a week [[without]] lessons and screens. This would not [[cost]] any money, and the [[whole]] family would get some fresh air. A good example of [[this]] is my uncle’s family. Every Saturday, they put all their phones in a box and [[walk]] to the river. At [[first]], his children were bored, but after a few weeks, they [[started]] to build small boats. As a [[result]], they know the names of twenty birds, and they have made friends [[with]] the children from the next village. Now they are [[never]] bored on Saturdays.
+--- lex
+pen | noun | a thing for writing | cây bút | a thing for writing | Can I borrow your [[pen]]? Mine is empty.
+traditional | adjective | done in the same way for a long time | truyền thống | done in the old way | She wore a [[traditional]] dress at the wedding.
+bowl | noun | a deep, round dish | cái tô, bát | a round dish for soup | I had a big [[bowl]] of noodle soup.
+grilled | adjective | cooked over or under a strong heat | nướng | cooked over a fire | We ate [[grilled]] chicken on the beach.
+olive | noun | a small green or black fruit that is used for oil | quả ô liu | a fruit for making oil | There is an [[olive]] on my pizza.
+honey | noun | the sweet food that bees make | mật ong | sweet food from bees | I put [[honey]] in my tea when I have a cold.
+beans | noun | seeds that you can cook and eat | đậu | small seeds for cooking | The cowboys ate [[beans]] every evening.
+typical | adjective | with the usual qualities of something | điển hình | usual, normal for something | It was a [[typical]] Monday: rain, a late bus and no coffee.
+cereal | noun | breakfast food that you eat with milk | ngũ cốc ăn sáng | breakfast food with milk | My son has [[cereal]] with cold milk for breakfast.
+herbs | noun | green plants that give food a good taste | rau thơm | plants that give a good taste | Put some fresh [[herbs]] in the soup, such as mint.
+--- lmiss
+Gap 1 – “rice, soup and grilled ___” :: something you can cook|a drink|a country :: grilled + món ăn.
+Gap 2 – “on working days, many families eat ___”. The reason is probably ___. :: time|music|the weather :: Ngày đi làm: cần nhanh.
+Gap 3 – “bread with ___”. Before the answer, you hear “something ___”. :: sweet|expensive|hot :: something sweet: …
+Gap 4 – “people drink ___, not coffee” :: another drink|another meal|another city :: not coffee: đồ uống khác.
+Gap 5 – “eggs and beans with a hot ___”. Here, “hot” probably means ___. :: spicy|new|famous :: hot: cay.
+Gap 6 – “the main meal of the day is ___” :: breakfast, lunch or dinner|an egg|a day of the week :: meal: bữa ăn.
+Gap 8 – “most people only eat it at the ___” :: a time|a colour|a person :: at the + thời gian.
+Gap 10 – “people usually eat it in the ___”. “They don’t cook it at home.” So the answer is ___. :: another place|another soup|their kitchen :: Không phải ở nhà.
+--- lseg
+0 :: How many countries will they visit before lunch? :: five|four|one :: we’re travelling to five countries.
+1 :: Why do many Japanese families eat bread now? :: It takes less time.|It is healthier.|It is cheaper. :: because it’s faster.
+2 :: What is Turkey famous for? :: coffee|cheese|cucumber :: although the country is famous for it.
+3 :: When do many families in Mexico eat lunch? :: in the afternoon|at eleven|late in the evening :: in the middle of the afternoon.
+4 :: What do most English people eat on a Tuesday? :: something small|bacon and eggs|a hot soup :: a bowl of cereal or nothing at all.
+5 :: Why don’t people cook this soup at home? :: It takes too long.|It is too expensive.|It is too hot. :: because the soup needs many hours.
+5 :: Where do people sit? :: on small chairs|at a long table|on the floor :: on small plastic chairs.
+6 :: What does the speaker ask at the end? :: which breakfast you want to try|where you come from|how many eggs you eat :: Which one would you like to try tomorrow?
+--- ldic
+Woman :: Tell me what you eat in the morning, and I’ll tell you where you [[come]] from.
+Woman :: A [[traditional]] breakfast there looks like a small dinner: a bowl of rice, a bowl of soup and a piece of grilled fish.
+Woman :: In Turkey, breakfast [[covers]] the whole table.
+Woman :: Breakfast comes with many small [[glasses]] of tea.
+Woman :: It’s a big meal, but it isn’t the [[biggest]].
+Woman :: From Monday to Friday, it’s a bowl of [[cereal]] or nothing at all.
+Woman :: And finally, Vietnam, where breakfast is a hot [[noodle]] soup with beef or chicken and a lot of fresh herbs.
+Woman :: They eat it in the street, on small [[plastic]] chairs, before they go to work.
+--- rlex
+publish | verb | to print something so that people can read it | công bố, xuất bản | print for people to read | They will [[publish]] her first book in May.
+unusual | adjective | not normal, strange | khác thường | not normal | He has an [[unusual]] pet: a snake called Susan.
+subject | noun | a person who is tested in an experiment | người được thử nghiệm | a person in an experiment | Each [[subject]] in the experiment slept for eight hours.
+syllable | noun | a part of a word with one vowel sound | âm tiết | a part of a word | “Banana” has three [[syllables]].
+steeply | adverb | going up or down very quickly | dốc, nhanh | very quickly down or up | The road falls [[steeply]] to the sea.
+curve | noun | a line that bends | đường cong | a line that is not straight | The [[curve]] on the chart goes down and then stops.
+repeat | verb | to say or do something again | lặp lại | do again | Could you [[repeat]] the number, please?
+method | noun | a way of doing something | phương pháp | a way to do something | This [[method]] of cooking rice is very old.
+effort | noun | hard work of the body or mind | nỗ lực | hard work | It took a lot of [[effort]] to move the piano.
+pleasant | adjective | nice, enjoyable | dễ chịu | nice | We spent a [[pleasant]] evening in the garden.
+--- rtrans
+He had only one subject: himself. :: Ông chỉ có một người để thử nghiệm: chính mình.|Ông chỉ thích duy nhất một môn học: tự học.|Ông chỉ dạy một môn, và tự mình soạn bài cho môn đó. :: subject ở đây là người được thử nghiệm, không phải môn học.
+For months, he learned lists of short syllables without meaning, such as “zof” and “wid”. :: Suốt nhiều tháng, ông học các danh sách âm tiết ngắn vô nghĩa, như “zof” và “wid”.|Suốt nhiều tháng, ông tra nghĩa của các từ ngắn, như “zof” và “wid”, rồi lập danh sách.|Trong một tháng, ông viết ra các danh sách từ ngắn có nghĩa, như “zof” và “wid”. :: without meaning: vô nghĩa.
+After one hour, more than half of the syllables had gone. :: Sau một giờ, hơn một nửa số âm tiết đã bị quên.|Sau một giờ, ông đã học được hơn một nửa số âm tiết.|Sau hơn nửa giờ, tất cả các âm tiết đều đã bị quên hết. :: had gone: đã biến mất, tức là đã quên.
+Ebbinghaus drew his results as a line that falls steeply at first and then more slowly: the “forgetting curve”. :: Ebbinghaus vẽ kết quả thành một đường lúc đầu đi xuống rất dốc, rồi chậm dần: “đường cong quên lãng”.|Ebbinghaus vẽ kết quả thành một đường lúc đầu đi xuống từ từ, rồi sau đó dốc hẳn: “đường cong quên lãng”.|Ebbinghaus quên vẽ kết quả, nên lúc đầu không ai hiểu đường cong đi xuống của ông nghĩa là gì. :: steeply: dốc, nhanh.
+The curve does not show that learning is useless. It shows when we should repeat. :: Đường cong không cho thấy việc học là vô ích. Nó cho thấy khi nào ta nên ôn lại.|Đường cong cho thấy việc học là vô ích khi ta cứ lặp đi lặp lại một điều nhiều lần.|Đường cong không cho thấy việc học có ích. Nó chỉ cho thấy ta đã lặp lại bao nhiêu lần. :: useless: vô ích · repeat: ôn lại.
+After four or five repetitions, with longer and longer breaks between them, most of the list stayed in his memory for months. :: Sau bốn, năm lần ôn với quãng nghỉ ngày càng dài, phần lớn danh sách ở lại trong trí nhớ ông nhiều tháng.|Sau bốn, năm lần ôn với quãng nghỉ ngày càng ngắn, ông quên phần lớn danh sách chỉ trong vòng vài tháng.|Sau bốn, năm tháng nghỉ thật dài, ông phải ôn lại phần lớn danh sách vì không còn nhớ được gì nữa. :: longer and longer: ngày càng dài.
+This is the reason why one long evening before a test is such a poor method. :: Đó là lý do vì sao học dồn một buổi tối dài trước ngày thi là cách rất kém.|Đó là lý do vì sao người nghèo thường chỉ học một buổi tối dài trước ngày thi.|Đó là lý do vì sao nên học thật lâu vào buổi tối ngay trước ngày thi. :: poor method: phương pháp kém.
+Schools know this, yet most of them still teach a topic once, test it once and never return to it. :: Các trường biết điều này, vậy mà phần lớn vẫn dạy một chủ đề một lần, kiểm tra một lần rồi không quay lại.|Các trường chưa biết điều này, nên phần lớn vẫn dạy và kiểm tra mỗi chủ đề rất nhiều lần trong một năm học.|Các trường biết điều này, nên phần lớn luôn quay lại chủ đề cũ sau mỗi lần dạy và mỗi lần kiểm tra. :: yet: vậy mà.
+It seems that the effort of pulling something out of the memory makes it stronger. :: Có vẻ nỗ lực lôi một điều ra khỏi trí nhớ làm nó được nhớ chắc hơn.|Có vẻ cố nhớ lại một điều quá nhiều sẽ làm trí nhớ của ta yếu đi.|Có vẻ người khỏe mạnh hơn thì lôi được nhiều điều hơn từ trí nhớ. :: effort: nỗ lực · pull out: lôi ra.
+Reading feels easy and pleasant, which is exactly why it does not work so well. :: Đọc lại thấy dễ và dễ chịu, và chính vì thế nó không hiệu quả lắm.|Đọc lại thấy dễ và dễ chịu, và chính vì thế nó là cách học tốt nhất.|Đọc lại thấy khó và khó chịu, nên nhiều người không làm việc đó cho tốt. :: work well: hiệu quả.
+Ten minutes every day are worth more than two hours on Saturday. :: Mười phút mỗi ngày đáng giá hơn hai giờ vào thứ bảy.|Mười phút mỗi ngày không thể bằng hai giờ vào thứ bảy.|Mỗi ngày học thêm mười phút thì thứ bảy chỉ cần học hai giờ. :: be worth more than: đáng giá hơn.
+It is not pleasant to discover how much you have forgotten. :: Nhận ra mình đã quên nhiều tới mức nào thì không dễ chịu gì.|Thật dễ chịu khi nhận ra mình vẫn còn nhớ được nhiều tới thế.|Không vui chút nào khi người khác quên mất mình đã khám phá ra điều gì. :: discover: nhận ra.

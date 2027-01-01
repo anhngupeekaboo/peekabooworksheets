@@ -1,0 +1,509 @@
+=== 1
+--- use
+It hasn’t rained for ten months. This is the worst [[drought]] in fifty years. (d…) :: <b>drought</b>: hạn hán.
+After the storm, there was a ___ in the town centre, and people used boats. :: flood|drought|shortage :: <b>flood</b>: lũ lụt.
+Take an umbrella. There will be a few [[showers]] this afternoon. (s…) :: <b>shower</b>: cơn mưa rào, mưa rồi tạnh ngay.
+The air is hot and ___, so my clothes never get dry. :: humid|thirsty|steep :: <b>humid</b>: ẩm, nồm.
+There is a shortage [[of]] clean water in many villages. :: <b>a shortage of</b>: thiếu cái gì.
+Please turn off the [[tap]] while you brush your teeth. (t…) :: <b>turn off the tap</b>: khóa vòi nước.
+We can hear the small ___ behind the house. It starts in the mountains. :: stream|tap|shower :: <b>stream</b>: con suối.
+I’ve walked for three hours, and I’m really [[thirsty]]. (t…) :: <b>thirsty</b>: khát nước.
+Engineers ___ water up from deep under the ground. :: pump|leak|flood :: <b>pump</b>: bơm.
+In the dry season, every family [[stores]] rain in a big jar. (s…) :: <b>store</b>: dự trữ. Chủ ngữ số ít nên thêm s.
+Use this spoon to ___ the leaves from the tea. :: remove|store|leak :: <b>remove … from</b>: loại bỏ khỏi.
+There is water on the floor again. I think the pipe is [[leaking]]. (l…) :: <b>leak</b>: rò rỉ. Sau is dùng V-ing.
+--- gram The passive: be + V3 | One form of be, one V3 · 12 questions | Who pumped the water? In a process, nobody cares! The passive puts the water first.
+R Present passive | **am / is / are** + V3 | The water **is stored** in a tank.
+R Past passive | **was / were** + V3 | The tower **was built** in 1920.
+R Negative and question | is **not** + V3 · **Is** … + V3? | The water **is not heated**. **Is** it **filtered**?
+R How? By whom? | **with** + tool · **by** + person, sun, wind | It is cut **with** a knife **by** the cook.
+The fish [[are]] washed with clean water. (be) :: Chủ ngữ fish ở đây là số nhiều (nhiều con cá): <b>are</b>.
+Every morning, the milk is [[taken]] (take) to the factory. :: take, took, <b>taken</b>.
+The old bridge ___ in 1890. :: was built|is built|built :: Có mốc 1890: quá khứ bị động <b>was built</b>.
+The bottles are [[sold]] (sell) in small shops. :: sell, sold, <b>sold</b>.
+Find the mistake: “The salt is dry by the sun.” :: dry|is|by :: Bị động cần V3: <b>dried</b>.
+Find the mistake: “The gates are closing by a worker every evening.” :: closing|by|every :: are + V3: <b>closed</b>.
+The leaves are cut ___ a very sharp knife. :: with|by|from :: Dụng cụ đi với <b>with</b>.
+The water is heated [[by]] the sun. :: Tác nhân gây ra hành động đi với <b>by</b>.
+Which sentence is active? :: The wind dries the clothes.|The clothes are dried by the wind.|The clothes were dried in the wind. :: Chủ ngữ the wind tự làm hành động.
+Where ___ the rice stored after the harvest? :: is|does|has :: Câu hỏi bị động: <b>is</b> + chủ ngữ + V3.
+~The old fruit is not used for juice. :: is not + V3.
+~Thousands of trees were planted after the flood. :: were + V3, chủ ngữ số nhiều.
+--- build Build your writing – How fish sauce is made | Step 2: sentences · Step 3: a paragraph about one process | Small fish, a lot of salt and one very long year. Hold your nose and write!
+C {"kind":"flow","title":"How fish sauce is made","steps":[["🎣","catch small fish at sea"],["🧂","mix the fish with salt: three parts fish, one part salt"],["🛢️","put the mixture into large wooden barrels"],["🪨","cover it and press it down with heavy stones"],["⏳","leave it for 12 months: the fish turn into a brown liquid"],["🧣","let the liquid out and filter it through cloth"],["🍾","pour it into bottles"],["🏪","sell it in shops and markets"]]}
+Small fish [[are]] caught at sea. :: Nhiều con cá: <b>are</b> caught.
+The fish are ___ with salt. :: mixed|mix|mixing :: are + V3: <b>mixed</b>.
+~The mixture is put into large wooden barrels. :: The mixture số ít: is put (put, put, put).
+It is pressed down ___ heavy stones. :: with|by|for :: Dụng cụ: <b>with</b>.
+The barrels are [[left]] (leave) for twelve months. :: leave, left, <b>left</b>.
+Why are stones used? They are used ___ the fish down. :: to press|for press|pressing :: Mục đích: <b>to</b> + động từ nguyên mẫu.
+The liquid is [[filtered]] through a piece of cloth. (filter) :: is + V3: <b>filtered through</b>.
+Find the mistake: “The sauce is pour into bottles.” :: pour|sauce|bottles :: is + V3: <b>poured</b>.
+Join: “The fish are put into barrels. They stay there for a year.” :: The fish are put into barrels, where they stay for a year.|The fish are put into barrels, which they stay for a year.|The fish are put into barrels, where stay there for a year. :: Nơi chốn: <b>where</b> + chủ ngữ + động từ.
+~Finally, the sauce is sold in shops and markets. :: Finally, + câu bị động.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+First, small fish are [[caught]] at sea. They are [[mixed]] with salt and [[put]] into large wooden barrels. The mixture is [[covered]], and heavy stones are used [[to]] press it down. The barrels are [[left]] in a warm place [[for]] twelve months.
+During this time, the fish slowly [[turn]] into a brown liquid. The liquid is then let out of the barrel and filtered [[through]] a piece of cloth, [[which]] removes the bones. After that, the sauce is [[poured]] into bottles. Finally, it is [[sold]] in shops and markets.
+--- para Your turn: four steps of dried mango | 40
+C {"kind":"flow","title":"How dried mango is made","steps":[["🥭","pick ripe mangoes"],["💧","wash the fruit and remove the skin"],["🔪","cut it into thin pieces with a sharp knife"],["☀️","dry the pieces in the sun for three days"],["🛍️","pack them into small bags"]]}
+T The diagram below shows how dried mango is made. Write four passive sentences. Say how, where or how long.
+S Pick and wash | **Ripe mangoes are** … **and** … | 9
+S Cut | **The fruit is cut into** … **with** … | 9
+S Dry | **The pieces are dried** … **for** … | 9
+S Pack | **Finally, they are** … | 6
+K Every sentence has <b>is</b> or <b>are</b> + V3
+K You used <b>with</b> for the knife and <b>for</b> for the time
+K You did not write “people” or “they pick”
+M Ripe mangoes are picked and washed, and the skin is removed. The fruit is cut into thin pieces with a very sharp knife. The pieces are dried in the sun for three days, so they become sweet and soft. Finally, they are packed into small bags and sold.
+--- lex
+bill | noun | a piece of paper that shows how much you must pay | hóa đơn | a paper that says what you must pay | Our electricity [[bill]] was very high last month.
+customer | noun | a person who buys something or pays for a service | khách hàng | a person who buys | The [[customer]] asked for her money back.
+engineer | noun | a person who builds or repairs machines and systems | kỹ sư, thợ kỹ thuật | a person who repairs machines | An [[engineer]] is coming to repair the lift.
+broken | adjective | damaged or not working | bị hỏng, bị vỡ | not working | The heater is [[broken]], so there is no hot water.
+move out | phrasal verb | to leave your home and live in another place | dọn ra ở riêng | leave home | My brother will [[move out]] when he finds a flat.
+strange | adjective | not normal and a little surprising | lạ | unusual | There is a [[strange]] smell in the kitchen.
+usually | adverb | most of the time | thường, thông thường | most of the time | I [[usually]] have a shower in the evening.
+garage | noun | a building where you keep a car | ga-ra, nhà để xe | a place for a car | His car is so big that it doesn’t fit in the [[garage]].
+stairs | noun | steps that take you up or down inside a house | cầu thang | steps in a house | The cat sleeps under the [[stairs]].
+full | adjective | with no free time or places | kín lịch, kín chỗ | with no free time | The doctor is [[full]] today, but you can come on Monday.
+--- lmiss
+Gap 1 – “Name: Anna ___”. What will the speaker probably do? :: spell it|sing it|write it :: Họ thường được đánh vần từng chữ.
+Gap 2 – “Address: ___ Castle Street”. Be careful with numbers like ___. :: 53 and 63|10 and 100|5 and 9 :: Fifty và sixty dễ nghe lẫn nhau.
+Gaps 4 and 5 – “Usual bill” and “This month”. The second number is probably ___. :: much higher|a little lower|the same :: Khách gọi để phàn nàn về hóa đơn.
+Gap 6 – “Number of people in the house”. Somebody may have ___. :: moved out|paid the bill|broken the tap :: Số người có thể đã thay đổi.
+Gap 7 – “hears water under the ___” :: a part of the house|a time of day|a number :: under the + danh từ chỉ vị trí.
+Gap 8 – “Engineer comes ___, between 8 and …” :: a day|a street|a price :: Ngày trong tuần đứng trước giờ.
+Gap 9 – “between 8 and ___” :: a time|a day|a place :: between … and …: hai mốc giờ.
+Gap 10 – “turn off the water in the ___” :: a room or place|a month|a tool :: in the + nơi chốn.
+--- lseg
+0-1 :: How did the woman feel when she saw the bill? :: shocked|pleased|bored :: I nearly fell off my chair: bất ngờ tới mức suýt ngã.
+5-7 :: What did the man get wrong? :: the house number|the street name|her first name :: 53? – No, sixty-three.
+8-9 :: How much more must she pay this month? :: over £160 more|about £28 more|£190 more :: 190 trừ 28 là 162.
+10-11 :: Who left the house in May? :: her son|her husband|her friend :: my son moved out in May.
+12-13 :: When can she hear the water? :: when it is quiet|when it is raining|when she is cooking :: at night, when it’s quiet.
+14-16 :: Why can’t the engineer come tomorrow? :: He has no free time.|He is on holiday.|He is ill. :: we’re full tomorrow.
+17-18 :: What must she do before Thursday? :: turn off the water sometimes|buy a new tap|pay the bill :: turn off the water when you don’t need it.
+19 :: Which word describes her last sentence? :: funny|angry|worried :: We can always wash in the rain: câu nói đùa.
+--- ldic
+Woman :: I’ve just opened my water [[bill]], and I nearly fell off my [[chair]].
+Woman :: The [[customer]] number is B 5519.
+Man :: How much do you [[usually]] pay?
+Woman :: There were three of us, but my son moved out in [[May]].
+Man :: Have you noticed anything [[strange]]?
+Man :: That sounds like a [[broken]] pipe.
+Man :: I’ll send an [[engineer]].
+Man :: There’s usually a big [[tap]] near the front door.
+
+=== 2
+--- use
+The new dam had a bad [[effect]] on the fish in the river. (e…) :: <b>have an effect on</b>: có tác động lên.
+One ___ of living near the sea is the fresh air. :: benefit|shortage|pipe :: <b>benefit</b>: lợi ích.
+The main [[advantage]] of this machine is that it is cheap. (a…) :: <b>advantage</b>: ưu điểm.
+The water is ___ through sand, so it becomes clear. :: filtered|evaporated|affected :: <b>filter</b>: lọc.
+Hot water runs through this [[pipe]] to the bathroom. (p…) :: <b>pipe</b>: ống dẫn.
+The fish live in a big glass ___ in the living room. :: tank|pipe|tap :: <b>tank</b>: bể chứa, bể cá.
+Leave the wet plate in the sun, and the water will [[evaporate]]. (e…) :: <b>evaporate</b>: bay hơi.
+Sharks live in salt water, but most frogs need ___ water. :: fresh|humid|artificial :: <b>fresh water</b>: nước ngọt.
+How does the weather ___ your mood? :: affect|effect|benefit :: affect là động từ, effect là danh từ.
+Cyclists are safer now. They benefit [[from]] the new path. :: <b>benefit from</b>: được lợi từ.
+One ___ of this method is that it takes a long time. :: disadvantage|advantage|benefit :: Tốn thời gian là nhược điểm.
+In summer, water [[shortages]] are common on the islands. (s…) :: <b>shortage</b>: sự thiếu hụt; động từ are nên dùng số nhiều.
+--- gram Once, before, after, while | Put two steps in the right order · 12 questions | A process is like a dance. Wrong order, and somebody falls into the barrel!
+R The first step is finished | **Once / After** + S + **has been** + V3, … | **Once it has been washed**, the rice is dried.
+R The next step comes later | … **before** + S + is / are + V3 | It is filtered **before it is sold**.
+R Shorter: same subject | **before / after being** + V3 | It is washed **before being cut**.
+R At the same time | **while** + S + V | **While it is cooling**, sugar is added.
+___ the fruit has been washed, it is cut into pieces. :: Once|While|Before :: Rửa xong rồi mới cắt: <b>Once</b>.
+After the milk has [[been]] heated, it is left to cool. :: has <b>been</b> + V3.
+The coffee beans are dried ___ they are sold. :: before|after|once :: Phơi trước, bán sau.
+The tea is tasted before [[being]] packed. :: before + <b>being</b> + V3.
+Find the mistake: “Once the bottles have washed, they are filled.” :: washed|Once|filled :: Chai được rửa: have <b>been washed</b>.
+Find the mistake: “After the fish are caught, but they are put on ice.” :: but|After|ice :: Đã có After thì không dùng <b>but</b>.
+Stir the soup slowly ___ it is getting hot. :: while|before|once :: Hai việc xảy ra cùng lúc: <b>while</b>.
+First the paper is cut. [[Then]] it is folded. (T…) :: <b>Then</b>: sau đó.
+The eggs are washed, and after [[that]], they are put into boxes. :: <b>after that</b>: sau đó.
+Which one is NOT the first step? :: At the last stage, the bags are closed.|To begin with, the leaves are picked.|First of all, the water is heated. :: At the last stage: ở giai đoạn cuối.
+~Once the bread has been baked, it is cut. :: Once + has been + V3, câu bị động.
+~The shirts are checked before being sent to shops. :: before being + V3.
+--- build Build your writing – How fish sauce is made (sequence) | Step 2: sentences · Step 3: a paragraph with sequence words | Yesterday, you had eight sentences. Today, you tie them together like a fishing net!
+C {"kind":"flow","title":"How fish sauce is made","steps":[["🎣","catch small fish at sea"],["🧂","mix the fish with salt: three parts fish, one part salt"],["🛢️","put the mixture into large wooden barrels"],["🪨","cover it and press it down with heavy stones"],["⏳","leave it for 12 months: the fish turn into a brown liquid"],["🧣","let the liquid out and filter it through cloth"],["🍾","pour it into bottles"],["🏪","sell it in shops and markets"]]}
+To [[begin]] with, small fish are caught at sea. (b…) :: <b>To begin with,</b>: trước tiên.
+___ the fish have been mixed with salt, they are put into barrels. :: Once|While|Before :: Trộn xong rồi mới cho vào thùng.
+~The mixture is covered before being pressed down. :: before being + V3.
+Heavy stones are used ___ the fish stay under the liquid. :: so that|because of|before :: <b>so that</b> + câu: để mà.
+The barrels are left for a year. During this [[time]], the fish turn into a liquid. :: <b>During this time,</b>: trong thời gian này.
+The liquid is let out. It is ___ filtered through cloth. :: then|once|while :: is <b>then</b> + V3: then đứng giữa be và V3.
+Which step comes right after “filter it through cloth”? :: pour it into bottles|sell it in markets|leave it for a year :: Xem bước 6 và bước 7.
+Find the mistake: “After being filtered, the workers pour the sauce into bottles.” :: workers|being|bottles :: Nước mắm được lọc, không phải công nhân: After being filtered, <b>the sauce is poured</b>.
+At the [[end]] of the process, the sauce is sold. (e…) :: <b>at the end of</b>: ở cuối.
+~Once it has been bottled, the sauce is sold. :: Once + has been + V3.
+--- cloze Step 3 | Put the sequence together · 12 gaps
+To [[begin]] with, small fish are caught at sea. [[Next]], they are mixed with salt. [[Once]] this has [[been]] done, the mixture is put into large barrels. It is covered and pressed down with stones so [[that]] the fish stay under the liquid. [[Then]] everybody has to wait. The barrels are left for twelve months, and [[during]] this time, the fish turn into a brown sauce.
+[[After]] a year, the liquid is let out. It is filtered through cloth [[before]] being [[poured]] into bottles. As a [[result]], the sauce is clear and has no bones in it. [[Finally]], it is sold in shops and markets.
+--- para Your turn: dried mango in one paragraph | 55
+C {"kind":"flow","title":"How dried mango is made","steps":[["🥭","pick ripe mangoes"],["💧","wash the fruit and remove the skin"],["🔪","cut it into thin pieces with a sharp knife"],["☀️","dry the pieces in the sun for three days"],["🛍️","pack them into small bags"]]}
+T The diagram below shows how dried mango is made. Describe all the steps in one paragraph. Use at least four sequence words.
+S Start | **To begin with,** … | 8
+S Two steps in one sentence | **Once** … **have been** …, … | 14
+S Time | … **are left** … **for** … | 12
+S Finish | **After being** …, **they are** … | 9
+K You used four different sequence words
+K You wrote <b>has been</b> or <b>have been</b> after <b>Once</b>
+K The steps are in the right order
+M To begin with, ripe mangoes are picked. Once they have been washed, the skin is removed, and the fruit is cut into thin pieces with a sharp knife. The pieces are then left in the sun for three days, and during this time, most of the water evaporates. After being dried, they are packed into small bags and sent to shops.
+--- lex
+measure | verb | to find out how big or long something is | đo | find out the size of | We need to [[measure]] the window before we buy new curtains.
+afford | verb | to have enough money for something | đủ tiền, có khả năng chi trả | have enough money for | I can’t [[afford]] a new phone this year.
+pity | noun | something that makes you a little sad | điều đáng tiếc | a shame | It’s a [[pity]] that you can’t come to the party.
+space | noun | an empty area | khoảng trống | an empty area | There is enough [[space]] for two cars.
+roof | noun | the top cover of a building | mái nhà | the top of a house | The [[roof]] leaks when it rains hard.
+explain | verb | to make something clear | giải thích | make clear | Can you [[explain]] this rule to me again?
+net | noun | a thing with many small holes that catches fish or leaves | tấm lưới | a thing with many small holes | The goalkeeper took the ball out of the [[net]].
+litre | noun | a unit for measuring water and other liquids | lít | a unit for liquids | This bottle holds one [[litre]] of milk.
+close to | phrase | not far from | gần | near | Our school is [[close to]] the station.
+wrong with | phrase | not good or not right about | có vấn đề, không ổn | not good about | What’s [[wrong with]] your bike? It makes a strange noise.
+--- lmiss
+Questions 1–5 ask about ___. :: places for a garden|kinds of plants|names of teachers :: Where can we put the garden?
+“It gets no sun at all” means the place is too ___. :: dark|small|expensive :: Không có nắng nên tối.
+“It’s only two metres wide” means the place is too ___. :: small|dark|far :: Chỉ rộng hai mét: quá nhỏ.
+“The school can’t afford it” means it is too ___. :: expensive|small|dark :: can’t afford: không đủ tiền.
+Gap 6 – “Rain falls on the ___ of the library” :: a part of a building|a kind of weather|a person :: the … of the library.
+Gap 8 – “Leaves are caught by a ___” :: a thing|a verb|a number :: by a + danh từ.
+Gap 9 – “stored in a green ___” :: something that holds water|something you can eat|a colour :: store in: chứa trong vật gì.
+Gap 10 – “students water the ___”. Listen to the end, because the first idea may ___. :: change|be too loud|be a number :: Người nói có thể sửa lại ý của bạn mình.
+--- lseg
+1 :: When did Ben go behind the gym? :: at lunch time|after school|in summer :: I went there at lunch time.
+2-3 :: What did Ben do next to the car park? :: He measured the place.|He planted a carrot.|He parked his car. :: I measured it.
+4-5 :: Why is the roof impossible? :: It is not strong enough.|It is too dark.|Mrs Green is afraid of it. :: They would have to make the roof stronger.
+6-7 :: What does Ben think of the place by the library? :: It has no problems.|It is too far from the water.|It is too sunny. :: I can’t find anything wrong with it!
+8-9 :: Why is there no light between the old buildings? :: The buildings are tall.|The windows are closed.|There are many trees. :: They’re both five floors high.
+12-13 :: How often must somebody clean the net? :: once a month|once a week|every day :: Somebody has to clean it once a month.
+15 :: What do we learn about the tank? :: It will be green.|It is made of glass.|It is on the roof. :: We’ll paint it green.
+17-18 :: What is the plan for the vegetables? :: to sell them|to cook them|to draw them :: we can sell them to the teachers.
+--- ldic
+Ben :: It gets no [[sun]] at all, not even in summer.
+Ben :: There’s sun, but I [[measured]] it.
+Ben :: They would have to make the [[roof]] stronger, and the school can’t [[afford]] it.
+Lily :: What about the [[space]] between the two old buildings?
+Ben :: It runs down through a [[pipe]] on the wall.
+Ben :: There’s a [[net]] at the top of the pipe, and it [[catches]] them.
+Ben :: It holds a [[thousand]] litres.
+Lily :: You’re right. [[Vegetables]], then.
+
+=== 3
+--- use
+The village has one deep [[well]], and everybody drinks from it. (w…) :: <b>well</b>: giếng.
+She carried a ___ of water in each hand. :: bucket|valley|disease :: <b>bucket</b>: cái xô.
+They had to [[dig]] for three days before they found water. (d…) :: <b>dig</b>: đào.
+The new pipe gives the town a safe water ___. :: supply|disease|drought :: <b>water supply</b>: nguồn cung cấp nước.
+Dirty water can carry [[diseases]], for example cholera. (d…) :: <b>disease</b>: bệnh tật; nhiều loại nên dùng số nhiều.
+Sleep is ___ for a healthy brain. You can’t live without it. :: essential|steep|artificial :: <b>essential for</b>: thiết yếu đối với.
+The river runs through a green [[valley]] between two mountains. (v…) :: <b>valley</b>: thung lũng.
+The road is so ___ that my bike can’t climb it. :: steep|essential|fresh :: <b>steep</b>: dốc.
+During the [[drought]], the farmers lost half of their animals. (d…) :: <b>drought</b>: hạn hán.
+We crossed the ___ by jumping from stone to stone. :: stream|well|tank :: <b>stream</b>: con suối.
+Children can go to school now. That is the biggest [[benefit]] of the new well. (b…) :: <b>benefit of</b>: lợi ích của.
+The water ___ on the roof holds 500 litres. :: tank|stream|valley :: <b>tank</b>: bể chứa.
+--- gram Build a noun: produce, production | Verbs and nouns for your overview · 12 questions | “Salt is produced” or “the production of salt”? Two tools are better than one!
+R Verb → noun | produce → **production** · collect → **collection** | They **collect** rain. → **the collection of** rain
+R More nouns | remove → **removal** · store → **storage** · sell → **sale** | The process ends with **the sale of** the salt.
+R After a preposition | beginning **with** / a way **of** + noun or **V-ing** | a method **of producing** salt · ending **with selling** it
+R Three stages or a three-stage process | number + **-stage** (no s) + noun | It is **a three-stage process**.
+This is a cheap way of [[cleaning]] (clean) dirty water. :: of + <b>V-ing</b>.
+The process begins with the [[collection]] (collect) of old bottles. :: the + danh từ + of: <b>collection</b>.
+The ___ of chocolate starts on a farm. :: production|produce|produced :: the … of cần danh từ: <b>production</b>.
+It is a five-___ process. :: stage|stages|staged :: Trước danh từ, stage không thêm s.
+The process ends with the [[sale]] (sell) of the bags in shops. :: sell → danh từ <b>sale</b>.
+Find the mistake: “There are two methods of produce fresh water.” :: produce|two|fresh :: of + V-ing: <b>producing</b>.
+The ___ of the leaves takes only a few minutes. :: removal|remove|removing of :: remove → <b>removal</b>.
+Large tanks are used for the [[storage]] (store) of milk. :: store → <b>storage</b>.
+Find the mistake: “The process has six stage.” :: stage|has|six :: Sau số 6 là số nhiều: <b>stages</b>.
+Which one has the same meaning as “Paper is produced in this factory”? :: The production of paper takes place in this factory.|The product of paper takes place in this factory.|This factory is produced from paper. :: take place: diễn ra; production: việc sản xuất.
+~The process begins with the collection of rainwater. :: begins with + the + danh từ + of.
+~Nets are a simple method of catching fog. :: method of + V-ing.
+--- build Build your writing – How fish sauce is made (introduction and overview) | Step 2: sentences · Step 3: the first two paragraphs | Imagine that your reader has only ten seconds. Tell them the big picture!
+C {"kind":"flow","title":"How fish sauce is made","steps":[["🎣","catch small fish at sea"],["🧂","mix the fish with salt: three parts fish, one part salt"],["🛢️","put the mixture into large wooden barrels"],["🪨","cover it and press it down with heavy stones"],["⏳","leave it for 12 months: the fish turn into a brown liquid"],["🧣","let the liquid out and filter it through cloth"],["🍾","pour it into bottles"],["🏪","sell it in shops and markets"]]}
+The task says “shows”. A good word for your introduction is “___”. :: illustrates|explains why|thinks :: shows = <b>illustrates</b>.
+The diagram illustrates how fish sauce is [[produced]]. (p…, = made) :: is made = is <b>produced</b>.
+How many stages are there? Overall, there are [[eight|8]] stages. :: Đếm số ô trong sơ đồ: 8.
+The process begins ___ the catching of small fish. :: with|by|from :: <b>begin with</b>.
+… and it ends with the [[sale]] of the sauce. (sell) :: ends with the <b>sale</b> of …
+~Overall, the process takes more than a year. :: Câu tổng quan: nói về cả quy trình.
+Which feature is important enough for the overview? :: Most of the time is spent waiting.|The stones are heavy.|The sauce is brown. :: Chờ 12 tháng là đặc điểm nổi bật nhất.
+Only two ingredients are used: fish and [[salt]]. :: Xem bước 2.
+Find the mistake: “Overall, there are eight stages, beginning with the fish and end with the sale.” :: end|beginning|sale :: Hai vế song song: beginning with … and <b>ending</b> with …
+Which sentence does NOT belong in an overview? :: The cloth removes the bones from the liquid.|Overall, this is a slow and natural process.|There are eight stages in total. :: Chi tiết nhỏ thuộc về thân bài.
+--- cloze Step 3 | Put the two paragraphs together · 12 gaps
+The diagram [[illustrates]] how fish sauce is [[produced]] from small fish and [[salt]].
+[[Overall]], there are eight [[stages]] in the process, [[beginning]] with the [[catching]] of the fish and [[ending]] with the [[sale]] of the sauce in shops and markets. It is also [[clear]] that this is a slow process, because the mixture has to be [[left]] for a whole year. However, no electricity and only two [[ingredients]] are needed.
+--- para Your turn: dried mango, the big picture | 40
+C {"kind":"flow","title":"How dried mango is made","steps":[["🥭","pick ripe mangoes"],["💧","wash the fruit and remove the skin"],["🔪","cut it into thin pieces with a sharp knife"],["☀️","dry the pieces in the sun for three days"],["🛍️","pack them into small bags"]]}
+T The diagram below shows how dried mango is made. Write the introduction (one sentence) and the overview (two sentences).
+S Introduction | **The diagram illustrates how** … | 9
+S Number of stages | **Overall, there are** … **stages, beginning with** … **and ending with** … | 14
+S Main feature | **It is also clear that** … | 12
+K You did not copy the sentence from the task
+K After <b>with</b>, you wrote a noun or V-ing
+K You did not describe the small steps
+M The diagram illustrates how fresh mangoes are turned into dried fruit. Overall, there are five stages in the process, beginning with the picking of ripe fruit and ending with packing it into bags. It is also clear that the process is quick and natural, because only the sun is needed to dry the fruit.
+--- lex
+in fact | phrase | used to say what is really true | thật ra | really | He looks young, but [[in fact]], he is fifty.
+public | adjective | for everyone to use | công cộng | open to everyone | There is a [[public]] park behind the town hall.
+seller | noun | a person who sells something | người bán | a person who sells things | The fruit [[seller]] gave me an extra apple.
+weigh | verb | to be a particular number of kilos | cân nặng | have a weight of | My suitcase must not [[weigh]] more than 20 kilos.
+give up | phrasal verb | to stop trying | bỏ cuộc | stop trying | The puzzle is hard, but don’t [[give up]].
+waste | verb | to use more of something than you need | lãng phí | use too much of | Turn off the tap and don’t [[waste]] water.
+a third | phrase | one of three equal parts | một phần ba | one of three equal parts | I ate [[a third]] of the cake, and my two sisters ate the rest.
+loud | adjective | making a lot of noise | ồn, to tiếng | noisy | The music was so [[loud]] that we couldn’t talk.
+worth seeing | phrase | good enough for you to spend time on a visit | đáng xem | good to visit | The old castle is really [[worth seeing]].
+fountain | noun | something in a park that sends water up into the air | đài phun nước | a thing that sends water into the air | Children were playing around the [[fountain]] in the square.
+--- lmiss
+Question 1 – “What was the building in the past?” You may hear a place that ___. :: is not the answer|is in another country|has no name :: Người nói có thể nêu một điều người ta lầm tưởng.
+Question 2 – “Who carried water to rich families?” Listen for the word ___. :: rich|toilet|machine :: Nghe chỗ nói về người giàu, khác với most families.
+Question 3 – “What can visitors do in Room 1?” Listen for ___ + verb. :: you can|they were|it was :: Việc khách được làm: you can …
+Question 4 – “Why did many people become ill?” You may also hear a ___ that doctors believed. :: wrong reason|correct answer|new room :: Bác sĩ thời đó nghĩ sai nguyên nhân.
+Gaps 6 and 7 – “In 1850 …”, “Today …”. You need two ___. :: numbers|names|places :: Lượng nước tính bằng lít.
+Gap 8 – “A third of the water goes down the ___” :: a thing in the bathroom|a street|a number :: go down the …
+Gap 9 – “You have to pay for the coffee, but the ___ is free.” :: another drink, for example|a day of the week|a verb :: but: ý trái ngược với coffee.
+Gap 10 – “Children will get a small ___” :: a singular noun|a plural noun|an adverb :: a small + danh từ số ít.
+--- lseg
+0 :: How long was the building a pumping station? :: for ninety years|for nineteen years|for nine years :: For ninety years.
+1 :: Why did rich people pay the water sellers? :: They didn’t want to queue.|They had no children.|The well was closed. :: Rich people didn’t want to wait in a queue.
+2 :: What do most people do after the third step? :: They stop.|They drink the water.|They run. :: give up: bỏ cuộc.
+3 :: Why did people use so little water in 1850? :: It was heavy to carry.|It was very expensive.|It tasted bad. :: Because water was so heavy, nobody wasted any.
+4 :: What did the doctor use to find the answer? :: a map|a machine|a book :: one doctor made a map.
+4 :: What happened when the well was closed? :: People stayed healthy.|People became ill.|People left the city. :: people stopped getting ill.
+5 :: What is the machine like? :: big and noisy|small and quiet|new and fast :: as big as a house, and as loud as a train.
+6 :: Where can children fill their bottle? :: in the garden|in the café|in Room 1 :: at the old fountain in the garden.
+--- ldic
+Woman :: Most families sent their children to the [[public]] well.
+Woman :: They paid water [[sellers]], who carried the water up to the [[fourth]] floor.
+Woman :: It’s full, and it [[weighs]] 25 kilos.
+Woman :: Most people [[give]] up after the third one.
+Woman :: Because water was so [[heavy]], nobody [[wasted]] any.
+Woman :: Doctors thought that the bad [[air]] was the reason.
+Woman :: It’s as big as a house, and as [[loud]] as a train.
+Woman :: You can fill it at the old [[fountain]] in the garden.
+
+=== 4
+--- use
+Almost nothing grows in the [[desert]], because it is too dry. (d…) :: <b>desert</b>: sa mạc.
+Rice is the most important ___ in this region. :: crop|storm|method :: <b>crop</b>: cây trồng, vụ mùa.
+The [[storm]] broke windows and carried away two roofs. (s…) :: <b>storm</b>: cơn bão.
+Nobody can ___ exactly when the next earthquake will happen. :: predict|prove|harm :: <b>predict</b>: dự đoán.
+This is an old [[method]] of catching fish. (m…) :: <b>method of</b> + V-ing: phương pháp.
+Can you ___ that you were at home last night? :: prove|predict|supply :: <b>prove</b>: chứng minh.
+Too much salt can [[harm]] the plants. (h…) :: <b>harm</b>: gây hại.
+The flowers in the hotel are ___. They are made of plastic. :: artificial|humid|essential :: <b>artificial</b>: nhân tạo.
+In this heat, the water in the pool [[evaporates]] quickly. (e…) :: <b>evaporate</b>: bay hơi; chủ ngữ số ít thêm s.
+The medicine has no side ___. :: effects|methods|crops :: <b>side effect</b>: tác dụng phụ.
+Being tall is an [[advantage]] in basketball. (a…) :: <b>advantage in</b>: lợi thế trong.
+The mountains ___ the whole city with water. :: supply|predict|prove :: <b>supply … with</b>: cung cấp cho ai cái gì.
+--- gram As in, unlike, in contrast | Compare two methods · 12 questions | Two brothers can look the same and behave differently. So can two diagrams!
+R The same | **As in** + noun, … · **Both** + plural noun | **As in the first method**, the water is stored.
+R Different | **Unlike** + noun, … · **In contrast,** + sentence | **Unlike the first method**, this one needs fire.
+R Two halves of one sentence | …, **while / whereas** … | A is fast, **whereas** B is slow.
+R More or fewer | **more / fewer stages than** · **less time than** | The first has **fewer stages than** the second.
+___ the first process, the second one needs electricity. :: Unlike|In contrast|Whereas :: Sau đó là cụm danh từ: <b>Unlike</b>.
+[[Both]] methods produce clean water. (B…) :: <b>Both</b> + danh từ số nhiều.
+The first method is cheap. ___, the second one costs a lot. :: In contrast|Unlike|Whereas :: Đầu câu mới, có dấu phẩy: <b>In contrast,</b>.
+As [[in]] the first process, the leaves are washed twice. :: <b>As in</b> + danh từ: giống như trong.
+Find the mistake: “The first method has less stages than the second.” :: less|has|second :: stages đếm được: <b>fewer</b>.
+The second method takes [[less]] time than the first. (not as much) :: time không đếm được: <b>less</b>.
+Method A uses fire, ___ method B uses the sun. :: whereas|unlike|in contrast :: Nối hai câu: <b>whereas</b>.
+Find the mistake: “Both process begin with sea water.” :: process|Both|water :: Both + số nhiều: <b>processes</b>.
+The second process is more [[complicated]] than the first. (c…) :: <b>complicated</b>: phức tạp.
+Which sentence shows that the two methods are the same? :: In both cases, the water is filtered.|Only the first method uses a filter.|The second method, however, has no filter. :: <b>In both cases</b>: trong cả hai trường hợp.
+~Unlike the first method, this one is expensive. :: Unlike + cụm danh từ, câu.
+~The first machine is small, while the second is huge. :: while nối hai ý trái ngược.
+--- build Build your writing – Two ways to dry fish (body paragraphs) | Step 2: sentences · Step 3: two paragraphs | One fish meets the sun. The other meets a machine. Who will be ready first?
+C {"kind":"multi","title":"Two ways to dry fish","charts":[{"kind":"flow","title":"Diagram 1: In the sun","steps":[["🔪","clean the fish and cut them open"],["🧂","cover them with salt"],["☀️","put them on wooden tables in the sun for three days"],["🧺","pack them into baskets"]]},{"kind":"flow","title":"Diagram 2: In a factory","steps":[["🔪","clean the fish and cut them open by machine"],["🧂","put them into salt water for one hour"],["🌬️","dry them in a hot room for eight hours"],["❄️","cool them"],["🛍️","pack them into plastic bags"]]}]}
+In the first [[method]], the fish are dried in the sun. (m…) :: <b>In the first method,</b>: mở thân bài 1.
+Once they have been cleaned, the fish are ___ with salt. :: covered|cover|covering :: are + V3.
+They are left on wooden tables, ___ they are dried by the sun. :: where|which|so that :: Nơi chốn: <b>where</b>.
+~The second method is faster but more complicated. :: Câu mở thân bài 2: so sánh.
+As in the first method, the fish are [[cleaned]] and cut open. (clean) :: <b>As in the first method,</b>: nêu điểm giống.
+Unlike the first method, the work is done by ___. :: machine|hand machine|a machines :: <b>by machine</b>: bằng máy.
+How long does the drying take in a factory? [[Eight|8]] hours. :: Xem sơ đồ 2.
+Join: “The first method takes three days. The second takes less than a day.” :: The first method takes three days, whereas the second takes less than a day.|The first method takes three days, unlike the second takes less than a day.|Whereas the first method takes three days. The second takes less than a day. :: whereas nối hai câu trong một câu.
+Find the mistake: “In the factory, the fish are dried in a hot room during eight hours.” :: during|hot|dried :: Khoảng thời gian: <b>for</b> eight hours.
+~In both cases, the fish are packed and sold. :: In both cases, + câu bị động.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+In the first method, the fish are cleaned and [[covered]] with salt. They are then put on wooden tables, [[where]] they are [[dried]] by the sun [[for]] three days. Finally, they are packed [[into]] baskets.
+The [[second]] method is faster, but it has more [[stages]]. As [[in]] the first one, the fish are cleaned and cut open, but this is done by [[machine]]. After an hour in salt water, they are dried in a hot room, which takes only eight [[hours]]. [[Unlike]] the fish in the first method, they have to be cooled [[before]] they are packed into plastic bags.
+--- lex
+around the world | phrase | in many different countries | khắp thế giới | in many countries | Football is popular [[around the world]].
+reach | verb | to get to a place or level | chạm tới, đạt tới | get to | The snow can [[reach]] the windows in January.
+ground | noun | the surface of the earth | mặt đất | the earth under your feet | The [[ground]] was wet, so we didn’t sit down.
+blow | verb | to move (about wind) | thổi | move like wind | In autumn, strong winds [[blow]] from the north.
+luckily | adverb | because of good luck | may mắn là | with good luck | [[Luckily]], nobody was in the house when the tree fell.
+hurt | adjective | with pain in your body, for example after an accident | bị thương | injured | Two people were [[hurt]] in the accident.
+heavy rain | phrase | a lot of rain | mưa to | a lot of rain | After the [[heavy rain]], the road was under water.
+advice | noun | words that tell somebody what they should do | lời khuyên | words that help you decide | My teacher gave me good [[advice]] about the exam.
+cancel | verb | to decide that something will not happen | hủy | stop a plan | They had to [[cancel]] the match because of the storm.
+take place | phrase | to happen | diễn ra | happen | The wedding will [[take place]] in a garden.
+--- lmiss
+Questions 1–4 – You see “flood”, “drought” and “strong wind”. The speaker will probably use ___. :: other words|the same words|only numbers :: Người nói diễn đạt bằng từ khác.
+“The water reached the second step of the town hall.” This is a ___. :: flood|drought|strong wind :: Nước dâng vào thị trấn.
+“They have had no rain for eight months.” This is a ___. :: drought|flood|storm :: Tám tháng không mưa.
+“Roofs were carried away.” This was probably the work of ___. :: the wind|the sun|a boat :: Gió thổi bay mái nhà.
+Gap 5 – “rain will start on Friday ___” :: a part of the day|a number of days|a place :: Friday + morning, evening …
+Gap 7 – “temperature on Sunday: only ___ degrees”. You may also hear the temperature of ___. :: today|a city|last year :: Người nói so sánh với hôm nay.
+Gap 8 – “put a ___ in your car” :: a thing that keeps you warm, for example|a kind of weather|a time :: put a + danh từ.
+Gap 9 – “the concert is moved to the ___” :: a place|an animal|a price :: moved to + địa điểm.
+--- lseg
+0 :: What was strange in Westbridge? :: A bird was in the bank.|A boat was in the town hall.|The river was dry. :: a swan was seen in the bank.
+1 :: What have many farmers done? :: They have sold their animals.|They have bought glass.|They have moved to Westbridge. :: many animals have been sold.
+2 :: What happened to the people of Tilo? :: They were safe.|Many were hurt.|They left the island. :: Luckily, nobody was hurt.
+3 :: How did the children feel about the day? :: They loved it.|They were afraid.|They were bored. :: the best school day of the year.
+4 :: What will the weather be like on Friday morning? :: sunny|rainy|windy :: Friday will begin with sunshine.
+5-6 :: What should people take if they travel by car? :: food|an umbrella|a phone number :: put a blanket in your car, and something to eat.
+7 :: What do we learn about the concert? :: It will be in another place.|It will not happen.|It will start later. :: it’ll be moved.
+8 :: When can people phone the number? :: at any time|only at night|only at the weekend :: at any time of the day.
+--- ldic
+Announcer :: The [[ground]] is so dry that it looks like broken [[glass]], and many animals have been sold.
+Announcer :: The wind [[blew]] at 140 kilometres an hour.
+Announcer :: Roofs were [[carried]] away, and trees fell on the road.
+Announcer :: [[Luckily]], nobody was hurt.
+Announcer :: Here is some [[advice]] for the weekend.
+Announcer :: The rain will start in the evening, and it will be [[heavy]].
+Announcer :: The [[path]] will probably be closed.
+Announcer :: It’s going to take [[place]] in the school, so bring your friends, not your umbrella.
+
+=== 5
+--- gram All the tools of Unit 9 | Passive, sequence, comparison · 14 questions | Today is a test day. Check every tool before you open the gates!
+R The passive | is / are + V3 · was / were + V3 | The gates **are opened**. The dam **was built** in 1960.
+R Two steps | **Once** … has been + V3 · **before being** + V3 | It is cooled **before being sent** back.
+R Two sentences in one | …, **where** it is … · …, **which** turns … | It enters a pipe, **where it moves** faster.
+R Purpose and result | **to** + V · **so that** + S + V · **As a result,** | The gates are closed **so that** the lake fills.
+The electricity [[is]] sent through long cables. (be) :: electricity không đếm được, số ít: <b>is</b>.
+In the past, the wheel ___ by horses. :: was turned|is turned|turned :: In the past: quá khứ bị động.
+The water is [[kept]] (keep) in a lake behind the dam. :: keep, kept, <b>kept</b>.
+Once the gates have been [[opened]] (open), the water flows down. :: have been + V3.
+The water goes into a pipe, ___ it moves much faster. :: where|which|who :: Nơi chốn + câu đủ chủ ngữ: <b>where</b>.
+The water hits a large wheel, ___ turns very quickly. :: which|where|it :: Chủ ngữ của turns: <b>which</b>.
+Find the mistake: “The machine is check every month.” :: check|is|every :: is + V3: <b>checked</b>.
+Find the mistake: “The river water is use for produce electricity.” :: use|river|electricity :: is + V3: <b>used</b> to produce.
+The water is filtered [[before]] being sent to homes. (b…) :: <b>before being</b> + V3.
+A net is used ___ leaves and branches. :: to catch|for catch|catching :: Mục đích: <b>to</b> + V.
+It rained all week. As a [[result]], the lake is full. :: <b>As a result,</b>: kết quả là.
+The ___ of electricity begins with a dam. :: production|produce|product :: the … of: việc sản xuất.
+~After being used, the water is returned to the river. :: After being + V3, câu bị động.
+~The gates are closed so that the lake can fill. :: so that + S + can + V.
+--- build Build your writing – Electricity from a river (Body 2) | Step 2: sentences · Step 3: a paragraph about steps 5 to 8 | In your homework today, you write Body 1. Here is Body 2, where the water finally does some work!
+C {"kind":"flow","title":"How electricity is produced from river water","steps":[["🧱","build a dam across a river"],["🌊","store the water in a large lake behind the dam"],["🚪","open the gates"],["⬇️","the water flows down through a wide pipe"],["⚙️","the water turns a turbine (a large wheel)"],["⚡","the turbine drives a generator: electricity is produced"],["🗼","send the electricity through cables to towns"],["🏞️","return the water to the river"]]}
+Body 2 begins at the moment when the water ___. :: turns the turbine|is stored in the lake|fills the pipe :: Thân bài 2 nói về bước 5 tới bước 8.
+At the bottom of the pipe, the water [[turns]] (turn) a large wheel. :: Nước tự làm quay bánh xe: câu chủ động, số ít thêm s.
+This wheel, ___ is called a turbine, drives a generator. :: which|where|who :: Chỉ vật: <b>which</b> is called.
+~In this way, electricity is produced. :: <b>In this way,</b>: bằng cách này.
+The electricity is then [[sent]] (send) through cables to towns. :: send, sent, <b>sent</b>.
+What happens to the water? It ___ to the river. :: is returned|returned|is return :: Hiện tại bị động.
+Nothing is added to the water, ___ it is still clean. :: so|because|although :: Kết quả: <b>so</b>.
+~After leaving the turbine, the water returns to the river. :: After + V-ing, cùng chủ ngữ the water.
+Find the mistake: “The electricity is carried to towns, which it is used in homes.” :: which|carried|used :: Nơi chốn: <b>where</b> it is used.
+Which sentence should NOT be in this report? :: I believe that dams are bad for fish.|The electricity is sent to towns.|The turbine drives a generator. :: Task 1 không nêu ý kiến cá nhân.
+--- cloze Step 3 | Put Body 2 together · 12 gaps
+At the [[bottom]] of the pipe, the water hits a large wheel, which is [[called]] a turbine. The force of the water [[turns]] the turbine, and the turbine [[drives]] a generator. In this [[way]], electricity is [[produced]]. It is [[then]] sent [[through]] cables to towns, [[where]] it is used in homes, schools and factories.
+[[Meanwhile]], the water leaves the turbine. [[Nothing]] has been added to it, [[so]] it can be returned to the river at the last stage of the process.
+--- lex
+hire | verb | to pay to use something for a short time | thuê (trong thời gian ngắn) | pay to use | We want to [[hire]] two bikes for the afternoon.
+adult | noun | a person who is 18 or older | người lớn | a grown-up person | One [[adult]] must stay with the children.
+row | verb | to move a boat with your arms | chèo thuyền | move a boat by hand | He can [[row]] across the lake in ten minutes.
+booked | adjective | with no free places because people have reserved them | đã kín chỗ | not free any more | All the tables are [[booked]] for tonight.
+half day | phrase | a morning or an afternoon | nửa ngày | a morning or an afternoon | We only have school for a [[half day]] on Friday.
+deposit | noun | money that you pay first and may get back later | tiền đặt cọc | money that you pay first | I got my [[deposit]] back when I returned the keys.
+life jacket | noun | something you wear in a boat so that you don’t sink | áo phao | clothing that keeps you safe in water | Every child on the boat must wear a [[life jacket]].
+shade | noun | a cool place where there is no sun | bóng râm | a place without sun | Let’s sit in the [[shade]] under that tree.
+wooden | adjective | made of wood | bằng gỗ | made from trees | They live in a small [[wooden]] house.
+in case | phrase | because something may happen | phòng khi | because something might happen | Take a jacket [[in case]] it gets cold.
+--- lmiss
+Gap 2 – “Number of people ___”. You may have to ___. :: add two numbers|spell a name|write a date :: Người lớn cộng trẻ em.
+Gap 3 – “Type of boat: ___ boat” :: an adjective|a verb|a number :: Đứng trước danh từ boat.
+Gap 4 – “Saturday ___ June”. The first date may be ___. :: booked|cheaper|in July :: Ngày đầu tiên có thể đã kín.
+Gap 5 – “from 10 a.m. to ___ p.m.” The speaker talks about a whole day and a ___ day. :: half|cold|free :: Chọn giờ của gói khách thuê.
+Gaps 6 and 7 – Which number is bigger, the price or the deposit? :: probably the price|probably the deposit|they are the same :: Tiền cọc thường nhỏ hơn.
+Gap 8 – “Bring a ___ for each person” :: something you can wear or carry|a place|a kind of boat :: bring a + danh từ số ít.
+Gap 9 – “Meet at the ___ next to the café” :: a place|a time|a person :: at the + nơi chốn.
+Gap 10 – “Phone 07700 ___”. People often say phone numbers ___. :: in small groups|very loudly|as one big number :: Số điện thoại đọc theo từng nhóm.
+--- lseg
+5-6 :: Who is the youngest person in the group? :: a boy of seven|a girl of five|a boy of four :: my son, who’s seven.
+7 :: Why doesn’t the man want a rowing boat? :: His father can’t row.|It is too expensive.|His son is afraid. :: My father has a bad back.
+9-10 :: What is the problem with the 7th of June? :: There are no free boats.|The man is working.|The lake is closed. :: everything is booked on the 7th.
+12-13 :: How long will they have the boat? :: four hours|two hours|eight hours :: Từ 10 giờ tới 2 giờ.
+14 :: When does the man get his £20 back? :: when he returns the boat|when he phones|when he pays :: which you get back when you return the boat.
+15-16 :: What does the company give them? :: life jackets|hats|drinks :: we have those in all sizes.
+17-18 :: Why don’t they meet at the office? :: It is a long way from the lake.|It is closed on Saturday.|It is too small. :: it’s too far from the water.
+19 :: Why does the man want the phone number? :: They may be late.|He may lose his hat.|He wants a bigger boat. :: in case we’re late.
+--- ldic
+Man :: I’d like to [[hire]] a boat for my family.
+Man :: Four [[adults]] and my son, who’s seven.
+Man :: My father has a bad [[back]], so he can’t [[row]].
+Woman :: I’m afraid everything is [[booked]] on the 7th.
+Man :: A half day is [[enough]].
+Woman :: We also ask for a [[deposit]] of 20 pounds.
+Woman :: But there’s no [[shade]] on the lake, so please bring a hat for each person.
+Woman :: Come to the [[wooden]] bridge next to the café.
+--- rlex
+surface | noun | the top of the water or the ground | bề mặt | the top of something | A fish jumped out and broke the [[surface]] of the lake.
+cave | noun | a large hole in a mountain or under the ground | hang động | a hole in a mountain | Bats sleep in this [[cave]] all winter.
+melt | verb | to change from ice to water | tan chảy | change from ice to water | Eat your ice cream before it starts to [[melt]].
+mystery | noun | something that nobody can explain | điều bí ẩn | something nobody understands | It is still a [[mystery]] how the cat got out.
+century | noun | a period of 100 years | thế kỷ | a hundred years | This church is more than a [[century]] old.
+careful | adjective | giving a lot of attention to what you do | cẩn thận, kỹ lưỡng | with attention to details | After a [[careful]] search, the police found the ring.
+freeze | verb | to change from water to ice | đóng băng | become ice | At zero degrees, water begins to [[freeze]].
+volunteer | noun | a person who works without money | tình nguyện viên | someone who works for free | A [[volunteer]] showed us around the museum.
+protected | adjective | kept safe by law | được bảo vệ | kept safe by law | You can’t build here, because it is a [[protected]] area.
+exactly | adverb | in a completely correct way | chính xác | precisely | Nobody knows [[exactly]] how old the tree is.
+--- rtrans
+By the end of summer, the same place is a wide green field. :: Tới cuối mùa hè, cũng chỗ đó là một cánh đồng xanh rộng lớn.|Tới cuối mùa hè, người ta chuyển tới một cánh đồng xanh rộng lớn.|Từ cuối mùa hè, cũng chỗ đó ngập nước và rất rộng. :: the same place: cũng chính chỗ đó.
+Cows eat grass where the fish swam, and walkers follow paths across the bottom of the lake. :: Bò ăn cỏ ở nơi cá từng bơi, và người đi bộ men theo lối mòn băng qua đáy hồ.|Bò uống nước ở nơi cá đang bơi, và người đi bộ men theo lối mòn quanh bờ hồ.|Bò ăn cỏ ở nơi cá từng bơi, và người đi bộ lặn xuống đáy hồ. :: bottom: đáy.
+Nobody has pumped the water away. :: Không ai bơm nước đi cả.|Không ai bơm nước vào cả.|Người ta đã bơm hết nước đi. :: pump away: bơm đi.
+The rock in this region is full of holes and caves, like a sponge. :: Đá ở vùng này đầy lỗ và hang động, giống như miếng bọt biển.|Đá ở vùng này rất cứng, không giống miếng bọt biển.|Hang động ở vùng này chứa đầy đá và bọt biển. :: full of: đầy · sponge: miếng bọt biển.
+In autumn and winter, heavy rain and melting snow fill the valley faster than the holes can carry the water away, and the lake appears. :: Vào mùa thu và mùa đông, mưa lớn và tuyết tan đổ đầy thung lũng nhanh hơn mức các lỗ kịp thoát nước, nên hồ xuất hiện.|Vào mùa thu và mùa đông, các lỗ thoát nước nhanh hơn mưa và tuyết tan, nên hồ cạn dần.|Vào mùa xuân và mùa hè, mưa lớn và tuyết tan đổ đầy thung lũng, nên các lỗ biến mất. :: faster than: nhanh hơn · appear: xuất hiện.
+The water continues its journey through underground caves and reaches the surface again many kilometres away, as a river. :: Nước tiếp tục chảy qua các hang ngầm và trồi lên mặt đất cách đó nhiều kilômét, thành một con sông.|Nước dừng lại trong các hang ngầm và ở đó nhiều năm, thành một con sông.|Nước chảy trên mặt đất nhiều kilômét rồi rơi xuống các hang ngầm. :: underground: dưới lòng đất · reach the surface: lên tới mặt đất.
+For centuries, the disappearing lake was a mystery. :: Suốt nhiều thế kỷ, cái hồ biết biến mất này là một điều bí ẩn.|Suốt một thế kỷ, người ta không nhìn thấy cái hồ bí ẩn này.|Sau nhiều thế kỷ, cái hồ bí ẩn đã biến mất mãi mãi. :: centuries: nhiều thế kỷ · mystery: điều bí ẩn.
+His description was read with great interest in London, and he was invited to join the most famous club of scientists in England. :: Bản mô tả của ông được đọc rất chăm chú ở London, và ông được mời gia nhập hội khoa học nổi tiếng nhất nước Anh.|Ông đọc bản mô tả của mình ở London, và ông mời các nhà khoa học nước Anh tới hồ.|Bản mô tả của ông không được ai ở London để ý, nên ông không được vào hội khoa học. :: was read, was invited: câu bị động.
+In the past, they fished in spring and cut the grass on the lake floor in summer. :: Ngày trước, họ đánh cá vào mùa xuân và cắt cỏ dưới đáy hồ vào mùa hè.|Ngày trước, họ cắt cỏ vào mùa xuân và đánh cá vào mùa hè.|Ngày nay, họ vẫn đánh cá dưới đáy hồ vào mùa xuân và mùa hè. :: lake floor: đáy hồ.
+Then volunteers catch thousands of them with nets and carry them to a nearby river. :: Khi đó, các tình nguyện viên dùng lưới bắt hàng ngàn con và đem tới một con sông gần đó.|Khi đó, các tình nguyện viên dùng lưới bắt hàng ngàn con và đem ra chợ bán.|Khi đó, hàng ngàn tình nguyện viên tự bơi tới một con sông gần đó. :: them: những con cá · nearby: gần đó.
+In recent years, it has sometimes stayed dry for longer than before, and nobody can predict exactly when it will return. :: Những năm gần đây, có lúc hồ khô cạn lâu hơn trước, và không ai đoán chính xác được khi nào nước trở lại.|Những năm gần đây, hồ luôn đầy nước lâu hơn trước, và ai cũng đoán được khi nào nó cạn.|Những năm gần đây, hồ khô cạn nhanh hơn trước, và không ai muốn quay lại đó. :: stay dry: khô cạn · predict: dự đoán.
+For the people of Cerknica, however, waiting for the water is simply part of the year. :: Tuy nhiên, với người dân Cerknica, chờ nước về đơn giản là một phần của năm.|Tuy nhiên, người dân Cerknica không muốn chờ nước về nữa.|Vì vậy, người dân Cerknica chỉ chờ nước về một lần trong đời. :: simply: đơn giản là.
+
+=== 6
+--- lex
+hidden | adjective | difficult to see or find | ẩn, được giấu | not easy to see | There is a [[hidden]] door behind the bookcase.
+forget | verb | to not remember | quên | not remember | Don’t [[forget]] your umbrella.
+need | verb | to have to have something | cần | require | Tomatoes [[need]] a lot of sun.
+meat | noun | food from animals such as cows and chickens | thịt | food from animals | My sister doesn’t eat [[meat]] or fish.
+corn | noun | a tall plant with yellow seeds that you can eat | ngô, bắp | a plant with yellow seeds | The chickens eat [[corn]] every morning.
+deep | adjective | going a long way down | sâu | far down | The well is thirty metres [[deep]].
+gone | adjective | not there any more | hết sạch, không còn | not there any more | I went back for my bag, but it was [[gone]].
+season | noun | one of the four parts of the year | mùa | a part of the year | Strawberries are cheap in the right [[season]].
+throw away | phrasal verb | to put something in the rubbish | vứt đi | put in the bin | Don’t [[throw away]] these jars. We can use them again.
+half | noun | one of two equal parts | một nửa | one of two equal parts | She ate one [[half]] of the sandwich and gave me the other one.
+--- lmiss
+Gaps 1 and 2 – “drink about ___ litres”, “eat more than ___ litres”. The second number is probably ___. :: much bigger|a bit smaller|the same :: “eat” trong ngoặc kép: lượng nước ẩn, lớn bất ngờ.
+Gap 4 – “One hamburger: 2,400 litres, because of the ___” :: a part of the hamburger|a place|a time :: because of the + danh từ.
+Gap 5 – “needs more water than a cup of ___” :: another drink|a kind of food|a number :: a cup of + thức uống.
+Gap 6 – “countries that are very ___” :: an adjective|a noun|a verb :: are very + tính từ.
+Gap 7 – “tomatoes that are grown in the ___” :: a dry place, for example|a month|a person :: in the + nơi chốn.
+Gap 8 – “eat less ___” :: an uncountable noun|a plural noun|an adjective :: less + danh từ không đếm được.
+Gap 9 – “buy vegetables in the right ___” :: a word about time|a word about colour|a word about price :: in the right …: đúng thời điểm.
+Gap 10 – “do not ___ food” :: a verb|a noun|an adjective :: do not + động từ.
+--- lseg
+0 :: What do most people forget? :: the water in their breakfast|the water in the shower|the water in the toilet :: they forget the biggest part: breakfast.
+1 :: What is “hidden water”? :: water that is used to make food|water under the ground|water in a bottle :: the water which is needed to produce our food.
+2 :: Why does meat need so much water? :: Cows eat plants that need water.|Cows drink only rain.|Bread needs more water. :: these plants need water for years.
+3 :: Which drink needs 130 litres of water? :: a cup of coffee|a cup of tea|a glass of milk :: One cup of coffee needs 130 litres.
+4 :: What will happen to the water under the desert? :: There will be none left.|It will become salty.|It will get warmer. :: one day, it’ll be gone.
+5 :: What does the speaker say about hamburgers? :: You can still eat them.|You must never eat them.|You should eat more. :: You don’t have to stop eating hamburgers.
+6 :: How much water do you waste with half a sandwich? :: 200 litres|2,000 litres|20 litres :: you throw away 200 litres of water.
+6 :: What did grandmothers always say? :: Finish your food.|Drink more water.|Buy fresh bread. :: So finish your lunch. Your grandmother was right!
+--- ldic
+Woman :: I’m talking about [[hidden]] water.
+Woman :: That’s the water which is [[needed]] to produce our food.
+Woman :: A cow eats a lot of grass and [[corn]], and these plants need water for years.
+Woman :: In places where it rains a lot, there’s [[enough]] water for everybody.
+Woman :: The farmers there pump water from [[deep]] under the ground.
+Woman :: Second, buy vegetables in the right [[season]], when they grow near your home.
+Woman :: And the most important thing is also the [[easiest]] one.
+Woman :: When you throw [[away]] half a [[sandwich]], you throw away 200 litres of water.

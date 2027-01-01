@@ -1,0 +1,508 @@
+=== 16
+--- use
+I felt [[homesick]] in my first week, and I cried when I heard my mother’s voice. (h…) :: <b>homesick</b>: nhớ nhà.
+It takes time to ___ to a new climate. :: adapt|greet|belong :: <b>adapt to</b>: thích nghi với.
+The neighbours helped us to [[settle]] in. They even brought us a cake. (s…) :: <b>settle in</b>: ổn định ở nơi mới.
+How do you ___ with the noise in this street? :: cope|settle|greet :: <b>cope with</b>: xoay xở với.
+In this village, people [[greet]] everyone they meet, even strangers. (g…) :: <b>greet</b>: chào hỏi.
+Who does this umbrella ___ to? :: belong|adapt|cope :: <b>belong to</b>: thuộc về ai.
+It’s a local [[custom]] to take off your shoes at the door. (c…) :: <b>custom</b>: phong tục.
+“What ___ are you?” “I’m Vietnamese.” :: nationality|custom|visa :: <b>nationality</b>: quốc tịch.
+She speaks three [[foreign]] languages: French, Thai and Korean. (f…) :: <b>foreign</b>: nước ngoài.
+He had short jobs for years. Now he has a ___ one. :: permanent|temporary|foreign :: <b>permanent</b>: lâu dài, ngược với temporary.
+You need a [[visa]] to work in this country. (v…) :: <b>visa</b>: thị thực.
+My ___ never washes the dishes, but he pays half of the rent. :: flatmate|nationality|custom :: <b>flatmate</b>: bạn cùng nhà.
+--- gram Far more, slightly more, as many as | Say how big the difference is · 12 questions | “More” is a small word. Far more? Slightly more? Twice as many? Now we can see the picture!
+R Big difference | **far / much / a lot** + comparative | The rent is **far higher** in the centre.
+R Small difference | **slightly / a little** + comparative | It is **slightly cheaper** here.
+R Times | **twice / three times as** … **as** | **Three times as many** people came **as** in 2010.
+R Not equal | **not as** … **as** · **fewer** + plural · **less** + uncountable | There are **fewer** jobs and **less** noise.
+Aston has 90 newcomers and Marlow has 1,000. Marlow has ___ more newcomers. :: far|slightly|a little :: 1.000 so với 90: chênh rất nhiều.
+The bus costs £2 and the train costs £2.20. The train is [[slightly]] more expensive. (s…) :: Chênh lệch nhỏ: <b>slightly</b>.
+In 2025, there were twice as [[many]] students as in 2020. :: students đếm được: as <b>many</b> … as.
+The new flat costs three times as ___ as the old one. :: much|many|more :: Tiền, không đếm: as <b>much</b> as.
+Find the mistake: “Living here is very cheaper than in London.” :: very|Living|than :: Trước so sánh hơn dùng <b>much / far</b>.
+Find the mistake: “Twice as many people came from Asia than from Europe.” :: than|many|came :: as many … <b>as</b>.
+My new town is not as noisy [[as]] the city. :: not as … <b>as</b>.
+I have ___ friends here than at home. :: fewer|less|little :: friends đếm được: <b>fewer</b>.
+There is [[less]] traffic in the village than in the city. (not as much) :: traffic không đếm được: <b>less</b>.
+It was by [[far]] the most difficult week of the year. (f…) :: <b>by far</b> + so sánh nhất: vượt xa.
+~The evening class is far more popular now. :: far more + tính từ dài.
+~Twice as many people live in the centre. :: Twice as many + danh từ số nhiều.
+--- build Build your writing – Two clubs for newcomers (compare) | Step 2: sentences · Step 3: a paragraph with five comparisons | Cooking or walking? Two clubs, two charts and a lot of hungry people. Compare them!
+C {"kind":"multi","title":"Two clubs for newcomers in Ashton","charts":[{"kind":"gbar","unit":"","title":"Chart 1: Number of members","x":[2015,2020,2025],"series":[["Cooking club",[40,90,180]],["Walking club",[120,110,90]]]},{"kind":"gbar","unit":"%","title":"Chart 2: Main reason for joining, 2025 (%)","x":["Friends","Language","Health","Food"],"series":[["Cooking club",[35,20,5,40]],["Walking club",[30,15,45,10]]]}]}
+In 2015, the walking club had three times as [[many]] members as the cooking club. :: 120 so với 40; members đếm được.
+In 2020, the walking club was still ___ bigger. :: slightly|far|twice :: 110 so với 90: chênh ít.
+In 2025, the cooking club was [[twice]] as big as the walking club. :: 180 so với 90: gấp đôi.
+~The cooking club has grown much faster. :: much + so sánh hơn của trạng từ.
+Health was ___ the most common reason in the walking club. :: by far|far more|slightly :: <b>by far</b> + so sánh nhất (45% so với 30%).
+In the cooking club, food was in first place, [[followed]] by friends. (f…) :: <b>followed by</b>: theo sau là.
+Language was slightly ___ important in the cooking club than in the walking club. :: more|most|as :: 20% so với 15%: slightly <b>more</b> … than.
+Find the mistake: “Food was not as important than health in the walking club.” :: than|not|health :: not as … <b>as</b>.
+Only 5% of the cooks joined for their health, compared [[with]] 45% of the walkers. :: <b>compared with</b>: so với.
+~Far fewer people joined the walking club in 2025. :: Far fewer + danh từ đếm được.
+--- cloze Step 3 | Put the comparisons together · 12 gaps
+In 2015, the walking club was [[far]] more popular. It had three [[times]] as many members [[as]] the cooking club. Five years later, the difference was much [[smaller]], and the walking club was only [[slightly]] bigger. By 2025, the picture was completely [[different]]. The cooking club had 180 members, which was [[twice]] as many as the walking club.
+The [[reasons]] were different, too. For the cooks, food was the most [[common]] reason, [[followed]] by friends. For the walkers, health was by far the most [[important]] reason, and only 10% of them [[joined]] because of the food.
+--- para Your turn: two schools | 45
+C {"kind":"gbar","unit":"","title":"New students at two language schools in Ashton","x":[2015,2020,2025],"series":[["Day school",[200,210,220]],["Evening school",[50,100,300]]]}
+T The chart below shows the number of new students at two language schools. Write four comparisons. Use a different pattern in each sentence.
+S Times | **In 2015, the day school had** … **as** … | 12
+S Big or small | … **far** / **slightly more** … **than** … | 10
+S Times again | **In 2025,** … **three times as** … | 10
+S Not as … as | … **not as** … **as** … | 9
+K You used <b>as many … as</b> for students
+K You used <b>far</b> or <b>slightly</b> before a comparative
+K Every sentence has a year or a number
+M In 2015, the day school had four times as many new students as the evening school. In 2020, it still had far more students than the evening school. Five years later, three times as many people chose the evening school as in 2020. In 2025, the day school was not as popular as the evening school.
+--- lex
+register | verb | to put your name on an official list | đăng ký | put your name on a list | You have to [[register]] before you can use the library.
+form | noun | a paper with questions and spaces for answers | mẫu đơn | a paper with spaces for answers | Please write your name at the top of the [[form]].
+be born | phrase | to come into the world | được sinh ra | come into the world | My twins were [[born]] in the same hospital as me.
+violin | noun | a musical instrument with four strings | đàn vĩ cầm | an instrument with four strings | She plays the [[violin]] in the school orchestra.
+allergic | adjective | ill when you eat or touch something | bị dị ứng | made ill by something | I’m [[allergic]] to nuts, so I can’t eat this cake.
+nut | noun | a hard fruit with a shell, for example an almond | hạt (hạnh nhân, óc chó) | food with a hard shell | The squirrel hid a [[nut]] under the tree.
+pain | noun | the bad feeling when a part of your body hurts | cơn đau | the feeling when something hurts | I’ve got a [[pain]] in my back from the long journey.
+musician | noun | a person who plays music | nhạc công, nhạc sĩ | a person who plays music | The [[musician]] played the piano for two hours without a break.
+twenty past ten | phrase | 10.20 | mười giờ hai mươi | 10.20 | The lesson starts at ten, and it’s already [[twenty past ten]]. You’re late!
+bring | verb | to take something with you to a place | mang theo | come with | Don’t forget to [[bring]] your passport to the airport.
+--- lmiss
+Gap 1 – “Surname ___”. The woman will probably hear it ___. :: letter by letter|only in a song|after the address :: Họ tên nước ngoài thường được đánh vần.
+Gap 2 – “Date of birth ___ March 2005” :: a day of the month|a month|an age :: Trước March là ngày.
+Gap 3 – “Flat ___, 40 Mill Lane”. You will hear two numbers, for the flat and for the ___. :: building|floor|rent :: 40 là số tòa nhà, không phải số căn hộ.
+Gap 4 – “student of ___” :: a subject|a city|a year :: student of + môn học.
+Gap 5 – “In the country since ___”. The student may ___ what she says. :: change|sing|forget :: No, wait, …: sửa lại.
+Gap 6 – “Allergic to ___” :: an animal or a kind of food|a doctor|a date :: allergic to + danh từ.
+Gap 8 – “pain in her ___” :: a part of the body|a part of the house|a feeling :: pain in + bộ phận cơ thể.
+Gap 9 – “Thursday at ___”. “Twenty past ten” is ___. :: 10.20|20.10|9.40 :: past: giờ hơn.
+--- lseg
+1-2 :: Why does the student phone? :: She wants a doctor.|She is lost.|She wants a new flat. :: I’d like to register with a doctor.
+8-9 :: What does she say about 40 Mill Lane? :: It is a large building.|It is a small house.|It is near the doctor. :: It’s a big building.
+12-13 :: When did she arrive? :: on the last day of August|at the beginning of September|in the middle of August :: I arrived on the last day of August.
+14-15 :: What happens when there is a cat in the room? :: Her eyes become wet.|She starts to sing.|She falls asleep. :: I can’t stop crying.
+16-17 :: How often does she do sport? :: two times a week|every day|once a week :: badminton twice a week.
+18-19 :: How long has she had the pain? :: for a week|for a day|for a month :: for a week.
+20 :: What does the woman think? :: The student must see the doctor quickly.|The student must stop her music.|The student is not really ill. :: you should see the doctor soon.
+23-24 :: What do we learn about the doctor? :: He speaks loudly.|He has a cat.|He plays music. :: he’s got a very loud voice.
+--- ldic
+Woman :: I’ll fill in the [[form]] with you.
+Student :: On the [[seventeenth]] of March, 2005.
+Student :: I play the [[violin]].
+Student :: But my course [[began]] in September.
+Woman :: Are you [[allergic]] to anything?
+Student :: But if there’s a cat in the room, I can’t stop [[crying]].
+Student :: Well, I’ve had a [[pain]] in my left [[ear]] for a week.
+Woman :: Then you should see the doctor [[soon]].
+
+=== 17
+--- use
+Would you like to [[join]] our kite club? We meet on Sundays. (j…) :: <b>join</b>: tham gia.
+New students have to ___ for their courses before Friday. :: register|greet|contact :: <b>register for</b>: đăng ký.
+Here is my number. You can [[contact]] me at any time. (c…) :: <b>contact</b> + người: liên lạc, không có giới từ.
+Her first name is Mai, and her [[surname]] is Tran. (s…) :: <b>surname</b>: họ.
+“What’s your ___?” “I’m a nurse.” :: occupation|nationality|surname :: <b>occupation</b>: nghề nghiệp.
+My ___ address is 12 Hill Road, but I’m moving next month. :: current|previous|permanent :: <b>current</b>: hiện tại.
+He was a waiter in his [[previous]] job. Now he’s a cook. (p…) :: <b>previous</b>: trước đó.
+The [[majority]] of the students, about 80%, come from abroad. (m…) :: <b>the majority of</b>: đa số.
+There are people of thirty ___ in our school. :: nationalities|surnames|occupations :: <b>nationality</b>: quốc tịch.
+The club helps every ___ to find friends in the first month. :: newcomer|visa|custom :: <b>newcomer</b>: người mới đến.
+I share the kitchen with two [[flatmates]]. (f…) :: <b>flatmate</b>: bạn cùng nhà; two + số nhiều.
+After six months, she had [[settled]] in and knew everyone in the street. (s…) :: <b>settle in</b>: ổn định; had + V3.
+--- gram Rose from, stood at, more than a third | Verbs and numbers for key figures · 12 questions | Sixteen numbers are boring. Four good ones tell a story. Learn the words that carry them!
+R A change | rose / fell **from** … **to** … **over the period** | The figure rose **from 12 to 16 over the period**.
+R One moment | **stood at** · **reached** · **was** | In 2025, it **stood at** 20,000.
+R Parts of 100% | 25% = **a quarter** · 33% = **a third** · 50% = **half** | **Nearly half** of them came to work.
+R Not exact | **about · just over · just under · nearly** | 49% = **just under half**
+In 2025, the number ___ at 800. :: stood|reached|rose :: <b>stand at</b> + con số.
+The number [[reached]] 1,000 in 2020. (r…, arrived at) :: <b>reach</b> + con số, không có giới từ.
+25% of the students = a [[quarter]] of the students. :: 25% = <b>a quarter</b>.
+34% is ___ a third. :: just over|just under|far below :: 34% lớn hơn 33,3% một chút.
+48% is [[nearly]] half. (n…, almost) :: <b>nearly / almost</b>: gần như.
+Find the mistake: “The figure rose from 300 until 800.” :: until|figure|rose :: from … <b>to</b> …
+Find the mistake: “The number reached to 500 in May.” :: to|number|in :: reach + con số, bỏ <b>to</b>.
+The figure hardly changed ___ the period. :: over|at|since :: <b>over the period</b>: trong suốt giai đoạn.
+Two thirds ___ the newcomers were under thirty. :: of|from|with :: two thirds <b>of</b> …
+It fell from 400 to 200. It fell by [[half]]. (50%) :: fell by <b>half</b>: giảm một nửa.
+~Just under half of them came to study. :: Just under + half of + người.
+~The number rose from 50 to 300. :: rose from … to …
+--- build Build your writing – Two clubs for newcomers (key numbers) | Step 2: sentences · Step 3: choose, group and leave out | You don’t need every number. Be a good cook: take the best ones and leave the rest in the fridge!
+C {"kind":"multi","title":"Two clubs for newcomers in Ashton","charts":[{"kind":"gbar","unit":"","title":"Chart 1: Number of members","x":[2015,2020,2025],"series":[["Cooking club",[40,90,180]],["Walking club",[120,110,90]]]},{"kind":"gbar","unit":"%","title":"Chart 2: Main reason for joining, 2025 (%)","x":["Friends","Language","Health","Food"],"series":[["Cooking club",[35,20,5,40]],["Walking club",[30,15,45,10]]]}]}
+Which numbers are key numbers in Chart 1? :: the first and the last ones|only the middle ones|all six, one by one :: Số đầu, số cuối, cao nhất, thấp nhất.
+The number of cooks rose from 40 [[to]] 180 over the period. :: from … <b>to</b> …
+The number of walkers fell ___, from 120 to 90. :: slightly|sharply|twice :: Giảm ít so với mức tăng của nhóm kia.
+~By 2025, the cooking club had overtaken the walking club. :: By 2025 + had + V3: đã vượt.
+Between which years did the order change? :: 2020 and 2025|2015 and 2020|before 2015 :: Năm 2020: 90 và 110; năm 2025: 180 và 90.
+In 2025, the cooking club [[stood]] at 180 members. (s…) :: <b>stood at</b>: đứng ở mức.
+Nearly [[half]] of the walkers joined for their health. (45%) :: 45% = nearly <b>half</b>.
+For the cooks, food and friends were ___ important. :: both|each|every :: <b>both</b>: cả hai (40% và 35%).
+Which number can you leave out? :: 15%, because it is small and not special|180, because it is the highest number|45%, because it is the biggest reason :: Bỏ những số không nổi bật.
+~A third of the cooks wanted to find friends. :: 35% là khoảng một phần ba.
+--- cloze Step 3 | Put the key numbers together · 12 gaps
+The number of people in the cooking club rose sharply [[from]] 40 to 180 [[over]] the period. In [[contrast]], the walking club lost some of its [[members]], and the figure [[fell]] from 120 to 90. By 2025, the cooking club had [[overtaken]] the walking club.
+In the second chart, the [[biggest]] difference was in the figures for health. Nearly [[half]] of the walkers wanted to do something for their body, [[compared]] with only 5% of the cooks. For the cooks, food [[stood]] in first place, at 40%. About a [[third]] of the people in [[both]] groups wanted to find friends.
+--- para Your turn: two schools, key numbers | 45
+C {"kind":"gbar","unit":"","title":"New students at two language schools in Ashton","x":[2015,2020,2025],"series":[["Day school",[200,210,220]],["Evening school",[50,100,300]]]}
+T Write three sentences about the chart. Use not more than five numbers.
+S The big change | … **rose from** … **to** … **over the period** | 13
+S The small change | **In contrast,** … **hardly changed** … | 10
+S The order | **By 2025,** … **had overtaken** … | 10
+K You did not write about every year
+K You used <b>from … to …</b> correctly
+K After <b>By 2025</b>, you wrote <b>had</b> + V3
+M The number of new students at the evening school rose sharply from 50 to 300 over the period. In contrast, the figure for the day school hardly changed, and it stood at 220 at the end. By 2025, the evening school had overtaken the day school and was far more popular with people who work during the day.
+--- lex
+drums | noun | a musical instrument that you hit | trống | an instrument that you hit | He plays the [[drums]], and the whole street can hear him.
+midnight | noun | twelve o’clock at night | nửa đêm | twelve at night | The last bus leaves at [[midnight]].
+in a line | phrase | one next to the other | thành một hàng | one next to another | The children stood [[in a line]] and waited for the bus.
+polite | adjective | having good manners | lịch sự | with good manners | It’s [[polite]] to say “thank you”.
+fall asleep | phrase | to start to sleep | ngủ thiếp đi | begin to sleep | I always [[fall asleep]] in front of the television.
+headphones | noun | something you put over your ears to listen to music | tai nghe | a thing for listening alone | Please use your [[headphones]], because the baby is sleeping.
+joke | noun | something funny that you say to make people laugh | câu chuyện cười | a funny story | He told a [[joke]], but nobody laughed.
+rule | noun | something that tells you what you must or mustn’t do | quy định | what you must or mustn’t do | There is only one [[rule]] in this house: no shoes!
+once a week | phrase | one time every week | mỗi tuần một lần | every seven days | We clean the stairs [[once a week]], on Saturday.
+free | adjective | empty, not used by anyone | trống, không ai dùng | not used by anyone | Is this seat [[free]], or is somebody sitting here?
+--- lmiss
+Questions 1–5 – “The five people”. You will hear about ___. :: what each person did|what each person eats|where each person was born :: Mỗi người có một chi tiết riêng.
+“He practises at midnight!” The problem is ___. :: noise|money|food :: Chơi trống lúc nửa đêm: ồn.
+“It was like a train.” Mr Finch makes a loud noise when he ___. :: sleeps|cooks|walks :: Ngáy to như tàu hỏa.
+“She put all our shoes in a line. By colour.” She is probably too ___. :: tidy|loud|lazy :: Ngăn nắp quá mức.
+“He couldn’t pay before the summer.” This is a problem with ___. :: money|noise|cleaning :: Mất việc nên chưa trả được tiền nhà.
+Gap 6 – “The room costs £ ___ a month.” :: a number|a day|a name :: Sau £ là con số.
+Gap 7 – “can move in on ___”. You may hear two days: the room is free on one day, but they have to ___ it. :: paint|sell|find :: Phòng trống thứ sáu nhưng còn phải sơn.
+Gap 9 – “Everybody has to clean the ___ once a week.” :: a room|a person|a day :: clean the + danh từ.
+--- lseg
+1-2 :: What does Anna think of Oscar? :: He is funny but noisy.|He is boring but quiet.|He is rude but tidy. :: He made me laugh, too, until he told me about his drums.
+3-5 :: How long did Bella stay? :: ten minutes|an hour|all night :: She was only here for ten minutes.
+5-7 :: What was Anna doing when Mr Finch fell asleep? :: making tea|playing music|cleaning shoes :: while I was making tea.
+8-9 :: What did Sofia ask about? :: their lives|the rent|the rules :: she asked us questions about our lives.
+10-11 :: Why can’t Jack take the room? :: He has no job now.|He is too loud.|He is not their friend. :: he lost his job last week.
+13-14 :: What must they do on Friday? :: paint the room|phone Sofia|move out :: The room will be free on Friday, but we have to paint it.
+15-16 :: What do we learn about Max? :: He never cleaned anything in the kitchen.|He cleaned the bathroom every week.|He paid the rent too late. :: He never washed the dishes.
+17-19 :: Why don’t they call Sofia now? :: She is in class.|She is asleep.|She is painting. :: She’s in a lesson until one.
+--- ldic
+Anna :: He [[practises]] at midnight!
+Ben :: I’d be [[afraid]] to drink a glass of water in my own kitchen.
+Anna :: But he fell [[asleep]] on the sofa while I was making tea.
+Anna :: She studies at night with [[headphones]], she can cook, and she asked us questions about our lives.
+Ben :: And she liked my [[terrible]] jokes.
+Anna :: The room will be [[free]] on Friday, but we have to [[paint]] it.
+Ben :: Should we tell her the [[rules]] first?
+Ben :: And I’ll try to find a better [[joke]].
+
+=== 18
+--- use
+In her first winter in Canada, she suffered from culture [[shock]]. (s…) :: <b>culture shock</b>: sốc văn hóa.
+I was ___, because nobody understood my accent. :: frustrated|direct|polite :: <b>frustrated</b>: bực bội, nản.
+After two weeks in bed, he [[recovered]] from his illness. (r…) :: <b>recover from</b>: hồi phục sau.
+I said “next Friday”, but he ___ me and came today. :: misunderstood|recovered|greeted :: <b>misunderstand</b>: hiểu nhầm; quá khứ misunderstood.
+The teacher was angry about the children’s bad [[behaviour]]. (b…) :: <b>behaviour</b>: cách cư xử.
+It’s ___ to open the door for somebody with heavy bags. :: polite|rude|direct :: <b>polite</b>: lịch sự.
+In some countries, it’s [[rude]] to eat in the street. (r…) :: <b>rude</b>: bất lịch sự.
+She’s very ___. She said that my soup was terrible! :: direct|polite|foreign :: <b>direct</b>: thẳng thắn.
+Many students feel [[homesick]] at Christmas. (h…) :: <b>homesick</b>: nhớ nhà.
+He [[adapted]] to the cold quickly and even went ice-swimming. (a…) :: <b>adapt to</b>: thích nghi với.
+Every country has its own ___, such as giving flowers to teachers. :: customs|majorities|visas :: <b>custom</b>: phong tục.
+The ___ of people in the survey, 70%, were happy in their new home. :: majority|behaviour|custom :: <b>the majority of</b>: đa số.
+--- gram Both, neither, respectively | Talk about two groups · 12 questions | Two groups walk into a chart. Are they twins or enemies? Your sentence must tell us!
+R The same | **both** + plural · **neither** + singular | **Both groups** rose. **Neither group** fell.
+R Opposite | …, **while / whereas** … · **In contrast,** … | A rose, **while** B fell.
+R Two numbers in order | … A and B …, 40 and 60 **respectively** | They had 40 and 90 members **respectively**.
+R Don’t repeat | **the figure for** … · **that of** … · **the other group** | **The figure for** men was higher.
+___ groups chose work as an important reason. :: Both|Neither|Each :: both + danh từ số nhiều.
+[[Neither]] of the two clubs is free. You have to pay in both. (N…) :: <b>neither of</b>: không cái nào trong hai.
+In 2015, the two schools had 200 and 50 students [[respectively]]. (r…) :: <b>respectively</b>: theo thứ tự đó.
+One group grew. The ___ group became smaller. :: other|another|others :: Trong hai nhóm: <b>the other</b>.
+The figure [[for]] women was higher than the figure for men. :: the figure <b>for</b> …
+Find the mistake: “Both group liked the food.” :: group|liked|food :: Both + số nhiều: <b>groups</b>.
+Find the mistake: “The first chart shows the numbers, while second one shows the reasons.” :: second one|shows|numbers :: Đúng: <b>the</b> second one.
+The number of walkers fell, ___ the number of cooks rose. :: whereas|neither|respectively :: Hai xu hướng ngược nhau: <b>whereas</b>.
+Work was important for both groups, but food was important for only [[one]] of them. :: both: hai nhóm; only <b>one</b>: chỉ một nhóm.
+The first chart is about members. The second ___ is about reasons. :: one|it|other :: Thay cho chart: <b>one</b>.
+~Neither group was interested in the weather. :: Neither + danh từ số ít.
+~Both clubs had about a hundred members in 2020. :: Both + danh từ số nhiều.
+--- build Build your writing – Two clubs for newcomers (introduction and overview) | Step 2: sentences · Step 3: two short paragraphs | Two charts need only ONE overview. Put them in the same suitcase!
+C {"kind":"multi","title":"Two clubs for newcomers in Ashton","charts":[{"kind":"gbar","unit":"","title":"Chart 1: Number of members","x":[2015,2020,2025],"series":[["Cooking club",[40,90,180]],["Walking club",[120,110,90]]]},{"kind":"gbar","unit":"%","title":"Chart 2: Main reason for joining, 2025 (%)","x":["Friends","Language","Health","Food"],"series":[["Cooking club",[35,20,5,40]],["Walking club",[30,15,45,10]]]}]}
+The first chart [[compares|shows]] the number of people in two clubs. (c…) :: compare: so sánh, chủ ngữ số ít thêm s.
+…, while the second one shows ___ they joined. :: why|what|who :: Biểu đồ 2: lý do tham gia.
+The first chart covers the period [[between]] 2015 and 2025. :: <b>between</b> … and …
+~The second chart shows their main reasons for joining. :: reasons for + V-ing.
+An overview has ___ exact numbers. :: no|ten|only :: Câu tổng quan nói xu hướng, không nêu số cụ thể.
+Overall, the cooking club became [[more]] popular, whereas the walking club lost members. :: become + so sánh hơn.
+Which sentence belongs in the overview for Chart 2? :: The two groups joined for different reasons.|In the walking club, 15% joined for the language.|The chart has four reasons and two groups. :: Điểm chính: hai nhóm có lý do khác nhau.
+It is also [[clear]] that the cooks and the walkers wanted different things. :: <b>It is also clear that</b> + câu.
+Find the mistake: “Overall, the number of cooks rose much fast than the number of walkers.” :: fast|Overall|number :: much + so sánh hơn: <b>faster</b>.
+~Overall, one club grew while the other became smaller. :: one … while the other …
+--- cloze Step 3 | Put the two paragraphs together · 12 gaps
+The first chart [[compares]] the number of people in two clubs for newcomers in Ashton [[between]] 2015 and 2025, [[while]] the second [[one]] shows their main [[reasons]] for joining in 2025.
+[[Overall]], the cooking club grew quickly and [[became]] the larger of the two, [[whereas]] the walking club lost some members. It is also [[clear]] that the two [[groups]] joined for different reasons: food was the main one in the cooking club, and [[health]] was the main one in the walking club. In [[both]] clubs, however, many people wanted to find friends.
+--- para Your turn: two schools, the big picture | 50
+C {"kind":"multi","title":"Two language schools in Ashton","charts":[{"kind":"gbar","unit":"","title":"Chart 1: New students","x":[2015,2020,2025],"series":[["Day school",[200,210,220]],["Evening school",[50,100,300]]]},{"kind":"gbar","unit":"%","title":"Chart 2: Main reason for choosing the school, 2025 (%)","x":["Price","Time","Teachers"],"series":[["Day school",[20,30,50]],["Evening school",[30,60,10]]]}]}
+T Write the introduction (one sentence) and the overview (two sentences) for these two charts.
+S Introduction | **The first chart compares** …, **while the second one shows** … | 20
+S Overview, Chart 1 | **Overall,** … | 12
+S Overview, Chart 2 | **It is also clear that** … | 14
+K The introduction names both charts
+K There are no exact numbers in the overview
+K You have only one <b>Overall</b>
+M The first chart compares the number of new students at two language schools between 2015 and 2025, while the second one shows why they chose the school. Overall, the evening school grew much faster than the day school. It is also clear that the two groups had different reasons: good teachers were important for one group, whereas the right time was important for the other.
+--- lex
+nervous | adjective | worried or a little afraid | lo lắng, hồi hộp | worried | I was so [[nervous]] before the exam that I couldn’t eat.
+row | noun | a line of seats | hàng ghế | a line of seats | We sat in the last [[row]] of the cinema.
+go wrong | phrase | to not happen in the right way | trục trặc, không suôn sẻ | not go well | What can [[go wrong]]? We have a map, a phone and a guide.
+normal | adjective | usual, not strange | bình thường | usual | It’s [[normal]] to feel tired after a long flight.
+mark | noun | a number or letter that shows how good your work is | điểm số | a number for your work | She got a very good [[mark]] in the English test.
+silent | adjective | not speaking or making any noise | im lặng | not speaking | The whole class was [[silent]] when the head teacher came in.
+bank account | noun | an arrangement with a bank to keep your money there | tài khoản ngân hàng | a place for your money | You need a [[bank account]] before you can get your salary.
+second-hand | adjective | not new; used by somebody before you | đồ cũ, đã qua sử dụng | used, not new | My [[second-hand]] car is older than I am.
+hall | noun | a large room for meetings or concerts | hội trường | a large room for meetings | Four hundred students met in the [[hall]].
+biscuit | noun | a small, flat, dry cake | bánh quy | a small, dry cake | Would you like a [[biscuit]] with your tea?
+--- lmiss
+Question 1 – “Where does the speaker come from?” You may hear three countries, but two of them are the countries of her ___. :: flatmates|teachers|parents :: My flatmates are from Vietnam and Poland.
+Question 2 – “What was her mistake on the first day?” She arrived early, and then she found out that she was in the ___ place. :: wrong|best|empty :: I was in the wrong college.
+Question 3 – “Most people feel homesick” is the same as “It happens to ___.” :: nearly everyone|nobody|only one student :: most people = nearly everyone.
+Question 4 – “the best way to make friends”. Listen for “The best ___ is to …”. :: thing|friend|coffee :: The best thing is to join a club.
+Question 5 – “What do teachers here like?” Listen for the word ___ or “love”. :: like|hate|sell :: Teachers love questions.
+Gap 6 – “get your student card in room ___” :: a number|a colour|a person :: room + số.
+Gap 8 – “language help: every ___ at 4 p.m.” :: a day of the week|a month|a name :: every + ngày.
+Gap 9 – “buy a second-hand ___” :: a thing that replaces the bus|a kind of food|a language :: Xe buýt đắt nên mua …
+--- lseg
+0 :: How many languages can she say “good morning” in? :: six|three|eight :: I can say “good morning” in six languages.
+1 :: Why did she arrive an hour early? :: She was nervous.|The bus was early.|The teacher asked her to. :: I was so nervous that I arrived an hour early.
+2 :: What does she say about feeling homesick? :: It is normal.|It gets worse.|It is rare. :: That’s normal, and it gets better.
+3 :: What is the problem with the library? :: People don’t talk there.|There are no books.|It closes early. :: nobody talks there.
+4 :: What do teachers think if you never ask? :: You are sleeping.|You are very clever.|You are polite. :: they think that you’re asleep.
+5-6 :: What do you need to open a bank account? :: a passport and a letter|a student card and £30|a photo and a form :: Take your passport and a letter from the college.
+7 :: What does the English teacher bring? :: biscuits|books|tea :: she brings biscuits.
+9 :: What mistake did Rosa make once? :: She got on the wrong boat.|She missed the party.|She lost her bike. :: Please don’t go to the wrong boat. I did that, too.
+--- ldic
+Woman :: I sat down in the front [[row]] and made [[notes]].
+Woman :: So if something goes [[wrong]] this week, don’t worry.
+Woman :: You’ll [[miss]] your bed, your dog and your mother’s soup.
+Woman :: That’s good for your [[marks]], but nobody talks there.
+Woman :: In some countries, good students are [[silent]].
+Woman :: Second, open a bank [[account]].
+Woman :: Third, buses are expensive, so buy a [[second-hand]] bike.
+Woman :: On Friday evening, there’s a party on a [[boat]].
+
+=== 19
+--- use
+Your language is a part of your [[identity]]. It tells you who you are. (i…) :: <b>identity</b>: bản sắc, danh tính.
+He was born in Paris, but his ___ are in Algeria. :: roots|customs|accents :: <b>roots</b>: nguồn cội.
+Ana is ___. She speaks Spanish with her father and English with her mother. :: bilingual|confusing|tolerant :: <b>bilingual</b>: nói hai thứ tiếng.
+We should be [[tolerant]] of people who think differently. (t…) :: <b>tolerant of</b>: khoan dung, cởi mở với.
+My working hours are ___, so I can start at seven or at ten. :: flexible|permanent|direct :: <b>flexible</b>: linh hoạt.
+It was hard to [[leave]] behind all my friends. (l…) :: <b>leave behind</b>: bỏ lại.
+The phone rang ___. I couldn’t sleep for a minute. :: constantly|politely|previously :: <b>constantly</b>: liên tục.
+The map was so [[confusing]] that we went in a circle. (c…) :: <b>confusing</b>: gây bối rối (vật); confused: bối rối (người).
+After three years in the village, I finally feel that I [[belong]] here. (b…) :: <b>belong</b>: thuộc về.
+You must write your name and your ___ on the visa form. :: nationality|culture shock|behaviour :: <b>nationality</b>: quốc tịch.
+Two of my cousins live [[abroad]], in Japan and in Norway. (a…) :: <b>live abroad</b>: sống ở nước ngoài, không có in, to.
+Even when she is angry, she stays calm and ___. :: polite|rude|confusing :: <b>polite</b>: lịch sự.
+--- gram By 2025, it had overtaken | Past simple and past perfect in a report · 12 questions | One runner passes the other. When did it happen? The past perfect holds the stopwatch!
+R A finished time | **In 2015,** + past simple | In 2015, it **stood** at 300.
+R Before a moment in the past | **By 2025,** + **had** + V3 | By 2025, it **had doubled**.
+R Two past actions | the earlier one: **had** + V3 | The number, which **had fallen**, rose again.
+R whose + noun | the group **whose** number … | students from Asia, **whose** number **had grown**
+By 2020, the number of online learners ___ doubled. :: had|has|have :: By + năm trong quá khứ: <b>had</b> + V3.
+In 2010, 900 people [[learned|learnt]] in a classroom. (learn) :: In 2010: quá khứ đơn.
+By the end of the period, the figure had [[fallen]] (fall) to 600. :: fall, fell, <b>fallen</b>.
+By 2025, the evening school had [[overtaken]] (overtake) the day school. :: overtake, overtook, <b>overtaken</b>.
+Find the mistake: “In 2015, the number has risen to 300.” :: has risen|number|to :: In 2015: quá khứ đơn <b>rose</b>.
+Find the mistake: “By 2020, the figure had grew to 90.” :: grew|By|figure :: had + V3: <b>grown</b>.
+For students from Europe, ___ number had fallen, money was the main problem. :: whose|who|which :: whose + danh từ number.
+When I arrived at the station, the train [[had]] already left. :: Tàu đi trước lúc tôi tới: <b>had</b> + V3.
+The number ___ sharply between 2020 and 2025. :: rose|had risen|has risen :: Khoảng thời gian đã xong: quá khứ đơn.
+Which one happened first? “The club, which had lost many members, closed in 2025.” :: It lost many members.|It closed.|Both at the same time. :: had + V3 là việc xảy ra trước.
+~By 2025, the number had doubled. :: By + năm, had + V3.
+~The figure, which had fallen, rose again. :: which had + V3: việc xảy ra trước.
+--- build Build your writing – Two clubs for newcomers (body paragraphs) | Step 2: sentences · Step 3: two paragraphs with a bridge | Body 1 and Body 2 live on two sides of a river. Today, you build the bridge!
+C {"kind":"multi","title":"Two clubs for newcomers in Ashton","charts":[{"kind":"gbar","unit":"","title":"Chart 1: Number of members","x":[2015,2020,2025],"series":[["Cooking club",[40,90,180]],["Walking club",[120,110,90]]]},{"kind":"gbar","unit":"%","title":"Chart 2: Main reason for joining, 2025 (%)","x":["Friends","Language","Health","Food"],"series":[["Cooking club",[35,20,5,40]],["Walking club",[30,15,45,10]]]}]}
+In 2015, the two clubs had 40 and 120 members [[respectively]]. (r…) :: <b>respectively</b>: theo thứ tự.
+~Over the next ten years, the cooking club grew constantly. :: Over the next ten years + quá khứ đơn.
+By 2025, it ___ the walking club and stood at 180. :: had overtaken|has overtaken|overtakes :: By 2025: <b>had</b> + V3.
+Which sentence is a good bridge to Chart 2? :: As for the reasons for joining, there were clear differences.|In conclusion, I think that both clubs are very interesting.|First of all, cooking is good for people who are hungry. :: <b>As for …</b>: chuyển sang ý mới.
+For the cooks, ___ number had grown so fast, food was the main reason. :: whose|who|which :: whose + number.
+It was mentioned [[by]] 40% of them. :: Câu bị động: <b>by</b>.
+Health, on the other [[hand]], was in first place for the walkers. :: <b>on the other hand</b>: mặt khác.
+Find the mistake: “Only 5% of the cooks joined for their health, compared with 45% the walkers.” :: 45% the walkers|Only|their health :: Đúng: 45% <b>of</b> the walkers.
+~Friends were important for about a third of both groups. :: 35% và 30%: khoảng một phần ba.
+Which sentence should NOT be in the report? :: Walking is healthier than cooking, in my opinion.|The figures for friends were similar.|Language was the third most common reason. :: Task 1 không nêu ý kiến.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+In 2015, the walking club was three [[times]] as big [[as]] the cooking club (120 and 40 members [[respectively]]). Over the next ten years, it slowly [[lost]] members. The cooking club, in [[contrast]], grew faster and faster. By 2025, it [[had]] overtaken the walking club and stood at 180.
+As [[for]] the reasons for joining, there were clear [[differences]]. In the cooking club, [[whose]] number had grown so quickly, food was in first [[place]] (40%), followed by friends. For the walkers, health was the main reason. It was mentioned [[by]] 45% of them, [[compared]] with only 5% of the cooks.
+--- lex
+accent | noun | the way a person says words, which shows where they come from | giọng, ngữ âm | the way you say words | From her [[accent]], I can hear that she’s from Scotland.
+area | noun | a part of a subject or activity | lĩnh vực, mảng | a part of a subject | Grammar is the [[area]] that I find most difficult.
+memory | noun | the ability to remember things | trí nhớ | the ability to remember | My grandmother has a wonderful [[memory]] for names.
+fear | noun | the feeling when you are afraid | nỗi sợ | the feeling of being afraid | He has a [[fear]] of flying, so he always takes the train.
+single | adjective | only one, alone | đơn lẻ | only one | Don’t learn [[single]] words. Learn a whole sentence.
+in a hurry | phrase | needing to do something quickly | đang vội | with very little time | I can’t talk now. I’m [[in a hurry]].
+patient | adjective | able to wait or listen without getting angry | kiên nhẫn | calm when you have to wait | A good teacher is [[patient]] with slow learners.
+bakery | noun | a place that makes and sells bread | tiệm bánh mì | a bread shop | The [[bakery]] opens at six, and the bread is still warm.
+talent | noun | a natural ability to do something well | năng khiếu | a natural ability | She has a [[talent]] for drawing. She never took a lesson.
+courage | noun | the ability to do something when you are afraid | lòng can đảm | being brave | It takes [[courage]] to sing in front of a thousand people.
+--- lmiss
+Gap 1 – “children are better at learning the ___” :: a part of a language|a school|an age :: Học được phần nào của ngôn ngữ tốt hơn.
+Gap 2 – “adults are faster at learning ___”. Children and adults are good at ___ things. :: different|the same|no :: Hai nhóm giỏi hai mảng khác nhau.
+Gap 3 – “the biggest enemy of adults is ___”. You may first hear a wrong idea, for example “their ___”. :: memory|coffee|boss :: People think that it’s their memory. It isn’t.
+Gap 4 – “ten minutes with your morning ___” :: something you drink|a day|a mistake :: your morning + danh từ.
+Gap 5 – “learn whole ___, not single words” :: something longer than a word|something shorter than a word|a kind of food :: whole, trái với single words.
+Gap 6 – “talk to people who are ___” :: an adjective|a verb|a place :: are + tính từ.
+Gap 8 – “he made a list of his ___” :: a plural noun|a verb|an adjective :: a list of + danh từ số nhiều.
+Gap 9 – “after a year, he could tell a ___” :: a singular noun that goes with “tell”|a plural noun|a number :: tell a story, tell a joke …
+--- lseg
+0 :: What do many parents say about themselves? :: They are too old to learn.|They are better than children.|They have no time. :: “but I’m too old.”
+1 :: What is true about a child of six after a year? :: It speaks like the other children.|It still has a foreign accent.|It knows more grammar than adults. :: sounds like all the other children.
+2 :: Why do adults learn grammar quickly? :: They know how to study.|They have better teachers.|They make more mistakes. :: they already know how to learn.
+3 :: What does an adult do after a mistake? :: stops talking|laughs loudly|tries again at once :: turns red and says nothing for a week.
+4 :: What is better than three hours on Sunday? :: a few minutes every day|one hour on Monday|a whole weekend :: ten minutes every day.
+6 :: Why is the boss not a good person to practise with? :: He has no time.|He is too old.|He speaks badly. :: Your boss is probably in a hurry.
+7 :: What did Karim know when he started? :: words for bread|a few jokes|nothing at all :: he only knew the words for bread.
+8 :: What did the old lady do? :: dropped her bread|paid for the coffee|corrected his German :: laughed so much that she dropped her bread.
+--- ldic
+Teacher :: They’re much better at learning the [[accent]].
+Teacher :: The biggest enemy is [[fear]].
+Teacher :: First, little and [[often]].
+Teacher :: Second, don’t learn lists of [[single]] words.
+Teacher :: Your boss is probably in a [[hurry]].
+Teacher :: But he had a small [[notebook]], and he made a list of his mistakes.
+Teacher :: He collected them, like [[stamps]].
+Teacher :: And you don’t need a special [[talent]], either.
+
+=== 20
+--- gram All the tools of Unit 11 | Comparisons, key numbers, two groups · 14 questions | Today is a test day. Check your suitcase before you travel. Is everything in it?
+R How much more? | **far / slightly** + comparative · **twice as many** … **as** | It was **slightly higher** than in 2010.
+R Key numbers | rose **from** … **to** … · **stood at** · **nearly half** | It **stood at** 1,800 in 2025.
+R Time | **In 2015,** + past · **By 2025,** + **had** + V3 | By 2020, it **had overtaken** the other.
+R Two groups | **both · neither · respectively · whereas** | 45% and 20% **respectively**
+In 2010, nine times as [[many]] adults learned in a classroom as online. :: adults đếm được: as <b>many</b> … as.
+By 2020, online classes ___ classroom lessons. :: had overtaken|have overtaken|overtake :: By 2020: had + V3.
+The number [[stood]] at 1,800 in 2025. (s…) :: <b>stood at</b> + con số.
+Work was ___ the most common reason for online learners. :: by far|far more|very :: by far + so sánh nhất.
+40% of the classroom group learned for fun, compared [[with]] only 10% online. :: <b>compared with</b>.
+Find the mistake: “Twice as much people learned for work online.” :: much|Twice|for :: people đếm được: <b>many</b>.
+Find the mistake: “In 2015, the figure had risen from 900 in 1,000.” :: in 1,000|figure|from :: from … <b>to</b> …
+The two figures were 900 and 100 [[respectively]]. (r…) :: <b>respectively</b>: theo thứ tự.
+45% is ___ half. :: nearly|just over|exactly :: 45% chưa tới một nửa.
+The number of classroom learners fell, ___ the number of online learners rose. :: whereas|neither|both :: Trái ngược: <b>whereas</b>.
+[[Neither]] group learned mainly for family reasons. (N…) :: <b>Neither</b> + danh từ số ít.
+A [[quarter]] of the classroom learners wanted to travel. (25%) :: 25% = <b>a quarter</b>.
+~Online learners had very different reasons. :: had: quá khứ đơn.
+~Far more people learned online in 2025. :: Far more + danh từ số nhiều.
+--- build Build your writing – Language classes in Welford (Body 2) | Step 2: sentences · Step 3: a paragraph about the reasons | In your homework today, you write the introduction, the overview and Body 1. Here is Body 2. Why do people do this to themselves?
+C {"kind":"gbar","unit":"%","title":"Chart 2: Main reason for learning a language, 2025 (%)","x":["Work","Travel","Family","Fun"],"series":[["In a classroom",[20,25,15,40]],["Online",[45,30,15,10]]]}
+[[As]] for the reasons, there were clear differences between the two groups. (A…) :: <b>As for</b>: còn về.
+Work was the main reason ___ online learners. :: for|of|by :: the main reason <b>for</b> + nhóm người.
+It was mentioned [[by]] 45% of them. :: was mentioned <b>by</b>.
+~Only a fifth of the classroom group learned for work. :: 20% = a fifth.
+In contrast, 40% of the people in a classroom learned just for ___. :: fun|funny|enjoy :: for + danh từ: <b>fun</b>.
+This figure was four times as [[high]] as the figure for online learners. :: 40% so với 10%: four times as <b>high</b> as.
+Travel was the ___ most common reason in both groups. :: second|two|first :: 25% và 30%: đứng thứ hai ở cả hai nhóm.
+Which number is the same for both groups? :: family, at 15%|travel, at 25%|work, at 45% :: 15% và 15%.
+Find the mistake: “Family was the less common reason for classroom learners.” :: less|common|for :: So sánh nhất: the <b>least</b> common.
+~Family was equally important for both groups. :: equally: như nhau.
+--- cloze Step 3 | Put Body 2 together · 12 gaps
+As [[for]] the reasons, there were [[clear]] differences between the two groups. Online learners, [[whose]] number had grown so fast, mainly needed the language for [[work]]. This reason was mentioned [[by]] 45% of them, [[compared]] with only a fifth of the people in a classroom.
+In [[contrast]], the classroom group learned mainly for fun. At 40%, this figure was four [[times]] as high as the figure for online learners. Travel was in [[second]] place in [[both]] groups. Family was [[equally]] important for both, and it was mentioned by [[only]] 15% of the learners.
+--- lex
+practise | verb | to do something often so that you become better | luyện tập | do again and again to improve | You must [[practise]] the piano every day.
+chat | verb | to talk in a friendly way | tán gẫu | talk in a friendly way | We sat on the steps to [[chat]] about our holidays.
+fine | adjective | good enough | ổn, đủ dùng | good enough | My French is [[fine]] for shopping, but not for a job.
+owner | noun | the person that something belongs to | chủ (quán, nhà) | the person who has something | The [[owner]] of this dog must pay for my shoe.
+disappointed | adjective | sad because something was not as good as you hoped | thất vọng | sad because you hoped for more | I was [[disappointed]], because nobody remembered my birthday.
+fee | noun | money that you pay to join or enter | phí | money you pay to join | The [[fee]] for the course is £50.
+native speaker | noun | a person who has spoken a language since childhood | người bản ngữ | a person who learned a language as a baby | Our new teacher is a [[native speaker]] of Spanish.
+bell | noun | a thing that rings to give a sign | chuông | a thing that rings | When the [[bell]] rings, the children run outside.
+hometown | noun | the place where you grew up | quê, thành phố quê nhà | the place where you grew up | I go back to my [[hometown]] every summer.
+flag | noun | a piece of cloth with the colours of a country | lá cờ | a cloth with a country’s colours | The Vietnamese [[flag]] is red with a yellow star.
+--- lmiss
+Question 1 – “Why did Lena start the Language Café?” You may hear things that she did ___ want. :: not|always|first :: I didn’t want another course …
+Question 2 – “How many people came to the first evening?” You may also hear the number that she ___. :: expected|paid|forgot :: I had expected about twenty.
+Question 3 – “What do visitors have to pay for?” “There’s no fee” means that A is ___. :: wrong|right|expensive :: Không thu phí.
+Question 4 – “the most popular now”. The word “now” tells you that it was ___ before. :: different|the same|better :: Trước đây là bàn khác.
+Question 5 – “What does Lena find most difficult?” Listen for “The difficult ___ is …”. :: thing|person|time :: The difficult thing is finding native speakers …
+Gap 6 – “Each table has a small ___.” :: a singular noun|a plural noun|an adverb :: a small + danh từ số ít.
+Gap 7 – “change tables after ___ minutes” :: a number|a day|a language :: after … minutes.
+Gap 8 – “arrive at about ___”. “Half past six” is ___. :: 6.30|5.30|7.30 :: half past: rưỡi.
+--- lseg
+0 :: When do people meet at the Corner Café? :: on Thursday evening|on Tuesday evening|every evening :: Every Thursday evening.
+1 :: What couldn’t Lena do in English? :: tell a joke|work in an office|read a book :: I couldn’t make a joke or talk about the weather.
+2-3 :: How did Lena feel after the first evening? :: a bit disappointed|very angry|really proud :: I was a little disappointed.
+4-5 :: Why must everybody buy a drink? :: The room costs nothing.|The drinks are special.|Lena needs the money. :: because the café gives us the room for free.
+6-7 :: Why do teenagers like the Korean table? :: because of music and films|because of the food|because it is quiet :: because of the music and the films.
+8-9 :: Which table still has no native speaker? :: Polish|Korean|Spanish :: We’ve been looking for somebody for the Polish table for months.
+10-11 :: What happens after 25 minutes? :: A bell rings.|Everyone goes home.|They eat cake. :: and then a bell rings.
+12-13 :: Who gets the free cake? :: the person with the most mistakes|the person who comes first|the person with the best photo :: the person who makes the most mistakes.
+--- ldic
+Lena :: My English was [[fine]] for the office, but I couldn’t make a joke or talk about the [[weather]].
+Lena :: I had [[expected]] about twenty, so I was a little disappointed.
+Lena :: There’s no [[fee]].
+Lena :: A lot of [[teenagers]] come because of the music and the films.
+Lena :: And people are never [[rude]].
+Lena :: The difficult thing is finding [[native]] speakers for the small languages.
+Lena :: Come early, at about half past six, when it’s still [[quiet]].
+Lena :: Bring a photo of your family or your [[hometown]].
+--- rlex
+illness | noun | a health problem | căn bệnh | a health problem | After a long [[illness]], he is strong again.
+patient | noun | a person who is treated by a doctor | bệnh nhân | a person in a hospital | The doctor sat down next to her [[patient]].
+weak | adjective | not strong | yếu | not strong | After a week without food, the dog was very [[weak]].
+take seriously | phrase | to think that something is important | coi trọng, xem nghiêm túc | treat as important | You must [[take]] this warning seriously.
+cure | noun | something that makes an ill person well again | cách chữa khỏi | something that ends an illness | There is still no [[cure]] for the common cold.
+recover | verb | to become well again after an illness | hồi phục | get well again | It took her a month to [[recover]] from the operation.
+routine | noun | the things that you do every day in the same order | thói quen hằng ngày | things you do every day | My morning [[routine]] is always the same: shower, coffee, bus.
+familiar | adjective | that you know well | quen thuộc | that you know well | It was nice to see a [[familiar]] face among all the strangers.
+object | noun | a thing that you can see and touch | đồ vật | a thing | There was only one [[object]] on the table: an old clock.
+sign | noun | something that shows that something is true | dấu hiệu | something that shows a fact | Dark clouds are a [[sign]] of rain.
+--- rtrans
+His patients were Swiss soldiers who were working for foreign kings, far from their mountains. :: Bệnh nhân của ông là lính Thụy Sĩ làm việc cho các vua nước ngoài, xa núi non quê nhà.|Bệnh nhân của ông là các vua nước ngoài có lính Thụy Sĩ phục vụ trên những ngọn núi cao.|Ông là một người lính Thụy Sĩ kiên nhẫn làm việc cho một vị vua sống xa núi non. :: patients (danh từ): bệnh nhân, không phải tính từ “kiên nhẫn”.
+They could not eat or sleep, they cried easily, and they thought about their villages all day. :: Họ không ăn không ngủ được, dễ khóc và nghĩ về làng mình suốt ngày.|Họ ăn nhiều, ngủ nhiều, hay cười và nghĩ về làng mình cả ngày lẫn đêm.|Họ không được phép ăn ngủ, và suốt ngày bị người trong làng làm cho khóc. :: cry easily: dễ khóc.
+Some of them became so weak that their officers feared for their lives. :: Một số người yếu tới mức các sĩ quan lo họ không qua khỏi.|Một số người mạnh tới mức các sĩ quan cũng phải sợ họ.|Một số sĩ quan yếu tới mức những người lính phải lo cho mạng sống của mình. :: so … that: tới mức · fear for their lives: lo cho tính mạng.
+For the next two hundred years, doctors took the illness very seriously. :: Trong hai trăm năm tiếp theo, các bác sĩ coi căn bệnh này rất nghiêm trọng.|Trong hai trăm năm tiếp theo, các bác sĩ không để tâm gì tới căn bệnh này.|Hai trăm năm trước đó, có rất nhiều bác sĩ mắc phải căn bệnh nghiêm trọng này. :: take … seriously: coi trọng, xem là nghiêm trọng.
+It was also said that an old song of the Swiss farmers made the soldiers so homesick that they ran away, so anybody who sang it could be punished. :: Người ta còn nói một bài hát cũ của nông dân Thụy Sĩ làm lính nhớ nhà tới mức bỏ trốn, nên ai hát nó có thể bị phạt.|Người ta còn nói lính Thụy Sĩ phải hát một bài hát cũ của nông dân để đỡ nhớ nhà, nên ai không hát có thể bị phạt.|Người ta còn nói nông dân Thụy Sĩ hát một bài hát cũ để gọi lính về nhà, nên ai hát hay thì được thưởng. :: run away: bỏ trốn · be punished: bị phạt.
+The only cure, the doctors agreed, was to send the patient home. :: Các bác sĩ đồng ý rằng cách chữa duy nhất là cho bệnh nhân về nhà.|Các bác sĩ đồng ý rằng cách duy nhất là tới tận nhà bệnh nhân để chữa bệnh.|Các bác sĩ không đồng ý cho bệnh nhân về nhà khi chưa chữa khỏi. :: cure: cách chữa khỏi · send home: cho về nhà.
+Today, “nostalgia” is simply the warm, slightly sad feeling that we have when we remember the past. :: Ngày nay, “nostalgia” chỉ là cảm giác ấm áp, hơi buồn khi ta nhớ về quá khứ.|Ngày nay, “nostalgia” là cảm giác lạnh lẽo và rất buồn khi ta quên mất quá khứ.|Ngày nay, “nostalgia” vẫn là tên một căn bệnh nặng làm người ta quên quá khứ. :: slightly: hơi · the past: quá khứ.
+Modern researchers no longer think that homesickness is an illness, but they agree with Hofer on one point: it is real, and it can hurt. :: Các nhà nghiên cứu hiện đại không còn coi nhớ nhà là bệnh, nhưng đồng ý với Hofer một điều: nó có thật và có thể làm ta đau.|Các nhà nghiên cứu hiện đại vẫn coi nhớ nhà là bệnh, và không đồng ý với Hofer một điều: nó không có thật nên không làm ai đau.|Các nhà nghiên cứu hiện đại không nghĩ về chuyện nhớ nhà lâu hơn nữa, vì họ đồng ý với Hofer mọi điều. :: no longer: không còn nữa · agree with … on: đồng ý với ai về.
+What people miss is the routine, the feeling that they belong, and being known. :: Điều người ta nhớ là nếp sống hằng ngày, cảm giác mình thuộc về nơi đó và được mọi người biết tới.|Điều người ta bỏ lỡ là công việc hằng ngày, và cảm giác rằng nơi đó thuộc về riêng mình.|Điều người ta nhớ là ngôi nhà đẹp, đồ đạc trong nhà và những người nổi tiếng. :: miss ở đây là nhớ · routine: nếp sống hằng ngày.
+People who spend every evening on the phone to their old friends do not make new friends. :: Người tối nào cũng gọi điện cho bạn cũ thì không kết được bạn mới.|Người tối nào cũng gọi điện cho bạn mới thì sẽ dần quên đi bạn cũ.|Người không bao giờ gọi điện cho bạn cũ thì cũng khó có bạn mới. :: make friends: kết bạn.
+Above all, they should talk about their feelings. :: Trên hết, họ nên nói ra cảm xúc của mình.|Cuối cùng, họ không nên kể cảm xúc của mình cho ai.|Trước tiên, họ nên hỏi người khác nghĩ gì về mình. :: above all: trên hết, quan trọng nhất.
+It shows that there is a place where somebody was happy, and with time, there can be a second one. :: Nó cho thấy có một nơi người ta từng hạnh phúc, và theo thời gian, có thể có nơi thứ hai.|Nó cho thấy người ta chỉ có thể hạnh phúc ở một nơi, và theo thời gian, nơi đó cũng mất đi.|Nó cho thấy người ta nên rời nơi mình từng hạnh phúc trong giây lát để tìm nơi thứ hai tốt hơn. :: with time: theo thời gian · a second one: nơi thứ hai.
+
+=== 21
+--- lex
+on top of | phrase | on the highest part of | trên đỉnh | on the highest part of | There is an old castle [[on top of]] the hill.
+empty | adjective | with nothing or nobody inside | trống, bỏ không | with nobody inside | The house has been [[empty]] for ten years.
+mayor | noun | the leader of a town or village | thị trưởng, trưởng làng | the leader of a town | The [[mayor]] opened the new swimming pool.
+catch | noun | a hidden problem in something that seems good | điểm bất lợi ẩn giấu | a hidden problem | A free holiday? What’s the [[catch]]?
+repair | verb | to make something broken good again | sửa chữa | make good again | Can you [[repair]] my old radio? It makes no sound.
+get used to | phrase | to find something normal after some time | quen với | find normal after a time | You will [[get used to]] the cold after a few weeks.
+paperwork | noun | forms and letters that you have to write | giấy tờ, thủ tục | work with forms and letters | Buying a house means a lot of [[paperwork]].
+stamp | noun | an official mark on a paper | con dấu | an official mark on a paper | The visa has a red [[stamp]] on it.
+foreigner | noun | a person from another country | người nước ngoài | a person from another country | He was the first [[foreigner]] to live in our village.
+cry | verb | to have tears in your eyes | khóc | have tears in your eyes | Some people [[cry]] at weddings because they are so happy.
+--- lmiss
+Question 1 – “Too many people have left” is the same as “There were only ___ left.” :: a few people|many houses|two mayors :: Ít người còn lại = nhiều người đã đi.
+Question 2 – “What must buyers do?” Listen for “You have to …”, not for “You ___ have to …”. :: don’t|always|really :: don’t have to: không bắt buộc.
+Question 3 – “What did Lucy find in her house?” Listen for “When I opened the ___ for the first time, …”. :: door|letter|shop :: Lần đầu mở cửa nhà.
+Question 4 – “the most difficult thing”. The reporter will guess twice, and Lucy will say ___. :: no|yes|maybe :: No, it was the paperwork.
+Gap 6 – “Cost of the repairs € ___” :: a big number|a small number|a date :: Nhà một euro nhưng sửa rất tốn.
+Gap 7 – “People in the village before ___” :: a number|a name|an adjective :: Số người trước đây.
+Gap 9 – “opened again after eleven years: the ___” :: a place in the village|a person|a kind of food :: the + nơi chốn.
+Gap 10 – “Lucy misses the ___” :: something that is common in England|something that is common in Italy|a kind of house :: Cô là người Anh sống ở miền nam nước Ý.
+--- lseg
+0-1 :: Where is Lucy’s house? :: on a hill in Italy|by the sea in Spain|in a city in Italy :: in the south of Italy, on top of a hill.
+2-3 :: Where had the young people gone? :: to the cities|to other villages|to London :: The young people had gone to the cities.
+4-5 :: What happens if the house isn’t ready after three years? :: You lose it.|You pay one euro more.|You get more time. :: or you lose it.
+6-7 :: What kind of tree was it? :: an orange tree|a lemon tree|an apple tree :: A real one, with oranges!
+8-9 :: What does Lucy say about London? :: Everything costs more there.|The garages are bigger there.|The houses are older there. :: in London, I couldn’t even buy a garage for that.
+10-11 :: How does Lucy talk to people? :: with her hands|in perfect Italian|by phone :: I speak with my hands.
+12-13 :: What did Lucy find on her first evening? :: bags of vegetables|a letter from the mayor|six new chairs :: six bags of tomatoes in front of my door.
+14-15 :: How did the mayor feel when the school opened? :: very happy|a little bored|quite angry :: Everybody cried, even the mayor: khóc vì vui.
+--- ldic
+Reporter :: Why would anyone [[sell]] a house for one euro?
+Lucy :: The mayor had more [[empty]] houses than children.
+Reporter :: There must be a [[catch]].
+Lucy :: You don’t have to speak Italian or open a business, but it has to have a [[roof]]!
+Lucy :: You get [[used]] to the heat, and I speak with my hands.
+Lucy :: I needed a [[stamp]] for everything.
+Reporter :: And how do your neighbours feel about all these [[foreigners]]?
+Lucy :: But they’re so glad to see [[lights]] in the windows again.
