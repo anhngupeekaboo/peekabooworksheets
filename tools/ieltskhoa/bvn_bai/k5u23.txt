@@ -1,0 +1,446 @@
+=== 25
+--- use
+A coat is a [[garment]] that you wear when it’s cold. (g…) :: <b>garment</b>: món quần áo, từ trang trọng.
+This sofa is covered with a soft green ___. :: fabric|garment|outfit :: <b>fabric</b>: vải.
+Can I try this jacket [[on]], please? :: try <b>on</b>: mặc thử.
+These shoes don’t ___ me. They’re two sizes too small. :: fit|match|wear :: <b>fit</b>: vừa cỡ.
+What a lovely [[outfit]]! Are you going to a wedding? (o…) :: <b>outfit</b>: cả bộ trang phục.
+Your socks don’t ___. One is red, and the other one has ducks on it. :: match|fit|try :: <b>match</b>: hợp, tiệp nhau.
+My son wears [[out]] a pair of shoes every three months. :: wear <b>out</b>: làm mòn, rách.
+Jeans and a T-shirt are ___ clothes. :: casual|formal|elegant :: <b>casual</b>: thường ngày.
+The invitation says “[[formal]] dress”, so you can’t come in your pyjamas. (FORM) :: <b>formal</b>: trang trọng.
+She wore a simple black dress and looked very [[elegant]]. (ELEGANCE) :: <b>elegant</b>: thanh lịch.
+He looked so ___ that somebody gave him a coin. :: scruffy|elegant|fashionable :: <b>scruffy</b>: lôi thôi.
+Big glasses are [[fashionable]] again. My grandpa has been waiting for this since 1982. (FASHION) :: <b>fashionable</b>: hợp thời trang.
+--- gram All the time words | when, until, by the time, no sooner · 12 questions | “I’ll get dressed when the taxi will come.” No! The taxi comes, and you’re still in your pyjamas, because the grammar is wrong, too.
+R Future | when / as soon as / until / before / once + **present** | I’ll call you **when** I **get** home.
+R Two past actions | **after** / **once** + had V3, past simple | **After** she **had sewn** the button on, it fell off.
+R Earlier than that | **by the time** + past, had V3 | **By the time** he **was** ready, we **had left**.
+R Very fast | **no sooner had** + S + V3 **than** + past | **No sooner had** I **sat** down **than** it rang.
+I’ll buy these shoes as soon as the sale [[starts]]. (start) :: as soon as + <b>hiện tại</b>.
+Don’t cut the thread ___ I tell you. :: until|by|while :: <b>until</b>: cho tới khi.
+By the time I found my gloves, the winter ___ over. :: was|had been being|will be :: By the time + quá khứ; lúc đó mùa đông <b>đã hết</b>.
+By the time the bride arrived, her uncle [[had]] fallen asleep. :: Xảy ra trước: <b>had</b> V3.
+She has worn the same hat [[since]] she was twelve. (s…) :: <b>since</b> + mốc bắt đầu.
+You must bring the costume back ___ Monday. :: by|until|since :: <b>by</b>: không muộn hơn.
+He broke the zip ___ he was getting dressed. :: while|until|by :: <b>while</b> + hành động đang diễn ra.
+No sooner had I washed the car [[than]] it started to rain. :: No sooner … <b>than</b>.
+Find the mistake: “We’ll eat when Dad will be home.” :: will be|We’ll eat|when :: Sau when: <b>is</b>.
+Find the mistake: “After she has left, we found her scarf.” :: has|After|found :: Trước một việc quá khứ: <b>had</b> left.
+~I won’t leave the shop until I find a red one. :: until + hiện tại.
+~As soon as she had paid, she changed her mind. :: As soon as + had V3.
+--- build Build your writing – Old coat or new coat? (the plan) | Step 2: sentences · Step 3: the plan | “Some people believe that we should only buy second-hand clothes. Others think that there is nothing wrong with buying new ones.” Two views, and one of them is yours!
+Which two people would agree with the FIRST view? :: somebody who hates waste, somebody with little money|a shop owner, a fashion designer|a model, a tailor :: Đồ cũ: bớt rác, rẻ.
+A second-hand coat costs less and [[saves]] a lot of water. (save) :: Chủ ngữ số ít: <b>saves</b>.
+What is the limit of the first view? :: Nobody can buy used clothes if nobody buys new ones.|Old coats are beautiful.|Many people like shopping. :: Phải có đồ mới thì mới có đồ cũ.
+Making new clothes gives [[work]] to millions of people. (w…) :: <b>work</b>: việc làm.
+Supporters of the second view would say ___ everybody needs new underwear. :: that|what|if :: say <b>that</b> + câu.
+The problem is not new clothes [[but]] the number of clothes that we buy. :: not … <b>but</b>: không phải … mà là.
+Which position is the clearest? :: I believe that buying new is fine if we buy less.|There are good and bad sides to everything.|Clothes are an interesting topic. :: Có ý kiến kèm điều kiện.
+Find the mistake: “It depends less on the shop than of the buyer.” :: of|less|shop :: depend less on … than <b>on</b>.
+~Some people only buy a coat when the old one wears out. :: when + hiện tại; wear out.
+~The question is not where we buy but how often. :: not … but.
+--- cloze Step 3 | Put the plan together · 12 gaps
+This is my plan. In the introduction, I’ll say that [[while]] some people only want used clothes, [[others]] see no problem in buying new ones. I’ll also give my own [[opinion]] in one sentence.
+In body 1, I’ll explain why second-hand clothes are a good [[idea]]: they are cheap, and no new water is needed to [[make]] them. Then I’ll show the [[limit]] of this view. [[If]] everybody bought only old clothes, there would soon be nothing [[left]] to buy.
+In body 2, I’ll argue [[that]] new clothes are fine as long as we wear them [[until]] they fall apart.
+In the conclusion, I’ll mention [[both]] views once more, and then I’ll [[stop]], because the time is over.
+--- para Your turn: a tie at work? (the plan) | 75
+T Some people think that employees should dress formally at work. Others believe that they should wear whatever they like. Discuss both these views and give your own opinion.<br>Write your plan in five sentences.
+S View A, strong | **People who prefer formal clothes say that** … | 15
+S The limit of A | **However,** … | 13
+S My view, reason 1 | **For me,** … **because** … | 15
+S My view, reason 2 | **What is more,** … | 13
+S Conclusion | **The problem is not** … **but** … | 13
+K You can say who believes each view, and why
+K You show a limit for view A
+K Your position is clear
+M People who prefer formal clothes say that a suit shows respect for the customer and makes a young doctor or lawyer look serious. However, nobody works better because a tie is pressing on his throat. For me, free choice is the better rule, because people who feel comfortable are friendlier and stay longer. What is more, good suits are expensive, and not every beginner can afford one. The problem is not a casual shirt but a dirty one.
+--- rnew The week when the hats flew | True / False / Not Given, Sentence completion · 12 questions · 20 minutes | You’re wearing the right hat on the wrong day. In New York in 1922, this was a very dangerous thing to do!
+rub Questions 1–6: TRUE, FALSE or NOT GIVEN. Questions 7–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post Are there any rules about clothes in your country that nobody has ever written down?
+---
+H Questions 1–6
+T In the 1920s, most men in New York wore a hat in the street. :: TRUE :: Người đàn ông không mũ trông như <b>không mang giày</b>.
+T The rule about 15 September was a law of the city. :: FALSE :: <b>Không có luật nào</b>, chỉ là thói quen.
+T Men who worked with money were allowed to destroy the hats of their colleagues. :: TRUE :: Ở sàn chứng khoán, đồng nghiệp <b>giẫm mũ nhau</b>, coi như trò đùa.
+T The trouble in 1922 started two days after the date in the calendar. :: FALSE :: Bắt đầu <b>13/9</b>, tức hai ngày trước.
+T The dock workers paid for their new hats themselves. :: NOT GIVEN :: Bài <b>không nói</b> ai trả tiền mũ mới.
+T All the boys who were caught had to go to prison. :: FALSE :: Đa số chỉ <b>nộp phạt</b>, trẻ dưới 15 tuổi được giao cho cha mẹ.
+H Questions 7–12
+P The fight with the dock workers stopped the traffic on a [[bridge]]. :: kẹt xe trên <b>bridge</b>.
+P Some boys carried sticks with a [[nail]] in the top. :: gậy có gắn <b>nail</b>, cây đinh.
+P One man was kicked so badly that he was taken to [[hospital]]. :: phải vào <b>hospital</b>.
+P Some hat shops stayed open late because their customers wanted hats made of [[felt]]. :: mũ <b>felt</b>, mũ dạ.
+P In 1925, a newspaper wrote about a [[president]] who ignored the date. :: <b>president</b> Coolidge không để ý ngày đó.
+P Today, straw hats of this kind are mostly seen in some [[schools|school]]. :: nay là đồng phục ở vài <b>schools</b>.
+---
+{{1 A hundred years ago, a man without a hat looked as strange as a man without shoes.}} In winter, he wore a warm one made of felt. In summer, he changed to a light one made of straw. So far, so good. But when does the summer end?
+In New York, everybody knew the answer. It ended on 15 September, at midnight. {{2 There was no law about it, and nobody could say who had chosen the date.}} But if you were still wearing your straw hat on the sixteenth, people laughed at you. {{3 At the stock exchange, where men bought and sold shares all day, your colleagues were even allowed to knock it off your head and jump on it.}} It was a joke among friends. The next day, you bought a felt hat, and that was that.
+In 1922, however, some boys couldn’t wait. {{4 On 13 September, two days too early, a group of them ran through a poor part of Manhattan, pulled the hats off the heads of factory workers and danced on them.}} That was so much fun that they went on to the docks. It was not a clever idea. The men there unloaded ships for a living, and they had arms like trees. They hit back. {{7 The fight became so big that the cars on the Manhattan Bridge had to stop, and the police had to separate the two sides.}}
+You would think that this was the end of it. It was only the beginning. For eight days, gangs of teenagers hunted hats all over the city. {{8 They carried long sticks, and some of these had a nail in the top, so that a hat could be caught like a fish.}} One witness saw about a thousand of them in a single street. Whoever wanted to keep his hat had to run or fight. {{9 One man, who refused to give his up, was kicked so badly that he had to go to hospital.}}
+{{10 The only people who smiled were the owners of hat shops. Some of them kept their doors open until late in the evening, because there was a long line of men outside who suddenly needed a felt hat, and quickly.}}
+And the boys? {{6 Most of those who were caught paid a few dollars and went home. Those who were under fifteen weren’t even arrested. Their parents were asked to come to the police station and to punish them there and then.}} The longest sentence was three days in prison. By a funny accident, the judge who gave it was called Mr Hatting.
+The custom lived on for a few years. {{11 In September 1925, a newspaper thought it was worth a story that President Coolidge had gone for a walk in a straw hat, although the date had passed.}} If the most powerful man in the country could do it, why not everybody else? Slowly, people stopped counting the days, and a little later, they stopped wearing hats at all. {{12 The flat straw hat, which was once on every head, can now be seen mainly in old films and as a part of the uniform in some schools.}}
+It’s easy to laugh about those boys. But have you never heard somebody say that you can’t wear white after summer, or brown shoes in the evening? Nobody knows who made these rules. We only know who’s breaking them.
+--- rlex
+straw | noun | dry yellow stems of wheat, used for hats and animal beds | rơm | dry yellow stems | The horse sleeps on [[straw]].
+midnight | noun | twelve o’clock at night | nửa đêm | 12 a.m. | The party ended at [[midnight]].
+knock off | phrasal verb | to hit something so that it falls down | làm rơi, hất rơi | hit so that it falls | The cat tries to [[knock off]] every cup on the table.
+gang | noun | a group of young people who make trouble | băng nhóm | a group that makes trouble | A [[gang]] of boys broke the window.
+hunt | verb | to run after animals in order to catch them | săn | run after and catch | Owls [[hunt]] mice at night.
+stick | noun | a long, thin piece of wood | cái gậy | a piece of a branch | The dog brought me a wet [[stick]].
+nail | noun | a thin piece of metal that you hit with a hammer | cái đinh | you hit it with a hammer | The picture hangs on a [[nail]].
+kick | verb | to hit with your foot | đá | hit with your foot | Don’t [[kick]] the ball into the soup!
+punish | verb | to do something bad to somebody who has broken a rule | phạt | the opposite of reward | The teacher didn’t [[punish]] us, but she was disappointed.
+judge | noun | the person in a court who decides what happens to a criminal | thẩm phán | the boss in a court | The [[judge]] asked him why he had stolen the cake.
+--- rtrans
+So far, so good. :: Tới đây thì mọi chuyện vẫn ổn.|Càng xa thì càng tốt.|Xa như vậy thì thật tốt. :: So far, so good: tới giờ vẫn ổn.
+But when does the summer end? :: Nhưng khi nào thì mùa hè kết thúc?|Nhưng khi mùa hè kết thúc thì sao?|Nhưng mùa hè kết thúc từ khi nào? :: when does … end: câu hỏi ở hiện tại.
+It was a joke among friends. :: Đó là trò đùa giữa bạn bè.|Đó là trò đùa về bạn bè.|Đó là câu chuyện cười mà không người bạn nào hiểu. :: among friends: giữa bạn bè.
+The next day, you bought a felt hat, and that was that. :: Hôm sau bạn mua một chiếc mũ dạ, và thế là xong.|Hôm sau bạn mua một chiếc mũ dạ, và nó cũng giống chiếc kia.|Hôm sau bạn mua một chiếc mũ dạ rồi lại bị giẫm nát như cũ. :: that was that: thế là xong.
+It was not a clever idea. :: Đó không phải là một ý hay.|Không ai nghĩ ra một ý nào hay.|Đó là ý của người không thông minh. :: a clever idea: một ý hay.
+The men there unloaded ships for a living, and they had arms like trees. :: Đàn ông ở đó làm nghề dỡ hàng khỏi tàu, và tay họ to như thân cây.|Đàn ông ở đó sống trên tàu, và tay họ cầm những cành cây.|Đàn ông ở đó làm nghề chất gỗ lên tàu, và tay họ rất mỏi. :: for a living: để kiếm sống.
+Whoever wanted to keep his hat had to run or fight. :: Ai muốn giữ mũ thì phải chạy hoặc đánh lại.|Ai cũng muốn giữ mũ, nên không người nào chạy hay đánh lại.|Ai chạy hoặc đánh lại thì được giữ chiếc mũ của mình. :: whoever: bất cứ ai.
+By a funny accident, the judge who gave it was called Mr Hatting. :: Tình cờ thật buồn cười, vị thẩm phán ra án đó tên là ông Hatting.|Sau một tai nạn buồn cười, người ta gọi vị thẩm phán đó là ông Hatting.|Vì một tai nạn, vị thẩm phán ra án đó phải gọi cho ông Hatting. :: by accident: tình cờ.
+The custom lived on for a few years. :: Tục lệ này còn kéo dài thêm vài năm.|Khách hàng sống ở đó vài năm.|Tục lệ này đã mất từ vài năm trước. :: live on: còn tồn tại tiếp.
+If the most powerful man in the country could do it, why not everybody else? :: Nếu người quyền lực nhất nước làm được, sao người khác lại không?|Nếu người quyền lực nhất nước làm được thì không ai khác được làm.|Nếu người mạnh nhất nước còn làm được, sao mọi người không hỏi ông ấy? :: why not everybody else: sao người khác lại không.
+Slowly, people stopped counting the days, and a little later, they stopped wearing hats at all. :: Dần dần người ta thôi đếm ngày, rồi ít lâu sau thì thôi đội mũ luôn.|Dần dần người ta dừng lại để đếm ngày, rồi ít lâu sau dừng lại để đội mũ.|Dần dần người ta đếm từng ngày, rồi ít lâu sau ai cũng thôi đội mũ rơm. :: stop + V-ing: thôi làm gì.
+We only know who’s breaking them. :: Chúng ta chỉ biết ai đang phá những quy tắc đó.|Chúng ta chỉ biết ai là người đặt ra những quy tắc đó.|Chỉ chúng ta mới biết ai làm vỡ chúng. :: break a rule: phạm quy tắc.
+=== 26
+--- gram Dress yourself in English | clothes, cloth, put on, fit, suit · 12 questions | “I’m putting on my jeans since Monday.” That’s a very long time to get into a pair of trousers!
+R Clothes | **clothes** are · a piece of clothing · **cloth** = material | My **clothes are** in the sofa. Don’t ask.
+R Action or state? | **put on**, **get dressed**, take off (action) · **wear** (state) | She **put on** a hat. She **wore** it all day.
+R Is it good? | **fit** = size · **suit** = looks good on you · **match** = two things | It **fits**, but it doesn’t **suit** me.
+R Pairs | a **pair of** jeans / scissors / glasses + is · jeans + **are** | This **pair of** trousers **is** too long.
+My clothes [[are]] still wet. (be) :: clothes luôn số nhiều: <b>are</b>.
+He ___ the same jumper every day last winter. :: wore|put|dressed :: Trạng thái: <b>wore</b>.
+It was cold, so she put [[on]] a second pair of socks. :: put <b>on</b>: mặc vào.
+Green really ___ you. You look ten years younger! :: suits|fits|matches :: Trông đẹp: <b>suits</b>.
+Your bag [[matches]] your shoes. They’re both yellow. (match) :: Hai món hợp nhau: <b>matches</b>.
+This is a beautiful ___ of clothing. :: piece|pair|cloth :: a <b>piece</b> of clothing.
+I need a new [[pair]] of glasses. I can’t find the old one without glasses. (p…) :: a <b>pair</b> of glasses.
+It takes my sister an hour to get ___. :: dressed|dress|wearing :: get <b>dressed</b>.
+Find the mistake: “Where is my trousers?” :: is|Where|trousers :: trousers số nhiều: <b>are</b>.
+Find the mistake: “The jacket is the right size. It suits me perfectly.” :: suits|size|perfectly :: Nói về cỡ: <b>fits</b>.
+~Take off your shoes before you come in. :: take off: cởi.
+~The red tie doesn’t match your purple shirt. :: A match B.
+--- build Build your writing – Old coat or new coat? (the introduction) | Step 2: sentences · Step 3: two sentences that say it all | About fifty words, two views, one opinion, and not a single story about your grandmother. That’s an introduction!
+Which opening is best? :: While some people only want to wear used clothes, others see no harm in buying new ones.|Nowadays, clothes are a very hot topic for everybody in the world today.|Some people believe that we should only buy second-hand clothes, and others think differently. :: Nêu đủ hai bên, không chép đề.
+Some people regard new clothes [[as]] a waste of water and money. :: regard … <b>as</b>.
+Others ___ that there is nothing wrong with a new shirt. :: argue|regard|dismiss :: argue <b>that</b> + câu.
+Although there is some [[truth]] in the first view, I don’t agree with it completely. (TRUE) :: there is some <b>truth</b> in.
+I am [[convinced]] that we can buy new clothes if we wear them long enough. (CONVINCE) :: I am <b>convinced</b> that.
+New clothes are fine, at ___ as long as we take care of them. :: least|last|less :: at <b>least</b>: ít nhất là.
+Which sentence does NOT belong in an introduction? :: My aunt once bought a coat for two euros.|I believe that both sides have a point.|Others prefer new clothes. :: Ví dụ để dành cho thân bài.
+Find the mistake: “Some people believe in that used clothes are better.” :: in|used|better :: believe <b>that</b>, không có in.
+~While some people love used clothes, others find them strange. :: While …, others ….
+~I am convinced that the number of clothes matters most. :: convinced that + câu.
+--- cloze Step 3 | Put two introductions together · 12 gaps
+[[While]] some people think that we should only buy used clothes, [[others]] see nothing [[wrong]] with a new shirt from time to time. Although there is some [[truth]] in the first view, I am [[convinced]] that the real problem is not new clothes [[but]] the speed with which we throw them away.
+Some travellers put [[on]] a jacket and a tie before they get on a plane, whereas others [[wear]] their oldest jogging trousers. In my [[opinion]], comfort is more important [[than]] elegance at a height of ten kilometres, at [[least]] as long as you don’t take [[off]] your socks.
+--- para Your turn: two introductions | 75
+T Write one introduction (two sentences) for each topic.<br>1. Some people think that employees should dress formally at work. Others believe that they should wear whatever they like.<br>2. Some parents choose their children’s clothes. Others let the children decide.<br>Discuss both these views and give your own opinion.
+S Both views 1 | **While some people regard** … **as** … **, others** … | 18
+S My position 1 | **Although there is some truth in** … **, I am convinced that** … | 18
+S Both views 2 | **Some** … **, whereas others** … | 15
+S My position 2 | **In my opinion,** … **, at least as long as** … | 18
+K Both views are in one sentence
+K Your position has a small “but”
+K There is no example and no story
+M While some people regard a suit as a sign of respect, others feel that a good worker does not need a tie. Although there is some truth in the first view, I am convinced that people should choose their own clothes in most jobs. / Some parents put out the clothes for the next day every evening, whereas others let their child open the wardrobe alone. In my opinion, children learn a lot from choosing, at least as long as nobody goes to school in swimming trunks in January.
+--- rnew A pull, and it’s done | Matching headings, Sentence completion · 12 questions · 20 minutes | It took thirty years, two engineers and a lot of sailors without pockets before the world understood this little invention. You’re probably wearing one now!
+rub Questions 1–6: the passage has six paragraphs, A–F. Choose the correct heading for each paragraph. Write i–viii. Questions 7–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post Count the zips in your room. Which invention could you not live without for a week?
+---
+H Questions 1–6
+P <b>List of headings</b><br>i A sound becomes a name<br>ii Sailors with a problem<br>iii An idea that was left in a drawer<br>iv Why buttons are better<br>v A hook that couldn’t be trusted<br>vi From boots to the whole world<br>vii A new man and a new idea<br>viii The most expensive trousers in history
+M Paragraph A :: iii :: Elias Howe có bằng sáng chế nhưng <b>không làm gì</b> với nó.
+M Paragraph B :: v :: Móc của Judson hay <b>bung ra</b>.
+M Paragraph C :: vii :: <b>Sundback</b> bỏ móc, dùng răng nhỏ.
+M Paragraph D :: ii :: Quân phục <b>không có túi</b>, thủy thủ cần đai đựng tiền.
+M Paragraph E :: i :: Âm thanh “zip” thành <b>tên gọi</b>.
+M Paragraph F :: vi :: Từ ủng tới <b>mọi thứ</b> ta mặc, ở khắp thế giới.
+H Questions 7–12
+P Howe was already famous for a [[sewing]] machine. :: máy <b>sewing</b>, máy may.
+P Judson’s first fasteners often tore the [[fabric]]. :: làm rách <b>fabric</b>.
+P Sundback’s invention had two rows of small [[teeth]]. :: hai hàng <b>teeth</b>, răng.
+P A New York [[tailor]] put the fasteners into belts for money. :: một <b>tailor</b> ở New York.
+P Goodrich used the fastener for [[boots]] made of rubber. :: <b>boots</b> cao su.
+P Yoshida’s company became strong because it made everything [[itself]], even the metal. :: tự làm mọi thứ, <b>itself</b>.
+---
+[A] You do it without looking, several times a day, and it takes one second. But somebody had to think of it first. {{1 In 1851, the American Elias Howe got a patent for a way of closing clothes with a string and a row of little clips. He never did anything with it.}} {{7 He had just become famous for his sewing machine}}, he was fighting in court with everybody who had copied it, and there was simply no time. So the idea stayed on paper for more than forty years.
+[B] Then came Whitcomb Judson, an inventor with a great love of complicated things. In 1893, he presented a fastener for boots. You pulled a small slide up, and a row of hooks closed behind it. His company had a wonderful slogan: “A pull, and it’s done!” {{2 Unfortunately, it was sometimes undone just as quickly. The hooks popped open when you sat down.}} {{8 They were sharp, too, and often tore the fabric that they were supposed to hold.}} Hardly anybody wanted to take the risk.
+[C] {{3 In 1906, the company found a young engineer from Sweden, Gideon Sundback. He spent years trying to make the hooks better, and then he did something much braver. He threw them away.}} {{9 Instead, he put two rows of tiny metal teeth on two strips of cloth.}} Each tooth had a small bump on one side and a small hole on the other, and when the slide pushed them together, every bump sat in a hole, like spoons in a drawer. In 1917, he got the patent. It’s almost exactly what you find on your jeans today.
+[D] But who needed it? The makers of clothes didn’t. Buttons had worked for centuries, and they were cheaper. {{4 Help came from people who had nowhere to put their money. American sailors were going to war, and there wasn’t a single pocket in their uniform.}} {{10 A tailor in New York made them a belt with a closed bag, and he put Sundback’s fastener on it.}} The sailors loved it. That year, the company sold 24,000 fasteners, and nearly all of them went into those belts.
+[E] The thing still had a terrible name. “Hookless fastener” sounds like something that you buy at the dentist’s. {{11 In 1923, the Goodrich company put it on rubber boots, so that people could get in and out of them quickly.}} {{5 “Zip” was already a word for a fast movement and for the noise that goes with it, so Goodrich called the boot the “Zipper”.}} The boots disappeared after some years. The name stayed, and soon, nobody remembered that it had once belonged to a shoe.
+[F] {{6 After that, it moved upwards: first to children’s clothes, because even a small child could use it, then to trousers, dresses, tents and suitcases.}} In 1934, a young man called Tadao Yoshida opened a small business in Tokyo. {{12 He didn’t want to depend on others, so his company made everything itself, from the metal and the cloth to the machines.}} Today, it’s the biggest in the world. Have a look at your jacket. There are probably three little letters on the slide, and now you know whose company it was.
+--- rlex
+clip | noun | a small piece of metal or plastic that holds things together | cái kẹp | it holds papers together | She holds her hair back with a [[clip]].
+hook | noun | a curved piece of metal for hanging or catching things | cái móc | a coat hangs on it | Hang your coat on the [[hook]] behind the door.
+slogan | noun | a short sentence that a company uses in advertisements | khẩu hiệu | words that sell something | Their [[slogan]] is easy to remember, but the food isn’t good.
+tear | verb | to damage paper or cloth by pulling it | xé, làm rách | rip | Be careful, or you’ll [[tear]] your sleeve.
+risk | noun | the chance that something bad will happen | rủi ro | possible danger | There’s a [[risk]] of rain, so take a coat.
+row | noun | a line of things or people next to each other | hàng | a line | We sat in the front [[row]] and got wet.
+slide | verb | to move smoothly over something | trượt | move smoothly, as on ice | The children love to [[slide]] down the hill.
+drawer | noun | a part of a desk that you pull out | ngăn kéo | a box in a desk | The spoons are in the top [[drawer]].
+belt | noun | a long piece of leather that you wear round your waist | thắt lưng | it holds your trousers up | Without a [[belt]], these trousers fall down.
+rubber | noun | a material that tyres and boots are made of | cao su | tyres are made of it | The ball is made of [[rubber]].
+--- rtrans
+You do it without looking, several times a day, and it takes one second. :: Bạn làm việc đó mà không cần nhìn, mỗi ngày vài lần, và chỉ mất một giây.|Bạn làm việc đó vài lần một ngày mà không ai nhìn, và mất mỗi lần một giây.|Bạn nhìn nó vài lần một ngày, nhưng chỉ cần một giây để làm. :: without looking: không cần nhìn.
+But somebody had to think of it first. :: Nhưng phải có ai đó nghĩ ra nó trước đã.|Nhưng ai đó phải nghĩ kỹ về nó trước tiên.|Nhưng lúc đầu ai cũng phải nghĩ về nó. :: think of: nghĩ ra.
+He never did anything with it. :: Ông không bao giờ làm gì với nó cả.|Ông không bao giờ làm được gì nếu không có nó.|Ông chưa từng thấy ai làm gì với nó. :: never … anything: không bao giờ làm gì.
+So the idea stayed on paper for more than forty years. :: Vì vậy ý tưởng nằm trên giấy hơn bốn mươi năm.|Vì vậy ý tưởng được viết ra giấy sau hơn bốn mươi năm.|Vì vậy tờ giấy ghi ý tưởng đã được cất hơn mười bốn năm. :: stay on paper: chỉ nằm trên giấy.
+Hardly anybody wanted to take the risk. :: Gần như không ai muốn mạo hiểm.|Ai cũng muốn mạo hiểm một cách khó khăn.|Có vài người rất muốn mạo hiểm. :: hardly anybody: hầu như không ai.
+It’s almost exactly what you find on your jeans today. :: Nó gần như y hệt thứ bạn thấy trên quần jean ngày nay.|Nó chính là thứ mà gần đây bạn tìm thấy trong quần jean.|Ngày nay, bạn gần như không tìm thấy nó trên quần jean. :: almost exactly: gần như y hệt.
+Buttons had worked for centuries, and they were cheaper. :: Nút áo đã dùng tốt hàng thế kỷ rồi, lại còn rẻ hơn.|Công nhân làm nút áo đã làm việc hàng thế kỷ với giá rẻ.|Nút áo mới có từ một thế kỷ trước và ngày càng rẻ. :: work: dùng tốt, hoạt động.
+The sailors loved it. :: Các thủy thủ rất thích nó.|Các thủy thủ yêu nhau.|Ai cũng yêu các thủy thủ. :: loved it: thích món đó.
+The thing still had a terrible name. :: Món đồ đó vẫn còn mang một cái tên dở tệ.|Món đồ đó vẫn chưa được ai đặt tên.|Cái tên đó vẫn làm người ta thấy khủng khiếp. :: still had: vẫn còn mang.
+The boots disappeared after some years. :: Sau vài năm thì đôi ủng ấy không còn nữa.|Vài năm sau, người ta bị mất trộm ủng.|Mấy đôi ủng chỉ xuất hiện sau vài năm. :: disappear: biến mất.
+Today, it’s the biggest in the world. :: Ngày nay, đó là công ty lớn nhất thế giới.|Ngày nay, đó là một trong những công ty lớn của Nhật.|Ngày nay, thế giới lớn hơn ngày xưa. :: the biggest in the world: lớn nhất thế giới.
+There are probably three little letters on the slide, and now you know whose company it was. :: Có lẽ trên đầu kéo có ba chữ cái nhỏ, và giờ bạn biết đó là công ty của ai.|Có lẽ ba lá thư nhỏ đang nằm trên đầu kéo, và giờ bạn biết ai gửi chúng.|Chắc chắn đầu kéo nào cũng có ba chữ cái, và giờ bạn biết ai đã viết chúng. :: letter ở đây là chữ cái.
+=== 27
+--- gram A long red silk sentence | Adjectives in the right order · 12 questions | A wooden old lovely chair? No, no! A lovely old wooden chair. English people can’t explain this rule, but they’ll look at you very sadly if you break it.
+R Opinion first | **opinion** + size + age | a **lovely little old** shop
+R Then the facts | **colour** + origin + **material** + noun | a **blue Italian leather** bag
+R Commas | two opinions: comma · a list of facts: no comma | a **warm, comfortable** coat · a **long red silk** dress
+R After the noun | with + long sleeves · made of + wool · from the 1920s | a coat **with** big buttons, **made of** wool
+Which is correct? :: a beautiful old silver ring|an old silver beautiful ring|a silver old beautiful ring :: ý kiến, tuổi, chất liệu.
+Which is correct? :: a small black leather purse|a leather small black purse|a black leather small purse :: cỡ, màu, chất liệu.
+She wore a hat [[with]] a long green feather. (w…) :: a hat <b>with</b>: mũ có gắn.
+My scarf is made [[of]] wool, so it bites. :: made <b>of</b> + chất liệu còn thấy được.
+I found a pair of ___ gloves. :: lovely old Italian|Italian old lovely|old lovely Italian :: ý kiến, tuổi, xuất xứ.
+He collects [[wooden]] buttons. (WOOD) :: Tính từ chất liệu: <b>wooden</b>.
+Grandma knitted me a ___ jumper. :: huge orange woollen|woollen huge orange|orange huge woollen :: cỡ, màu, chất liệu.
+It’s a comfortable ___ practical bag. :: , (comma)|of|then :: Hai tính từ chỉ ý kiến: dùng dấu phẩy.
+Find the mistake: “a red big umbrella” :: red big|a|umbrella :: cỡ trước màu: <b>big red</b>.
+Find the mistake: “two Japanese beautiful fans” :: Japanese beautiful|two|fans :: ý kiến trước xuất xứ: <b>beautiful Japanese</b>.
+~She bought a strange little wooden box. :: ý kiến, cỡ, chất liệu.
+~He was wearing a long black leather coat. :: cỡ, màu, chất liệu.
+--- build Build your writing – Old coat or new coat? (body 1) | Step 2: sentences · Step 3: the other view and its limit | Today you’re a lawyer for the people on the other side. Say the best thing that you can about their idea. And then, very politely, show where it ends.
+Which topic sentence is fair? :: It is easy to understand why many people only buy second-hand clothes.|Only strange people buy old clothes.|Old clothes smell, and I don’t like them. :: Trình bày công bằng quan điểm A.
+Critics rightly point [[out]] that the clothes industry uses a lot of water. :: point <b>out</b> that.
+On [[average]], a party dress is worn only a few times. (AVERAGE) :: on <b>average</b>: trung bình.
+Used clothes need no new cotton, ___ makes them kind to the planet. :: which|what|that it :: <b>which</b> thay cho cả câu trước.
+What is more, they [[cost]] a lot less than new ones. (c…) :: chủ ngữ số nhiều: <b>cost</b>.
+Which sentence shows the limit? :: However, this argument overlooks where used clothes come from.|In addition, used clothes are often of good quality.|For example, my cousin has a used coat. :: However + this argument overlooks.
+[[If]] nobody bought new shirts, the second-hand shops would soon be empty. (I…) :: <b>If</b> + quá khứ, would + V.
+Find the mistake: “This is true for coats, but not of underwear.” :: for|not|but :: This is true <b>of</b> … but not of ….
+~Critics rightly point out that we buy too much. :: point out that + câu.
+~The fact that it is old does not make it better. :: The fact that + câu + động từ.
+--- cloze Step 3 | Put body 1 together · 12 gaps
+It is easy to [[understand]] why many people only want second-hand clothes. Critics rightly point [[out]] that it takes thousands of litres of water to make a [[single]] pair of jeans. [[Instead]] of using all this water again, we could simply wear [[what]] is already there. Used clothes are also much [[cheaper]], so a family with three children can save a lot of [[money]].
+[[However]], this argument overlooks one simple fact. Every second-hand coat was [[once]] a new one. If [[nobody]] bought new clothes any more, the shelves would be empty after a few years. The idea is good [[for]] coats and dresses, [[but]] hardly anybody wants a stranger’s socks.
+--- para Your turn: a tie at work? (body 1) | 85
+T Some people think that employees should dress formally at work. Others believe that they should wear whatever they like. Discuss both these views and give your own opinion.<br>Write only body 1: the view that you do NOT share, and its limit.
+S Present it fairly | **It is easy to understand why** … | 17
+S Make it strong | **Critics of** … **rightly point out that** … | 25
+S One more reason | **What is more,** … **which** … | 18
+S Show the limit | **However, the fact that** … **does not mean that** … | 22
+K The first view sounds fair, not silly
+K You used “which” for the whole sentence before
+K The limit begins with “however”
+M It is easy to understand why many companies still want formal clothes. Critics of jeans at work rightly point out that customers decide in a few seconds whether they trust somebody, and a dark suit can help. What is more, employees who all look similar do not compare their clothes, which makes the office a calmer place. However, the fact that a suit looks serious does not mean that the person in it is serious. Some of the biggest mistakes in history were made by men in very elegant jackets.
+--- lex
+hire | verb | to pay in order to use something for a short time | thuê | pay and use for a short time | We want to [[hire]] two bikes for the weekend.
+case | noun | in the words “in … something happens”: because it may happen | trường hợp, phòng khi | because it may happen | Take an umbrella in [[case]] it rains.
+wedding | noun | the day when two people get married | đám cưới | the day when two people marry | It rained at our [[wedding]], but nobody cared.
+missing | adjective | not there, lost | bị thiếu, mất | lost | One button is [[missing]] from your shirt.
+mop | noun | a long stick with soft strings for washing floors | cây lau nhà | you clean the floor with it | Get the [[mop]], the bath is on the stairs!
+collect | verb | to go and get something or somebody | đến lấy, đón | go and get | I’ll [[collect]] you from the station at six.
+practice | noun | doing something again and again to get better | sự luyện tập | training | You need more [[practice]] before the concert.
+deposit | noun | money that you pay first and get back later | tiền đặt cọc | money that you get back | They kept our [[deposit]] because we had broken a lamp.
+rule | noun | something that you must or must not do | quy định | what you must or mustn’t do | The first [[rule]] of this house is: feed the cat.
+neither | pronoun | not one and not the other of two | không cái nào (trong hai) | not one or the other | [[Neither]] of my parents can swim.
+--- lmiss
+Gap 1 – “Name: Oliver ___”. What will the caller probably do? :: spell his surname|say his age|give his address :: Tên họ thường được đánh vần.
+Gap 2 – “Phone: 0711 ___”. “Double one” means ___. :: 1 1|2 1|1 2 :: double: hai lần.
+Gap 3 – “his ___ wedding”. The word probably ends in ___. :: ’s|ing|ed :: Đám cưới của ai: có ’s.
+Gap 4 – “a horse for two people; colour: ___”. You’ll hear two colours. Which one do you write? :: the one that they can still have|the first one|the prettier one :: Một con đã có người thuê.
+Gap 5 – “the ___ is missing” :: a part of a horse|a kind of horse|a colour :: Bộ phận của con ngựa.
+Gap 6 – “Collect it on: ___, after 4 p.m.” Be careful, because the wedding is on ___. :: another day|the same day|no day :: Có hai ngày được nhắc tới.
+Gap 7 – “Price: £ ___ for the weekend”. The notes already show the ___, so don’t write it. :: deposit|number of people|colour :: Tiền cọc £20 đã có sẵn.
+Gap 9 – “No ___ inside the horse” :: an activity that’s not allowed|a kind of food|a person :: No + V-ing: cấm.
+--- lseg
+3 :: Who will be inside the horse? :: two brothers|a brother and a sister|a mother and a son :: My brother’s the other half.
+9 :: Why doesn’t the sister come on a real horse? :: It costs too much.|She’s afraid of it.|It’s too slow. :: The real one was far too expensive.
+10 :: Why can’t Oliver have the white horse? :: Somebody else has it.|It’s too small.|It’s broken. :: Somebody’s hired it for a football match.
+12-13 :: How will Oliver solve the problem with the horse? :: He’ll use something from his mother’s house.|He’ll buy a new tail.|He’ll take the white one. :: My mother’s got an old mop.
+15-16 :: Why should he come before the day of the wedding? :: He has to learn how to use it.|The shop is closed on Friday.|The price is lower. :: you’ll need a bit of practice.
+18 :: How much does he pay when he takes the horse? :: sixty-five pounds|forty-five pounds|twenty pounds :: 45 + 20 tiền cọc.
+20 :: What happened to another costume in the machine? :: It became very small.|It lost its colour.|It was eaten by a dog. :: brought me back a small dog.
+24-25 :: What won’t Oliver tell his brother? :: that it’s hot at the back|that he has to pay|that the tail is missing :: I won’t tell him.
+--- ldic
+Oliver :: This may sound [[strange]], but I need a horse.
+Owner :: And a phone number, in case the horse runs [[away]]?
+Oliver :: My sister always wanted to [[arrive]] on a horse.
+Owner :: Ah, the white one’s already [[gone]].
+Owner :: There was an [[accident]] at the last party.
+Oliver :: And when do I have to bring it [[back]]?
+Owner :: You’d be [[surprised]].
+Oliver :: [[Neither]] of us smokes.
+=== 28
+--- gram Two reasons, and the better one last | not only, not to but to, more importantly · 12 questions | “Not only do I love your hat, but I also want to borrow it.” That sentence has a strong start and an honest end. Just like a good body 2!
+R Two things | not only … **but also** … | It is **not only** cheap **but also** warm.
+R Very strong | **Not only do / does / is** + S … | **Not only does** it look good, it lasts.
+R Not A but B | The answer is **not to** … **but to** … | The answer is **not to** stop **but to** choose.
+R Build up | For one thing, … · **More importantly,** … · Imagine … | **More importantly,** it saves water.
+A uniform is not [[only]] practical but also cheap. :: not <b>only</b> … but also.
+Free choice makes children not only happier ___ more creative. :: but also|and too|so :: not only … <b>but also</b>.
+Not only ___ it look good, but it also keeps you dry. :: does|is|has :: Not only + trợ động từ + S + V: <b>does</b> it look.
+Not only [[is]] the coat ugly, it is also too small. (be) :: Not only <b>is</b> + S.
+The answer is not to buy more [[but]] to buy better. :: not to … <b>but</b> to.
+For one [[thing]], good shoes last longer. (t…) :: For one <b>thing</b>: thứ nhất là.
+More ___, they don’t hurt. :: importantly|important than|importance :: More <b>importantly</b>: quan trọng hơn là.
+To my [[mind]], a hat is a small house for the head. (m…) :: To my <b>mind</b>: theo tôi.
+Find the mistake: “Not only he sews, he also knits.” :: he sews|also|knits :: Not only <b>does he sew</b>.
+Find the mistake: “She is not only a designer and a teacher.” :: and|only|designer :: not only … <b>but also</b>.
+~Not only does it save money, but it also saves time. :: Not only + does + S + V.
+~The answer is not to complain but to repair it. :: not to … but to ….
+--- build Build your writing – Old coat or new coat? (body 2 and conclusion) | Step 2: sentences · Step 3: my view wins | Body 1 was for the others. Now it’s your turn. Two reasons, the stronger one last, and then a conclusion that closes the wardrobe!
+Which sentence turns to your own view? :: To my mind, however, there is nothing wrong with a new coat.|Critics rightly point out that water is wasted.|In conclusion, both views are interesting. :: To my mind, however: chuyển sang ý mình.
+For one thing, millions of people [[earn]] their living by making clothes. (e…) :: <b>earn</b> their living: kiếm sống.
+Which reason is stronger and should come last? :: What harms the planet is the number of clothes, not their age.|New clothes smell nice.|New shops have big windows. :: Lý do đánh vào gốc vấn đề.
+A new coat that is worn for fifteen years is better ___ five old ones that nobody wears. :: than|as|from :: better <b>than</b>.
+[[Imagine]] two women: one buys a used shirt every week, the other one a new one every year. (I…) :: <b>Imagine</b>: đưa ví dụ tưởng tượng.
+It is clear ___ of them fills more bins. :: which|what|that :: <b>which</b> of them: ai trong hai người.
+In conclusion, [[while]] used clothes are a good idea, they are not the only answer. (w…) :: In conclusion, <b>while</b> …, ….
+Find the mistake: “The answer is not stop buying but to buy less.” :: stop|buying|less :: not <b>to stop</b> … but to ….
+~What matters is how long we wear a coat. :: What matters is + how long + S + V.
+~In conclusion, the best coat is the one that lasts. :: the one that + V.
+--- cloze Step 3 | Put body 2 and the conclusion together · 12 gaps
+To my [[mind]], however, there is nothing wrong with a new coat. For one [[thing]], millions of people, often women in poor countries, earn their [[living]] by sewing, and they would be the first [[to]] suffer if we all stopped buying. More [[importantly]], the planet does not care [[whether]] a shirt is old or new. What harms it is the number of shirts. [[Imagine]] a man who buys one good coat and wears it for fifteen winters. He does [[less]] damage than somebody who carries home three bags of used clothes [[every]] month.
+In conclusion, [[while]] second-hand shops are a wonderful idea, they are not the only answer. The answer is [[not]] to stop buying new things [[but]] to love them for longer.
+--- para Your turn: a tie at work? (body 2 and conclusion) | 100
+T Some people think that employees should dress formally at work. Others believe that they should wear whatever they like. Discuss both these views and give your own opinion.<br>Write only body 2 and the conclusion.
+S Turn to your view | **To my mind, however,** … | 13
+S Reason 1 | **For one thing,** … | 22
+S Reason 2, stronger | **More importantly,** … **Imagine** … | 32
+S Conclusion | **In conclusion, while** … **The answer is not to** … **but to** … | 30
+K Your stronger reason comes last
+K There is one example that we can see
+K The conclusion mentions both views, but only one wins
+M To my mind, however, people should decide for themselves what they wear. For one thing, comfortable clothes help us to work, because nobody has a good idea while his collar is too tight. More importantly, customers want to be helped, not impressed. Imagine that your computer breaks down an hour before an exam. Would you rather have a man in a silk tie or a girl in a scruffy jumper who can repair it in five minutes? / In conclusion, while formal clothes still have their place in a court or at a funeral, they are not necessary in most offices. The answer is not to forbid jeans but to judge people by their work.
+--- lex
+jumper | noun | a warm piece of clothing that you pull over your head | áo len chui đầu | a warm woollen top | Grandma is knitting me another [[jumper]].
+seriously | adverb | without joking | một cách nghiêm túc | not in a funny way | He looked at me [[seriously]] and then began to laugh.
+attic | noun | the room under the roof of a house | gác mái | the room under the roof | There are bats in our [[attic]].
+knee | noun | the middle part of your leg, where it bends | đầu gối | the leg bends there | The cat fell asleep on my [[knee]].
+medal | noun | a round piece of metal that you get for winning | huy chương | winners get one | She won a [[medal]] for swimming.
+burn | verb | to damage something with fire or heat | làm cháy | damage with fire | Don’t [[burn]] the toast again!
+flag | noun | a piece of cloth with the colours of a country or club | lá cờ | a country has one | The [[flag]] was blowing in the wind.
+inside out | adverb | with the inner side on the outside | lộn trái | the wrong way round | You’re wearing your T-shirt [[inside out]].
+patient | noun | a person who is treated by a doctor | bệnh nhân | a sick person | The doctor sent the [[patient]] home.
+choir | noun | a group of people who sing together | dàn đồng ca | a group of singers | Our [[choir]] sings very loudly, but not very well.
+--- lmiss
+Question 1 – “Why did Lena open the Clothes Hospital?” Listen for what she ___. :: found in the attic|wore at the office|ate on that day :: Tìm nguyên nhân bắt đầu.
+Question 2 – “most often” may be said as ___. :: “the number one”|“a few”|“quite a lot” :: most often = number one.
+Question 3 – “What does Lena never do?” The speaker may say that she ___. :: refuses to do it|loves it|has just done it :: never do = refuse to.
+Question 4 – You’ll hear about three difficult things. Which one is the answer? :: the one after “the hardest”|the first one|the longest word :: most difficult = the hardest.
+Gap 5 – “wash them at ___ degrees” :: a number|a verb|a material :: … degrees: số.
+Gap 6 – “don’t hang a heavy jumper; ___ it” :: a verb|an adjective|a colour :: Mệnh lệnh: động từ + it.
+Gap 7 – “put some ___ into the drawer” :: something that moths hate|something to eat|another jumper :: Thứ để đuổi mối.
+Gap 9 – “every ___ at 7 p.m.” You will hear two days. Which one is the answer? :: the one after “now”|the one after “used to be”|both of them :: used to: ngày cũ.
+--- lseg
+1 :: How does Lena greet people? :: like a nurse|like a teacher|like a policewoman :: in a white coat … “Where does it hurt?”
+3 :: How did Lena feel about her old job? :: She liked it.|She hated it.|She had lost it. :: She was perfectly happy there.
+5 :: What is the mystery about the jeans? :: It’s almost always the same side.|They’re always blue.|They belong to children. :: nearly always the left knee.
+7 :: Why does Lena use bright colours? :: She’s proud of her repairs.|She can’t find other colours.|They’re cheaper. :: A repair isn’t a secret. It’s a medal.
+9 :: What had happened to the flag? :: An animal had damaged it.|It had been burned.|Somebody had cut it with scissors. :: a goat had eaten the middle.
+11 :: What should you do with clothes that are “only tired”? :: put them out in the fresh air|put them in the bin|wash them twice :: Hang them outside for a night.
+15 :: What happens if you wait too long? :: There is more work.|The soap stops working.|The moths leave. :: it’s a big job.
+19 :: Why should people bring their own scissors? :: Hers often disappear.|Hers are too old.|They’re dangerous. :: always seem to walk home with somebody.
+--- ldic
+Host :: But don’t worry, she isn’t ill. Her [[jumper]] was!
+Reporter :: She repaired one [[sock]] that evening, just for fun, and she couldn’t stop.
+Reporter :: She could hide every [[hole]] if she wanted to.
+Host :: Has she ever had to give [[up]]?
+Reporter :: Most things aren’t dirty, they’re only [[tired]].
+Reporter :: It gets longer and longer, until it’s a [[dress]].
+Reporter :: Moths hate the [[smell]].
+Reporter :: The course used to be on Mondays, but the choir next door was too [[loud]].
+=== 29
+--- gram The essay grammar of Unit 23 | Time words, clothes, order, two sides · 14 questions | Fourteen questions, and every one of them is wearing something. Get dressed, sit down, go!
+R Time words | as soon as / until / by the time + present (future!) · no sooner … than | I’ll wait **until** it **stops**.
+R Words | fit = size · suit = looks good · match = two things · put on / wear | It **fits**. It **suits** you.
+R Order | opinion, size, age, colour, origin, material | a **nice old blue cotton** shirt
+R Two sides | while · regard … as · not only … but also · not to … but to | The answer is **not to** buy **but to** sew.
+I’ll give your jacket back as soon as I [[find]] it. (find) :: as soon as + <b>hiện tại</b>.
+By the time we ___ there, the shop had closed. :: got|get|had get :: By the time + <b>quá khứ</b>, had V3.
+This tie doesn’t [[suit]] me. I look like a waiter. (s…) :: <b>suit</b>: hợp với người.
+Which is correct? :: a warm old brown leather jacket|a leather old brown warm jacket|an old leather warm brown jacket :: ý kiến, tuổi, màu, chất liệu.
+Many people regard fashion [[as]] a kind of art. :: regard … <b>as</b>.
+Not only ___ she design the dress, she also sewed it. :: did|was|has :: Not only + trợ động từ: <b>did</b> she design.
+No sooner had he bought the suit [[than]] he spilled soup on it. :: No sooner … <b>than</b>.
+She ___ her coat on and left without a word. :: put|wore|dressed :: Hành động: <b>put</b> on.
+Critics point [[out]] that models are too thin. :: point <b>out</b>.
+The fact [[that]] it is expensive does not make it beautiful. :: The fact <b>that</b> + câu.
+I ___ this ring since my wedding. :: have worn|wear|am wearing :: since: <b>have worn</b>.
+Find the mistake: “I’ll call you when I will arrive.” :: will arrive|call|when :: Sau when: <b>arrive</b>.
+~While some people love shopping, others would rather sleep. :: While …, others ….
+~The answer is not to throw it away but to repair it. :: not to … but to ….
+--- build Build your writing – Can clothes talk? | Step 2: sentences · Step 3: a very short essay | Essay question: “Some people think that you can learn a lot about a person from his or her clothes. Others believe that clothes tell you nothing. Discuss both these views and give your own opinion.”
+Which introduction sentence is best? :: While some people believe that clothes reveal our character, others feel that they say nothing about us.|Clothes are very important, and everybody in the world wears clothes every day.|My neighbour always wears a yellow hat, and he’s very nice. :: Nêu hai quan điểm trong một câu.
+It is easy to understand [[why]] people look at clothes first. (w…) :: understand <b>why</b> + câu.
+A police uniform [[tells]] us at once who can help. (tell) :: Chủ ngữ số ít: <b>tells</b>.
+Which sentence shows the limit? :: However, a thief can buy a suit, too.|A suit looks serious.|Suits are often dark blue. :: However: giới hạn của quan điểm.
+To my mind, clothes show what people can [[afford]], not who they are. (a…) :: <b>afford</b>: có đủ tiền mua.
+Imagine a nurse ___ comes home after a night shift in old trousers. :: who|which|whose :: người: <b>who</b>.
+Nobody would guess that she has just [[saved]] a life. (save) :: has just + V3: <b>saved</b>.
+Find the mistake: “More important, we often wear what is clean.” :: important|wear|what :: Trạng từ đứng đầu câu: More <b>importantly</b>.
+~In conclusion, clothes can talk, but they often lie. :: can + V; often + V.
+~We should listen to people before we look at their shoes. :: before + S + V.
+--- cloze Step 3 | Put the short essay together · 12 gaps
+[[While]] some people believe that clothes reveal our character, others feel that they say nothing [[about]] us. Although clothes do send a message, I am [[convinced]] that it is often the wrong one.
+It is easy to understand why people look at clothes first. A uniform tells us at [[once]] who can help, and a bride is easy to find at a [[wedding]]. [[However]], a thief can buy a suit, [[too]].
+To my [[mind]], clothes show what people can [[afford]], not who they are. Imagine a nurse who walks home after a long night in an old coat. Nobody would guess that she has just [[saved]] a life.
+In conclusion, clothes can talk, [[but]] they often lie. The answer is not to close our eyes but to [[open]] our ears.
+--- rnew The best-dressed street in Brazzaville | Matching information, Summary completion · 12 questions · 20 minutes | By day, he repairs cables. On Sunday, he walks down a dusty street in a pink suit, and the whole street claps. Meet the gentlemen of the Congo!
+rub The passage has six paragraphs, A–F. Questions 1–6: which paragraph contains the following information? Write the correct letter. Questions 7–12: complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+post Would you save for months to buy one beautiful thing? What would it be?
+---
+H Questions 1–6: which paragraph contains …
+M a rule about the number of colours :: C :: Không quá <b>ba màu</b>.
+M a time when Western clothes were forbidden :: B :: Thập niên 1970, <b>Mobutu cấm</b> quần áo phương Tây.
+M a description of somebody’s ordinary working day :: A :: Ngày thường anh là <b>thợ điện</b>.
+M people who used to be left out and who now take part :: E :: <b>Phụ nữ</b> ngày càng tham gia nhiều.
+M a criticism of this way of life :: D :: Người ta hỏi sao <b>không mua thứ khác</b> cho gia đình.
+M how newcomers learn the art :: C :: Họ học <b>phối màu, cách đi đứng</b> trong nhóm.
+H Questions 7–12: summary
+P The fashion probably came to Brazzaville in the 1920s with [[soldiers]] who had been in Europe. :: <b>soldiers</b> trở về.
+P For many people, a suit was a sign of [[dignity]]. :: dấu hiệu của <b>dignity</b>, phẩm giá.
+P A sapeur also learns how to [[walk]], because the clothes must be seen in movement. :: học cả cách <b>walk</b>.
+P Most of them pay for their clothes themselves, but sometimes they get them as [[gifts|gift]]. :: đôi khi là <b>gifts</b>.
+P In one family, a boy of [[ten]] is already a sapeur, like his parents. :: cậu bé <b>ten</b> tuổi.
+P When a sapeur comes to a party, the other guests feel [[honoured]]. :: khách thấy <b>honoured</b>, vinh dự.
+---
+[A] {{3 From Monday to Friday, Bertrand climbs ladders and repairs cables. He is an electrician, his hands are dirty, and nobody turns round when he walks past.}} On Sunday afternoon, the same man opens his front door, and the children start to shout. He is wearing a pink suit, a white hat and shoes in which you can see your face. In one hand, he has a walking stick that he doesn’t need. The street has no pavement, and last night’s rain is still lying in it. He walks round every puddle as if he were dancing.
+[B] Bertrand is a sapeur. The word comes from a French abbreviation that means, more or less, the Society of Tastemakers and Elegant People. {{7 It probably began in the 1920s, when soldiers came home to Brazzaville from Europe with a love of Paris fashion in their bags.}} In those days, the city belonged to France, and people with power wore suits. {{8 If an African worker wore an even better one, it was a silent message: I have the same dignity as you.}} {{2 On the other side of the river, in Kinshasa, the message became dangerous in the 1970s. The president of that country wanted everybody to look African and forbade Western clothes.}} The sapeurs wore them all the same.
+[C] Anybody can become a sapeur, but it isn’t enough to have money and a mirror. {{6 The groups meet twice a month, and beginners learn how fabrics feel, which colours are friends and which are enemies.}} {{1 One rule is stricter than all the others: no more than three colours at the same time.}} {{9 You must also learn how to walk, because a suit on a hanger is only cloth. It has to be seen in movement.}} Everybody finds his own way: one man bends his knees, another one turns on his heel and shows the red lining of his jacket.
+[D] A good suit can cost more than somebody earns in several months, and some sapeurs own dozens of them, with shoes from England and ties from Italy. {{10 They usually pay for them out of their own pocket, and now and then, an older member gives one away as a gift.}} {{5 Not everybody likes this. Shouldn’t a father with three children buy a fridge first?}} It’s a fair question. The sapeurs answer that they don’t drink or gamble, and that a poor man has a right to beauty, too.
+[E] {{4 For a long time, it was a men’s club. Today, more and more women put on a jacket and a tie and compete with the men, and some of them win.}} {{11 Children join in as well. One boy of ten, whose mother and father are both sapeurs, already knows what he wants: to travel round the world and show people what his city can do.}} He has his own hat and his own pipe. There’s nothing in it, of course.
+[F] What is it all good for? In a city that has seen war and has few jobs, you could say that it is only a beautiful waste of time. But look at the faces in the street. {{12 People invite a sapeur to a wedding or a funeral because all the guests feel honoured when he comes.}} He brings no food and no money. He brings colour. And tomorrow morning, he’ll be standing on his ladder again, in his blue overalls, and only the children will know who he really is.
+--- rlex
+cable | noun | a thick wire that carries electricity | dây cáp | electricity runs through it | Don’t fall over the [[cable]] of the lamp!
+pavement | noun | the path for people next to a road | vỉa hè | people walk on it | Please ride on the road and not on the [[pavement]].
+puddle | noun | a small pool of rain on the ground | vũng nước | rainwater on the ground | The little boy jumped into every [[puddle]].
+dignity | noun | the feeling that you deserve respect | phẩm giá | self-respect | The old lady lost the game with great [[dignity]].
+forbid | verb | to say that something is not allowed | cấm | not allow | I [[forbid]] you to eat in my bed.
+strict | adjective | with rules that must be followed | nghiêm khắc | firm about rules | Our teacher is [[strict]] but fair.
+heel | noun | the back part of a foot or a shoe | gót | the back of your foot | I’ve got a stone under my [[heel]].
+dozen | noun | twelve, or a large number | tá, hàng chục | twelve | We need a [[dozen]] eggs for the cake.
+gamble | verb | to play games for money | cờ bạc | play for money | He likes to [[gamble]], but he never wins.
+funeral | noun | the ceremony for somebody who has died | đám tang | people wear black there | It rained during the whole [[funeral]].
+--- rtrans
+He walks round every puddle as if he were dancing. :: Anh đi vòng qua từng vũng nước như thể đang khiêu vũ.|Anh vừa đi vừa nhảy vào từng vũng nước cho vui.|Anh đi vòng qua vũng nước nếu anh đang khiêu vũ. :: as if + were: như thể.
+In those days, the city belonged to France, and people with power wore suits. :: Hồi đó thành phố thuộc về Pháp, và người có quyền thì mặc com lê.|Hồi đó thành phố giống như ở Pháp, và ai mặc com lê cũng có quyền.|Ngày nay thành phố vẫn thuộc về Pháp, nên người có quyền phải mặc com lê. :: belong to: thuộc về.
+The sapeurs wore them all the same. :: Dù vậy, các sapeur vẫn cứ mặc chúng.|Các sapeur đều mặc giống hệt nhau.|Các sapeur mặc tất cả cùng một lúc. :: all the same: dù vậy, vẫn cứ.
+Anybody can become a sapeur, but it isn’t enough to have money and a mirror. :: Ai cũng có thể thành sapeur, nhưng chỉ có tiền và một tấm gương thì chưa đủ.|Ai cũng có thể thành sapeur, miễn là có đủ tiền và một tấm gương.|Không phải ai cũng thành sapeur được, vì không đủ tiền mua gương. :: it isn’t enough: chưa đủ.
+Everybody finds his own way: one man bends his knees, another one turns on his heel and shows the red lining of his jacket. :: Mỗi người có một kiểu riêng: người khuỵu gối, người xoay gót khoe lớp lót đỏ của áo.|Mỗi người tự tìm đường về: người thì quỳ xuống, người thì bỏ đi với áo khoác đỏ.|Mỗi người có một kiểu riêng: người thì gãy chân, người thì mang giày gót đỏ. :: find his own way: có cách riêng.
+Shouldn’t a father with three children buy a fridge first? :: Chẳng phải một người cha ba con nên mua tủ lạnh trước sao?|Người cha ba con không nên mua tủ lạnh trước đúng không?|Người cha ba con sẽ không bao giờ mua tủ lạnh trước à? :: Shouldn’t …?: chẳng phải nên … sao.
+It’s a fair question. :: Đó là một câu hỏi hợp lý.|Đó là một câu hỏi dễ.|Đó là câu hỏi ở hội chợ. :: fair: hợp lý, công bằng.
+There’s nothing in it, of course. :: Tất nhiên là trong đó chẳng có gì.|Tất nhiên là chuyện đó chẳng có gì hay.|Tất nhiên là không có ai ở trong đó. :: nothing in it: cái tẩu rỗng.
+In a city that has seen war and has few jobs, you could say that it is only a beautiful waste of time. :: Ở một thành phố từng có chiến tranh và ít việc làm, có thể nói đó chỉ là sự phí thời gian đẹp đẽ.|Ở một thành phố từng có chiến tranh và có vài việc làm, không ai dám phí thời gian.|Ở một thành phố sắp có chiến tranh và ít việc làm, người ta nói thời gian rất đẹp. :: few jobs: rất ít việc.
+But look at the faces in the street. :: Nhưng hãy nhìn những gương mặt trên phố.|Nhưng họ chỉ nhìn mặt đường.|Nhưng hãy coi chừng người lạ trên phố. :: look at: hãy nhìn.
+He brings no food and no money. :: Anh không mang theo đồ ăn hay tiền bạc.|Anh không có đồ ăn vì không có tiền.|Anh không cần ai mang đồ ăn hay tiền tới. :: bring no …: không mang theo.
+And tomorrow morning, he’ll be standing on his ladder again, in his blue overalls, and only the children will know who he really is. :: Sáng mai anh lại đứng trên thang trong bộ đồ bảo hộ xanh, và chỉ bọn trẻ biết anh thật ra là ai.|Sáng mai anh lại đứng trên thang trong bộ com lê xanh, và bọn trẻ sẽ hỏi anh thật ra là ai.|Sáng mai anh lại leo lên thang mặc đồ xanh, và ngay cả bọn trẻ cũng không nhận ra anh. :: who he really is: thật ra anh là ai.

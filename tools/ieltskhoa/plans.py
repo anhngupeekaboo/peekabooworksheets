@@ -290,6 +290,34 @@ def regal(year):   # Day 36 (Mock test 12, Task 1): rạp phim Regal năm 1995 v
         [(14, 14, 452, 158, 'one large hall/(650 seats)'), (14, 172, 120, 142, 'sweet shop', '#fdf0d0'), (134, 172, 212, 142, ''), (346, 172, 120, 71, 'smoking room', '#e9e3da'), (346, 243, 120, 71, 'toilets', '#e9e3da')],
         [(225, 168, 30, 8), (130, 230, 8, 30), (342, 200, 8, 24), (342, 270, 8, 24), (210, 310, 60, 8)], _box(186, 210, 108, 34, '#ddd') + T(240, 232, 'ticket desk', 15, M) + T(240, 280, 'entrance hall', 15, M) + ent)
 
+def fenby(year):   # Day 33 (bài về nhà, xây câu): tầng trệt trường Fenby năm 1990 và 2025
+    new = year != 1990
+    ent = T(240, 334, '▲ main door', 14, M)
+    if new:
+        return _floor(f'Plan of the ground floor of Fenby School in {year}',
+            [(14, 14, 113, 130, 'classroom 1'), (127, 14, 113, 130, 'classroom 2'), (240, 14, 226, 130, 'sports hall', '#e7f0ff'),
+             (14, 144, 120, 170, 'computer/room', '#fde7ef'), (134, 144, 212, 170, 'entrance hall'), (346, 144, 120, 170, 'canteen', '#fdf0d0')],
+            [(150, 140, 30, 8), (123, 64, 8, 30), (270, 140, 30, 8), (130, 214, 8, 30), (342, 214, 8, 30), (210, 310, 60, 8)], ent)
+    return _floor(f'Plan of the ground floor of Fenby School in {year}',
+        [(14, 14, 226, 130, 'large classroom'), (240, 14, 226, 130, 'sports hall', '#e7f0ff'),
+         (14, 144, 120, 170, 'library', '#fde7ef'), (134, 144, 212, 170, 'entrance hall'), (346, 144, 120, 85, 'head’s office', '#e9e3da'), (346, 229, 120, 85, 'staff room', '#e9e3da')],
+        [(150, 140, 30, 8), (270, 140, 30, 8), (130, 214, 8, 30), (342, 170, 8, 30), (342, 256, 8, 30), (210, 310, 60, 8)], ent)
+
+def harbour(year):   # Day 33 (bài về nhà, xây đoạn): tầng trệt khách sạn Harbour năm 2000 và 2025
+    new = year != 2000
+    ent = T(240, 334, '▲ entrance', 14, M)
+    if new:
+        return _floor(f'Plan of the ground floor of the Harbour Hotel in {year}',
+            [(14, 14, 300, 130, 'restaurant', '#fdf0d0'), (314, 14, 152, 130, 'kitchen', '#e9e3da'),
+             (14, 144, 130, 170, 'gym', '#e7f0ff'), (144, 144, 192, 170, ''), (336, 144, 130, 85, 'café', '#fde7ef'), (336, 229, 130, 85, 'bicycle/room', '#e9e3da')],
+            [(200, 140, 30, 8), (310, 64, 8, 30), (140, 214, 8, 30), (332, 170, 8, 30), (332, 256, 8, 30), (210, 310, 60, 8)],
+            _box(196, 196, 88, 34, '#ddd') + T(240, 218, 'reception', 14, M) + T(240, 274, 'lobby', 16, M) + ent)
+    return _floor(f'Plan of the ground floor of the Harbour Hotel in {year}',
+        [(14, 14, 150, 130, 'bar', '#fde7ef'), (164, 14, 150, 130, 'restaurant', '#fdf0d0'), (314, 14, 152, 130, 'kitchen', '#e9e3da'),
+         (14, 144, 130, 170, 'smoking/room', '#e9e3da'), (144, 144, 192, 170, ''), (336, 144, 130, 170, 'garage')],
+        [(176, 140, 30, 8), (160, 64, 8, 30), (310, 64, 8, 30), (140, 214, 8, 30), (210, 310, 60, 8)],
+        _box(196, 196, 88, 34, '#ddd') + T(240, 218, 'reception', 14, M) + T(240, 274, 'lobby', 16, M) + ent)
+
 def toy_museum():   # Day 31 (Listening): sơ đồ bảo tàng đồ chơi, đứng ở quầy vé phía dưới nhìn lên
     return _floor('Plan of the toy museum with rooms A to H',
         [(14, 14, 110, 96, 'A'), (124, 14, 116, 96, 'B'), (240, 14, 116, 96, 'C'), (356, 14, 110, 96, 'D'), (14, 170, 110, 92, 'E'), (356, 170, 110, 92, 'F'), (14, 322, 110, 92, 'G'), (356, 322, 110, 92, 'H'),

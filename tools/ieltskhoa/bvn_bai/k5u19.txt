@@ -1,0 +1,444 @@
+=== 1
+--- use
+I can’t [[afford]] a new phone, so I’ve put a plaster on the old one. (a…) :: <b>can’t afford</b>: không đủ tiền mua.
+You still ___ me ten euros for the pizza. I haven’t forgotten! :: owe|lend|save :: <b>owe somebody money</b>: nợ tiền ai.
+After three years without a job, he was deeply in [[debt]]. (d…) :: <b>be in debt</b>: mắc nợ.
+They took out a ___ to buy a second oven for the bakery. :: loan|bill|saving :: <b>take out a loan</b>: vay tiền ngân hàng.
+She spent all her [[savings]] on a boat, and now she gets seasick. (SAVE) :: <b>savings</b>: tiền tiết kiệm, luôn ở số nhiều.
+Could you ___ me your umbrella until tomorrow? :: lend|borrow|owe :: <b>lend</b>: cho mượn; borrow là mượn.
+My brother promised to pay me [[back]] last summer. He didn’t say which summer. :: <b>pay back</b>: trả lại tiền.
+If you write down a ___ for the month, you know how much you can spend. :: budget|debt|receipt :: <b>budget</b>: ngân sách.
+The restaurant [[bill]] came, and everybody suddenly looked at the ceiling. (b…) :: <b>bill</b>: hóa đơn.
+Only very [[wealthy]] people could buy sugar in those days. (WEALTH) :: <b>wealthy</b>: giàu có.
+A gold bath for the dog? Isn’t that a little ___? :: extravagant|worthless|wealthy :: <b>extravagant</b>: phung phí.
+The painting was a copy, so it was completely [[worthless]]. (WORTH) :: <b>worthless</b>: vô giá trị.
+--- gram Relative clauses | who, which, whose, which means that · 12 questions | My brother, who lives in Rome, is rich. My brother who lives in Rome is rich. How many brothers have I got? The commas know!
+R Which one? | no commas: **who / that / which / whose / where** | The man **who** lent me money wants it back.
+R Extra information | commas: , **who** … , · , **which** … , · never **that** | Her car**, which** cost a fortune**,** is always broken.
+R The whole idea | sentence + **, which** + V | He forgot his wallet**, which** was very convenient for him.
+R The thing that | **What** + S + V | **What** I need is a budget.
+The woman ___ runs this café used to work in a bank. :: who|which|whose :: Chỉ người, làm chủ ngữ: <b>who</b>.
+That’s the neighbour [[whose]] dog has its own bank account. (the dog is his) :: Sở hữu: <b>whose</b> + danh từ.
+My aunt, ___ is 82, has just opened an online shop. :: who|that|which :: Có dấu phẩy: không dùng that.
+The price went up again, [[which]] means that we can’t afford it. :: <b>, which means that</b>: nói về cả ý trước.
+___ surprised me most was the bill. :: What|That|Which :: <b>What</b> = điều mà.
+This is the village ___ my parents bought their first house. :: where|which|what :: Nơi chốn: <b>where</b>.
+Find the mistake: “The money who I saved is gone.” :: who|saved|gone :: Chỉ vật: <b>which / that</b>.
+Find the mistake: “Her flat, that is tiny, costs a fortune.” :: that|tiny|a fortune :: Sau dấu phẩy phải dùng <b>which</b>.
+Find the mistake: “I know a man he lives on ten euros a day.” :: he|on|a day :: Thiếu đại từ quan hệ: a man <b>who</b> lives.
+Everything [[that]] she earns goes into the shoe shop. (t…) :: Sau everything dùng <b>that</b>.
+~People who save a little every month sleep better. :: who save …: mệnh đề chỉ rõ người nào.
+~He lost his job, which changed everything. :: , which: nói về cả ý trước.
+--- build Build your writing – Rent or buy? (ideas) | Step 2: sentences · Step 3: weigh the two sides | Essay question: “More and more young people rent or share things, such as cars, bikes, films and even clothes, instead of buying them. Do the advantages of this development outweigh the disadvantages?” Who wins, and who loses?
+What is the change in this question? :: People share or rent things and own less.|Young people buy too many cars.|Films and clothes are more expensive. :: Sự thay đổi: thuê, dùng chung thay vì mua.
+“Outweigh” asks you to ___. :: decide which side is heavier|write only about the good side|describe a chart :: Phải quyết định bên nào nặng hơn.
+People [[whose]] flats are tiny don’t have to store a bike. (Their flats are tiny.) :: <b>whose</b> + danh từ.
+Which one is an advantage for the environment? :: One shared car can replace ten private ones.|You can drive a new car every month.|The company earns money every day. :: Ít xe hơn thì tốt cho môi trường.
+You pay every month, but at the end, nothing [[belongs]] to you. (b…) :: <b>belong to</b>: thuộc về.
+Which disadvantage is the most serious in the long term? :: People who own nothing have nothing to sell in hard times.|The seat of a shared bike may be wet.|Sometimes the film that you want is not there. :: Hậu quả lâu dài, ảnh hưởng nhiều nhất.
+Renting is cheap at first, [[which]] means that students can afford it. (w…) :: <b>, which means that</b>.
+Find the mistake: “People which share a car save money.” :: which|share|save :: Chỉ người: <b>who</b>.
+~A shared car is used by many people every day. :: bị động: is used by.
+~What worries me is the cost over many years. :: What worries me is: điều làm tôi lo là.
+--- cloze Step 3 | Put the two sides together · 12 gaps
+The lighter side: Renting [[gives]] people more freedom. Students [[who]] move every year do not have to carry a sofa from one flat to the [[next]]. It is [[also]] better for the planet, [[because]] one drill can be used [[by]] a whole street.
+The heavier side: Small monthly payments look harmless, [[but]] they never [[stop]]. Somebody [[whose]] car, music and furniture are all rented may pay far [[more]] in ten years [[than]] a person who bought everything once. And on the day when they lose their job, they have [[nothing]] left.
+--- para Your turn: pocket money on a phone | 65
+T In many families, children now get their pocket money on a phone or a card instead of in coins. Do the advantages of this development outweigh the disadvantages?<br>Write one advantage, one disadvantage and your decision.
+S One side | **People who** … / **Children whose** … | 18
+S So what? | …, **which means that** … | 12
+S The other side | **However,** … | 20
+S Decision | **In my view,** … **because** … | 15
+K You used two relative clauses
+K You explained “so what?” on both sides
+K Your decision has a reason
+M Parents who pay by phone can see every sweet that their child buys, which means that they can talk about money before it is too late. A card also cannot fall through a hole in a pocket. / However, children who never hold a coin do not see their money disappear. Ten euros on a screen feel like nothing. In my view, this disadvantage is more serious, because habits which we learn at the age of eight stay with us for life.
+--- rnew The bank that smells of cheese | True / False / Not Given, Sentence completion · 12 questions · 20 minutes | You need a loan, and you have no gold, no house and no rich uncle. But you have got four hundred cheeses. Welcome to our bank!
+rub Questions 1–6: TRUE, FALSE or NOT GIVEN. Questions 7–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post What would you leave in a bank if it accepted anything? Would the bank really want it?
+---
+H Questions 1–6
+T Parmesan is ready to be sold a few weeks after it has been made. :: FALSE :: Phải chờ <b>ít nhất một năm</b>, thường là hai.
+T The cheese makers have to pay for milk before they earn anything from the cheese. :: TRUE :: Nông dân cần tiền sữa ngay, còn phô mai <b>chưa bán được</b>.
+T The bank started to accept cheese in the 1950s. :: TRUE :: Từ năm <b>1953</b>.
+T The bank lends the full value of the cheese. :: FALSE :: Chỉ cho vay <b>một phần</b> giá trị.
+T Other banks in Italy have copied the idea with wine. :: NOT GIVEN :: Bài <b>không nói</b> về ngân hàng khác hay rượu.
+T The thieves were caught before they had sold the cheese. :: TRUE :: Cảnh sát bắt được trước khi <b>bán</b>.
+H Questions 7–12
+N A cheese maker’s wealth sits on wooden [[shelves]] while it gets older. :: nằm trên <b>shelves</b> gỗ.
+N If a customer can’t pay back the loan, the bank [[sells]] the cheese. :: ngân hàng <b>sells</b> phô mai.
+N The cheese is turned and cleaned by [[robots|machines]]. :: <b>robots</b> lật và chải phô mai.
+N An expert can find a hole by listening to the sound of a small [[hammer]]. :: gõ bằng <b>hammer</b>.
+N Each cheese carries a [[number]] which shows where it comes from. :: mỗi bánh có <b>number</b>.
+N The thieves reached the cheese through a [[tunnel]]. :: đào <b>tunnel</b>.
+---
+[A] Every bank has a room that is locked at night and watched by cameras. In most banks, it is full of gold, jewels and old letters. In the north of Italy, near the town of Reggio Emilia, there is one that holds something else. It is as high as a church, it is always cool, and it smells so strong that visitors remember it for days. Inside, on shelves which go up to the ceiling, lie more than 300,000 golden wheels of Parmesan cheese.
+[B] To understand why, you have to know how Parmesan is made. One wheel weighs about forty kilos and needs around 550 litres of milk. {{1 It can’t be eaten for at least a year, and the best ones wait for two years or more.}} That is a problem for the people who make it. {{2 The farmers want to be paid for their milk today, the workers want their wages on Friday, and the cheese, which is worth a fortune, can’t be sold yet.}} {{7 A cheese maker may be wealthy, but all his wealth is lying on a wooden shelf and getting older.}}
+[C] {{3 In 1953, a local bank had an idea which made everybody smile, and which has worked ever since.}} A family that needs money brings its young cheeses to the bank. The bank puts them in its warehouse, looks after them and {{4 lends the family a large part of what they are worth, though never all of it.}} When the cheese is ready, it is sold, and the loan is paid back. {{8 And if somebody can’t pay? Then the bank keeps the cheese and sells it, which is not difficult in Italy.}} In all these years, this has hardly ever happened.
+[D] Gold is an easy guest. It doesn’t need fresh air. Cheese, on the other hand, is alive. {{9 Every week or two, robots take the wheels down, brush them and turn them over}}, because a wheel which always lies on the same side becomes flat. Then there are the experts, whose job sounds like a joke, although it takes years to learn. {{10 They tap each cheese with a small hammer and listen. A good one answers with the same dull sound everywhere. If there is a hole inside, they can hear it.}}
+[E] Of course, a treasure like this is interesting for other people, too. A full lorry of Parmesan is easier to sell than a stolen painting. {{11 Every wheel has its own number, which tells you the dairy and the month in which it was made}}, but who reads the number when the cheese is already on the pasta? Once, {{12 a group of thieves dug a tunnel under the wall}} and carried away more than five hundred wheels in one night. That is about twenty tons, so they must have been very fit. {{6 The police found them before they could sell it.}}
+[F] The bank is often asked whether it isn’t a little mad to lend money for cheese. Its directors always give the same answer. House prices go up and down, companies disappear, and nobody really understands the stock market. But as long as there is spaghetti, somebody will want Parmesan. And what other bank can say that its money tastes better every year?
+--- rlex
+lock | verb | to close something with a key | khóa | close with a key | Did you [[lock]] the door when you left?
+jewel | noun | a valuable stone such as a diamond | đá quý | a diamond, for example | The queen wore a red [[jewel]] in her hair.
+litre | noun | a unit for measuring milk, water or petrol | lít | 1,000 millilitres | We drink two [[litres]] of milk a day.
+warehouse | noun | a very large building where goods are kept | nhà kho | a place to keep goods | The sofas wait in a [[warehouse]] outside the town.
+hardly ever | phrase | almost never | hầu như không bao giờ | almost never | My grandfather [[hardly ever]] uses his phone.
+brush | verb | to clean something with a brush | chải | clean your teeth or hair | You should [[brush]] your teeth twice a day.
+tap | verb | to hit something very lightly | gõ nhẹ | hit gently | I felt somebody [[tap]] me on the shoulder.
+dull | adjective | not bright, or not clear and high (of a sound) | đục, trầm | the opposite of bright | The box fell down with a [[dull]] sound.
+dairy | noun | a place where milk is turned into butter and cheese | xưởng sữa | where cheese is made | The [[dairy]] in our village makes fresh yoghurt.
+thief | noun | a person who steals | kẻ trộm | somebody who steals | A [[thief]] took my bike, but he left the lock.
+--- rtrans
+In most banks, it is full of gold, jewels and old letters. :: Ở hầu hết ngân hàng, phòng ấy chứa đầy vàng, đá quý và thư từ cũ.|Ở ngân hàng nào cũng vậy, phòng ấy chỉ chứa vàng và đá quý.|Hầu hết ngân hàng giữ vàng, đá quý và những bức thư do khách mới gửi. :: full of: đầy.
+It can’t be eaten for at least a year, and the best ones wait for two years or more. :: Ít nhất một năm sau mới ăn được, và những bánh ngon nhất phải chờ hai năm trở lên.|Nó phải được ăn trong vòng một năm, còn những bánh ngon nhất thì trong hai năm.|Nhiều nhất là một năm sau thì ăn được, và bánh ngon nhất chỉ chờ chưa tới hai năm. :: at least: ít nhất.
+That is a problem for the people who make it. :: Đó là một vấn đề với những người làm ra nó.|Đó là một vấn đề do những người làm ra nó gây nên.|Đó không phải là vấn đề với những người làm ra nó. :: the people who make it: người làm ra nó.
+In 1953, a local bank had an idea which made everybody smile, and which has worked ever since. :: Năm 1953, một ngân hàng địa phương có một ý tưởng làm ai cũng mỉm cười, và từ đó tới nay nó vẫn hiệu quả.|Năm 1953, một ngân hàng địa phương có một ý tưởng làm ai cũng mỉm cười, nhưng nay nó không còn dùng nữa.|Năm 1953, ai cũng mỉm cười khi một ngân hàng địa phương bắt đầu làm việc trở lại. :: ever since: từ đó tới nay.
+A family that needs money brings its young cheeses to the bank. :: Một gia đình cần tiền sẽ mang phô mai còn non tới ngân hàng.|Một gia đình có tiền sẽ mua phô mai còn non của ngân hàng.|Một gia đình cần tiền sẽ mang những người trẻ tới ngân hàng xin việc. :: that needs money: bổ nghĩa cho family.
+When the cheese is ready, it is sold, and the loan is paid back. :: Khi phô mai đạt, nó được bán, và khoản vay được trả lại.|Khi khoản vay được trả lại, phô mai mới bắt đầu được làm.|Khi phô mai đạt, người ta vay thêm tiền để mua nó. :: be paid back: được trả lại.
+In all these years, this has hardly ever happened. :: Suốt ngần ấy năm, chuyện này hầu như chưa từng xảy ra.|Suốt ngần ấy năm, chuyện này xảy ra rất thường xuyên.|Chuyện này rất khó, nhưng năm nào cũng xảy ra. :: hardly ever: hầu như không bao giờ.
+Gold is an easy guest. :: Vàng là một vị khách dễ tính.|Vàng là món quà dễ tìm cho khách.|Khách mang vàng thì dễ được đón tiếp. :: Cách nói hình ảnh: giữ vàng thì dễ.
+If there is a hole inside, they can hear it. :: Nếu bên trong có lỗ hổng, họ nghe ra được.|Nếu bên trong có lỗ hổng, họ nhìn thấy được.|Họ chui vào trong lỗ để nghe cho rõ. :: hear it: nghe ra.
+A full lorry of Parmesan is easier to sell than a stolen painting. :: Một xe tải đầy Parmesan dễ bán hơn một bức tranh ăn cắp.|Một xe tải đầy Parmesan khó bán hơn một bức tranh ăn cắp.|Một bức tranh ăn cắp dễ bán như một xe tải Parmesan. :: easier to sell than: dễ bán hơn.
+House prices go up and down, companies disappear, and nobody really understands the stock market. :: Giá nhà lên xuống, công ty biến mất, và chẳng ai thật sự hiểu thị trường chứng khoán.|Giá nhà cứ lên mãi, công ty thì đổi chỗ, và ai cũng hiểu thị trường chứng khoán.|Giá nhà lên xuống vì các công ty không hiểu thị trường chứng khoán. :: go up and down: lên xuống.
+And what other bank can say that its money tastes better every year? :: Và còn ngân hàng nào nói được rằng tiền của mình mỗi năm một ngon hơn?|Và có ngân hàng nào khác nói rằng tiền của mình có vị dở không?|Và ngân hàng khác nói gì khi mỗi năm họ kiếm được nhiều tiền hơn? :: taste better: ngon hơn; câu đùa.
+
+=== 2
+--- gram Price, cost, value, worth | and earn, win, save, spend · 12 questions | “How much does it worth?” is a mistake that costs you marks. Worth is an adjective. It needs the verb BE!
+R Price or cost? | the **price** of a thing in a shop · the **cost** of living, of a project | The **price** of eggs, the **cost** of a wedding
+R Value or worth? | the **value** of + noun · be **worth** + money / V-ing | The film is **worth seeing**.
+R How you get money | **earn** it (work) · **win** it (luck) · **save** it · **borrow** it | She **earns** well and **saves** nothing.
+R How it goes | **spend** money **on** + noun / V-ing · **pay for** + noun · **waste** money **on** | He **spends** a lot **on** hats.
+This old stamp is ___ two thousand euros! :: worth|value|cost :: be <b>worth</b> + số tiền.
+The cost [[of]] living is much higher in the capital. :: the cost <b>of</b> living.
+How much do you spend ___ coffee every week? :: on|for|in :: spend money <b>on</b>.
+Who [[paid]] for the taxi? (pay) :: pay <b>for</b>; quá khứ: <b>paid</b>.
+Jane ___ a car in a competition, but she can’t drive. :: won|earned|gained :: Trúng thưởng: <b>win</b>, won.
+The castle is really worth [[visiting]] (visit). :: be worth + <b>V-ing</b>.
+Find the mistake: “How much does this bag worth?” :: does|much|bag :: worth là tính từ: How much <b>is</b> this bag worth?
+Find the mistake: “The cost of the milk in this shop has gone up.” :: cost|has|shop :: Giá một món hàng trong tiệm: <b>price</b>.
+Nobody knew the real ___ of the ring. :: value|worth|worthy :: Sau tính từ cần danh từ: <b>value</b>.
+Don’t waste your money [[on]] tickets that you will never use. :: waste money <b>on</b>.
+~She earns more than she can spend. :: earn: kiếm tiền bằng lao động.
+~This shirt is not worth the money. :: worth the money: đáng tiền.
+--- build Build your writing – Rent or buy? (the introduction) | Step 2: sentences · Step 3: two introductions | Two sentences: say the change in new words, then say your decision. Don’t hide your opinion in the cellar!
+Which one says the change in new words? :: There has been a shift from owning things to sharing them.|More and more young people rent or share things instead of buying them.|Nowadays, in the modern world of today, there are young people. :: Diễn đạt lại, không chép đề.
+Instead of [[buying]] a car, many young adults use one that belongs to a club. (buy) :: instead of + <b>V-ing</b>.
+Sharing is becoming [[increasingly]] common in big cities. (INCREASE) :: <b>increasingly</b> + tính từ: ngày càng.
+What is missing? “Although renting has some drawbacks, it also has some benefits.” :: your decision|a question|a longer example :: Chưa nói bên nào nặng hơn.
+Although it is practical, I believe that the drawbacks [[outweigh]] the benefits. (are heavier than) (o…) :: <b>outweigh</b>: nặng hơn, lớn hơn.
+Which reason fits? “I believe that the drawbacks outweigh the benefits, ___” :: mainly because small payments never end.|for example my cousin’s bike.|and there are many benefits. :: Thêm lý do ngắn: mainly because.
+[[While]] there are a few disadvantages, I think that sharing is a good thing. (W…) :: <b>While</b> = although.
+Find the mistake: “Although it is cheap, but I don’t like it.” :: but|cheap|like :: Although không đi với <b>but</b>.
+~There has been a shift from owning to sharing. :: a shift from A to B.
+~In my view, the benefits are greater than the drawbacks. :: In my view: theo tôi.
+--- cloze Step 3 | Two introductions, two decisions · 12 gaps
+Introduction 1: [[More]] and more young adults use cars, films and even clothes [[without]] owning them. [[Although]] this is convenient, I believe that the disadvantages [[outweigh]] the advantages, [[mainly]] because people pay for years and have nothing at the [[end]].
+Introduction 2: In many cities, there has [[been]] a shift [[from]] buying things [[to]] sharing them. [[While]] some users treat shared goods badly, [[in]] my view, the benefits are far [[greater]], as fewer things are produced and thrown away.
+--- para Your turn: two introductions | 60
+T Write one introduction (two sentences) for each question.<br>1. In many families, children now get their pocket money on a phone instead of in coins.<br>2. Many people now buy food that is ready to eat instead of cooking it.<br>Do the advantages of these developments outweigh the disadvantages?
+S Change 1 | **More and more** … **instead of V-ing** … | 15
+S Decision 1 | **Although** … , **I believe that** … | 18
+S Change 2 | **There has been a shift from** … **to** … | 14
+S Decision 2 | **While** … , **in my view,** … | 18
+K You didn’t copy the words of the question
+K Each decision has a short reason
+K There is no “but” after “although”
+M More and more parents send pocket money to a phone instead of putting coins in a small hand. Although this is safe and practical, I believe that the drawbacks outweigh the benefits, mainly because children do not learn what money is. / In many homes, there has been a shift from cooking meals to heating them up. While ready meals save time after a long day, in my view, their disadvantages are greater, as they are often expensive and full of salt.
+--- rnew The shop of lost suitcases | Matching headings, Multiple choice · 12 questions · 20 minutes | Where do suitcases go when they lose their owners? To a small town in Alabama. And once, something in a bag was still alive!
+rub Questions 1–6: the passage has six paragraphs, A–F. Choose the correct heading for each paragraph. Write i–viii. Questions 7–12: choose A, B or C.
+post Imagine that your suitcase is opened by a stranger. What will he think about you?
+---
+H Questions 1–6
+P <b>List of headings</b><br>i A beginning with borrowed money<br>ii Things that nobody expected to find<br>iii Why most bags never arrive there<br>iv A town that airlines avoid<br>v What happens on the day when a bag is opened<br>vi More visitors than some museums<br>vii How to pack your bag correctly<br>viii The sad and the good side of a find
+M Paragraph A :: iii :: Hầu hết hành lý <b>về lại với chủ</b>, chỉ một phần rất nhỏ bị bán.
+M Paragraph B :: i :: Doyle Owens <b>vay 300 đô</b> và mượn xe.
+M Paragraph C :: v :: Tả việc <b>mở vali, phân loại</b>.
+M Paragraph D :: ii :: Áo giáp, ngọc lục bảo, <b>con rắn sống</b>.
+M Paragraph E :: vi :: <b>Một triệu khách</b> mỗi năm tới thị trấn nhỏ.
+M Paragraph F :: viii :: Mỗi chiếc vali là một chuyện buồn, nhưng cũng có <b>điều tốt</b>.
+H Questions 7–12
+C How long does an airline look for the owner before it sells a bag? | about three weeks | about three months | about a year :: B :: khoảng <b>three months</b>.
+C Where did Doyle Owens get his first suitcases? | from a bus company | from an airline | from a hotel :: A :: của một <b>bus company</b> ở Washington.
+C What happens to about a third of the things that are found? | They are thrown away. | They go to the shop. | They are given to people who need them. :: C :: một phần ba <b>đem tặng</b>.
+C What happened to the camera? | It was sold to a collector. | It was returned. | It was broken. :: B :: Nó của NASA nên được <b>sent back</b>.
+C Why do people queue on the first Saturday in November? | Ski clothes are sold that day. | Everything is free that day. | A famous singer comes. :: A :: Ngày <b>bán đồ trượt tuyết</b>.
+C What does the writer say in the last paragraph? | The shop should be closed. | You may find your own things there. | Lost suitcases will soon disappear. :: B :: Có người mua lại đúng <b>đồ của vợ mình</b>.
+---
+[A] You are standing in an airport, and you are the last one. The belt goes round and round, and it is empty. Don’t worry too much. Your suitcase has probably taken the wrong plane, and it will be at your door in a day or two. {{1 More than ninety-nine bags out of a hundred find their way back to their owners.}} {{7 For the rest, the airline searches for about three months.}} If it still doesn’t know whose bag it is, it pays the passenger some money, and the bag, with everything that is in it, is sold. Almost always, it goes to the same place: Scottsboro, a small town in Alabama with fewer than 16,000 people.
+[B] It all started in 1970. Doyle Owens, a man who sold insurance and didn’t enjoy it, {{8 heard from a friend that a bus company in Washington had a room full of bags which nobody wanted.}} {{2 He borrowed three hundred dollars and an old pickup truck}}, drove north, and came home with his first load. His family put the things on card tables in a rented house and wrote a small advertisement. By the evening, everything had gone. A few weeks later, he left the insurance company.
+[C] {{3 Today, lorries bring thousands of bags a week, and nobody knows what is in them until they are opened.}} The workers wear thick gloves, because some surprises are sharp. Phones and laptops are emptied, so that nobody can read old messages. Clothes are washed in the biggest laundry in the state. Then everything is sorted into three groups. {{9 About a third goes to the shop, a third is given to people who need it}}, and a third is so old or so dirty that it is thrown away.
+[D] {{4 Most suitcases are boring: jeans, toothpaste and the book that somebody wanted to read. But over the years, people have packed the strangest things.}} The shop has found a suit of armour, an Egyptian mask, a violin from the eighteenth century and a green jewel that was worth thousands of dollars. {{10 A very expensive camera turned out to belong to NASA, and it was sent back at once.}} And one day, when a worker opened a bag, a rattlesnake looked at her. It was alive, and it had not enjoyed the flight.
+[E] The shop now fills a whole street corner, and there is a café in the middle. {{5 About a million people come every year, which is more than many famous museums can say.}} They drive for hours, because nobody knows what will be on the shelves. What you see today will be gone tomorrow. {{11 The busiest day is the first Saturday in November, when all the ski clothes of the winter are sold.}} People queue all night, in a part of the country where it hardly ever snows.
+[F] Is it right to sell a stranger’s wedding dress? {{6 Some visitors feel a little sad when they look at the baby shoes and the photo frames. Others say that the things get a second life, and that thousands of people have got free glasses, coats and wheelchairs.}} And sometimes the story goes round in a circle. {{12 A man once bought a pair of ski boots for his wife. When she opened the present, she found her own name inside. They were the boots that she had lost the year before.}}
+--- rlex
+belt | noun | here: a long moving band that carries bags | băng chuyền | it moves the bags at the airport | My bag was the last one on the [[belt]].
+owner | noun | the person that something belongs to | chủ sở hữu | the person who owns something | The [[owner]] of this dog is asleep.
+insurance | noun | you pay a little every month and get money if something bad happens | bảo hiểm | protection against a loss | Our [[insurance]] paid for the broken window.
+load | noun | the things that a lorry or a person carries | một chuyến hàng | what a lorry carries | The lorry lost its [[load]], and the road was full of apples.
+sharp | adjective | able to cut you | sắc, nhọn | like a good knife | Be careful! That knife is very [[sharp]].
+laundry | noun | a place where clothes are washed | phòng giặt | where clothes are washed | The hotel [[laundry]] has turned my white shirt pink.
+sort | verb | to put things into groups | phân loại | put into groups | We always [[sort]] the socks on Sunday evening.
+mask | noun | something that covers your face | mặt nạ | it covers your face | He wore a monkey [[mask]] at the party.
+queue | verb | to stand in a line and wait | xếp hàng | wait in a line | We had to [[queue]] for an hour to buy one ice cream.
+stranger | noun | a person that you don’t know | người lạ | someone you don’t know | A kind [[stranger]] helped me with my heavy bag.
+--- rtrans
+The belt goes round and round, and it is empty. :: Băng chuyền cứ chạy vòng vòng, và trên đó chẳng có gì.|Băng chuyền đã dừng lại, và trên đó chẳng có gì.|Bạn đi vòng quanh băng chuyền, và nó đầy hành lý. :: round and round: vòng vòng.
+Your suitcase has probably taken the wrong plane, and it will be at your door in a day or two. :: Chắc vali của bạn đã lên nhầm máy bay, và một hai ngày nữa nó sẽ tới tận cửa nhà bạn.|Chắc bạn đã lên nhầm máy bay, và một hai ngày nữa bạn mới về tới nhà.|Chắc ai đó đã lấy nhầm vali của bạn một hai ngày trước. :: take the wrong plane: lên nhầm máy bay.
+Doyle Owens, a man who sold insurance and didn’t enjoy it, heard from a friend that a bus company in Washington had a room full of bags which nobody wanted. :: Doyle Owens, một người bán bảo hiểm mà chẳng thích nghề đó, nghe bạn kể rằng một công ty xe buýt ở Washington có một phòng đầy túi không ai cần.|Doyle Owens, một người bán bảo hiểm rất yêu nghề, kể với bạn rằng ông có một phòng đầy túi không ai cần.|Doyle Owens, một người bán bảo hiểm, nghe bạn kể rằng một công ty xe buýt ở Washington đang cần rất nhiều túi. :: hear from a friend that: nghe bạn kể rằng.
+By the evening, everything had gone. :: Tới tối thì mọi thứ đã bán hết.|Tới tối thì mọi người đã bỏ đi hết.|Tới tối thì mọi thứ vẫn còn nguyên. :: had gone: đã hết sạch.
+The workers wear thick gloves, because some surprises are sharp. :: Công nhân đeo găng tay dày, vì có những món bất ngờ rất sắc.|Công nhân đeo găng tay dày, vì bên trong vali rất lạnh.|Công nhân tìm thấy găng tay dày, đó là một món bất ngờ. :: sharp: sắc nhọn.
+Phones and laptops are emptied, so that nobody can read old messages. :: Điện thoại và máy tính được xóa sạch để không ai đọc được tin nhắn cũ.|Điện thoại và máy tính trống trơn vì không ai nhắn tin nữa.|Điện thoại và máy tính được mở ra để mọi người đọc tin nhắn cũ. :: so that: để.
+But over the years, people have packed the strangest things. :: Nhưng qua nhiều năm, người ta đã xếp vào vali những món lạ lùng nhất.|Nhưng qua nhiều năm, người ta xếp vali ngày càng giống người lạ.|Nhưng qua nhiều năm, người ta không còn mang theo đồ lạ nữa. :: pack: xếp vào vali.
+It was alive, and it had not enjoyed the flight. :: Nó còn sống, và nó chẳng thích chuyến bay chút nào.|Nó đã chết, vì chuyến bay quá dài.|Nó còn sống, và nó bay rất giỏi. :: Câu đùa về con rắn.
+They drive for hours, because nobody knows what will be on the shelves. :: Họ lái xe hàng giờ, vì không ai biết trên kệ sẽ có gì.|Họ lái xe hàng giờ, vì không ai biết cửa hàng nằm ở đâu.|Họ phải tới đúng giờ, vì trên kệ sẽ chẳng còn gì. :: for hours: hàng giờ liền.
+What you see today will be gone tomorrow. :: Thứ bạn thấy hôm nay, mai sẽ không còn.|Thứ bạn thấy hôm nay, mai bạn sẽ thấy lại.|Hôm nay bạn đến thăm, mai bạn sẽ ra về. :: What you see: thứ bạn thấy.
+Is it right to sell a stranger’s wedding dress? :: Bán váy cưới của một người lạ thì có đúng không?|Chiếc váy cưới lạ này bán bên phải cửa hàng phải không?|Người lạ có quyền bán váy cưới của mình không? :: Is it right to …: có đúng không khi.
+When she opened the present, she found her own name inside. :: Khi mở món quà, cô thấy tên của chính mình bên trong.|Khi mở món quà, cô thấy tên của chồng bên trong.|Khi món quà mở ra, cô quên mất tên của mình. :: her own name: tên của chính cô.
+
+=== 3
+--- gram Persuade, convince, prevent | verb + somebody + what? · 12 questions | My daughter persuaded me to buy a hamster. She convinced me that it was clean. Nothing could prevent it from eating my sofa!
+R + to V | **persuade / encourage / allow / warn** somebody **(not) to** V | They **persuaded** me **to pay**.
+R + that | **convince / tell / promise** somebody **that** + S + V | She **convinced** me **that** it was true.
+R + from V-ing | **prevent / stop / discourage** somebody **from** V-ing | High prices **prevent** us **from buying** it.
+R + for / of | **blame / thank** somebody **for** · **convince** somebody **of** + noun | I **blame** the advertisement **for** my shoes.
+The salesman persuaded him [[to]] buy two fridges. :: persuade somebody <b>to</b> V.
+Nothing could ___ her from opening the box. :: prevent|persuade|allow :: <b>prevent</b> somebody <b>from</b> V-ing.
+He convinced his parents ___ the trip was safe. :: that|to|from :: convince somebody <b>that</b> + câu.
+Low prices encourage people [[to]] buy more than they need. :: encourage somebody <b>to</b> V.
+The sign stopped nobody from [[feeding]] (feed) the ducks. :: stop somebody from + <b>V-ing</b>.
+She thanked the driver ___ finding her purse. :: for|of|to :: thank somebody <b>for</b> + V-ing.
+My bank [[warned]] me not to give my number to anybody. (w…) :: <b>warn</b> somebody not to V.
+Find the mistake: “They prevented me to leave.” :: to leave|prevented|They :: prevent somebody <b>from leaving</b>.
+Find the mistake: “She persuaded me that I buy a tent.” :: that I buy|me|a tent :: persuade somebody <b>to buy</b>.
+Free parking ___ customers to come by car. :: allows|prevents|convinces :: <b>allow</b> somebody <b>to</b> V.
+~We couldn’t convince him that the painting was a copy. :: convince somebody that.
+~High prices discourage students from eating out. :: discourage somebody from V-ing.
+--- build Build your writing – Rent or buy? (the lighter side) | Step 2: sentences · Step 3: body paragraph 1 | You think that the drawbacks are heavier. So be fair first: say something nice about the other side. Then quietly add “However”!
+Your decision is “more disadvantages”. Body 1 is about ___. :: the advantages|the disadvantages|your own life :: Viết bên nhẹ trước.
+It is [[true]] that renting has some clear benefits. (t…) :: <b>It is true that</b>: đúng là.
+Which point is good for body 1? :: You can use expensive things for very little money.|You never own anything.|You pay for the rest of your life. :: Body 1 nói về lợi ích.
+This [[allows]] students to watch a hundred films for the price of one. (ALLOW) :: allow somebody <b>to</b> V.
+…, which ___ that they have money left for food. :: means|says|makes :: <b>which means that</b>.
+As a [[result]], a broken washing machine is no longer your problem. (r…) :: <b>As a result</b>.
+Which sentence closes body 1? :: However, these benefits are smaller than they look.|First of all, renting is cheap.|In conclusion, everybody should buy a car. :: Khép lại và chuyển sang bên nặng hơn.
+Find the mistake: “This allows people use a car for one hour.” :: use|This|one hour :: allow somebody <b>to use</b>.
+~It is true that sharing things saves space at home. :: It is true that + câu.
+~Useful as this is, it does not solve the real problem. :: Useful as this is: dù nó hữu ích.
+--- cloze Step 3 | Put body 1 together · 12 gaps
+It is [[true]] that renting and sharing [[have]] some clear benefits. The main [[one]] is the price. Somebody [[who]] needs a drill once a year can borrow it for two euros. This [[allows]] people with small salaries [[to]] use good tools, [[which]] means that they can repair things [[themselves]]. There is a practical side, [[too]]. If a shared bike breaks down, the company has to [[repair]] it. [[However]], these benefits are smaller than they look, [[because]] the two euros come back again and again.
+--- para Your turn: pocket money on a phone (body 1) | 75
+T In many families, children now get their pocket money on a phone or a card instead of in coins. Do the advantages of this development outweigh the disadvantages?<br>Your decision: the disadvantages are heavier. Write body 1 about the advantages.
+S Open | **It is true that** … | 12
+S Point and result | **This allows** … **to** … , **which means that** … | 25
+S Second point | **There is also** … **As a result,** … | 22
+S Close with a “but” | **However, these benefits** … | 14
+K The paragraph is only about advantages
+K You used “allow somebody to do”
+K The last sentence leads to the heavier side
+M It is true that pocket money on a phone has some clear advantages. Parents can send it from anywhere, even from a business trip. This allows them to help a child who has missed the last bus, which means that everybody feels safer. There is also less to lose. As a result, nobody cries because a coin has rolled under a bus. However, these benefits are smaller than they look, because a child does not miss the last bus every week.
+--- lex
+lost property | phrase | things that people have lost and somebody has found | đồ thất lạc | things that were found | Ask at the [[lost property]] office. Your umbrella may be there.
+somewhere | adverb | in a place that you don’t know exactly | ở đâu đó | in some place | My keys must be [[somewhere]] in this room.
+hand in | phrasal verb | to give something to the person who is responsible | nộp lại | give to an office | A boy found the wallet and decided to [[hand in]] the money, too.
+detail | noun | a small piece of information | chi tiết | a small fact | She remembers every [[detail]] of the film.
+unusual | adjective | not common | khác thường | strange, rare | Snow in May is very [[unusual]] here.
+handle | noun | the part of a bag that you hold | quai, tay cầm | you hold the bag by it | The [[handle]] of my suitcase broke at the airport.
+escalator | noun | stairs that move | thang cuốn | moving stairs | Stand on the right side of the [[escalator]], please.
+altogether | adverb | when you count everything | tổng cộng | in total | That’s nine euros [[altogether]].
+shiny | adjective | bright because it reflects the light | sáng bóng | bright and smooth | He polished his shoes until they were [[shiny]].
+roughly | adverb | not exactly | khoảng chừng | about | There were [[roughly]] a hundred people in the hall.
+--- lmiss
+Gap 1 – the family name. What will you hear? :: the name, letter by letter|only the first name|the name of the shop :: Tên lạ thường được đánh vần.
+Gap 2 – “double four” means ___. :: 44|4|24 :: double: số lặp lại hai lần.
+Gap 3 – “a large ___ bag”. Which word can fit? :: paper|Thursday|money :: Chất liệu của chiếc túi.
+Gap 4 – the man may say a wrong colour first. What should you listen for? :: “No, wait …”|“Good morning.”|“That’s right, blue.” :: Người nói tự sửa.
+Gap 5 – “Lost on: ___ afternoon” :: a day of the week|a month|a number of hours :: on + ngày trong tuần.
+Gap 6 – “near the ___” may be said as ___. :: “next to the …”|“far from the …”|“without the …” :: next to = near.
+Gap 8 – “a book about ___” :: a plural noun|a verb|a price :: about + danh từ.
+Gap 9 – “Value” is the same as ___. :: “What was it all worth?”|“What time was it?”|“What colour was it?” :: value = worth.
+--- lseg
+1 :: What does the man hope? :: that somebody has brought his bag to the office|that the shop is open tomorrow|that the clerk knows his daughter :: I hope that somebody has handed it in.
+9 :: What is true about the bag? :: It is green with something white on it.|It is blue with a green star.|It is white with a green star. :: It’s green, with a white star on the front.
+11 :: Why couldn’t he lose the bag on Friday? :: He was at work.|He was at home ill.|The shop was closed. :: No, I was at work then.
+13 :: What was he doing when he put the bag down? :: answering his phone|drinking coffee|looking for his daughter :: my phone rang, and I put everything down.
+15 :: Who were the boots for? :: a girl of six|his wife|himself :: my daughter’s birthday present … a six-year-old.
+17 :: What does the girl talk about now? :: planets|dinosaurs|boots :: now she only talks about planets.
+20 :: Who found the bag? :: a cleaner|a customer|the clerk’s daughter :: A cleaner found it.
+23 :: What is the problem at the end? :: The receipt is probably in the bag.|The office closes in an hour.|The bag is empty. :: I think it’s in the bag.
+--- ldic
+Clerk :: Lost [[property]], good morning.
+Clerk :: I’ll need some [[details]] first.
+Clerk :: Now, what [[kind]] of bag is it?
+Omar :: It’s one of those big [[shopping]] bags.
+Omar :: I had it in the café, and I still had it on the [[escalator]].
+Omar :: There was a [[pair]] of boots, red ones, for a six-year-old.
+Omar :: So [[sixty-five]] euros altogether.
+Clerk :: Without it, I can’t [[give]] you the bag.
+
+=== 4
+--- gram Word families for money | value, price, wealth, poor · 12 questions | Priceless things are very expensive, and worthless things are free. Whoever invented English had a strange sense of humour!
+R Value and price | **value** → **valuable**, **invaluable** · **price** → **pricey**, **priceless** | **priceless** = worth more than any money
+R Worth | **worth** → **worthless** (no value) · **worthwhile** (useful) | a **worthwhile** project
+R Rich and poor | **wealth** → **wealthy** · **poor** → **poverty** | They live in **poverty**.
+R People | buy → **buyer** · own → **owner** · donate → **donor**, **donation** | The **owner** is unknown.
+Be careful with that vase! It’s extremely [[valuable]]. (VALUE) :: <b>valuable</b>: có giá trị cao.
+The ring is [[worthless]]. It’s only plastic. (WORTH) :: <b>worthless</b>: không có giá trị.
+A ___ painting is so special that no price is high enough. :: priceless|pricey|worthless :: <b>priceless</b>: vô giá.
+Millions of people still live in [[poverty]]. (POOR) :: <b>in poverty</b>: trong cảnh nghèo.
+The new [[owner]] of the castle has never slept in it. (OWN) :: <b>owner</b>: chủ nhân.
+Someone gave the museum a generous ___ of a million euros. :: donation|donor|donate :: <b>donation</b>: khoản quyên góp.
+Oil has brought great [[wealth]] to the country. (WEALTHY) :: Danh từ: <b>wealth</b>.
+Your help was ___. We couldn’t have done it without you! :: invaluable|worthless|pricey :: <b>invaluable</b>: vô cùng quý giá.
+Find the mistake: “This is a worth project.” :: worth|This|project :: Trước danh từ: <b>worthwhile</b>.
+Find the mistake: “The wealthy of this family comes from cheese.” :: wealthy|comes|cheese :: Cần danh từ: <b>wealth</b>.
+~Her advice was more valuable than any present. :: more valuable than.
+~He gave away his fortune to fight poverty. :: give away: cho đi.
+--- build Build your writing – Rent or buy? (the heavier side) | Step 2: sentences · Step 3: body 2 and the conclusion | Now bring out the heavy things! Say why this side matters more, for longer, and for more people.
+Which first sentence is best for body 2? :: Nevertheless, the drawbacks are far more serious.|It is true that renting has some benefits.|Body 2 is about the disadvantages. :: Chuyển ý và nói bên này nặng hơn.
+In the [[long]] term, monthly payments cost far more. (l…) :: <b>in the long term</b>: về lâu dài.
+This affects not only students, ___ also whole families. :: but|and|or :: <b>not only … but also</b>.
+Which example shows “for longer”? :: After twenty years, a tenant still pays every month.|A shared bike has a dirty seat.|My friend rents a suit for one evening. :: Ví dụ kéo dài nhiều năm.
+People who own nothing have nothing to fall [[back]] on when they lose their job. (b…) :: <b>fall back on</b>: dựa vào khi khó khăn.
+[[Once]] the company closes, all your films and photos are gone. (O…) :: <b>Once</b>: một khi.
+Which sentence is the best conclusion? :: In conclusion, although renting is practical, I believe that its drawbacks outweigh its benefits.|In conclusion, renting has advantages and disadvantages.|In conclusion, I have a lot of furniture. :: Nhắc lại quyết định, rõ ràng.
+Find the mistake: “The drawbacks are far more seriously.” :: seriously|drawbacks|far :: be + tính từ: <b>serious</b>.
+~What matters most is that people can plan their future. :: What matters most is that.
+~Small payments grow into large sums of money. :: grow into: lớn dần thành.
+--- cloze Step 3 | Put body 2 and the conclusion together · 12 gaps
+Nevertheless, the [[drawbacks]] are far more serious. In the long [[term]], small payments become very [[expensive]]. A family that rents its car, its sofa and its music pays every month [[for]] the rest of its life, [[without]] ever owning a single chair. This affects not [[only]] the parents, [[but]] also the children, who will one day receive nothing. [[Once]] somebody loses their job, there is nothing that they could [[sell]].
+In [[conclusion]], although renting is practical for a [[short]] time, I believe that the disadvantages of this development [[outweigh]] its advantages.
+--- para Your turn: pocket money on a phone (body 2) | 90
+T In many families, children now get their pocket money on a phone or a card instead of in coins. Do the advantages of this development outweigh the disadvantages?<br>Your decision: the disadvantages are heavier. Write body 2 and a conclusion of one or two sentences.
+S Turn | **Nevertheless,** … **far more** … | 10
+S Why it is heavier | **In the long term,** … **not only** … **but also** … | 30
+S Example | **For example,** … **Once** … | 20
+S Conclusion | **In conclusion, although** … , **I believe that** … | 25
+K Body 2 is longer than body 1
+K You said why this side is heavier
+K The conclusion has no new ideas
+M Nevertheless, the drawbacks are far more serious. Children learn with their hands. In the long term, somebody who has never counted coins will find it harder to plan a budget, and this affects not only the child but also the whole family. For example, a boy who buys games with one click does not notice that he has spent the money of a month. Once it is gone, he simply asks for more. / In conclusion, although a card is safe and modern, I believe that its disadvantages outweigh its advantages, because good habits start with real money.
+--- lex
+sample | noun | a small amount that you can try for free | mẫu dùng thử | a small free piece | They gave us a free [[sample]] of the new cheese.
+block | noun | a large, heavy piece with straight sides | khối | a big square piece | A [[block]] of ice fell off the lorry.
+press | verb | to push something hard | ép, nén | push hard | You can [[press]] flowers between the pages of a book.
+skin | noun | the outside of a person’s or an animal’s body | da | the outside of the body | Babies have very soft [[skin]].
+fur | noun | the soft hair on an animal | lông thú | soft animal hair | The cat left its [[fur]] all over my black trousers.
+familiar | adjective | that you know well | quen thuộc | well known to you | I heard a [[familiar]] voice behind me.
+copper | noun | a soft metal of a red-brown colour | đồng | a red-brown metal | The old pipes are made of [[copper]].
+merchant | noun | a person who buys and sells goods in large amounts | thương gia | a trader | A rich [[merchant]] built this house in 1650.
+run out | phrasal verb | to be used up, so that there is nothing left | cạn, hết | be finished | We need to go shopping before the milk can [[run out]].
+pretty | adjective | nice to look at | xinh, đẹp | lovely | What a [[pretty]] dress! Did you make it?
+--- lmiss
+Gap 1 – “in an old ___” :: a kind of building|a kind of food|a year :: Bảo tàng nằm trong một tòa nhà cũ.
+Gap 2 – “pressed into hard ___” :: a plural noun|a verb|a colour :: hard + danh từ.
+Gap 4 – “expensive in the ___” may be said as ___. :: “carry it up into the …, and you were rich”|“nobody wanted it in the …”|“it came from the …” :: Lên tới đó thì giàu.
+Gap 5 – “almost ___ kilos” :: a number|an animal|a year :: almost + số + kilos.
+Gap 6 – “The first paper money was used in ___.” :: a country|a person|a shop :: in + tên nước.
+Gap 7 – “a town printed money on pieces of ___” :: a material|a machine|a date :: Chất liệu thay cho giấy.
+Gap 8 – “Do not use a ___” may be said as ___. :: “please switch off your …”|“you can buy a …”|“please bring your …” :: switch off = không dùng.
+Gap 10 – “quarter to three” is ___. :: 2.45|3.15|3.45 :: Ba giờ kém mười lăm.
+--- lseg
+1 :: Why does the house smell of bread? :: Bread was made there for ninety years.|There is a café in the cellar.|The guide has brought some bread. :: For ninety years, this was a bakery.
+2 :: What could you do with the tea money? :: drink it on a journey|wash with it|build a house with it :: you could drink your savings.
+3 :: What does the old Finnish word for money mean? :: fur|squirrel|fire :: actually means “fur”.
+4 :: Why was salt so important in the mountains? :: It kept the meat fresh.|It melted the snow.|It was used as medicine. :: needed it to keep their meat fresh.
+5 :: What was the problem with the Swedish coin? :: It was far too heavy.|It was too small.|It was easy to copy. :: it weighs almost twenty kilos.
+7 :: What did people do with the silk money? :: They made clothes out of it.|They burned it.|They sent it to China. :: They made dresses out of it.
+8 :: What is bad for the old notes? :: bright light|water|loud voices :: the light damages the old notes.
+9 :: Who can come to the workshop? :: everybody who wants to|only children|only artists :: if you’ve got children …, or if you still feel like one.
+--- ldic
+Guide :: Before anybody asks: no, we don’t give away free [[samples]].
+Guide :: In Room 1, you’ll see some money that wouldn’t [[fit]] into your wallet.
+Guide :: I’m afraid the squirrels were [[never]] asked.
+Guide :: But carry it up into the mountains, where people needed it to keep their meat [[fresh]], and suddenly you were rich.
+Guide :: In Room 2, things become a little more [[familiar]], although not much lighter.
+Guide :: If you wanted to buy a [[horse]], you first needed a horse to carry the money.
+Guide :: It was so pretty that people didn’t [[spend]] it.
+Guide :: You’re [[welcome]] to take photos, but please switch off your flash, because the light damages the old notes.
+
+=== 5
+--- gram The essay grammar of Unit 19 | Relative clauses, money words, verb patterns · 14 questions | Fourteen questions, four rules and no calculator. Ready? Then put your money on the table!
+R Relative clauses | , **who / which / whose** … , · **which means that** · **What** … is | My aunt, **whose** shop is tiny, sells everything.
+R Money words | the **price** of · the **cost** of living · be **worth** + V-ing · spend **on** | It’s **worth waiting**.
+R Verb patterns | persuade … **to** · convince … **that** · prevent … **from** V-ing | It **prevents** us **from saving**.
+R Word families | valuable · priceless · worthless · wealth · poverty | The ring was **priceless**.
+My grandfather, [[who]] has never borrowed a cent, is 91. :: Chỉ người, có dấu phẩy: <b>who</b>.
+Food has become expensive, ___ means that people buy less fish. :: which|that|what :: <b>, which means that</b>.
+What I like about cash [[is]] the sound. (be) :: What I like + <b>is</b>.
+Shops ___ owners know your name are worth a lot. :: whose|who|which :: Sở hữu: <b>whose</b> + danh từ.
+Is the new museum worth [[seeing]] (see)? :: be worth + <b>V-ing</b>.
+She spends half her salary ___ plants. :: on|for|in :: spend money <b>on</b>.
+The cost of [[living]] is rising faster than salaries. (live) :: the cost of <b>living</b>.
+An advertisement persuaded us ___ a pool for the dog. :: to buy|buying|that we buy :: persuade somebody <b>to</b> V.
+Debts prevent young people from [[starting]] (start) a family. :: prevent … from + <b>V-ing</b>.
+He convinced me ___ money isn’t everything. Then he asked for some. :: that|to|of :: convince somebody <b>that</b> + câu.
+The old coins turned out to be [[worthless]]. (WORTH, no value) :: <b>worthless</b>.
+Find the mistake: “Nowadays, people earn lot of money.” :: lot|Nowadays|money :: <b>a lot</b> of money.
+~People who live in poverty cannot afford good food. :: who live …: mệnh đề quan hệ.
+~It is the small things that cost a fortune. :: It is … that: nhấn mạnh.
+--- build Build your writing – Working for yourself | Step 2: sentences · Step 3: a very short essay | Essay question: “More and more people work for themselves instead of working for a company. Do the advantages of this outweigh the disadvantages?” Warm up with a mini-essay, and then improve your own!
+An [[increasing]] number of people are starting their own small business. (INCREASE) :: an <b>increasing</b> number of.
+Your decision is “more advantages”. What comes in body 1? :: the disadvantages|the advantages|both together :: Bên nhẹ viết trước.
+Admittedly, a person who works alone has no [[guarantee]] of a salary. (g…) :: <b>a guarantee of</b>: sự bảo đảm.
+Which sentence explains “so what?”? :: If they are ill for a month, they earn nothing.|They are their own boss.|Many of them work at home. :: Nêu hậu quả cụ thể.
+Nevertheless, this is a small price to [[pay]] for freedom. (p…) :: <b>a small price to pay for</b>: cái giá nhỏ.
+Which reason is the heaviest? :: They can use their talent all their life.|They can wear slippers at work.|They can buy a nice desk. :: Lâu dài và quan trọng nhất.
+A mother ___ office is in her kitchen can be there when the children come home. :: whose|who|which :: <b>whose</b> office.
+Find the mistake: “The advantages are outweigh the disadvantages.” :: are outweigh|advantages|disadvantages :: <b>outweigh</b> là động từ, không thêm are.
+~Nobody can prevent them from trying something new. :: prevent somebody from V-ing.
+~In my view, freedom is worth more than a safe salary. :: be worth more than.
+--- cloze Step 3 | Put the short essay together · 12 gaps
+More and more people are [[their]] own boss. Although this life is not [[always]] easy, I believe that its advantages are [[greater]].
+Admittedly, people who work for [[themselves]] take a risk. They have to find customers, and [[nobody]] pays them when they are ill. [[For]] example, a photographer who breaks her arm in May may [[lose]] the income of a whole summer.
+Nevertheless, the benefits are more [[important]]. These people decide [[what]] they do and when they do it, [[which]] makes them happier. In the long term, they also learn far [[more]], because they have to be a cook, a seller and an accountant at the [[same]] time.
+--- rnew A million little squares | Yes / No / Not Given, Summary completion · 12 questions · 20 minutes | He was 21, he needed money for university, and he couldn’t even afford new socks. So he sold something that doesn’t exist!
+rub Questions 1–6: do the statements agree with what the writer says? Write YES, NO or NOT GIVEN. Questions 7–12: complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+post What would you sell a million times for one dollar?
+---
+H Questions 1–6
+Y Alex Tew was afraid of starting his adult life with debts. :: YES :: Anh lo sẽ <b>mắc nợ nhiều năm</b>.
+Y The idea needed a lot of technical knowledge. :: NO :: Tác giả nói ý tưởng <b>đơn giản tới mức buồn cười</b>.
+Y The first buyers believed that they would earn money with the page. :: NO :: Họ là <b>anh em, bạn bè</b>, mua vì thương anh.
+Y Companies bought squares because the page was beautiful. :: NO :: Trang web <b>xấu</b>; họ mua vì cả thế giới nhắc tới nó.
+Y Alex’s teachers were angry when he left the university. :: NOT GIVEN :: Bài <b>không nói</b> về phản ứng của thầy cô.
+Y An idea like this can only work once. :: YES :: Người sau bắt chước nhưng <b>không ai quan tâm</b>.
+H Questions 7–12
+P Alex lay on his bed with a [[notebook]] and looked for an idea. :: nằm trên giường với cuốn <b>notebook</b>.
+P He decided to sell a million pixels for a [[dollar]] each. :: mỗi điểm ảnh giá một <b>dollar</b>.
+P Because one pixel is too small to see, people had to buy at least a [[hundred|100]]. :: ô nhỏ nhất gồm một <b>hundred</b> điểm.
+P At first, he spent the money on a message to [[newspapers]] and radio stations. :: gửi tin cho <b>newspapers</b>.
+P Later, criminals attacked his page because he refused to [[pay]] them. :: anh không <b>pay</b> nên bị tấn công.
+P He sold the last thousand pixels in an [[auction]] on the Internet. :: bán trong một <b>auction</b> trên mạng.
+---
+[A] In the summer of 2005, Alex Tew was 21 and lived with his family in a small English town. In a few weeks, he was going to start a course at the University of Nottingham. {{1 Three years of study cost a fortune, and he had heard too many stories about people who were still paying back their loans at the age of forty.}} He had already worked in a supermarket, and he didn’t want to go back. {{7 So one night, he lay down on his bed with a notebook}} and wrote one question at the top of the page: “How can I become a millionaire?”
+[B] Twenty minutes later, he had the answer. {{2 It was so simple that it was almost silly.}} A picture on a screen is made of tiny points of light, which are called pixels. {{8 He would make a web page with a million of them and sell each one for a dollar.}} Since nobody can see a single pixel, {{9 the smallest piece that you could buy was a square of a hundred}}, ten by ten. The buyer could put a little picture on it, and when somebody clicked on the picture, it took them to the buyer’s own page. It cost him fifty euros to set the whole thing up.
+[C] {{3 The first squares were bought by his brothers and a few friends, who felt sorry for him}} and expected nothing in return. Alex did not buy himself a pizza with this money. {{10 He used it to send a message about his plan to newspapers and radio stations}}, and this was the cleverest thing that he did. A short article appeared, then a longer one, and then journalists from other countries began to ring at breakfast time.
+[D] From that moment, the page sold itself. {{4 Let’s be honest: it was ugly. It looked like a wall on which a thousand people had stuck their stamps. But the whole world was talking about it}}, and each company that bought a place was buying a small piece of the story. By New Year’s Eve, 999,000 pixels had gone. {{12 Alex sold the last thousand in an online auction}}, where somebody paid more than 38,000 dollars for them. Altogether, he had earned over a million in less than five months.
+[E] Success attracts visitors whom you didn’t invite. In January, {{11 a group of criminals demanded money from him. When he didn’t pay, they sent so much traffic to his page that it broke down for days.}} There was another problem, too. The student who had wanted to pay for his studies no longer had any time for them, and he left the university after a few months.
+[F] {{6 Since then, hundreds of people have copied the idea, and some of them even offered better prices. Nobody cared. You can’t surprise the world twice with the same joke.}} The page is still there, by the way, and it looks exactly as it did in 2006. If you click on the little squares today, many of them lead nowhere, because the companies behind them have disappeared. As for Alex, he started several other businesses, and the most successful one sells something just as invisible as a pixel: an app which helps people to sit still, breathe and do nothing at all.
+--- rlex
+silly | adjective | not serious or not clever | ngớ ngẩn | a little stupid | That’s a [[silly]] hat, but it makes me laugh.
+tiny | adjective | very, very small | tí hon | extremely small | The baby has [[tiny]] feet.
+square | noun | a shape with four equal sides | hình vuông | it has four equal sides | Cut the cake into twelve [[squares]].
+single | adjective | only one | duy nhất, một | only one | There isn’t a [[single]] egg in the fridge.
+appear | verb | to start to be seen | xuất hiện | the opposite of disappear | The stars [[appear]] when it gets dark.
+ugly | adjective | not nice to look at | xấu xí | the opposite of beautiful | It’s an [[ugly]] dog, but everybody loves it.
+stick | verb | to fix something with glue | dán | fix with glue | [[Stick]] the photo on the first page, please.
+criminal | noun | a person who breaks the law | tội phạm | somebody who breaks the law | The police caught the [[criminal]] at the airport.
+demand | verb | to ask for something very strongly | đòi | ask for strongly | The workers [[demand]] better pay.
+invisible | adjective | that you can’t see | vô hình | impossible to see | Glass doors are almost [[invisible]] when they’re clean.
+--- rtrans
+He had already worked in a supermarket, and he didn’t want to go back. :: Anh đã từng làm ở siêu thị, và anh không muốn quay lại đó.|Anh đang làm ở siêu thị, và anh không muốn nghỉ việc.|Anh vừa đi siêu thị về, và anh không muốn đi lại lần nữa. :: go back: quay lại làm.
+Twenty minutes later, he had the answer. :: Hai mươi phút sau, anh đã có câu trả lời.|Hai mươi phút trước, anh đã có câu trả lời.|Anh trả lời câu hỏi trong hai mươi phút liền. :: later: sau đó.
+It was so simple that it was almost silly. :: Nó đơn giản tới mức gần như ngớ ngẩn.|Nó không đơn giản, mà gần như là điên rồ.|Nó ngớ ngẩn nên chẳng đơn giản chút nào. :: so … that: tới mức.
+A picture on a screen is made of tiny points of light, which are called pixels. :: Hình ảnh trên màn hình được tạo nên từ những điểm sáng li ti, gọi là pixel.|Hình ảnh trên màn hình tạo ra những điểm sáng lớn, gọi là pixel.|Những bức ảnh nhỏ trên màn hình được gọi là pixel vì chúng rất sáng. :: be made of: được tạo nên từ.
+It cost him fifty euros to set the whole thing up. :: Anh tốn năm mươi euro để dựng nên tất cả.|Anh kiếm được năm mươi euro khi dựng xong tất cả.|Anh phải trả năm mươi euro mỗi khi mở trang. :: set up: dựng lên.
+Alex did not buy himself a pizza with this money. :: Alex không dùng tiền này để mua pizza cho mình.|Alex không đủ tiền để mua pizza cho mình.|Alex không mua pizza, mà tự làm lấy. :: buy himself: mua cho chính mình.
+From that moment, the page sold itself. :: Từ lúc đó, trang web tự bán được, chẳng cần mời chào.|Từ lúc đó, trang web đã bị bán cho người khác.|Từ lúc đó, chính anh phải đi bán trang web. :: sell itself: tự bán chạy.
+Altogether, he had earned over a million in less than five months. :: Tổng cộng, anh đã kiếm được hơn một triệu trong chưa tới năm tháng.|Tổng cộng, anh đã kiếm được gần một triệu trong hơn năm tháng.|Tổng cộng, anh đã tiêu hơn một triệu trong chưa tới năm tháng. :: over: hơn; less than: chưa tới.
+Success attracts visitors whom you didn’t invite. :: Thành công kéo tới những vị khách mà bạn không hề mời.|Thành công đến khi bạn mời thật nhiều khách.|Bạn không thành công nếu bạn không mời khách. :: whom you didn’t invite: mà bạn không mời.
+There was another problem, too. :: Còn một vấn đề khác nữa.|Vấn đề kia cũng đã được giải quyết.|Cả hai vấn đề đều giống nhau. :: another: một cái khác nữa.
+You can’t surprise the world twice with the same joke. :: Bạn không thể làm thế giới ngạc nhiên hai lần bằng cùng một trò đùa.|Bạn không thể làm thế giới cười nếu không kể chuyện đùa hai lần.|Thế giới đã hai lần ngạc nhiên vì cùng một trò đùa của bạn. :: twice with the same joke: hai lần với cùng một trò.
+The page is still there, by the way, and it looks exactly as it did in 2006. :: Nhân tiện, trang web vẫn còn đó, và trông y hệt như năm 2006.|Nhân tiện, trang web đã được làm lại, và trông khác hẳn năm 2006.|Trang web vẫn còn đó, nhưng từ năm 2006 chẳng ai nhìn tới. :: exactly as it did: y hệt như trước.
+

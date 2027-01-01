@@ -1,0 +1,451 @@
+=== 30
+--- use
+There’s a small [[gallery]] in our street that only shows paintings of cows. (g…) :: <b>gallery</b>: phòng tranh.
+Admission ___ free for children under ten. :: is|are|be :: <b>admission</b> không đếm được: is.
+We went on a [[guided]] tour of the castle and lost our guide. (GUIDE) :: a <b>guided</b> tour: chuyến tham quan có hướng dẫn.
+The ___ decides which paintings go on the wall. :: curator|collector|visitor :: <b>curator</b>: người phụ trách bảo tàng.
+This [[sculpture]] is made of old spoons. (s…) :: <b>sculpture</b>: tác phẩm điêu khắc.
+Everybody agrees that it’s a ___. Nobody knows why. :: masterpiece|display|replica :: <b>masterpiece</b>: kiệt tác.
+My uncle has a [[collection]] of 300 teapots, and he drinks coffee. (COLLECT) :: <b>collection</b>: bộ sưu tập.
+The divers found a [[treasure]] at the bottom of the lake. (t…) :: <b>treasure</b>: kho báu.
+Some of her early drawings are on ___ on the first floor. :: display|admission|gallery :: on <b>display</b>: đang được trưng bày.
+This isn’t the [[original]]. The real one is in Paris. (ORIGIN) :: <b>original</b>: bản gốc.
+The crown in the glass case is only a ___. The real one is too valuable. :: replica|treasure|masterpiece :: <b>replica</b>: bản sao y hệt.
+[[Contemporary]] art is made by people who are still alive. (c…) :: <b>contemporary</b>: đương đại.
+--- gram She said, he asked, they refused | Reported speech · 12 questions | “I’m a statue,” said the man in the museum. He said that he was a statue. Then he sneezed.
+R Statements | am → **was** · have → **had** · will → **would** · can → **could** | She said (that) she **was** lost.
+R Questions | asked **if / whether** … · asked where + **S + V** | He asked **where the toilet was**.
+R Orders | told / asked somebody **(not) to** + V | She told us **not to touch** it.
+R Other verbs | suggest, admit, deny + **-ing** · refuse, promise, offer + **to** + V · warn somebody **(not) to** | He **refused to** pay.
+“I am tired.” He said that he [[was]] tired. (be) :: am lùi thành <b>was</b>.
+“We will come back.” They promised that they ___ come back. :: would|will|had :: will lùi thành <b>would</b>.
+She asked me ___ I had a ticket. :: if|that|what :: Câu hỏi có/không: <b>if</b>.
+He asked where the exit ___. :: was|was it|is it :: where + S + <b>V</b>, không đảo.
+The guard told us not [[to]] touch the dinosaur. :: told somebody not <b>to</b> + V.
+My sister suggested [[taking]] the stairs. (take) :: suggest + <b>V-ing</b>.
+The boy refused ___ the museum. :: to leave|leaving|leave :: refuse <b>to</b> + V.
+She said that she [[had]] never seen so many vases. (have) :: have lùi thành <b>had</b>.
+Find the mistake: “He said me that the museum was closed.” :: said|was|closed :: said to me / <b>told</b> me.
+Find the mistake: “She asked what did I think.” :: did I think|asked|She :: asked what <b>I thought</b>.
+~The guide warned us not to lean on the glass. :: warn somebody not to + V.
+~He denied eating the last piece of cake. :: deny + V-ing.
+--- build Build your writing – How toast jumps (stages 1 to 6) | Step 2: sentences · Step 3: first, next, last | Every morning, a small machine throws bread at you. Today, you’ll find out how it does it. Describe only what you see in the diagram!
+C {"kind":"flow","title":"How a toaster works","steps":[["🍞","bread is put into the slots"],["⬇️","a lever is pushed down, and the bread goes down with it"],["🔌","the electricity is switched on"],["🔥","the wires get hot and brown the bread"],["🌡️","a small metal strip gets warm and bends"],["🔘","the strip touches a switch, and the electricity stops"],["🌀","a spring is set free"],["⬆️","the toast jumps up"]]}
+Where does the process begin? :: with bread in the slots|with a warm metal strip|with a jump :: Giai đoạn 1: cho bánh vào khe.
+First, two slices of bread [[are]] put into the slots. (be) :: two slices: số nhiều, bị động <b>are</b> put.
+Then a lever ___ down. :: is pushed|pushes|has pushing :: Có người ấn: bị động <b>is pushed</b>.
+As soon as the lever is down, the electricity is switched [[on]]. :: switch <b>on</b>: bật.
+The wires get hot ___ brown the bread from both sides. :: and|but|or :: Hai việc nối tiếp: <b>and</b>.
+At the same [[time]], a small metal strip gets warm. (t…) :: at the same <b>time</b>: cùng lúc đó.
+Which sentence describes stage 5? :: The warmer the strip gets, the more it bends.|The strip jumps out of the toaster.|The strip is made by a cook. :: Giai đoạn 5: thanh kim loại nóng lên và cong.
+Find the mistake: “After that, the strip is touched a switch.” :: is touched|After|strip :: Chủ động: the strip <b>touches</b> a switch.
+~The bread goes down when the lever is pushed. :: when + bị động.
+~The wires stay hot until the strip touches the switch. :: until + S + V.
+--- cloze Step 3 | Put stages 1 to 6 together · 12 gaps
+The process [[begins]] when one or two slices of bread are [[put]] into the slots at the top. [[Next]], a lever on the side is pushed [[down]], and the bread moves down [[with]] it. This also [[switches]] on the electricity.
+The thin wires on [[both]] sides of the bread become very hot and turn it brown. At the same [[time]], a small metal strip inside the toaster gets [[warmer]] and warmer. Metal changes its shape [[when]] it is heated, [[so]] the strip slowly bends to one side. Finally, it [[touches]] a switch, and the electricity stops.
+--- para Your turn: where does the water go? (stages 1 to 5) | 65
+T The diagram below shows how a toilet is flushed.<br>Describe stages 1 to 5. Do not write an introduction yet.
+C {"kind":"flow","title":"How a toilet is flushed","steps":[["👇","a button is pressed"],["🔓","a valve at the bottom of the tank opens"],["🌊","the water rushes down into the bowl"],["🎈","the float in the tank sinks with the water"],["🔒","the valve closes when the tank is almost empty"],["🚰","the low float opens the tap, and new water runs in"],["⬆️","the water rises, and the float rises with it"],["✋","at the top, the float closes the tap"]]}
+S Start | **The process begins when** … | 10
+S What it causes | **This opens** … **, and** … | 17
+S At the same time | **At the same time,** … | 12
+S Last stage | **As soon as** … | 14
+K You used the passive when a person does it
+K You used words like “next” and “at the same time”
+K You added nothing that is not in the diagram
+M The process begins when a button on top of the tank is pressed. This opens a valve at the bottom, and the water rushes down through a pipe into the bowl. At the same time, the water level in the tank falls, and a float, which looks like a small ball, sinks with it. As soon as the tank is almost empty, the valve closes again, so that no more water can escape.
+--- rnew The museum of broken hearts | True / False / Not Given, Sentence completion · 12 questions · 20 minutes | You’ve split up. Who keeps the flat, who keeps the cat, and who keeps the little toy rabbit? Two artists found an answer, and now it has its own museum!
+rub Questions 1–6: TRUE, FALSE or NOT GIVEN. Questions 7–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post Which object would you give to this museum? What would you write on the card next to it?
+---
+H Questions 1–6
+T Olinka and Dražen started the museum while they were still a couple. :: FALSE :: Họ làm <b>sau khi chia tay</b>.
+T The first objects came from people whom they knew. :: TRUE :: Đồ đầu tiên là của <b>bạn bè</b>.
+T The collection travelled before it got its own building. :: TRUE :: Triển lãm năm 2006 <b>đi khắp thế giới</b>, tới 2010 mới có nhà cố định.
+T The museum pays people for the objects that they send. :: NOT GIVEN :: Bài <b>không nói</b> có trả tiền hay không.
+T The owner of the axe destroyed the furniture in one evening. :: FALSE :: <b>Mỗi ngày một món</b>, trong mười bốn ngày.
+T All the objects are about love between a man and a woman. :: FALSE :: Có cả đồ của người <b>mất cha mẹ</b>, hay chuyện khác.
+H Questions 7–12
+P The two artists couldn’t agree on who should keep a toy [[rabbit]]. :: con <b>rabbit</b> đồ chơi.
+P Next to every object, there is a short [[story]] by its owner. :: bên cạnh có <b>story</b>.
+P One woman broke the [[mirror]] off her boyfriend’s car. :: bẻ <b>mirror</b>, gương xe.
+P One man’s wedding suit was pressed with an [[iron]]. :: cái <b>iron</b>, bàn ủi.
+P Brides and grooms come in because the [[city]] hall is nearby. :: tòa thị chính, <b>city</b> hall.
+P Many couples come out of the museum and [[hug]] each other. :: họ <b>hug</b>, ôm nhau.
+---
+When two people split up, they share out their things. The books go into one box, the plates into another one. But what do you do with something that belongs to both of you, and that neither of you can look at without feeling sad? {{1 The Croatian artists Olinka Vištica and Dražen Grubišić had this problem when their relationship ended.}} {{7 There was a little toy rabbit. Whenever one of them had gone away on a trip, the other one had taken photos of it. Nobody wanted to throw it away, and nobody could keep it.}} “We should put it in a museum,” one of them joked. And after a while, they weren’t joking any more.
+{{2 They asked their friends for objects that were left over from an old love, and the friends opened their cupboards.}} {{3 In 2006, the collection was shown for the first time, and it was so successful that it went on a journey around the world. In 2010, it came home to Zagreb and moved into an old palace.}} It’s called the Museum of Broken Relationships.
+At first, it looks like any other museum: white walls, soft light, and a guard who looks at your bag. But there are no crowns here and no masterpieces. There’s a garden gnome, a pair of boots, a bottle of tears. {{8 Each thing stands on its own white table, and next to it is a short story, written by the person who sent it.}} You read it, you look at the object again, and suddenly, it’s the most interesting garden gnome in the world.
+Some stories are angry. {{9 When a woman saw her boyfriend’s car outside another woman’s house, she broke off the mirror and took it home.}} And then there’s the axe. Its owner had been left for somebody else. The new couple went on holiday for fourteen days, and the furniture was still in the flat. {{5 Every day, the unhappy owner chopped up one piece with the axe and put the wood in a tidy heap.}} “The more her room filled with chopped furniture,” the card says, more or less, “the better I felt.”
+Others are so short that you laugh before you notice that they’re sad. {{10 Under an iron, you can read that it was used to press somebody’s wedding suit. Now it’s the only thing that is left.}} {{6 And not everything here is about couples. People have sent things that belonged to a mother who died too early, or to a father whom they never really knew.}}
+You might think that a place like this is bad for lovers. {{11 But on Saturdays, there are often people in wedding clothes among the visitors, because the city hall is just round the corner.}} {{12 The staff have noticed something else. Many couples walk in side by side without touching, and when they come out again, they hug.}}
+Objects arrive from every country, in envelopes, boxes and old socks. Most of the people who send them will never visit the museum. They only want to know that the thing is in good hands. And the rabbit? It sits in its glass case and has become quite famous. It has travelled further than either of its owners.
+--- rlex
+split up | phrasal verb | to end a relationship | chia tay | stop being a couple | They [[split up]] because of a cat.
+cupboard | noun | a piece of furniture with doors and shelves | cái tủ | you keep plates in it | There’s a mouse in the [[cupboard]]!
+palace | noun | a very large and beautiful house for a king | cung điện | a king’s home | The [[palace]] has 600 rooms, and only one of them is warm.
+guard | noun | a person who protects a place | người bảo vệ | somebody who watches a place | The [[guard]] fell asleep next to the painting.
+tear | noun | a drop of water from your eye | nước mắt | it falls when you cry | A [[tear]] ran down her cheek.
+mirror | noun | a piece of glass in which you can see yourself | cái gương | you see yourself in it | Don’t look in the [[mirror]] before you’ve had coffee.
+chop | verb | to cut into pieces with a knife or an axe | chặt, băm | cut into pieces | [[Chop]] the onions and try not to cry.
+heap | noun | an untidy pile of things | đống | a pile | There was a [[heap]] of dirty clothes on the floor.
+press | verb | to make clothes flat with something hot | ủi, là | iron | I have to [[press]] my trousers before the interview.
+hug | verb | to put your arms around somebody | ôm | hold in your arms | [[Hug]] your grandma, she’s leaving.
+--- rtrans
+The books go into one box, the plates into another one. :: Sách cho vào một thùng, chén đĩa cho vào thùng khác.|Sách và chén đĩa đều cho vào cùng một thùng.|Một người lấy sách, người kia không lấy gì cả. :: another one: một thùng khác.
+Nobody wanted to throw it away, and nobody could keep it. :: Không ai muốn vứt nó đi, mà cũng không ai giữ được nó.|Không ai muốn giữ nó, nên họ vứt nó đi.|Ai cũng muốn giữ nó, nên không ai vứt nó đi. :: throw away: vứt đi.
+And after a while, they weren’t joking any more. :: Và một lúc sau thì họ không còn nói đùa nữa.|Và một lúc sau thì họ lại đùa với nhau.|Và họ không bao giờ đùa lâu như vậy. :: not … any more: không còn nữa.
+At first, it looks like any other museum: white walls, soft light, and a guard who looks at your bag. :: Thoạt nhìn, nó giống mọi bảo tàng khác: tường trắng, ánh đèn dịu và một bảo vệ nhìn vào túi bạn.|Thoạt nhìn, nó không giống bảo tàng nào cả: tường trắng, đèn sáng và một bảo vệ giữ túi của bạn.|Bảo tàng đầu tiên có tường trắng, ánh đèn dịu và một bảo vệ trông túi cho bạn. :: like any other: giống mọi cái khác.
+But there are no crowns here and no masterpieces. :: Nhưng ở đây không có vương miện, cũng không có kiệt tác nào.|Nhưng ở đây không có đám đông, chỉ có kiệt tác.|Nhưng ở đây, người ta không cho xem vương miện và kiệt tác. :: crown: vương miện.
+You read it, you look at the object again, and suddenly, it’s the most interesting garden gnome in the world. :: Bạn đọc nó, nhìn lại món đồ, và bỗng nhiên đó là chú lùn sân vườn thú vị nhất thế giới.|Bạn đọc nó, không hiểu món đồ là gì, rồi bỗng nhiên thấy một chú lùn sân vườn rất thú vị.|Bạn nhìn món đồ, đọc nó lần nữa, rồi thấy chú lùn sân vườn này chẳng có gì thú vị. :: look at … again: nhìn lại.
+Its owner had been left for somebody else. :: Chủ của nó đã bị bỏ rơi để người kia đến với người khác.|Chủ của nó đã để nó lại cho một người khác.|Chủ của nó đã bỏ đi để đến với người khác. :: had been left: bị bỏ (bị động).
+Others are so short that you laugh before you notice that they’re sad. :: Những chuyện khác ngắn đến mức bạn cười trước khi nhận ra là chúng buồn.|Những chuyện khác quá ngắn nên bạn không cười mà chỉ thấy buồn.|Những người khác thấp đến mức bạn cười trước khi nhận ra họ buồn. :: so … that: đến mức.
+Objects arrive from every country, in envelopes, boxes and old socks. :: Đồ vật được gửi tới từ khắp các nước, trong phong bì, trong hộp và cả trong vớ cũ.|Đồ vật gửi tới từ khắp các nước chủ yếu là phong bì, hộp và vớ cũ.|Đồ vật được gửi đi mọi nước trong phong bì, trong hộp và cả trong vớ cũ. :: in …: đựng trong.
+Most of the people who send them will never visit the museum. :: Phần lớn người gửi sẽ không bao giờ tới thăm bảo tàng.|Phần lớn người gửi chưa bao giờ nghe nói tới bảo tàng.|Phần lớn khách tới bảo tàng sẽ không bao giờ gửi đồ. :: will never visit: sẽ không bao giờ tới.
+They only want to know that the thing is in good hands. :: Họ chỉ muốn biết món đồ đang ở trong tay người tử tế.|Họ chỉ muốn biết món đồ có hợp với tay mình không.|Chỉ có họ mới muốn biết món đồ đang ở đâu. :: in good hands: được giữ gìn cẩn thận.
+It has travelled further than either of its owners. :: Nó đã đi xa hơn cả hai người chủ của nó.|Nó đã đi xa cùng với cả hai người chủ.|Nó chưa đi xa bằng một trong hai người chủ. :: further than either of: xa hơn cả hai.
+=== 31
+--- gram What is it made of? | made of, made from, made by, consists of · 12 questions | Cheese is made from milk, by a farmer, with warm hands, in a cold cellar. Four little words, and the whole farm is in one sentence!
+R Still the same | made **of** wood, glass, metal | a hat made **of** paper
+R Changed | made **from** milk, grapes, old paper | Wine is made **from** grapes.
+R Who, how, where | made **by** a potter, **with** a knife, **in** Peru | It was made **by** my aunt **with** a fork.
+R Parts | **consist of** (no -ing) · **contain** · **be used to** + V / **for** + -ing | It **consists of** three parts.
+Paper is made [[from]] wood. :: Chất liệu đã đổi: made <b>from</b>.
+This ring is made ___ gold. :: of|from|by :: Vẫn thấy là vàng: made <b>of</b>.
+The chair was made [[by]] my grandfather. :: Người làm: <b>by</b>.
+A bicycle ___ of two wheels, a seat and a lot of hope. :: consists|contains|is consisting :: <b>consists</b> of, không dùng tiếp diễn.
+This box [[contains]] three hundred buttons. (CONTAIN) :: it <b>contains</b>: chứa.
+A lever is used [[to]] lift heavy things. :: be used <b>to</b> + V.
+This brush is used for ___ bottles. :: cleaning|clean|to clean :: used for + <b>V-ing</b>.
+He repaired the clock ___ a hairpin. :: with|by|from :: Dụng cụ: <b>with</b>.
+Find the mistake: “The machine is consisting of four parts.” :: is consisting|four|machine :: <b>consists</b> of.
+Find the mistake: “This cheese is made of goat’s milk.” :: of|This|goat’s :: Sữa đã thành phô mai: made <b>from</b>.
+~The bridge was made entirely of old boats. :: made of + chất liệu.
+~A thermometer is used to measure the temperature. :: be used to + V.
+--- build Build your writing – How toast jumps (introduction and overview) | Step 2: sentences · Step 3: what it is, what it does | Your grandmother has never seen a toaster. Explain it to her in three sentences: what it is, how many stages there are, and what the trick is.
+C {"kind":"flow","title":"How a toaster works","steps":[["🍞","bread is put into the slots"],["⬇️","a lever is pushed down, and the bread goes down with it"],["🔌","the electricity is switched on"],["🔥","the wires get hot and brown the bread"],["🌡️","a small metal strip gets warm and bends"],["🔘","the strip touches a switch, and the electricity stops"],["🌀","a spring is set free"],["⬆️","the toast jumps up"]]}
+Which introduction is best? :: The diagram illustrates how a toaster works, a device that is used to brown bread.|The diagram shows bread, a lever, wires, a strip, a spring and toast.|Toast is a popular breakfast in many countries. :: Nói máy gì, dùng để làm gì.
+A toaster is a device [[that|which]] is used to brown bread. (t…) :: a device <b>that</b> is used to.
+Overall, there are [[eight|8]] stages in the process. (number) :: Sơ đồ có <b>8</b> bước.
+The process begins with a slice of bread and ___ with a piece of hot toast. :: ends|stops to|finishes at :: begins with … and <b>ends</b> with.
+Which sentence explains the trick? :: The whole process depends on a metal strip that bends when it gets warm.|The process is very interesting for everybody.|The bread is put into the slots at the top. :: Mấu chốt: thanh kim loại cong khi nóng.
+The lever is the only part that is [[moved]] by a person. (move) :: Bị động: is <b>moved</b>.
+No clock is ___, because the heat does the work. :: needed|need|needing :: Bị động: is <b>needed</b>.
+Find the mistake: “The diagram illustrates how does a toaster work.” :: does a toaster work|illustrates|diagram :: how <b>a toaster works</b>, không đảo.
+~The whole process depends on a small piece of metal. :: depend on.
+~Overall, only the first two stages need a person. :: Overall, … : tổng quan.
+--- cloze Step 3 | Put the introduction and overview together · 12 gaps
+The diagram [[illustrates]] how a toaster works, a device [[that]] is used [[to]] brown slices of bread.
+Overall, the process [[consists]] of eight stages, [[beginning]] with bread in the slots and [[ending]] with toast that jumps into the air. Only the first two stages are done [[by]] a person. [[After]] that, the machine does everything on its [[own]]. The key [[idea]] is that metal bends [[when]] it gets warm, so no clock is [[needed]].
+--- para Your turn: where does the water go? (introduction and overview) | 60
+T The diagram below shows how a toilet is flushed.<br>Write only the introduction and the overview.
+C {"kind":"flow","title":"How a toilet is flushed","steps":[["👇","a button is pressed"],["🔓","a valve at the bottom of the tank opens"],["🌊","the water rushes down into the bowl"],["🎈","the float in the tank sinks with the water"],["🔒","the valve closes when the tank is almost empty"],["🚰","the low float opens the tap, and new water runs in"],["⬆️","the water rises, and the float rises with it"],["✋","at the top, the float closes the tap"]]}
+S Introduction | **The diagram illustrates how** … | 14
+S Stages | **Overall, there are** … **, beginning with** … **and ending with** … | 20
+S Who does the work? | **Only** … **. After that,** … | 12
+S The trick | **The whole process depends on** … | 12
+K You said what the thing is used for
+K You said where it begins and where it ends
+K You explained the trick in one sentence
+M The diagram illustrates how the tank of a toilet is emptied and then filled again. Overall, there are eight stages, beginning with a finger on a button and ending with a full tank. Only the first step is done by a person. After that, everything happens automatically. The whole process depends on a float, a light ball that goes up and down with the water and tells the tap when to open and when to close.
+--- rnew The most expensive thing in the kitchen | Matching headings, Short answer · 12 questions · 20 minutes | It hung above the cooker for years, between the smell of soup and the sound of the radio. Then somebody came to empty the house!
+rub Questions 1–6: the passage has six paragraphs, A–F. Choose the correct heading for each paragraph. Write i–viii. Questions 7–12: answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer.
+post Is there an old thing in your home that nobody knows anything about? Who could you ask?
+---
+H Questions 1–6
+P <b>List of headings</b><br>i The little holes that told the truth<br>ii A thief in the night<br>iii One week to empty a house<br>iv An auction full of surprises<br>v Why it stayed in France<br>vi A picture that nobody looked at<br>vii A painter who changed art<br>viii How to clean an old painting
+M Paragraph A :: vi :: Bức tranh treo trên bếp mà <b>không ai để ý</b>.
+M Paragraph B :: iii :: Chỉ có <b>một tuần</b> để dọn nhà.
+M Paragraph C :: i :: <b>Lỗ mọt</b> khớp với hai tấm kia.
+M Paragraph D :: vii :: <b>Cimabue</b> vẽ người như người thật.
+M Paragraph E :: iv :: Giá <b>vượt xa dự đoán</b>.
+M Paragraph F :: v :: Nước Pháp <b>không cho bán ra nước ngoài</b>.
+H Questions 7–12
+P What did the family think that the picture was? a religious [[icon]] :: họ tưởng là một <b>icon</b>, tranh thánh.
+P What could have happened to the picture if the auctioneer had not come? It would have gone to the [[dump]]. :: sẽ bị đem ra <b>dump</b>, bãi rác.
+P Which insects had made holes in the wood? [[woodworms|woodworm]] :: <b>woodworms</b>, con mọt.
+P What was the background of the picture covered with? [[gold]] :: nền phủ <b>gold</b>, vàng.
+P How long did the museum have to find the money? 30 [[months]] :: có <b>30 months</b>.
+P Where can people see the picture today? in the [[Louvre]] :: ở bảo tàng <b>Louvre</b>.
+---
+[A] Compiègne is a quiet town north of Paris. In one of its houses, a lady of over ninety had lived since the 1960s. {{1 In her kitchen, above the cooker, hung a little picture, not much bigger than this page. It had been there for so long that nobody saw it any more.}} {{7 The family thought that it was an old religious icon, perhaps from Russia.}} Where had it come from? She couldn’t remember. It had always been there, like the clock.
+[B] {{2 In the summer of 2019, she decided to move, and the house had to be sold. An auctioneer was called. She had exactly one week to look at everything, from the cellar to the roof.}} Most of it wasn’t worth much. {{8 Whatever she didn’t choose would be taken to the dump.}} When she walked into the kitchen, she stopped. “You don’t often see something like that,” she said later. She thought that it might be Italian, and that it might bring three or four hundred thousand euros. To be on the safe side, she sent it to an expert in Paris.
+[C] The expert and his team put the picture under a special light that shows what is hidden below the paint. They looked at the style of the faces and hands. But the best witnesses were very small. {{9 Long ago, woodworms had eaten their way through the panel}}, {{3 and their tunnels went on exactly where they stopped in two other little paintings, one in London and one in New York.}} All of them had once been parts of the same piece of wood. And those two had been painted by Cimabue.
+[D] {{4 If you’ve never heard of him, you’re not alone. But without Cimabue, the history of painting would look different. Before him, people in pictures were flat and stiff like playing cards. In his work, they have weight, they turn to each other, and you can see that they’re angry or afraid.}} He lived in Florence more than seven hundred years ago, and only about a dozen of his paintings have survived. He never signed them. {{10 This one shows Christ in the middle of an angry crowd, in front of a background of gold.}}
+[E] {{5 In October 2019, the little panel was sold in a small town near Paris. The experts had hoped for four to six million euros. Eight hundred people sat in the hall, and the price climbed and climbed.}} In the end, it was twenty-four million. No painting from the Middle Ages had ever brought so much at an auction. For years, the steam from the soup had been rising past one of the most expensive pictures in the world.
+[F] The new owners wanted to take it abroad. {{6 But the government said no. It called the panel a national treasure and didn’t allow it to leave the country for the time being.}} {{11 The Louvre in Paris was given thirty months to find the money, and it managed it.}} {{12 Since 2023, the picture has belonged to the museum, where it is shown near another work by the same painter.}} It hangs in perfect air behind thick glass. Nobody will ever cook under it again. I hope it doesn’t miss the smell.
+--- rlex
+cooker | noun | a kitchen machine with hot plates for pots | bếp (nấu) | you put pots on it | Turn off the [[cooker]] before you leave.
+auctioneer | noun | a person who sells things to the one who offers most money | người điều khiển đấu giá | somebody who sells at an auction | The [[auctioneer]] hit the table and shouted, “Sold!”
+cellar | noun | a room under a house | tầng hầm | the room under the house | We keep the potatoes in the [[cellar]].
+witness | noun | a person who saw what happened | nhân chứng | somebody who saw it | The only [[witness]] was a parrot.
+tunnel | noun | a long hole through the ground or a mountain | đường hầm | a road under a mountain | The train disappeared into the [[tunnel]].
+stiff | adjective | hard to bend or move | cứng đờ | hard to bend | My legs are [[stiff]] after the long flight.
+sign | verb | to write your name at the end of something | ký tên | write your name | Please [[sign]] here, and then run.
+crowd | noun | a large number of people in one place | đám đông | a lot of people | She waved to the [[crowd]] from the window.
+steam | noun | the hot, wet air that comes from boiling water | hơi nước | it comes from a hot kettle | The [[steam]] from the kettle covered the window.
+abroad | adverb | in or to another country | ở nước ngoài | in a foreign country | My brother lives [[abroad]] and misses our soup.
+--- rtrans
+Compiègne is a quiet town north of Paris. :: Compiègne là một thị trấn yên tĩnh ở phía bắc Paris.|Compiègne là một khu phố yên tĩnh ở miền bắc của Paris.|Compiègne là một thị trấn khá lớn ở phía bắc Paris. :: north of: ở phía bắc của.
+She couldn’t remember. :: Bà không nhớ ra được.|Bà không muốn nhớ lại.|Bà không được phép nhớ. :: couldn’t: không thể.
+It had always been there, like the clock. :: Nó vẫn luôn ở đó, như chiếc đồng hồ vậy.|Nó ở đó vì bà thích chiếc đồng hồ.|Nó không bao giờ ở đó cùng chiếc đồng hồ. :: like: giống như.
+Most of it wasn’t worth much. :: Phần lớn chẳng đáng bao nhiêu tiền.|Phần lớn đều rất có giá trị.|Không món nào đáng để nhìn. :: worth: đáng giá.
+To be on the safe side, she sent it to an expert in Paris. :: Cho chắc ăn, bà gửi nó tới một chuyên gia ở Paris.|Để giữ an toàn cho mình, bà đi cùng chuyên gia tới Paris.|Vì sợ mất, bà nhờ chuyên gia ở Paris gửi nó đi. :: to be on the safe side: cho chắc ăn.
+But the best witnesses were very small. :: Nhưng những nhân chứng tốt nhất lại rất nhỏ bé.|Nhưng những nhân chứng giỏi nhất là trẻ con.|Nhưng chỉ có rất ít nhân chứng tốt. :: witness: nhân chứng, ở đây là lỗ mọt.
+He never signed them. :: Ông không bao giờ ký tên lên tranh.|Ông không bao giờ bán chúng.|Chưa ai từng thấy chữ ký của họ. :: sign: ký tên.
+In the end, it was twenty-four million. :: Cuối cùng, giá là hai mươi bốn triệu.|Lúc đầu, giá là hai mươi bốn triệu.|Cuối cùng, còn lại hai mươi bốn triệu người. :: in the end: cuối cùng.
+No painting from the Middle Ages had ever brought so much at an auction. :: Chưa từng có bức tranh thời Trung Cổ nào bán đấu giá được nhiều tiền như vậy.|Không bức tranh thời Trung Cổ nào được đem ra đấu giá nhiều lần như vậy.|Người trung niên chưa bao giờ trả nhiều tiền như vậy cho một bức tranh. :: the Middle Ages: thời Trung Cổ.
+The new owners wanted to take it abroad. :: Chủ mới muốn đem nó ra nước ngoài.|Chủ mới muốn đem nó lên tàu.|Chủ mới muốn mua nó từ nước ngoài. :: abroad: ra nước ngoài.
+It hangs in perfect air behind thick glass. :: Nó treo sau lớp kính dày, trong bầu không khí được giữ hoàn hảo.|Nó treo ngoài trời thoáng đãng, sau một tấm kính dày.|Nó được treo lơ lửng, và người xem phải đeo kính dày. :: behind thick glass: sau lớp kính dày.
+I hope it doesn’t miss the smell. :: Tôi mong là nó không nhớ cái mùi ấy.|Tôi mong là nó không có mùi.|Tôi mong là bạn không bỏ lỡ mùi hương đó. :: miss: nhớ, thấy thiếu.
+=== 32
+--- gram Dominoes: one thing causes the next | so that, thanks to, causing, enable · 12 questions | The cat sees a fly, jumps on the table, pushes the vase, and the vase falls into the soup. That’s cause and effect, and that’s how machines work, too.
+R + Sentence | **so that** (purpose) · **so** / **which means that** (result) | Close the door **so that** the heat stays in.
+R + Noun | **thanks to** · **because of** · **by means of** | It stops **thanks to** a spring.
+R Add a result | …, **which** + verb · …, V-**ing** | The ball drops, **pushing** the lever down.
+R Help or force | **cause / allow / enable** + object + **to** + V · **make** + object + V | The heat **causes** the metal **to** bend.
+The lid is closed so [[that]] no steam can escape. :: so <b>that</b> + câu: để mà.
+The lift stops ___ a small spring. :: thanks to|so that|which means :: <b>thanks to</b> + danh từ.
+The heat causes the liquid [[to]] rise. :: cause … <b>to</b> + V.
+The wind makes the wheel ___. :: turn|to turn|turning :: make + tân ngữ + <b>V</b>.
+The ball hits the switch, [[turning]] on the light. (turn) :: Kết quả: <b>V-ing</b>.
+The rope breaks, ___ sets the hooks free. :: which|that|what :: <b>which</b> thay cho cả câu trước.
+Wheels [[enable]] us to move heavy things. (ABLE) :: <b>enable</b> … to: giúp có thể.
+Water is lifted by ___ of a pump. :: means|way|help :: by <b>means</b> of: nhờ, bằng.
+Find the mistake: “The valve allows the water flow out.” :: flow|valve|out :: allow … <b>to flow</b>.
+Find the mistake: “Because the heat, the glass breaks.” :: Because|breaks|glass :: Trước danh từ: <b>Because of</b>.
+~The door is heavy so that it closes on its own. :: so that + câu.
+~Thanks to this idea, we can have toast every day. :: thanks to + danh từ.
+--- build Build your writing – How toast jumps (the body) | Step 2: sentences · Step 3: two paragraphs of dominoes | Body 1: what happens before the strip moves. Body 2: what happens after that. Push the first domino, and go!
+C {"kind":"flow","title":"How a toaster works","steps":[["🍞","bread is put into the slots"],["⬇️","a lever is pushed down, and the bread goes down with it"],["🔌","the electricity is switched on"],["🔥","the wires get hot and brown the bread"],["🌡️","a small metal strip gets warm and bends"],["🔘","the strip touches a switch, and the electricity stops"],["🌀","a spring is set free"],["⬆️","the toast jumps up"]]}
+Which stages belong together in body 1? :: stages 1 to 4, where the bread is browned|stages 1, 3 and 7|stages 6 to 8, where the toast jumps :: Chia theo hai phần của quá trình.
+Once the bread has [[been]] put in, the lever is pushed down. :: has <b>been</b> + V3: bị động.
+Pushing the lever also switches on the electricity, ___ makes the wires hot. :: which|that|what :: <b>which</b> thay cho cả câu trước.
+The heat causes the metal strip [[to]] bend. :: cause … <b>to</b> + V.
+As soon as the strip [[touches]] the switch, the electricity stops. (touch) :: as soon as + hiện tại: <b>touches</b>.
+The spring is set free, ___ the toast up. :: pushing|pushes|is pushed :: Kết quả: <b>V-ing</b>.
+Which sentence is the best last step? :: As a result, the toast jumps up and can be taken out.|In conclusion, toasters are very useful machines.|After that, I eat the toast with butter. :: Bước cuối, không ý kiến riêng.
+Find the mistake: “The lever pushed down by a person.” :: pushed|person|down :: Bị động thiếu be: <b>is pushed</b>.
+~The strip bends until it touches a switch. :: until + S + V.
+~The toast is pushed up by a strong spring. :: bị động + by.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+In the first [[part]] of the process, the bread is browned. [[Once]] it has been put into the slots, a lever is pushed down, [[which]] moves the bread down and switches on the electricity [[at]] the same time. The electricity makes the thin wires very hot, and the bread [[turns]] brown on both sides.
+In the [[second]] part, the machine stops itself. The heat [[causes]] a small metal strip to bend, and [[as]] soon as this strip touches a switch, the electricity is cut [[off]]. The switch also sets a spring [[free]]. As a [[result]], the toast is pushed upwards and can be [[taken]] out.
+--- para Your turn: where does the water go? (the body) | 105
+T The diagram below shows how a toilet is flushed.<br>Write only the two body paragraphs.
+C {"kind":"flow","title":"How a toilet is flushed","steps":[["👇","a button is pressed"],["🔓","a valve at the bottom of the tank opens"],["🌊","the water rushes down into the bowl"],["🎈","the float in the tank sinks with the water"],["🔒","the valve closes when the tank is almost empty"],["🚰","the low float opens the tap, and new water runs in"],["⬆️","the water rises, and the float rises with it"],["✋","at the top, the float closes the tap"]]}
+S Part 1, start | **In the first part of the process, the tank is** … **Once** … | 24
+S Part 1, result | … **, which causes** … **to** … | 25
+S Part 2, start | **In the second part, the tank is** … **Because the float** … | 26
+S Part 2, end | … **until** … **As a result,** … | 25
+K You have two paragraphs, one for each part
+K You used “which causes … to” or an “-ing” form
+K You said when the process stops
+M In the first part of the process, the tank is emptied. Once the button has been pressed, a valve at the bottom opens, which causes the water to rush down into the bowl. The float in the tank sinks together with the water. When there is hardly any water left, the valve closes automatically. / In the second part, the tank is filled again. Because the float is now lying at the bottom, it pulls the tap open, allowing new water to run in. The water level rises slowly, lifting the float with it, until the ball reaches the top. As a result, the tap is closed, and the toilet is ready for the next person.
+--- lex
+revolving | adjective | turning round and round | xoay tròn | turning in a circle | The dog ran round and round in the [[revolving]] door.
+chimney | noun | a pipe that takes smoke out of a house | ống khói | smoke comes out of it | A bird has built its nest on our [[chimney]].
+dust | noun | very small, dry pieces of dirt | bụi | dry dirt | The old books were covered with [[dust]].
+slam | verb | to close with a loud noise | đóng sầm | close loudly | Please don’t [[slam]] the door, the baby is asleep.
+evidence | noun | facts that show that something is true | bằng chứng | proof | There is no [[evidence]] that the cat did it.
+enormous | adjective | extremely big | khổng lồ | huge | He ate an [[enormous]] plate of noodles.
+arrow | noun | a sign that shows you where to go | mũi tên | it shows the way | Follow the red [[arrow]] to the exit.
+strength | noun | how strong somebody or something is | sức mạnh | how strong you are | I don’t have the [[strength]] to open this jar.
+pram | noun | a small bed on wheels for a baby | xe nôi | a baby lies in it | She pushed the [[pram]] through the park.
+escalator | noun | stairs that move up or down | thang cuốn | moving stairs | My shoe got stuck in the [[escalator]].
+--- lmiss
+Gap 1 – “because of the ___” :: a noun|a verb|a whole sentence :: because of + danh từ.
+Gap 2 – “was invented in ___”. If you hear “nineteen oh five”, what do you write? :: 1905|1950|1995 :: oh = 0: 19-0-5.
+Gap 3 – “kept out noise, snow and ___”. The word will be ___. :: something that you don’t want inside|something to eat|something expensive :: Danh sách những thứ không muốn.
+Gap 4 – “to have hated holding doors open for ___” :: people|animals|a time of day :: hold the door open for + người.
+Gap 5 – You will hear two numbers. The first one is ___. :: before the sign|after the sign|a year :: Đề hỏi lúc chưa có biển.
+Gap 6 – “After a ___ had been put up” :: something that people can read|a door|an idea :: put up: dựng, treo lên.
+Gap 7 – “afraid of getting ___” :: an adjective or past participle|a number|a name :: get + tính từ / V3.
+Gap 9 – “so that people can bring in ___” :: something with wheels, perhaps|something very small|a feeling :: Cửa quay chậm vì đồ cồng kềnh.
+--- lseg
+0 :: When is a door a good door, in his opinion? :: when nobody thinks about it|when it’s very old|when it makes noise :: That’s the best thing that can happen to a door.
+1 :: What happened when somebody opened the front door of a tall house? :: Cold air came in very fast.|Warm air came in slowly.|The lift stopped. :: a cold wind rushed in.
+2 :: What was clever about the new door? :: The air stayed out, but people didn’t.|It opened on its own.|It was lighter than others. :: always open for people and always closed for the air.
+3 :: What does the professor think about the story of the inventor? :: It’s probably not true.|It’s certainly true.|It’s boring. :: there’s hardly any evidence for it.
+4 :: How did the team change the numbers? :: with a few words and an arrow|with a present|with a guard at the door :: a simple sign with an arrow.
+6 :: Why is there a law about these doors? :: People died in a fire.|They are too expensive.|Ladies didn’t like them. :: a terrible fire in a nightclub.
+7 :: What does the professor like about the Dutch door? :: People give light to others.|The coffee is free there.|It turns very fast. :: makes a little light for the rest of us.
+8 :: What will the next lecture be about? :: moving stairs|lifts|revolving doors :: escalator: thang cuốn.
+--- ldic
+Professor :: You all came through a [[door]] today, and I’m sure that none of you thought about it.
+Professor :: When buildings became [[taller]], a strange problem appeared.
+Professor :: It was [[brilliantly]] simple.
+Professor :: It couldn’t be [[blown]] open, either, and it never slammed.
+Professor :: They were afraid of getting stuck in there, perhaps with a [[stranger]] and a large suitcase.
+Professor :: That fear isn’t completely [[silly]].
+Professor :: And engineers haven’t stopped [[adjusting]] the idea.
+Professor :: Please take the [[stairs]] until then.
+=== 33
+--- gram What they did to the building | The passive for changes · 12 questions | The old swimming pool has been turned into a library. Now the books are dry, and only the readers swim. Say what was done, where and into what.
+R Changes | be **turned into** · be **replaced by** · be **divided into** · be **added** | The bar **was replaced by** a gym.
+R Which tense? | in 2025 … **is** · by 2025, … **had been** + V3 · since 2000, … **has been** + V3 | By 2025, a lift **had been added**.
+R No change | **remained** + adjective · is **still** · stayed **the same** | The kitchen **has remained** unchanged.
+R Where? | **next to** · **opposite** · to the left **of** · **where** … used to be | **Where** the bar **used to be**, there’s a gym.
+The garage was turned [[into]] a café. :: be turned <b>into</b>: biến thành.
+The old stairs were replaced ___ a lift. :: by|into|for :: be replaced <b>by</b>.
+The large hall has been [[divided]] into three small rooms. (DIVIDE) :: be <b>divided</b> into: chia thành.
+By 2025, a new wing ___ been added. :: had|has|was :: By + mốc quá khứ: <b>had been</b> V3.
+The entrance has [[remained]] in the same place. (remain) :: has + V3: <b>remained</b>.
+The café is ___ the left of the entrance. :: to|at|next :: <b>to</b> the left of.
+Where the library [[used]] to be, there is now a computer room. :: where … <b>used to</b> be: chỗ trước kia là.
+The only room ___ has not changed is the sports hall. :: that|where|who :: Chủ ngữ là vật: <b>that</b>.
+Find the mistake: “The wall was knock down in 2010.” :: knock|wall|in :: was + V3: <b>knocked</b>.
+Find the mistake: “The café is opposite of the shop.” :: of|café|shop :: <b>opposite</b> the shop, không có of.
+~Two small offices were joined to make one large room. :: were joined: bị động.
+~The kitchen has been moved to the back of the house. :: has been moved.
+--- build Build your writing – Fenby School, then and now | Step 2: sentences · Step 3: overview and two body paragraphs | Walk through the door of a small school in 1990, and then again in 2025. Something smells of pizza now. Where did the head teacher go?
+C {"kind":"maps","title":"The ground floor of Fenby School in 1990 and 2025","maps":[["1990","fenby:1990"],["2025","fenby:2025"]]}
+Which is the best overview? :: Overall, most rooms were given a new function, while the sports hall and the entrance hall remained unchanged.|Overall, there is a canteen and a computer room in the school in 2025, and there are two classrooms.|Overall, Fenby School is a better school now than it was in 1990. :: Nói cái gì đổi, cái gì không.
+The large classroom was [[divided]] into two smaller ones. (divide) :: be <b>divided</b> into.
+In 1990, the library was to the ___ of the entrance hall. :: left|right|front :: Nhìn sơ đồ: bên trái.
+By 2025, the library had been [[replaced]] by a computer room. (replace) :: be <b>replaced</b> by.
+The head’s office and the staff room made way ___ a canteen. :: for|to|by :: make way <b>for</b>: nhường chỗ cho.
+Which two rooms look the same in both plans? :: the sports hall and the entrance hall|the library and the canteen|the two classrooms :: Hai phòng giữ nguyên.
+The canteen is now opposite the computer [[room]]. (r…) :: computer <b>room</b>, đối diện qua sảnh.
+Find the mistake: “The staff room is replaced by a canteen since 1990.” :: is replaced|canteen|by :: since: <b>has been</b> replaced.
+~Where the library used to be, pupils now use computers. :: where … used to be.
+~The size of the sports hall has not changed. :: has not changed.
+--- cloze Step 3 | Put the overview and body together · 12 gaps
+[[Overall]], most of the rooms on the ground floor were given a new function, [[while]] the sports hall and the entrance hall have remained [[unchanged]].
+In 1990, there was one large classroom at the [[back]] of the school, next [[to]] the sports hall. By 2025, it had been divided [[into]] two smaller rooms with a door [[between]] them.
+The other changes were made at the front of the building. The library, [[which]] used to be on the left, was [[replaced]] by a computer room. On the [[opposite]] side of the entrance hall, the head’s office and the staff room had disappeared, and there was a canteen in their [[place]]. Nobody seems to know [[where]] the head teacher sits today.
+--- para Your turn: a hotel in two years | 115
+T The plans below show the ground floor of the Harbour Hotel in 2000 and 2025.<br>Write only the overview and the two body paragraphs.
+C {"kind":"maps","title":"The ground floor of the Harbour Hotel in 2000 and 2025","maps":[["2000","harbour:2000"],["2025","harbour:2025"]]}
+S Overview | **Overall, while** … **has remained unchanged,** … | 25
+S The back of the hotel | **In 2000, there was** … **By 2025,** … **had been** … | 30
+S The left side | **Where the** … **used to be, there is now** … | 18
+S The right side | … **was divided into** … | 32
+K The overview has no small details
+K You used “was turned into”, “was replaced by” or “was divided into”
+K You said where each room is
+M Overall, while the kitchen, the lobby and the reception desk have remained unchanged, most of the other rooms have been given a new and healthier function. / In 2000, there was a small bar in the top left-hand corner, next to the restaurant. By 2025, the bar had disappeared, and the restaurant had been extended into this space, so it was almost twice as large as before. / There were also changes at the front of the building. Where the smoking room used to be, to the left of the lobby, there is now a gym. The garage on the opposite side was divided into two rooms: a café, which can be entered from the lobby, and a smaller room for bicycles next to the entrance.
+--- lex
+romantic | adjective | connected with love, or nicer than real life | lãng mạn | like a love story | They had a [[romantic]] dinner, until the dog came in.
+furious | adjective | extremely angry | giận dữ | very angry | Mum was [[furious]] about the paint on the cat.
+trick | noun | something that you do to fool somebody | trò lừa | something to fool people | He showed us a [[trick]] with a coin.
+lock | verb | to close something with a key | khóa | close with a key | Don’t forget to [[lock]] the door!
+screen | noun | the flat part of a phone or computer that you look at | màn hình | you look at it on a phone | There’s jam on my [[screen]].
+flash | noun | a sudden bright light, for example from a camera | đèn nháy, ánh chớp | a quick, bright light | There was a [[flash]], and then we heard the thunder.
+bull | noun | a male cow | con bò đực | a male cow | The [[bull]] looked at us, and we ran.
+bone | noun | one of the hard parts inside your body | xương | dogs love it | The dog has hidden a [[bone]] in my bed.
+whistle | verb | to make a high sound by blowing through your lips | huýt sáo | make music with your lips | I can’t [[whistle]] and eat at the same time.
+echo | noun | a sound that comes back from a wall or a mountain | tiếng vang | your voice comes back | We shouted into the cave and waited for the [[echo]].
+--- lmiss
+Question 1 – “What does the guide say about the dog?” Most people know a different story. The guide will probably ___. :: correct it|tell it again|sing it :: Sẽ có thông tin trái với chuyện quen thuộc.
+Question 2 – “the first thing that Marcel threw” – Listen for what happened ___ he climbed in. :: before|after|while :: first thing: trước khi chui vào.
+Question 3 – “the first adult that the boys told” – One group will be mentioned with ___. :: “not”|“yes”|“always” :: “Not their parents”: đáp án sai.
+Question 4 – “Why did the teacher not believe them?” Listen for the word ___. :: “thought”|“went”|“painted” :: Lý do nằm sau “He thought that …”.
+Gap 5 – “Temperature: ___ degrees” :: a number|a month|a colour :: … degrees: số.
+Gap 6 – “a small ___ that you wear round your neck” :: a thing|an animal|a place :: a small + danh từ.
+Gap 7 – “Do not use a ___ when you take photos” :: a part of a camera|a part of a horse|a wall :: Liên quan tới chụp ảnh.
+Gap 9 – “there is not a single ___ on the walls” :: something that they ate|something that they wore|somebody’s name :: although people ate them.
+--- lseg
+0 :: What does the guide think that the visitors know? :: the story with the dog|nothing at all|the names of the horses :: most of you think that you already know it.
+1 :: Why does she ask them to keep the secret? :: Children love the dog.|The dog is asleep.|The postcards are new. :: The children love him.
+2 :: What did Marcel learn from the stones? :: The hole was deep.|There was water in it.|There was an animal inside. :: So he knew that it was deep.
+3 :: Why didn’t the boys tell their parents? :: Their clothes were dirty or torn.|Their parents were away.|They had lost the dog. :: furious about the trousers.
+4 :: When did the teacher believe them? :: when he saw some drawings|when he heard the dog|when he was locked in :: Only when one of them showed him some drawings.
+6 :: What does the guide say about the horses? :: They are not really old.|They hate photos.|They are asleep. :: they’re only eight years old.
+7 :: What is special about the largest bull? :: It’s the biggest animal found in such a cave.|It has five legs.|It’s red. :: Nobody has ever found a bigger animal.
+8 :: What is the guide’s idea about the pictures? :: They show dreams, not dinner.|They show every meal.|They were painted by children. :: Perhaps they painted what they dreamed about.
+--- ldic
+Guide :: I’m going to tell you a [[story]], and most of you think that you already know it.
+Guide :: It’s a lovely story, and we sell a lot of [[postcards]] of that dog.
+Guide :: They [[rolled]] for a long time.
+Guide :: They [[promised]] each other to say nothing to anybody.
+Guide :: When he came out again, he couldn’t [[speak]].
+Guide :: You may take photos in the last room, but without a flash, [[please]].
+Guide :: It’s painted on a piece of [[rock]] that comes towards you.
+Guide :: [[Mind]] your heads, and please don’t whistle.
+=== 34
+--- gram The report grammar of Unit 24 | Say it again, made of, causes, changes · 14 questions | Fourteen questions, one machine: your brain. Push the lever, wait for the click, and don’t burn the toast!
+R Reported speech | asked if · told me (not) to · suggested + -ing · refused to | He **suggested going** by bus.
+R Made | made **of** / **from** / **by** · consists **of** | It **consists of** glass.
+R Causes | cause / allow + object + **to** · make + object + V · , which … | This **allows** air **to** enter.
+R Changes | turned **into** · replaced **by** · divided **into** · remained | It was **turned into** a shop.
+The guard asked us [[if|whether]] we had lost a child. (i…) :: Câu hỏi có/không: <b>if</b>.
+She told me ___ shout in the cave. :: not to|don’t|to not :: told somebody <b>not to</b> + V.
+He admitted [[breaking]] the vase. (break) :: admit + <b>V-ing</b>.
+The shoes were made ___ old tyres. :: from|by|with :: Chất liệu đã đổi: made <b>from</b>.
+A bridge [[consists]] of many small parts. (consist) :: <b>consists</b> of.
+The sun makes the ice ___. :: melt|to melt|melting :: make + O + <b>V</b>.
+A small hole allows the steam [[to]] escape. :: allow … <b>to</b> + V.
+The glass breaks, ___ opens the pipe. :: which|what|that :: <b>which</b> thay cho cả câu.
+The cinema was turned [[into]] a church. :: turned <b>into</b>.
+By 2025, the old garage ___ been knocked down. :: had|has|is :: By + năm quá khứ: <b>had</b> been.
+Find the mistake: “She asked me where was the exit.” :: was the exit|asked|me :: where <b>the exit was</b>.
+Find the mistake: “The bell is used for call the children.” :: call|used|bell :: used for <b>calling</b> / used to call.
+~Once the button has been pressed, the door opens. :: Once + has been + V3.
+~The curator promised to show us the secret room. :: promise to + V.
+--- build Build your writing – Who’s inside the drinks machine? | Step 2: sentences · Step 3: a short report | You put in a coin, and a cold lemonade falls into your hands. Is there a little man in there? No. Write a mini-report, and prove it!
+C {"kind":"flow","title":"How a drinks machine works","steps":[["🪙","a coin is put into the slot"],["⚖️","the coin is weighed and measured"],["↩️","a false coin falls into the return tray"],["✅","a real coin switches on the buttons"],["👆","a button is pressed"],["🌀","a metal spiral turns once"],["🥤","a can is pushed forward and falls down"],["🚪","the can is taken out through a small door"]]}
+Which introduction is best? :: The diagram shows how a drinks machine works, from the coin to the can.|The diagram shows a coin, and the coin is round and small.|I like drinks machines because they’re quick. :: Nói máy gì và từ đâu tới đâu.
+First, the coin is weighed and [[measured]]. (measure) :: Bị động: is … <b>measured</b>.
+If the coin is false, it ___ into the return tray. :: falls|is falling down|fell :: Luôn đúng: hiện tại đơn <b>falls</b>.
+A real coin, [[however]], switches on the buttons. (h…) :: <b>however</b>: còn, tuy nhiên.
+Once a button ___, a metal spiral turns once. :: has been pressed|pressed|is pressing :: Once + <b>has been</b> + V3.
+The spiral moves, [[pushing]] a can forward. (push) :: Kết quả: <b>V-ing</b>.
+Which overview is best? :: Overall, there are eight stages, and only three of them need a person.|Overall, the machine is red, modern and quite expensive for a school.|Overall, the can falls down at the end. :: Số bước + ai làm.
+Find the mistake: “The can is fallen down.” :: is fallen|can|down :: fall không có bị động: <b>falls</b>.
+~The machine checks the coin before it accepts it. :: before + S + V.
+~The whole process takes only a few seconds. :: take + thời gian.
+--- cloze Step 3 | Put the mini-report together · 12 gaps
+The diagram shows [[how]] a drinks machine works. Overall, there are eight stages, beginning [[with]] a coin and ending with a cold can. Only three of them are done by a [[person]].
+In the first part, the money is checked. The coin is [[put]] into a slot, and then it is weighed and measured. [[If]] it is false, it falls into a small tray and can be taken [[back]]. A real coin, [[however]], switches [[on]] the buttons.
+In the second part, the drink is chosen. [[Once]] a button has been pressed, a metal spiral turns, [[pushing]] one can forward. The can [[falls]] down, and [[finally]], it is taken out through a small door.
+--- rnew The machine that came out of the sea | Multiple choice, Summary completion · 12 questions · 20 minutes | Divers were looking for sponges. They found statues, gold and a green lump that nobody cared about. Inside it was a computer, two thousand years old!
+rub Questions 1–6: choose A, B, C or D. Questions 7–12: complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+post Which machine from today will people find in two thousand years? What will they think that it was for?
+---
+H Questions 1–6
+C Why did the divers stop at the island? | They had heard about the treasure. | The weather was bad. | Their boat had a hole. | They wanted to buy sponges. :: B :: Họ <b>tránh bão</b>.
+C Why did nobody look at the lump at first? | It was still under water. | It was too heavy. | It had been stolen. | There were more beautiful things. :: D :: Ai cũng ngắm <b>tượng và vàng</b>.
+C What did the politician notice in 1902? | small wheels with teeth | the name of the maker | a golden door | some bones :: A :: <b>Bánh răng</b> cỡ đồng xu.
+C What could you learn from the machine? | where to find fish | how deep the sea was | when the sky would suddenly get dark | who would win the games :: C :: Nó báo trước <b>nhật thực, nguyệt thực</b>.
+C What do we know about the other half of the machine? | It is in a museum in London. | It has never been found. | It was sold in 1902. | It was made of wood. :: B :: Chưa tới một nửa được tìm thấy, <b>phần còn lại vẫn mất</b>.
+C What surprises the writer most? | that the machine still works | that Greek ships were so large | that divers could stay down for so long | that such knowledge was forgotten for so long :: D :: Kiến thức ấy <b>biến mất hơn nghìn năm</b>.
+H Questions 7–12: summary
+P The ship sank around 60 BC. In 1900, divers found it. They could only stay under water for about five [[minutes]] at a time. :: mỗi lần khoảng năm <b>minutes</b>.
+P The lump was as big as a [[shoebox]], and it later broke into 82 pieces. :: cỡ cái <b>shoebox</b>, hộp giày.
+P For a long time, scientists couldn’t see inside it. This changed with the help of [[X-rays|X-ray]]. :: nhờ <b>X-rays</b>.
+P The machine was made of [[bronze]]. :: làm bằng <b>bronze</b>, đồng.
+P It showed the positions of the sun, the moon and five [[planets]]. :: năm <b>planets</b>.
+P It could also tell its owner when the next [[games]] would take place. :: báo năm có <b>games</b>, đại hội thể thao.
+---
+In the autumn of 1900, a small boat was on its way from Greece to Africa. The men on board were sponge divers, and all they wanted was sponges. {{1 Then a storm came up, and they hid behind a rocky little island called Antikythera.}} When the sea was calm again, one of them thought that he might as well have a look at the bottom. A few moments later, he came up, white as a sheet. There were people down there, he said, and horses!
+They were statues. He had found a ship that had been lying there since about 60 BC. Over the next months, the divers brought up marble heads, glass bowls, coins and gold earrings. It was terribly dangerous work. {{7 They had simple suits, and after about five minutes, they had to come up again.}} One man died, and two were never able to walk again.
+{{2 Everything was taken to the museum in Athens, where visitors stood in front of the statues with open mouths. Nobody had eyes for a green and brown lump in a box on the floor.}} {{8 It was about as big as a shoebox}}, and as it dried, it fell to pieces. {{3 But in 1902, a politician who was visiting the museum bent down and looked at it more closely. In the middle of the metal, he saw little wheels with teeth, not bigger than coins.}} That was impossible. Everybody knew that the first machines with such wheels had been built more than a thousand years later.
+It took most of a century to solve the puzzle, {{9 because you couldn’t open the pieces without destroying them. Only X-rays made it possible to look inside, and with every new generation of them, people saw more.}} {{10 The machine had been built about 2,100 years ago out of thin plates of bronze}}, and dozens of wheels turned inside it. Probably there was a handle on the side. You turned it until the front showed the day that you were interested in. It might be a day in the past, or a day that hadn’t come yet. {{11 Then small pointers told you where you would find the sun, the moon and the five planets that the Greeks knew.}} {{4 On the back, you could read in which month the sun or the moon would go dark.}} {{12 And because nobody wants to miss a good party, another little circle showed the years of the Olympic and other games.}}
+In short, it was a computer, and a portable one. {{5 Less than half of it has ever been found. The rest is still missing}}, and every team that builds a replica has to guess a little. Who made it? Who bought it? Was it a teacher, a priest or simply a rich man who wanted to impress his guests? We don’t know.
+{{6 What I find most surprising is something else. People who could build this must have had teachers, tools and earlier models. And then, somehow, the knowledge disappeared, and for more than a thousand years, nobody was able to do it again.}} We like to think that clever ideas are safe once somebody has had them. They aren’t. Sometimes they sink to the bottom of the sea and wait for a storm.
+--- rlex
+sponge | noun | a soft thing with holes that you use for washing | miếng bọt biển | you wash yourself with it | Somebody has eaten a piece of the yellow [[sponge]].
+sink | verb | to go down under the water | chìm | go down in water | Stones [[sink]], but wood doesn’t.
+calm | adjective | quiet, without wind or trouble | êm ả, bình tĩnh | quiet | Stay [[calm]] and give me back my phone.
+marble | noun | a hard, beautiful stone for statues and floors | cẩm thạch | statues are made of it | The stairs are made of white [[marble]].
+lump | noun | a piece of something without a clear shape | cục, khối | a piece without a shape | There’s a [[lump]] of butter on the floor.
+puzzle | noun | a problem or game that is difficult to solve | câu đố, bài toán khó | something to solve | We’ve finished the [[puzzle]], but one piece is missing.
+plate | noun | here: a thin, flat piece of metal | tấm (kim loại) | flat metal | The box was closed with a thin metal [[plate]].
+pointer | noun | a thin piece of metal that shows a number or a place | kim chỉ | like the hand of a clock | The [[pointer]] on the scales went up and up.
+priest | noun | a person who leads the services in a church or temple | linh mục, thầy tế | he works in a church | The [[priest]] forgot the name of the bride.
+impress | verb | to make somebody admire you | gây ấn tượng | make people say “wow” | He tried to [[impress]] her with his cooking.
+--- rtrans
+The men on board were sponge divers, and all they wanted was sponges. :: Những người trên thuyền là thợ lặn bắt bọt biển, và họ chỉ muốn có bọt biển thôi.|Những người trên thuyền là thợ lặn, và tất cả họ đều muốn được tắm.|Những người lên bờ là thợ lặn, và họ muốn có mọi thứ trừ bọt biển. :: all they wanted was: họ chỉ muốn.
+When the sea was calm again, one of them thought that he might as well have a look at the bottom. :: Khi biển lặng lại, một người nghĩ mình cứ thử xuống đáy xem sao.|Khi biển lặng lại, một người nghĩ có lẽ dưới đáy không có gì để xem.|Khi biển lặng lại, một người nghĩ mình không nên nhìn xuống đáy. :: might as well: chi bằng cứ.
+A few moments later, he came up, white as a sheet. :: Lát sau anh ngoi lên, mặt trắng bệch.|Lát sau anh ngoi lên, quấn một tấm vải trắng.|Lát sau anh ngoi lên với một tờ giấy trắng. :: white as a sheet: trắng bệch vì sợ.
+It was terribly dangerous work. :: Đó là công việc vô cùng nguy hiểm.|Đó là công việc tệ hại nhưng không nguy hiểm.|Công việc đó trước kia nguy hiểm hơn. :: terribly: vô cùng.
+One man died, and two were never able to walk again. :: Một người chết, và hai người không bao giờ đi lại được nữa.|Một người chết, và hai người không bao giờ muốn lặn nữa.|Một người chết, và hai người phải tập đi lại từ đầu. :: never able to … again: không bao giờ … được nữa.
+That was impossible. :: Chuyện đó là không thể.|Chuyện đó không quan trọng.|Chuyện đó rất có thể xảy ra. :: impossible: không thể.
+Everybody knew that the first machines with such wheels had been built more than a thousand years later. :: Ai cũng biết những máy đầu tiên có bánh răng như thế được làm ra hơn một nghìn năm sau.|Ai cũng biết những máy đầu tiên có bánh răng như thế đã được làm ra từ hơn một nghìn năm trước đó.|Ai cũng biết một nghìn năm sau người ta sẽ làm lại loại máy này. :: later: về sau.
+Probably there was a handle on the side. :: Có lẽ bên hông có một cái tay quay.|Chắc chắn bên trong có một cái tay quay.|Có lẽ bên hông có một bàn tay. :: handle: tay cầm, tay quay.
+It might be a day in the past, or a day that hadn’t come yet. :: Đó có thể là một ngày đã qua, hoặc một ngày chưa tới.|Đó có thể là một ngày đã qua, hoặc một ngày không bao giờ tới.|Đó phải là một ngày đã qua chứ không phải ngày sắp tới. :: hadn’t come yet: chưa tới.
+In short, it was a computer, and a portable one. :: Tóm lại, đó là một chiếc máy tính, mà còn là loại mang đi được.|Nói ngắn gọn, đó là một chiếc máy tính nhỏ nhưng rất khó mang theo.|Chẳng bao lâu, đó đã là một chiếc máy tính xách tay. :: portable: mang đi được.
+They aren’t. :: Không đâu.|Họ không có ở đó.|Chúng không phải là ý tưởng. :: They aren’t (safe): chúng không an toàn.
+Sometimes they sink to the bottom of the sea and wait for a storm. :: Đôi khi chúng chìm xuống đáy biển và chờ một cơn bão.|Đôi khi chúng bị bão cuốn lên khỏi đáy biển.|Đôi khi chúng nổi trên mặt biển và chờ bão tan. :: sink: chìm.

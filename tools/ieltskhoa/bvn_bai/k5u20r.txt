@@ -1,0 +1,189 @@
+=== 11
+--- gram The examiner’s toolbox | Finish ideas, quiet links, exact pairs · 12 questions | “Shops close. This is bad.” And then? The examiner wants to know what happens next. Finish your ideas!
+R Finish every idea | point → **which means that** … → **for example,** … | Shops close, **which means that** old people meet nobody.
+R Quiet links | **this habit** · **such problems** · **doing so** | We waste food. **This habit** is expensive.
+R Exact pairs | a **heavy** workload · a **sharp** fall · **take out** a loan · **in great demand** | Nurses are **in great demand**.
+R No list words | not “Firstly, Moreover, Furthermore” in every line | **Another reason is that** …
+She has a very ___ workload this month. :: heavy|big|strong :: Cặp từ cố định: a <b>heavy</b> workload.
+There was a [[sharp]] fall in prices. (sudden and big) (s…) :: a <b>sharp</b> fall: giảm mạnh.
+Good plumbers are in great [[demand]]. (d…) :: in great <b>demand</b>: được săn đón.
+Many people buy on impulse. ___ habit can lead to debts. :: This|These|Such a :: Nhắc lại ý trước: <b>This</b> habit.
+Which sentence finishes the idea? “Online shops never close, …” :: which means that nurses can shop at night.|and this is very good.|and I like them. :: Nêu hệ quả cụ thể.
+They had to ___ out a loan to buy the van. :: take|make|do :: <b>take out</b> a loan.
+Some firms export waste. [[Such]] practices should be stopped. (practices like these) (S…) :: <b>Such</b> + danh từ số nhiều.
+By [[doing]] so, they save a lot of money. (do) :: <b>By doing so</b>: bằng cách đó.
+Find the mistake: “He has many work this week.” :: many|this|has :: work không đếm được: <b>much / a lot of</b> work.
+Find the mistake: “Moreover, this lead to higher prices.” :: lead|prices|higher :: this + động từ số ít: <b>leads</b>.
+~This kind of work is in great demand today. :: in great demand.
+~Such shops are often the heart of a village. :: Such + danh từ số nhiều.
+--- build Build your writing – Saturday jobs in Barton | Step 2: sentences · Step 3: a short report | In your homework, you write a full report about hours and pay. Here is the baby version first!
+C {"kind":"multi","charts":[{"kind":"gbar","title":"Hours a week in three student jobs in Barton, 2010 and 2025","x":["Babysitting","Shops","Cafés"],"series":[["2010",[4,10,8]],["2025",[3,6,12]]],"unit":""},{"kind":"table","title":"Average pay per hour (euros)","cols":["2010","2025"],"rows":[["Babysitting",5,12],["Shops",6,11],["Cafés",6,10]]}]}
+In which job did students work longer hours in 2025? :: in cafés|in shops|as babysitters :: 8 lên 12 giờ.
+Babysitters worked the [[fewest]] hours in both years. (few) :: few – fewer – <b>fewest</b>.
+Which sentence connects the two pictures? :: Students in cafés worked the longest hours in 2025 but earned the least.|Students in shops worked ten hours in 2010.|The pay for babysitters was five euros in 2010. :: Nối giờ làm với tiền công.
+As for pay, it roughly [[doubled]] in every job. (× 2) (d…) :: 5–12, 6–11, 6–10: khoảng gấp đôi.
+Babysitting became the ___ job. :: best-paid|best-paying for|most paid :: <b>best-paid</b>: được trả cao nhất.
+Shop workers lost four hours a week, [[falling]] from ten to six. (fall) :: Mệnh đề phân từ: <b>falling</b>.
+Although babysitters worked only three hours, they ___ the most per hour. :: earned|won|paid :: Kiếm tiền bằng lao động: <b>earn</b>.
+Find the mistake: “Students worked less hours in shops.” :: less|worked|in :: hours đếm được: <b>fewer</b>.
+~Cafés were the only place where working hours increased. :: the only place where.
+~All three jobs were much better paid in 2025. :: be better paid.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The bar chart shows [[how]] many hours students in Barton worked in three jobs, and the table gives their [[pay]] per hour.
+Overall, working hours [[rose]] in cafés and fell in the other two jobs, [[whereas]] pay went up everywhere.
+In 2010, students spent the [[most]] time in shops, with ten hours a week. Fifteen years later, this had dropped [[to]] six. Cafés, by [[contrast]], went from eight hours to [[twelve]].
+As [[for]] pay, babysitting made the biggest jump, from 5 to 12 euros, [[making]] it the best-paid job. Students in cafés, [[who]] worked the longest hours in 2025, earned the [[least]].
+--- lnew The man at the bottom of the lake | Note completion · 10 questions | Every time a golfer makes a mistake, Sam earns thirty cents. He goes to work in a rubber suit, and his colleagues have very big teeth!
+rub Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post Would you do this job? What else might you find at the bottom of a lake?
+---
+H Sam, the golf ball diver
+N Sam used to work as a [[dentist]]. :: trước kia là <b>dentist</b>.
+N He saw the advertisement on the back of a [[bus]]. :: thấy quảng cáo sau xe <b>bus</b>.
+N The lakes are so dark that he finds the balls with his [[hands]]. :: tìm bằng <b>hands</b>.
+H Work and money
+N On a good day, he brings up [[3,000|3000|three thousand]] balls. :: nghe <b>three thousand</b>, không phải 5,000.
+N He gets [[30|thirty]] cents for each ball. :: bán giá <b>thirty</b> cents.
+N The balls are cleaned in an old [[dishwasher]]. :: rửa bằng <b>dishwasher</b>.
+H Dangers and surprises
+N The biggest danger is broken [[glass]]. :: nguy hiểm nhất là <b>glass</b> vỡ.
+N The strangest thing that he has found is a [[piano]]. :: món lạ nhất: <b>piano</b>.
+H Plans
+N In winter, he works in [[Spain]]. :: mùa đông làm ở <b>Spain</b>.
+N One day, he would like to open a small [[museum]]. :: mơ mở <b>museum</b>.
+---
+Host: Welcome back to “Strange Jobs”. My guest today has just come out of the water. Sam, you are a golf ball diver. What on earth is that?
+Sam: Well, golfers are not as good as they think. Every golf course has a few lakes, and every day, hundreds of balls fall into them. Somebody has to get them out, and that’s me.
+Host: Have you always been a diver?
+Sam: No, I worked as a dentist for eleven years. I suppose I’ve always looked into dark holes.
+Host: And how does a dentist get into a golf lake?
+Sam: I was stuck in traffic one morning, in the rain, behind a bus. And on the back of this bus, there was an advertisement: “Divers wanted.” I read it for twenty minutes, because nothing moved. The next day, I rang them.
+Host: What’s it like down there? Is it beautiful? Blue water, little fish?
+Sam: Not at all. It’s like swimming in coffee. I can’t see anything, not even with a lamp. So I crawl along the bottom and feel the balls with my hands.
+Host: How many do you find?
+Sam: People always say five thousand, but that’s only in films. On a normal day, it’s about fifteen hundred. On a good day, three thousand. They’re heavy, too, when you carry them all in a net.
+Host: And what’s a wet golf ball worth?
+Sam: A new one costs up to five euros. I sell mine for thirty cents each. They go to beginners, who send them straight back into the lake. It’s a perfect business.
+Host: Do you have to clean them first?
+Sam: Of course. I tried a washing machine, but it jumped through the kitchen. Now I use an old dishwasher from a restaurant. It does four hundred balls in ten minutes.
+Host: Isn’t it dangerous? I’ve read about alligators.
+Sam: I’ve met two, in Florida, and they were both very polite. Snakes don’t like me, either. No, the real danger is glass. People throw bottles into the water, and when they’re broken, they can cut through my suit.
+Host: What else have you found?
+Sam: Phones, of course, and golf clubs that were thrown in by angry people. Once a wedding ring, which I gave back. But the strangest thing was a piano. I still ask myself how it got there.
+Host: And what do you do when the lakes are frozen?
+Sam: I pack my suit and go to Spain. There are more than four hundred golf courses, and the players are just as bad.
+Host: One last question. Where will you be in ten years?
+Sam: On dry land, I hope. I keep the nicest things that I find, and one day, I’d love to open a little museum. With the piano in the middle, naturally.
+Host: We’ll all come to the opening. Thank you, Sam, and take care down there!
+--- lex
+diver | noun | a person who swims under water | thợ lặn | somebody who works under water | The [[diver]] came up with an old bottle.
+hole | noun | an empty space in something | cái lỗ | an empty space | There’s a [[hole]] in my left sock.
+stuck | adjective | not able to move | bị kẹt | unable to move | The lift is [[stuck]] between two floors.
+crawl | verb | to move on your hands and knees | bò | move on hands and knees | Our baby can [[crawl]] faster than the dog.
+bottom | noun | the lowest part of something | đáy | the lowest part | My keys are at the [[bottom]] of the bag.
+net | noun | something with many holes for catching fish | cái lưới | you catch fish with it | The fisherman pulled up an empty [[net]].
+worth | adjective | having a value of | đáng giá | with a value of | This old coin is [[worth]] a hundred euros.
+polite | adjective | with good manners | lịch sự | well-mannered | A [[polite]] boy gave me his seat.
+snake | noun | a long, thin animal without legs | con rắn | an animal without legs | There is a [[snake]] under the sofa!
+frozen | adjective | turned into ice | đóng băng | very cold and hard | We walked across the [[frozen]] lake.
+--- lmiss
+Gap 1 – “used to work as a ___” :: a job|a place|an hour :: as a + nghề nghiệp.
+Gap 2 – “on the back of a ___” :: something that you can drive behind|a date|a feeling :: Vật có mặt sau.
+Gap 3 – “so dark that he finds the balls with his ___”. He can’t use his ___. :: eyes|legs|phone :: Tối quá thì không dùng mắt.
+Gap 4 – You will hear three numbers. Which one do you need? :: the one for a good day|the one in films|the one for a normal day :: Đề hỏi “on a good day”.
+Gap 5 – “He gets ___ cents”. A price in euros is probably ___. :: for a new ball|the answer|for a beginner :: Giá bóng mới là bẫy.
+Gap 6 – “cleaned in an old ___”. He first tried another machine. What should you do? :: wait for the one that he uses now|write the first one|write both :: Nghe tới “Now I use”.
+Gap 7 – “The biggest danger” may be said as ___. :: “the real danger”|“no danger”|“a small danger” :: biggest = real.
+Gap 10 – “One day, he would like to” is the same as ___. :: “one day, I’d love to”|“one day, I had to”|“every day, I want to” :: would like = would love.
+--- lseg
+1 :: Why are there balls in the lakes? :: Golfers often miss.|Children throw them in.|Divers lose them there. :: golfers are not as good as they think.
+3 :: What is the joke about his old job? :: A mouth is a dark hole, too.|Dentists are afraid of water.|He never looked into mouths. :: I’ve always looked into dark holes.
+5 :: Why did he read the advertisement for so long? :: He couldn’t move in the traffic.|It was a very long text.|It was in another language. :: because nothing moved.
+7 :: What does he compare the water to? :: coffee|blue glass|rain :: It’s like swimming in coffee.
+11 :: Why is it a “perfect business”? :: The same balls come back to the lake.|New balls are very cheap.|Beginners never lose a ball. :: who send them straight back into the lake.
+13 :: What was wrong with the washing machine? :: It moved around too much.|It was too slow.|It broke the balls. :: it jumped through the kitchen.
+15 :: What does he say about the alligators? :: They didn’t hurt him.|They ate his balls.|They live in Spain. :: they were both very polite.
+17 :: Why are there golf clubs in the lake? :: People lost their temper.|The boats were too small.|Golfers swim with them. :: thrown in by angry people.
+--- ldic
+Sam :: I suppose I’ve always looked into dark [[holes]].
+Sam :: The next day, I [[rang]] them.
+Sam :: It’s like [[swimming]] in coffee.
+Sam :: They’re [[heavy]], too, when you carry them all in a net.
+Sam :: A new one [[costs]] up to five euros.
+Sam :: Once a [[wedding]] ring, which I gave back.
+Sam :: There are more than four hundred golf courses, and the [[players]] are just as bad.
+Sam :: On [[dry]] land, I hope.
+
+=== 12
+--- gram Ten mistakes that cost points | Money, work, numbers, little words · 12 questions | The test is over, and your pen wants to sleep. But your eyes can still catch a few small mistakes!
+R No plural | money, work, advice, information, furniture + **is** | The **information is** wrong.
+R Always plural | savings, goods, clothes, staff (GB) + **are** | His **savings are** gone.
+R Percent | The **share / proportion** of … (%) · the **number** of … (people) | **The share** of food **fell to** 17%.
+R Pairs | spend **on** · pay **for** · a rise **in** · a demand **for** | They spend a lot **on** rent.
+Her savings [[are]] in a shoe under the bed. (be) :: savings: số nhiều, <b>are</b>.
+This information ___ very useful. :: is|are|have :: information không đếm được: <b>is</b>.
+Families spend more [[on]] housing than on food. :: spend … <b>on</b>.
+The demand ___ small cars is growing. :: for|of|on :: demand <b>for</b>.
+He gave me a good piece of [[advice]]. (ADVISE) :: Danh từ không đếm được: <b>advice</b>.
+The ___ of people who walk to work rose to 14%. :: share|number|amount :: Phần trăm: <b>share</b>.
+There has been a rise [[in]] the cost of living. :: a rise <b>in</b>.
+Find the mistake: “The goods was sent on Monday.” :: was|sent|on :: goods số nhiều: <b>were</b>.
+Find the mistake: “I need a new furniture for my office.” :: a|need|office :: furniture không đếm được: bỏ <b>a</b>.
+Find the mistake: “Most of money goes to the bank.” :: of money|goes|bank :: Most <b>money</b> hoặc most of <b>the</b> money.
+~Nobody wants to pay for bad work. :: pay for + danh từ.
+~The proportion of money spent on clothes halved. :: money spent on: phân từ bị động.
+--- build Build your writing – How people in Denby pay | Step 2: sentences · Step 3: a short report | Your Writing test is still fresh in your head. Do a small report slowly, with all the time in the world!
+C {"kind":"multi","charts":[{"kind":"pie","title":"How people in Denby paid in shops, 2005","data":[["cash",62,"🪙"],["card",30,"💳"],["other",8,"❓"]]},{"kind":"pie","title":"How people in Denby paid in shops, 2025","data":[["phone",43,"📱"],["card",41,"💳"],["cash",12,"🪙"],["other",4,"❓"]]}]}
+Which way of paying did not exist in 2005? :: by phone|by card|with cash :: Biểu đồ 2005 không có phone.
+Cash was by [[far]] the most common way in 2005. (f…) :: by <b>far</b> the most common: vượt xa.
+The share of cash fell by exactly ___. :: fifty points|fifty times|a half :: 62 − 12 = 50 điểm.
+In 2025, paying by phone was slightly more common [[than]] paying by card. :: more … <b>than</b>.
+___ not existing in 2005, phone payments came first in 2025. :: Despite|Although|However :: <b>Despite</b> + V-ing.
+The figure for cards rose by [[eleven|11]] points. (41 − 30) :: 41 − 30 = 11.
+Which is the best overview? :: Overall, people moved away from cash, and phones became the favourite way to pay.|Overall, 62% is a large number, and 12% is much smaller than that.|Overall, the people of Denby like shops. :: Xu hướng chính, không số liệu.
+Find the mistake: “People paid with phone in 2025.” :: with|People|in :: paid <b>by</b> phone.
+~Only one person in eight still used cash in 2025. :: 12% khoảng một phần tám.
+~Cash lost its first place to phones and cards. :: lose its place to.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The two pie charts [[compare]] how people in Denby paid in shops in 2005 and 2025.
+Overall, cash lost its [[importance]], and a completely [[new]] way of paying became the most popular one.
+In 2005, [[almost]] two thirds of all payments were [[made]] with coins and notes. Cards were in [[second]] place, with 30%. Twenty years later, only 12% of the customers still [[used]] cash. The share of cards had [[grown]] to 41%. The most surprising figure, [[however]], is the one for phones. Nobody had paid [[in]] this way in 2005, [[but]] they were the number [[one]] in 2025, with 43%.
+--- lex
+iron | noun | a hard, heavy metal | sắt | a hard metal | The gate is made of [[iron]].
+protect | verb | to keep somebody or something safe | bảo vệ | keep safe | Sunglasses [[protect]] your eyes.
+prisoner | noun | a person who is kept in prison | tù nhân | somebody who is locked up | The [[prisoner]] escaped with a spoon.
+forest | noun | a large area with many trees | khu rừng | a lot of trees | Bears live in this [[forest]].
+quite | adverb | more than a little | khá | rather | It’s [[quite]] cold today, isn’t it?
+bean | noun | a seed that grows inside a plant and that you can eat | hạt đậu | a seed that you can eat | Coffee is made from a small brown [[bean]].
+clay | noun | a kind of earth that you can make pots of | đất sét | pots are made of it | The children made a bowl out of [[clay]].
+stir | verb | to move a spoon round in something | khuấy | move round with a spoon | [[Stir]] the soup, or it will burn.
+guess | verb | to give an answer without being sure | đoán | answer without knowing | Can you [[guess]] how old I am?
+silver | adjective | made of a shiny, light grey metal | bằng bạc | made of a light grey metal | She put the cake on a [[silver]] plate.
+--- lmiss
+Gap 1 – “The building used to be a ___” :: another kind of building|a kind of chocolate|a person :: used to be: trước kia là.
+Gap 2 – “last year”. You will also hear a number for ___. :: the first morning|next year|the second floor :: Có một con số bẫy.
+Gap 3 – “drank it cold, with ___” :: something that you can put in a drink|a place|a cup :: with + thứ bỏ thêm vào.
+Gap 5 – “for three ___”. Which words can fit? :: hours, days, weeks|kilos, metres|eggs, beans :: for three + đơn vị thời gian.
+Gap 6 – “Please don’t touch the ___” :: a part of the machine or room|a time of day|an adjective :: touch + danh từ.
+Gap 8 – “costs ___ euros extra” may be said as ___. :: “the ticket doesn’t include this”|“it’s free”|“the ticket is cheaper” :: extra = không gồm trong vé.
+Gap 9 – “are not for sale” is the same as ___. :: “you can’t buy them”|“they are on sale”|“they are cheap” :: not for sale: không bán.
+Gap 10 – “a free sample behind the ___” :: a part of the building|a guide’s name|a price :: behind + chỗ trong nhà.
+--- lseg
+0 :: Why does the guide hope that they have had breakfast? :: It is hard to see chocolate when you’re hungry.|The café is closed.|The tour takes all day. :: otherwise, the next hour will be very hard.
+1 :: Why are there iron bars on the windows? :: Prisoners lived there.|Somebody stole chocolate.|They keep the chocolate cool. :: this was the town prison.
+2 :: What did some people do with clay? :: They made false money.|They made cups.|They made an egg. :: some people made false ones out of clay.
+2 :: What did people in Central America NOT use? :: sugar|pepper|beans :: instead of sugar, they put pepper in it.
+3 :: How did chocolate feel before the machine was built? :: like sand|like glass|like milk :: chocolate felt like sand between your teeth.
+4 :: What did the guide think of the chocolate with cheese? :: It was quite good.|It was terrible.|It was too expensive. :: better than I’d expected.
+5 :: What probably happened when the lady tried the shoes on? :: They melted.|They were too small.|She bought them. :: It was a hot day.
+6 :: What is the secret? :: a small free piece of chocolate|a door to the prison|a cheaper ticket :: a free sample for people who know about it.
+--- ldic
+Guide :: I’m sure that the prisoners would have loved to come back [[today]].
+Guide :: We opened with [[twelve]] visitors on the first morning.
+Guide :: If you think of hot, sweet [[milk]], forget it.
+Guide :: You could buy an [[egg]] for three beans.
+Guide :: We [[clean]] it four times a day, and there are always small hands on it.
+Guide :: Would you like to [[guess]] what was most popular last year?
+Guide :: It was better than I’d [[expected]].
+Guide :: Only one each, please! I [[count]] them.
+

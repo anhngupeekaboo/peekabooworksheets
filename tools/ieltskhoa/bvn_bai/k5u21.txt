@@ -1,0 +1,452 @@
+=== 13
+--- use
+I get [[on]] well with my sister, as long as we don’t share a bathroom. :: <b>get on with</b>: hòa hợp với.
+We have a lot in [[common]]: we both love old films and hate onions. (c…) :: <b>have something in common</b>: có điểm chung.
+Can I ___ you with my secret? :: trust|argue|forgive :: <b>trust somebody</b>: tin ai.
+They fell ___ over a game of cards and didn’t speak for a month. :: out|off|down :: <b>fall out</b>: cãi nhau, nghỉ chơi.
+My parents never [[argue]] in front of the children. They go to the garage. (a…) :: <b>argue</b>: cãi nhau.
+If you break something, you should ___ at once. :: apologise|forgive|argue :: <b>apologise</b>: xin lỗi.
+She has never [[forgiven]] me for eating her birthday cake. (FORGIVE) :: have + V3: <b>forgiven</b>.
+A ___ friend stays with you, even when you’re wrong. :: loyal|moody|sociable :: <b>loyal</b>: trung thành.
+My boss was very [[supportive]] when my son was ill. (SUPPORT) :: <b>supportive</b>: hay giúp đỡ.
+He always asks before he smokes. He’s very [[considerate]]. (CONSIDER) :: <b>considerate</b>: chu đáo, biết nghĩ.
+Our cat is not very ___. She hides when guests come. :: sociable|loyal|supportive :: <b>sociable</b>: hòa đồng.
+Don’t talk to him before breakfast. He’s very [[moody]]. (MOOD) :: <b>moody</b>: thất thường.
+--- gram All the conditionals | if, unless, as long as, in case · 12 questions | If I had known that you were coming, I would have baked a cake. If I had known that you were bringing your dog, I would have baked two!
+R True or possible | If + present, **present** · If + present, **will** + V | If he **calls**, I**’ll tell** you.
+R Imagined now | If + past, **would** + V | If I **were** you, I**’d say** sorry.
+R Too late | If + **had V3**, **would have V3** | If I **had known**, I **would have come**.
+R Other words | **unless** = if not · **as long as** = only if · **in case** = because maybe | Take a coat **in case** it rains.
+If you [[heat]] (heat) ice, it melts. :: Luôn đúng: If + hiện tại, hiện tại.
+If she ___ me, I’ll forgive her at once. :: calls|will call|called :: Có thể xảy ra: If + hiện tại.
+If I were more sociable, I [[would]] go to more parties. :: Tưởng tượng ở hiện tại: <b>would</b> + V.
+If he had apologised, we ___ friends again. :: would have become|would become|will become :: Đã quá muộn: <b>would have V3</b>.
+If you [[had]] told me, I would have helped you. :: If + <b>had</b> V3.
+Write down my number ___ you need help. :: in case|unless|as long as :: <b>in case</b>: phòng khi.
+We won’t make friends [[unless]] we talk to people. (if … not) :: <b>unless</b>: trừ khi.
+You can borrow my car ___ you wash it. :: as long as|in case|unless :: <b>as long as</b>: miễn là.
+Find the mistake: “If I would be you, I’d call her.” :: would be|call|her :: Sau If: <b>were</b>.
+Find the mistake: “If we hadn’t met, my life would be have different.” :: be have|hadn’t met|life :: would <b>have been</b>.
+~If you trust nobody, nobody will trust you. :: If + hiện tại, will + V.
+~I would have called you if I had found your number. :: would have V3 … if … had V3.
+--- build Build your writing – Keeping in touch (a line and some bars) | Step 2: sentences · Step 3: the main changes | The line graph is about time. The bars are about age. And together, they are about your grandmother!
+C {"kind":"multi","charts":[{"kind":"line","title":"How people in Alby kept in touch with their family, 1995–2025 (% who did this every week)","x":[1995,2005,2015,2025],"series":[["Phone calls",[85,80,62,45]],["Letters",[40,22,10,4]],["Video calls",[0,5,38,66]]],"unit":"%"},{"kind":"gbar","title":"Phone calls and video calls by age group, 2025 (%)","x":["16–29","30–59","60 and over"],"series":[["Phone calls",[21,44,70]],["Video calls",[85,68,45]]],"unit":"%"}]}
+What does the line graph show? :: how things changed over thirty years|how age groups differ in 2025|how many letters arrived in Alby :: Biểu đồ đường: theo thời gian.
+Video calls [[overtook]] phone calls between 2015 and 2025. (overtake) :: Quá khứ: <b>overtook</b>.
+Letters almost [[disappeared]], falling from 40% to 4%. (disappear) :: Quá khứ: <b>disappeared</b>.
+___ people aged 16 to 29, video calls were four times as popular as phone calls. :: Among|Between|During :: <b>Among</b> + nhóm người.
+The [[older]] people were, the more often they used the phone. (old) :: the + so sánh hơn, the + so sánh hơn.
+Which group still preferred the phone? :: people of 60 and over|people between 30 and 59|the youngest group :: 70% so với 45%.
+Which sentence is about both charts? :: Video calls became the most common way, especially among the young.|Letters fell to 4% in 2025.|The oldest group liked the phone best. :: Xu hướng + nhóm tuổi.
+Find the mistake: “The use of letters are falling since 1995.” :: are falling|letters|since :: The use … <b>has been falling</b> since.
+~The gap between the two lines became smaller after 2005. :: the gap between A and B.
+~Older people were less interested in video calls. :: less interested in.
+--- cloze Step 3 | Put the sentences together · 12 gaps
+In 1995, most families in Alby kept in [[touch]] by phone, and four people out of [[ten]] still wrote letters every week. Over the [[next]] thirty years, letters almost disappeared, and phone calls [[became]] less common, [[too]]. Video calls, which had [[not]] existed in 1995, overtook them [[after]] 2015.
+In 2025, there were big [[differences]] between the age groups. [[Among]] the youngest, 85% used video calls, [[but]] only 21% picked up the phone. The opposite was [[true]] of people over 60. In short, more and more families could see each [[other]], especially the young ones.
+--- para Your turn: evenings in Corley | 75
+C {"kind":"multi","charts":[{"kind":"line","title":"How people in Corley spent their evenings, 1995–2025 (hours a week)","x":[1995,2005,2015,2025],"series":[["With the family",[12,11,9,10]],["With neighbours",[6,4,2,3]],["Alone with a screen",[5,9,16,14]]],"unit":""},{"kind":"gbar","title":"Hours a week by age group, 2025","x":["16–29","30–59","60 and over"],"series":[["With neighbours",[1,3,5]],["Alone with a screen",[22,13,8]]],"unit":""}]}
+T Look at the two charts. Write two sentences about the line graph, two about the bar chart and one about both.
+S The line graph | **Over the thirty years,** … **overtook** … | 30
+S The bar chart | **Among** … , **The older** … **, the less** … | 30
+S Both together | **Overall,** … **especially among** … | 15
+K You used “among” for the age groups
+K You wrote one sentence with “the older …, the less …”
+K You gave the numbers with “hours”
+M In 1995, people spent twelve hours a week with their family and only five alone with a screen. Over the thirty years, screens overtook the family and reached sixteen hours in 2015, before falling a little. In 2025, the older people were, the less time they spent in front of a screen. Among those of 60 and over, it was only eight hours, compared with twenty-two among the youngest. Overall, people spent more evenings alone, especially the young.
+--- rnew The tree that gets letters | Matching information, Sentence completion · 12 questions · 20 minutes | It has no mouth, no hands and no telephone. But if you’re lonely, this old tree may find you a husband!
+rub The passage has six paragraphs, A–F. Questions 1–6: which paragraph contains the following information? Write the correct letter. Questions 7–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post What would you write in a letter to a tree?
+---
+H Questions 1–6
+M a rule that you must follow if you don’t like a letter :: C :: Nếu không muốn trả lời thì <b>bỏ thư lại</b>.
+M the love story of a person whose work brought him to the tree :: E :: Ông đưa thư <b>tìm được vợ</b> nhờ cái cây.
+M the reason why two young people had to hide their letters :: B :: Cha cô gái <b>không đồng ý</b>.
+M a comparison between the tree and modern ways of meeting people :: F :: So với <b>ứng dụng hẹn hò</b>.
+M a description of how you reach the letters :: A :: <b>Cái thang</b> dẫn lên lỗ trên thân cây.
+M examples of countries from which people write :: D :: Thư từ <b>Trung Quốc, Mỹ, Úc</b>.
+H Questions 7–12
+N The hole in the tree is about three [[metres]] above the ground. :: lỗ cao khoảng ba <b>metres</b>.
+N The girl’s boyfriend made [[chocolate]]. :: bạn trai làm <b>chocolate</b>.
+N In 1927, the tree was given its own [[address]]. :: năm 1927 cây có <b>address</b> riêng.
+N Some people choose a letter because of its [[handwriting]]. :: chọn vì <b>handwriting</b>.
+N During the [[war]], soldiers wrote to the tree. :: lính viết thư trong <b>war</b>.
+N After seeing Karl-Heinz on [[television]], a woman decided to write to him. :: thấy ông trên <b>television</b>.
+---
+[A] In a forest in the north of Germany, not far from the town of Eutin, there is an oak which is more than five hundred years old. {{5 Somebody has put a ladder against its trunk.}} If you climb up, you come to a hole, {{7 about three metres above the ground}}, and if you put your hand in, you won’t find a bird or a squirrel. You’ll find letters.
+[B] It all began with a girl called Minna. Around 1890, {{3 she fell in love, but her father, who looked after the forest, didn’t trust the young man and told her never to see him again.}} {{8 He made chocolate in Leipzig}}, which doesn’t sound very dangerous. If they had obeyed, there would be no story. Instead, they left their letters in the hole, where nobody would look for them. After a year or so, her father understood that he couldn’t win. On a June day in 1892, Minna and her chocolate maker were married under the branches of the oak.
+[C] The story travelled from village to village, and other people began to leave their own letters there. In the end, there were so many that, {{9 in 1927, the post office gave the tree an address of its own}}, with a street and a number. Since then, a postman has come six days a week. He climbs the ladder and puts the letters into the hole, and after that, they belong to everybody. You may open any of them and take one home, as long as you answer it. {{1 If you don’t want to write back, you must put it back, in case somebody else likes it better.}}
+[D] Who writes to a tree? People who are too shy for a dance, widows, farmers, students. {{6 Letters have come from China, from America and from Australia}}, and not all of them are in German. {{11 During the war, soldiers wrote to it}}, because they had nobody else. Some letters describe the perfect husband on four pages, others just say: “I’m fifty-one and I like soup.” {{10 Visitors often say that they choose with their eyes: they like the handwriting, or the stamp.}}
+[E] For twenty years, the postman was Karl-Heinz Martens, and he loved this part of his job. Whenever a letter came from another country, he tried to put it where people would see it. {{12 One day, he talked about the tree on television. A woman saw him, liked his face and wrote a letter. It wasn’t for anybody who happened to come by. It was for him.}} {{2 They met, they got on well, and in 1994, they married.}} If he had been moody that day and sent the journalists away, he would have gone home to an empty house.
+[F] Nobody knows exactly how many marriages the oak has made, but there must be more than a hundred. {{4 Compared with the apps on our phones, that isn’t much. An app knows your age, your job and how far away you live, and it shows you a hundred faces before breakfast.}} The tree knows nothing at all. You have to walk through a forest, climb a ladder and wait. Perhaps that is the secret: if something is a little difficult, you treat it with more care.
+--- rlex
+oak | noun | a large tree with very hard wood | cây sồi | a large, strong tree | The table is made of [[oak]].
+ladder | noun | you use it to climb up to high places | cái thang | you climb up on it | Hold the [[ladder]], please. I’m afraid of falling.
+trunk | noun | the thick middle part of a tree | thân cây | the main part of a tree | Two children hid behind the [[trunk]] of the old tree.
+obey | verb | to do what somebody tells you to do | vâng lời | do as you’re told | Our dog will only [[obey]] my grandmother.
+branch | noun | one of the arms of a tree | cành cây | an arm of a tree | An owl was sitting on the highest [[branch]].
+widow | noun | a woman whose husband has died | góa phụ | her husband is dead | The old [[widow]] lives alone with six cats.
+husband | noun | the man that a woman is married to | chồng | a married man | Her [[husband]] can cook, but only eggs.
+stamp | noun | a small piece of paper that you stick on a letter | con tem | you stick it on a letter | There’s a queen on this [[stamp]].
+marry | verb | to become husband and wife | kết hôn | become husband and wife | They want to [[marry]] on a boat.
+treat | verb | to behave towards somebody in a certain way | đối xử | behave towards | Please [[treat]] my plants like your children.
+--- rtrans
+If you climb up, you come to a hole, about three metres above the ground, and if you put your hand in, you won’t find a bird or a squirrel. :: Nếu trèo lên, bạn sẽ tới một cái lỗ cách mặt đất khoảng ba mét, và nếu thò tay vào, bạn sẽ không thấy chim hay sóc.|Nếu trèo lên, bạn sẽ thấy ba cái lỗ cách mặt đất một mét, và trong đó có chim và sóc.|Nếu không trèo lên, bạn sẽ rơi xuống một cái lỗ sâu ba mét, nơi có chim và sóc. :: above the ground: cách mặt đất.
+If they had obeyed, there would be no story. :: Nếu họ vâng lời thì đã chẳng có câu chuyện nào.|Vì họ đã vâng lời cha mẹ, câu chuyện kết thúc ở đó.|Nếu họ vâng lời thì câu chuyện đã hay hơn. :: If + had V3, would + V: giả định trái với thực tế.
+Instead, they left their letters in the hole, where nobody would look for them. :: Thay vào đó, họ để thư trong cái lỗ, nơi chẳng ai nghĩ tới mà tìm.|Thay vào đó, họ mất thư trong cái lỗ, và chẳng ai tìm giúp họ.|Thay vào đó, họ tìm thấy thư của người khác trong cái lỗ. :: look for: tìm.
+After a year or so, her father understood that he couldn’t win. :: Khoảng một năm sau, cha cô hiểu rằng ông không thể thắng.|Chỉ trong một năm, cha cô đã thắng hoàn toàn.|Sau một năm, cha cô vẫn không hiểu chuyện gì. :: a year or so: khoảng một năm.
+Since then, a postman has come six days a week. :: Từ đó tới nay, mỗi tuần có người đưa thư tới sáu ngày.|Phải tới sáu tuần sau, mới có một người đưa thư tới đó.|Từ đó tới nay, mỗi tuần có sáu người đưa thư tới. :: six days a week: sáu ngày một tuần.
+You may open any of them and take one home, as long as you answer it. :: Bạn có thể mở bất cứ lá nào và mang một lá về nhà, miễn là bạn trả lời.|Bạn không được mở lá nào cho tới khi đã mang hết thư về nhà để trả lời.|Bạn có thể mở một lá và mang hết số còn lại về nhà để trả lời. :: as long as: miễn là.
+Some letters describe the perfect husband on four pages, others just say: “I’m fifty-one and I like soup.” :: Có thư tả người chồng hoàn hảo dài bốn trang, có thư chỉ nói: “Tôi năm mươi mốt tuổi và tôi thích xúp.”|Có thư do người chồng hoàn hảo viết dài bốn trang, có thư chỉ dán ảnh một bát xúp.|Mọi lá thư đều dài bốn trang và nói người viết thích ăn gì. :: others: những thư khác.
+Whenever a letter came from another country, he tried to put it where people would see it. :: Hễ có thư từ nước khác tới, ông cố đặt nó ở chỗ mọi người dễ thấy.|Hễ có thư từ nước khác tới, ông giấu đi để không ai thấy.|Hễ ra nước ngoài, ông lại gửi thư về cho mọi người xem. :: Whenever: hễ khi nào.
+It was for him. :: Nó gửi cho chính ông.|Đó là thư do chính ông viết.|Nó không dành cho ông. :: for him: dành cho ông.
+Nobody knows exactly how many marriages the oak has made, but there must be more than a hundred. :: Không ai biết chính xác cây sồi đã se duyên bao nhiêu cặp, nhưng chắc phải hơn một trăm.|Không ai biết có bao nhiêu đám cưới dưới cây sồi, nhưng chắc chưa tới một trăm.|Mọi người biết rõ cây sồi đã được hơn một trăm tuổi khi có đám cưới đầu tiên. :: there must be: chắc hẳn có.
+The tree knows nothing at all. :: Cái cây thì chẳng biết gì hết.|Cái cây thì biết tất cả mọi chuyện.|Chẳng ai biết gì về cái cây. :: nothing at all: không gì hết.
+Perhaps that is the secret: if something is a little difficult, you treat it with more care. :: Có lẽ bí quyết là đây: thứ gì hơi khó có được thì ta nâng niu nó hơn.|Có lẽ bí mật là: thứ gì quá khó thì ta chẳng quan tâm nữa.|Có lẽ vì giữ bí mật hơi khó nên ta phải cẩn thận hơn. :: treat with care: nâng niu.
+
+=== 14
+--- gram Adjectives and their partners | close to, jealous of, patient with · 12 questions | Adjectives don’t like to be alone. “Jealous” goes out with “of”, and “kind” is married to “to”. Don’t mix up the couples!
+R of | jealous, proud, fond, afraid, tired, ashamed **of** | She’s **proud of** her son.
+R to | close, kind, rude, similar, loyal, married **to** | He’s **married to** a pilot.
+R with | angry, patient, satisfied, in touch **with** | Be **patient with** him.
+R about, on, for | worried, excited **about** · keen **on** · famous, responsible **for** | I’m not **keen on** parties.
+She’s very close [[to]] her grandfather. :: close <b>to</b>.
+My little brother is jealous ___ the new baby. :: of|to|with :: jealous <b>of</b>.
+Are you still in touch [[with]] your old neighbours? :: in touch <b>with</b>.
+I’m really ___ about the school trip! :: excited|keen|fond :: <b>excited about</b>.
+Be patient [[with]] her. She’s only five. :: patient <b>with</b> somebody.
+He’s very fond ___ his old bicycle. :: of|on|about :: fond <b>of</b>.
+You should be [[ashamed]] of yourself! (SHAME) :: <b>ashamed of</b>: xấu hổ về.
+It was very kind ___ you to help me. :: of|to|with :: It is kind <b>of</b> somebody <b>to</b> V.
+Find the mistake: “She is married with a baker.” :: with|is|baker :: married <b>to</b>.
+Find the mistake: “I’m worried for my exam.” :: for|worried|exam :: worried <b>about</b>.
+~My mother is never satisfied with my haircut. :: satisfied with.
+~Your bag is very similar to mine. :: similar to.
+--- build Build your writing – Keeping in touch (introduction and overview) | Step 2: sentences · Step 3: two first paragraphs | Two charts need two verbs, but only one overview. Say what changed, and then say for whom!
+C {"kind":"multi","charts":[{"kind":"line","title":"How people in Alby kept in touch with their family, 1995–2025 (% who did this every week)","x":[1995,2005,2015,2025],"series":[["Phone calls",[85,80,62,45]],["Letters",[40,22,10,4]],["Video calls",[0,5,38,66]]],"unit":"%"},{"kind":"gbar","title":"Phone calls and video calls by age group, 2025 (%)","x":["16–29","30–59","60 and over"],"series":[["Phone calls",[21,44,70]],["Video calls",[85,68,45]]],"unit":"%"}]}
+The line graph shows how people kept in touch, ___ the bar chart compares three age groups. :: while|because|unless :: Nối hai hình: <b>while</b>.
+The line graph covers the period [[between]] 1995 and 2025. (b…) :: <b>between</b> … and ….
+Which word can replace “three age groups”? :: the young, the middle-aged and the old|the elderly only|families :: Diễn đạt lại bằng tên từng nhóm.
+Overall, video calls [[replaced]] the phone as the main way to keep in touch. (replace) :: Quá khứ: <b>replaced</b>.
+…, a ___ that was strongest among young people. :: trend|group|chart :: Gọi lại cả ý trước: <b>a trend that</b>.
+With the [[exception]] of the oldest group, people preferred video calls. (EXCEPT) :: with the <b>exception</b> of: trừ.
+Which is NOT good for an overview? :: The figure for letters was 22% in 2005.|Letters almost disappeared.|Older people still liked the phone. :: Overview không nêu con số.
+Find the mistake: “The line graph shows how did people keep in touch.” :: did people keep|line graph|in touch :: how + S + V: how people <b>kept</b>.
+~The only group that preferred the phone was the oldest. :: the only group that.
+~Letters were hardly used at the end of the period. :: were hardly used: bị động.
+--- cloze Step 3 | Introduction and overview · 12 gaps
+The line graph shows [[how]] people in Alby kept in touch with [[their]] families between 1995 [[and]] 2025, [[while]] the bar chart compares the use of phone calls and video calls in three age [[groups]] in the last of these years.
+Overall, video calls [[took]] the place of phone calls [[as]] the most common form of contact, and letters became very [[rare]]. This change was [[strongest]] among young people. The [[only]] exception was the oldest group, [[who]] still preferred to use the phone, although [[almost]] half of them made video calls, too.
+--- para Your turn: evenings in Corley (introduction and overview) | 60
+C {"kind":"multi","charts":[{"kind":"line","title":"How people in Corley spent their evenings, 1995–2025 (hours a week)","x":[1995,2005,2015,2025],"series":[["With the family",[12,11,9,10]],["With neighbours",[6,4,2,3]],["Alone with a screen",[5,9,16,14]]],"unit":""},{"kind":"gbar","title":"Hours a week by age group, 2025","x":["16–29","30–59","60 and over"],"series":[["With neighbours",[1,3,5]],["Alone with a screen",[22,13,8]]],"unit":""}]}
+T Write the introduction (one sentence about each chart) and the overview for these charts.
+S Introduction | **The line graph shows how** … **, while the bar chart compares** … | 30
+S Overview: what changed? | **Overall,** … **replaced** … **as** … | 18
+S Overview: for whom? | **…, a trend that was** … **among** … | 12
+K You used two different verbs in the introduction
+K There are no numbers of hours in the overview
+K You said which age group was different
+M The line graph shows how much time people in Corley spent with their family, with neighbours and alone with a screen between 1995 and 2025, while the bar chart compares neighbours and screens in three age groups. / Overall, screens replaced the family as the most common company in the evening, a trend that was strongest among young people. Although neighbours became less important, the oldest group still spent a lot of time with them.
+--- rnew The library where you borrow people | True / False / Not Given, Sentence completion · 12 questions · 20 minutes | “I’d like to borrow a policeman, please.” “I’m sorry, he’s out. Would you like a beekeeper?” Shhh! This is a library!
+rub Questions 1–6: TRUE, FALSE or NOT GIVEN. Questions 7–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post Imagine that you are a book in this library. What is your title?
+---
+H Questions 1–6
+T The first Human Library was part of a music festival. :: TRUE :: Lần đầu ở một <b>lễ hội âm nhạc</b> năm 2000.
+T At the beginning, the organisers were worried that nobody would come. :: TRUE :: Họ <b>sợ không ai tới</b>.
+T The “books” are paid for every conversation. :: FALSE :: Họ là <b>tình nguyện viên</b>, không nhận tiền.
+T You can keep a “book” for as long as you like. :: FALSE :: Chỉ <b>nửa tiếng</b>.
+T Most readers are students at a university. :: NOT GIVEN :: Bài <b>không nói</b> ai đọc nhiều nhất.
+T A “book” may refuse to answer a question. :: TRUE :: “That page <b>isn’t written yet</b>.”
+H Questions 7–12
+N Ronni Abergel and his friends wanted to fight against [[violence]]. :: muốn chống <b>violence</b>.
+N Readers choose a book from a list of [[titles]]. :: chọn theo <b>titles</b>.
+N Readers must bring the book back in the same [[condition]]. :: trả lại trong cùng <b>condition</b>.
+N The policeman and the young football fan talked for [[hours]]. :: trò chuyện hàng <b>hours</b>.
+N Many people are afraid of asking [[questions]] because they don’t want to be rude. :: ngại đặt <b>questions</b>.
+N Today there are libraries of this kind in more than eighty [[countries]]. :: hơn tám mươi <b>countries</b>.
+---
+[A] At first sight, it looks like any other library. There is a desk, there are quiet corners with chairs, and there is a friendly person who asks for your card. But there are no shelves. Instead, people are sitting at a table, drinking tea and waiting to be borrowed. One of them is blind. One has been in prison. One is a beekeeper with tattoos all over his face. {{8 You look at a list of titles, you choose one, and a minute later, your “book” shakes your hand.}}
+[B] The idea was born in Copenhagen. A young man called Ronni Abergel and some friends had started {{7 a group against violence}} after one of them had been attacked in the street. In the year 2000, {{1 they were asked to do something at a big music festival}}, and they wanted to bring people together who would normally never talk to each other. They found about fifty “books”: a policeman, a feminist, a politician, a football fan. {{2 Then they got nervous. What if nobody came? If that happened, they thought, the books would simply have to read each other.}}
+[C] It happened, in a way. Before the doors opened, {{10 the policeman sat down next to a football fan who had had a lot of trouble with the police. When the first readers arrived, the two of them were still talking, and they went on for hours.}} In four days, more than a thousand people borrowed a book. Nobody had expected that.
+[D] The rules have hardly changed since then. {{4 You can borrow a person for half an hour}}, alone or in a small group. You can’t take your book home, and {{9 you must bring it back in the same condition in which you got it}}, so please don’t shout at it or spill coffee on it. You may ask anything you like. {{6 The book, however, doesn’t have to answer. Some of them just smile and say: “That page isn’t written yet.”}} {{3 All the books are volunteers, and nobody gets any money.}} They get a free lunch, and now and then, a reader who cries.
+[E] Why does it work? Most of us are not really unkind. {{11 We are afraid of asking questions, because we don’t want to be rude}}, so we look away and fill the gap with our own stories. In this library, the question is a polite thing to do. It’s the reason why the other person has come. A woman who had borrowed a man with tattoos told a newspaper that she had been a little afraid of him. After ten minutes, they were talking about their dogs. “If I had seen him on a bus,” she said, “I would have changed my seat.”
+[F] {{12 Today, there are Human Libraries in more than eighty countries}}, in schools, in companies and even on a boat. Some “books” have been borrowed hundreds of times and say that they have learned more than their readers. Nobody claims that thirty minutes can change the world. But it’s hard to hate somebody when you know the name of his dog.
+--- rlex
+blind | adjective | not able to see | mù | unable to see | The [[blind]] man knows every step in this house.
+tattoo | noun | a picture on your skin that doesn’t wash off | hình xăm | a picture on the skin | She has a [[tattoo]] of a small fish on her arm.
+festival | noun | a big public party with music, films or food | lễ hội | a big public event | We slept in a tent at the music [[festival]].
+politician | noun | a person whose job is in politics | chính trị gia | a person who works in politics | The [[politician]] shook two hundred hands.
+trouble | noun | problems or difficulties | rắc rối | problems | My son is in [[trouble]] at school again.
+spill | verb | to let a drink fall out of its cup | làm đổ | pour by mistake | Don’t [[spill]] your juice on my book!
+volunteer | noun | a person who works without being paid | tình nguyện viên | someone who works for free | Every [[volunteer]] gets a T-shirt and a sandwich.
+unkind | adjective | not nice to other people | không tử tế | the opposite of kind | That was an [[unkind]] thing to say.
+rude | adjective | not polite | thô lỗ | the opposite of polite | It’s [[rude]] to look at your phone during dinner.
+hate | verb | to not like something at all | ghét | the opposite of love | I [[hate]] getting up when it’s dark.
+--- rtrans
+At first sight, it looks like any other library. :: Thoạt nhìn, nó trông như mọi thư viện khác.|Thoạt nhìn, nó chẳng giống thư viện nào khác.|Nhìn kỹ thì nó giống một thư viện khác. :: at first sight: thoạt nhìn.
+Instead, people are sitting at a table, drinking tea and waiting to be borrowed. :: Thay vào đó, có những người ngồi quanh bàn, uống trà và chờ được mượn.|Thay vào đó, có những người ngồi uống trà và chờ mượn sách.|Thay vào đó, người ta mượn bàn để ngồi uống trà. :: waiting to be borrowed: bị động.
+What if nobody came? :: Lỡ không ai tới thì sao?|Tại sao không ai tới?|Ai đã nói là không tới? :: What if: lỡ … thì sao.
+If that happened, they thought, the books would simply have to read each other. :: Họ nghĩ, nếu chuyện đó xảy ra thì đơn giản là các “cuốn sách” phải đọc lẫn nhau.|Họ nghĩ, nếu chuyện đó xảy ra thì mọi người sẽ phải tự mang sách tới.|Họ nghĩ, chuyện đó xảy ra vì các “cuốn sách” đã đọc nhau rồi. :: each other: lẫn nhau.
+Nobody had expected that. :: Không ai ngờ tới điều đó.|Không ai mong điều đó nữa.|Ai cũng đã đoán trước điều đó. :: expect: ngờ tới, mong đợi.
+The rules have hardly changed since then. :: Từ đó tới nay, nội quy hầu như không đổi.|Từ đó tới nay, nội quy đã khó hơn nhiều.|Từ đó tới nay, nội quy thay đổi liên tục. :: hardly: hầu như không.
+Some of them just smile and say: “That page isn’t written yet.” :: Vài người chỉ cười và nói: “Trang đó chưa được viết.”|Vài người chỉ cười và nói: “Trang đó viết dở quá.”|Vài người cười vì trang đó đã được viết rồi. :: not … yet: chưa.
+Most of us are not really unkind. :: Hầu hết chúng ta không hẳn là người xấu tính.|Hầu hết chúng ta thật sự không tử tế.|Không ai trong chúng ta là người tử tế. :: not really unkind: không hẳn xấu tính.
+In this library, the question is a polite thing to do. :: Trong thư viện này, đặt câu hỏi là một việc lịch sự.|Trong thư viện này, câu hỏi phải viết cho lịch sự.|Trong thư viện này, giữ im lặng mới là lịch sự. :: a polite thing to do: việc lịch sự.
+After ten minutes, they were talking about their dogs. :: Mười phút sau, họ đã trò chuyện về mấy con chó của mình.|Mười phút sau, chó của họ bắt đầu sủa.|Họ nói chuyện với nhau mười phút rồi dắt chó đi dạo. :: were talking about: đang nói về.
+“If I had seen him on a bus,” she said, “I would have changed my seat.” :: “Nếu gặp anh ấy trên xe buýt,” cô nói, “tôi đã đổi chỗ ngồi rồi.”|“Khi gặp anh ấy trên xe buýt,” cô nói, “tôi đã nhường chỗ cho anh.”|“Nếu gặp anh ấy trên xe buýt,” cô nói, “tôi đã ngồi xuống cạnh anh.” :: If + had V3, would have V3: trái với quá khứ.
+But it’s hard to hate somebody when you know the name of his dog. :: Nhưng khó mà ghét một người khi bạn biết tên con chó của họ.|Nhưng thật khó nhớ tên con chó của người mà bạn ghét.|Nhưng người ta hay ghét nhau vì những con chó. :: hard to hate: khó mà ghét.
+
+=== 15
+--- gram Admit, deny, pretend | -ing, to V, or of doing? · 12 questions | The dog denied eating the sausage. He pretended to be asleep. But there was ketchup on his nose!
+R + V-ing | admit, deny, regret, avoid **doing** | He **denied taking** it.
+R + to V | pretend, refuse, claim, promise **to do** | She **refused to answer**.
+R + somebody of V-ing | accuse, suspect somebody **of doing** | They **accused** him **of lying**.
+R + to V-ing | confess **to doing** | He **confessed to breaking** it.
+He denied [[opening]] (open) my letter. :: deny + <b>V-ing</b>.
+She pretended ___ asleep when her mother came in. :: to be|being|be :: pretend <b>to</b> V.
+They accused the cat [[of]] stealing the fish. :: accuse somebody <b>of</b> V-ing.
+In the end, he confessed to ___ the window. :: breaking|break|broke :: confess to + <b>V-ing</b>.
+I regret [[telling]] (tell) him the truth. :: regret + <b>V-ing</b>: hối tiếc vì đã.
+He refused [[to]] show us his ticket. :: refuse <b>to</b> V.
+She always avoids ___ about her age. :: talking|to talk|talk :: avoid + <b>V-ing</b>.
+He claims [[to]] be a prince. He lives in a tent. :: claim <b>to</b> V: tự nhận là.
+Find the mistake: “She admitted to take the last biscuit.” :: take|last|She :: admit to + <b>taking</b>.
+Find the mistake: “They suspected him to lie.” :: to lie|suspected|They :: suspect somebody <b>of lying</b>.
+~He promised never to lie to me again. :: promise (never) to V.
+~Nobody admitted eating the last piece of cake. :: admit + V-ing.
+--- build Build your writing – Keeping in touch (the line graph) | Step 2: sentences · Step 3: body paragraph 1 | Three lines, one story. Start with the hero, follow it to the turning point, and don’t forget the quiet one!
+C {"kind":"line","title":"How people in Alby kept in touch with their family, 1995–2025 (% who did this every week)","x":[1995,2005,2015,2025],"series":[["Phone calls",[85,80,62,45]],["Letters",[40,22,10,4]],["Video calls",[0,5,38,66]]],"unit":"%"}
+Which line should come first in your paragraph? :: phone calls|letters|video calls :: Cao nhất lúc đầu kỳ.
+At the beginning of the [[period]], phone calls were by far the most common way. (p…) :: at the beginning of the <b>period</b>.
+In 1995, phone calls were ___ as popular as letters. :: more than twice|half|three times :: 85 và 40: hơn gấp đôi.
+This figure fell [[slowly]] at first, but much faster after 2005. (SLOW) :: Trạng từ: <b>slowly</b>.
+The use of letters fell [[steadily]], from 40% to 4%. (STEADY) :: <b>steadily</b>: đều đặn.
+Video calls showed the ___ pattern: they rose from nothing to 66%. :: opposite|same|quiet :: Ngược lại với hai đường kia.
+The turning point came [[between]] 2015 and 2025, when video calls took the lead. (b…) :: <b>between</b> … and ….
+Find the mistake: “Letters have fallen to 4% in 2025.” :: have fallen|Letters|to :: Mốc thời gian đã qua: <b>fell</b>.
+~By 2025, two thirds of the people made video calls. :: By + mốc thời gian; 66% khoảng 2/3.
+~Hardly anybody wrote letters at the end of the period. :: Hardly anybody: hầu như không ai.
+--- cloze Step 3 | Put body paragraph 1 together · 12 gaps
+At the [[beginning]] of the period, 85% of the people in Alby phoned their families every week. This was more than [[twice]] as many as those [[who]] wrote letters. Both figures then [[fell]], but not in the same way. Letters dropped [[steadily]] and had almost [[disappeared]] by 2025. Phone calls stayed popular [[until]] 2005 and lost ground after [[that]], ending at 45%. Video calls showed the [[opposite]] pattern. They started [[from]] zero, jumped to 38% in 2015 and finally [[overtook]] the phone, [[reaching]] 66%.
+--- para Your turn: evenings in Corley (body 1) | 75
+C {"kind":"line","title":"How people in Corley spent their evenings, 1995–2025 (hours a week)","x":[1995,2005,2015,2025],"series":[["With the family",[12,11,9,10]],["With neighbours",[6,4,2,3]],["Alone with a screen",[5,9,16,14]]],"unit":""}
+T Write body paragraph 1: tell the story of the three lines.
+S The first hero | **At the beginning of the period,** … | 20
+S The rising line | … **rose from** … **to** … , **overtaking** … | 22
+S The turning point | **before falling** / **after reaching** … | 12
+S The quiet lines | … **followed a similar pattern** … | 20
+K You named every line
+K You used “before / after + V-ing” once
+K You used the past tense
+M At the beginning of the period, people spent twelve hours a week with their family, which was twice as long as with their neighbours. Both figures then fell slowly and reached their lowest point in 2015, before recovering a little. The time in front of a screen followed a very different pattern. It rose from five to sixteen hours in only twenty years, overtaking the family after 2005, and then fell to fourteen in 2025. It was still in first place at the end.
+--- lex
+allow | verb | to let somebody do something | cho phép | let | They don’t [[allow]] dogs in the museum.
+repair | verb | to make something work again | sửa chữa | fix | He tried to [[repair]] the radio with a spoon.
+pigeon | noun | a grey bird that lives in cities | bồ câu | a grey city bird | A fat [[pigeon]] stole my sandwich.
+chest | noun | the front part of your body, below your neck | ngực | the front of the body | The baby fell asleep on his father’s [[chest]].
+mostly | adverb | in most cases | phần lớn | mainly | My friends are [[mostly]] older than me.
+wing | noun | the part of a bird that it uses to fly | cái cánh | a bird flies with it | The little bird had broken its [[wing]].
+hollow | adjective | empty inside | rỗng | empty inside | The old tree is [[hollow]], and a family of owls lives in it.
+fire | verb | to shoot with a gun | bắn | shoot | The soldiers were told not to [[fire]].
+alphabet | noun | all the letters of a language in order | bảng chữ cái | from A to Z | My daughter can sing the [[alphabet]] backwards.
+take place | phrase | to happen | diễn ra | happen | The wedding will [[take place]] on a boat.
+--- lmiss
+Gap 1 – “choose a false ___” :: something that you can write on a card|a door|a number of hours :: Viết lên tấm thẻ.
+Gap 2 – “the radio is hidden in the ___” :: a part of a shoe|a part of the house|a kind of radio :: Giày gồm những phần nào?
+Gap 3 – “every ___ seconds” :: a number|a day|an adjective :: every + số + seconds.
+Gap 4 – “found by a boy who sold ___” :: a plural noun|a place|a verb :: sold + danh từ.
+Gap 5 – “it was really a ___” means that it ___. :: only looked like a lipstick|was very expensive|was red :: really: thật ra là.
+Gap 7 – “Open a door without a ___” may be said as ___. :: “I won’t give you a …”|“I’ve got two … for you”|“the door is open” :: without = không đưa cho.
+Gap 8 – “are usually the ___” :: the strongest form of an adjective|a noun|a verb :: the + tính từ so sánh nhất.
+Gap 10 – “look at the big ___ near the exit” :: a thing on the wall|a person|a time :: Một vật ở gần lối ra.
+--- lseg
+0 :: What is the rule for the next hour? :: Nobody may use a real name.|Nobody may speak.|Nobody may leave the group. :: nobody … is allowed to use a real one.
+1 :: What was the diplomat’s problem? :: Strangers could hear everything that he said.|His shoes were too small.|His radio was broken. :: told his secrets to the whole world.
+2 :: What can you see on many of the pictures? :: fields and parts of the bird|soldiers and bridges|the face of the chemist :: mostly fields, and quite often, a wing.
+3 :: How did they find the secret of the coin? :: It fell and broke.|It was too heavy.|The police opened it. :: one coin broke open.
+4 :: What was special about the gun? :: It worked only one time.|It was made of glass.|It never worked. :: It could be fired only once.
+6 :: Who is better at opening the door than engineers? :: children|police officers|parents :: It’s children aged nine to twelve.
+7 :: Why did the guide get a bowl of ice? :: He made a mistake in the code.|It was very hot.|The café had no sandwiches. :: You have to write your order in code.
+8 :: What is the guide’s advice? :: Don’t leave too quickly.|Comb your hair.|Buy a mirror. :: Please look at it a little longer.
+--- ldic
+Guide :: Please come in quickly, and don’t look [[behind]] you.
+Guide :: They’re a bit [[ugly]], aren’t they?
+Guide :: It isn’t [[alive]], don’t worry.
+Guide :: The camera took a picture every thirty seconds, all by [[itself]].
+Guide :: It took the police four years to [[understand]] what it was.
+Guide :: There are ten small [[differences]], and you’ve got two minutes.
+Guide :: Nobody knows why, and their parents are a little [[worried]].
+Guide :: And one last piece of [[advice]].
+
+=== 16
+--- gram Feelings in the right form | -ed, -ing, un-, -ful, -less · 12 questions | “I am boring” and “I am bored” are two very different problems. The second one can be solved with a good book!
+R How you feel | **-ed**: bored, embarrassed, disappointed **(by / with)** | I was **embarrassed**.
+R What makes you feel so | **-ing**: boring, embarrassing, annoying | an **embarrassing** question
+R With and without | care**ful** – care**less** · help**ful** – help**less** | Words can be **hurtful**.
+R The opposite | **un**kind, **dis**honest, **im**patient, **in**sensitive | That was **insensitive**.
+It was so ___! I called my teacher “Mum”. :: embarrassing|embarrassed|embarrass :: Điều gây ngượng: <b>-ing</b>.
+We were [[disappointed]] with the food. (DISAPPOINT) :: Cảm giác của người: <b>-ed</b>.
+His stories are so long that everybody is ___ after a minute. :: bored|boring|boredom :: Người cảm thấy: <b>bored</b>.
+Don’t be so [[impatient]]! The soup needs ten more minutes. (PATIENT) :: im + patient.
+Her [[honesty]] surprised everybody. (HONEST) :: Danh từ: <b>honesty</b>.
+A ___ person breaks things because he doesn’t pay attention. :: careless|careful|caring :: <b>careless</b>: bất cẩn.
+[[Jealousy]] has ended many friendships. (JEALOUS) :: Danh từ: <b>jealousy</b>.
+It’s very [[annoying]] when people whisper in the cinema. (ANNOY) :: <b>annoying</b>: gây khó chịu.
+Find the mistake: “I’m very interesting in birds.” :: interesting|very|birds :: Cảm giác của người: <b>interested</b> in.
+Find the mistake: “He was very insensitive of her feelings.” :: of|very|feelings :: insensitive <b>to</b>.
+~It was unkind of you to laugh at him. :: It was + tính từ + of somebody + to V.
+~She felt lonely in a city full of people. :: feel + tính từ.
+--- build Build your writing – Keeping in touch (the bar chart) | Step 2: sentences · Step 3: body paragraph 2 | Bars are not a story, they are a competition. Go from the youngest to the oldest, and say who wins and by how much!
+C {"kind":"gbar","title":"Phone calls and video calls by age group, Alby, 2025 (%)","x":["16–29","30–59","60 and over"],"series":[["Phone calls",[21,44,70]],["Video calls",[85,68,45]]],"unit":"%"}
+What happens to phone calls from left to right? :: They become more common with age.|They become less common with age.|They stay the same. :: 21, 44, 70: tăng theo tuổi.
+The use of video calls [[decreases]] with age. (d…) :: <b>decrease with age</b>: giảm theo tuổi.
+Young people were four times [[as]] likely to make a video call as a phone call. :: four times <b>as</b> likely … as.
+The ___ you are, the more you like the phone. :: older|old|oldest :: the + so sánh hơn.
+The gap is widest [[among]] the youngest, with 64 points. (a…) :: <b>among</b> + nhóm người.
+In the middle group, video calls lead ___ 24 points. :: by|with|of :: 68 − 44 = 24: lead <b>by</b>.
+The opposite pattern can be [[seen]] in phone calls. (see) :: can be + V3: <b>seen</b>.
+Find the mistake: “People over 60 are most likely to phone as to make a video call.” :: most|over|to phone :: more likely … <b>than</b>.
+~Almost half of the oldest group made video calls. :: 45%: gần một nửa.
+~The phone was still the favourite of the older generation. :: the older generation: thế hệ lớn tuổi.
+--- cloze Step 3 | Put body paragraph 2 together · 12 gaps
+The bar chart shows [[clear]] differences [[between]] the age groups. Among people aged 16 to 29, 85% made video calls every week, [[compared]] with only 21% who used the phone. In other [[words]], video calls were four [[times]] as popular. In the middle group, they were still in first [[place]], but the gap was much [[smaller]].
+The [[opposite]] pattern can be seen among those of 60 and [[over]]. Seven out of [[ten]] older people preferred to phone, [[although]] almost half of them had also [[learned]] how to make a video call.
+--- para Your turn: evenings in Corley (body 2) | 70
+C {"kind":"gbar","title":"Hours a week by age group, Corley, 2025","x":["16–29","30–59","60 and over"],"series":[["With neighbours",[1,3,5]],["Alone with a screen",[22,13,8]]],"unit":""}
+T Write body paragraph 2: compare the three age groups.
+S Open | **The bar chart shows** … | 12
+S The youngest | **Among people aged** … | 22
+S The pattern | **The older** … **, the** … | 18
+S The opposite | **The opposite pattern can be seen** … | 18
+K You compared all three groups
+K You used “times as … as” or “a gap of”
+K You didn’t repeat the line graph
+M The bar chart shows that age made a big difference in 2025. Among people aged 16 to 29, screens took up twenty-two hours a week, which was more than twenty times as long as neighbours. The older people were, the less time they spent in this way. For those of 60 and over, it was only eight hours. The opposite pattern can be seen in the time with neighbours, which rose with age, from one hour a week to five.
+--- lex
+cross | verb | to put one arm or leg over the other | bắt chéo | put one over the other | Don’t [[cross]] your legs on the plane.
+nonsense | noun | ideas that are not true or silly | chuyện vớ vẩn | something silly and untrue | Flying elephants? What [[nonsense]]!
+single | adjective | only one | duy nhất, một | only one | He didn’t say a [[single]] word.
+seem | verb | to look as if it is true | dường như | look, appear | You [[seem]] tired. Did you sleep well?
+careful | adjective | trying not to make a mistake or have an accident | cẩn thận | paying attention | Be [[careful]]! The plate is hot.
+order | verb | to ask for food or drink in a café | gọi món | ask for in a café | Let’s [[order]] a pizza with everything on it.
+finger | noun | one of the five long parts of your hand | ngón tay | a part of the hand | She has a ring on every [[finger]].
+appear | verb | to start to be seen | xuất hiện | come into sight | When the clouds [[appear]], run home!
+on purpose | phrase | because you wanted to do it | cố ý | not by accident | I didn’t break it [[on purpose]]!
+calm | adjective | quiet and not nervous | bình tĩnh | not nervous | Stay [[calm]] and call the police.
+--- lmiss
+Gap 1 – “tests with single ___” :: a plural noun|a verb|a date :: single + danh từ.
+Gap 2 – “when they speak on the ___” :: a machine for talking|a kind of chair|a language :: speak on the + thiết bị.
+Gap 3 – “helps you to ___ difficult words” :: a verb|a noun|an adverb :: help somebody to + V.
+Gap 4 – “can mean “___””. What kind of word do you expect? :: yes or no|a long sentence|a name :: Cử chỉ đầu: có hoặc không.
+Gap 5 – “long eye contact may seem ___” :: an adjective|a noun|a place :: seem + tính từ.
+Gap 6 – “Counting in Germany begins with the ___” :: a part of the hand|a number|a drink :: Đếm bằng tay.
+Gap 8 – “when they have ___”. The lecturer talks about people who ___. :: see their friends|win a game alone|are at work :: Cười khi nhìn thấy bạn bè.
+Gap 10 – “take a slow ___” :: what you do with air|a bus|a photo :: take a … : hít thở.
+--- lseg
+0 :: Why may somebody cross their arms? :: They might just feel cold.|They always dislike you.|They want to sleep. :: maybe they’re just cold.
+1 :: What is wrong with the number 93? :: The tests didn’t use normal conversations.|It was printed wrongly.|It is only true for English. :: it can’t be used for normal conversation.
+2 :: Why do we move our hands when we speak? :: It helps the speaker.|It helps the listener.|It keeps the hands warm. :: we do it mostly for ourselves.
+2 :: What happened when people sat on their hands? :: It was harder to find words.|They spoke more loudly.|They told better stories. :: harder for them to remember difficult words.
+3 :: How can you get two beers in Germany by mistake? :: by showing your first finger|by showing your thumb|by moving your head :: people begin to count with the thumb.
+4 :: What is hard to do on purpose? :: a real smile|a polite smile|a game of bowling :: small lines appear around the eyes … hard to do on purpose.
+4 :: When did the bowling players smile? :: when they looked at their friends|when they knocked everything down|when they lost the game :: when they turned round and saw their friends.
+5 :: What does the lecturer say about the examiner? :: He is only human, too.|He likes crossed arms.|He will help you to breathe. :: The examiner is a human being, too.
+--- ldic
+Lecturer :: Are their arms [[crossed]]?
+Lecturer :: Well, [[forget]] it.
+Lecturer :: If it were true, you wouldn’t need to [[learn]] English.
+Lecturer :: Nobody can see them, and still, their free hand is [[dancing]].
+Lecturer :: Now, be careful when you [[travel]].
+Lecturer :: A smile is understood [[everywhere]], that’s true.
+Lecturer :: Forget all those [[rules]] about crossed arms.
+Lecturer :: It’s [[surprising]] how much calmer you’ll feel.
+
+=== 17
+--- gram The report grammar of Unit 21 | Time, groups, prepositions, if · 14 questions | Fourteen questions about lines, bars and broken hearts. If you get them all right, you may be very proud of yourself!
+R Time | **between** 1985 **and** 2025 · **until** 2015 · **by** 2025 · **before recovering** | It fell **until** 2020, **before rising** again.
+R Groups | **among** the young · **the older** …, **the less** … · **with age** | It rises **with age**.
+R Partners | close **to** · jealous **of** · satisfied **with** · worried **about** | She’s **worried about** him.
+R Conditions | If + had V3, would have V3 · **unless** · **in case** | I’d have called **if I’d known**.
+The figure for men rose from 8% to 24%, [[overtaking]] the figure for women. (overtake) :: Mệnh đề phân từ: <b>overtaking</b>.
+Loneliness was most common ___ people aged 16 to 24. :: among|between|by :: <b>among</b> + nhóm người.
+The gap between men and women [[narrowed]] until 2015. (NARROW) :: <b>narrow</b> (v): thu hẹp; quá khứ thêm -ed.
+The older people are, the ___ lonely they feel. :: less|least|little :: the + so sánh hơn: <b>less</b>.
+[[By]] 2025, more men than women lived alone. (B…) :: <b>By</b> + mốc thời gian.
+Many young people are worried ___ the future. :: about|for|of :: worried <b>about</b>.
+If they had talked to each other, they [[would]] have stayed friends. :: If + had V3, <b>would</b> have V3.
+Call your grandmother, ___ she calls you first and complains! :: before|unless|as long as :: trước khi.
+He denied [[feeling]] (feel) lonely. :: deny + <b>V-ing</b>.
+People living alone were ___ as likely to feel lonely as people living with others. :: twice|two|double :: <b>twice</b> as … as.
+Nobody is completely satisfied [[with]] their friends. :: satisfied <b>with</b>.
+Find the mistake: “Between the young, the figure was 38%.” :: Between|young|was :: Một nhóm người: <b>Among</b>.
+~The figure for women changed much less than for men. :: much less than.
+~You will feel better if you talk to somebody. :: will + V … if + hiện tại.
+--- build Build your writing – Pets in Dunsby | Step 2: sentences · Step 3: a very short report | Here is a small report before you repair the big one. Some people need friends with two legs, some with four!
+C {"kind":"multi","charts":[{"kind":"line","title":"Homes in Dunsby with a cat or a dog, 1995–2025 (%)","x":[1995,2005,2015,2025],"series":[["Dog",[30,27,25,26]],["Cat",[18,22,29,35]]],"unit":"%"},{"kind":"gbar","title":"Pet owners by age group, 2025 (%)","x":["18–34","35–64","65 and over"],"series":[["Dog",[14,33,28]],["Cat",[41,36,27]]],"unit":"%"}]}
+Which animal was more popular in 1995? :: the dog|the cat|both the same :: 30% so với 18%.
+Cats [[overtook]] dogs between 2005 and 2015. (overtake) :: Quá khứ: <b>overtook</b>.
+The share of homes with a cat almost ___ in thirty years. :: doubled|tripled|halved :: 18 lên 35: gần gấp đôi.
+The figure for dogs changed very [[little]]. (l…) :: change very <b>little</b>: thay đổi rất ít.
+Among the youngest group, cats were almost three [[times]] as popular as dogs. (t…) :: 41 và 14: gần ba lần.
+Which sentence is about both charts? :: Cats became the favourite pet, above all among young people.|In 2015, 25% of the homes had a dog.|The oldest group had 28% and 27%. :: Xu hướng cộng nhóm tuổi.
+In the oldest group, there was hardly any [[difference]] between the two. (DIFFER) :: hardly any <b>difference</b>.
+Find the mistake: “The number of homes with a cat rose from 18% to 35%.” :: number|homes|rose :: Là phần trăm: <b>share / proportion</b>.
+~Dogs were most popular in the middle age group. :: in the … age group.
+~The popularity of cats decreases with age. :: decrease with age.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The line graph shows the percentage of homes in Dunsby [[with]] a dog or a cat between 1995 and 2025. The bar chart compares [[three]] age groups in 2025.
+Overall, cats took [[over]] from dogs as the favourite pet, [[especially]] among young people.
+In 1995, 30% of the homes had a dog, and only 18% had a cat. The figure for cats rose [[steadily]], [[overtaking]] dogs [[before]] 2015. Dogs, by contrast, [[lost]] only four points in the [[whole]] period.
+In 2025, the youngest owners were almost three times as [[likely]] to have a cat as a dog. In the middle group, the gap was only three [[points]], and among the oldest, it had almost [[disappeared]].
+--- rnew Two old friends and a gate | Matching headings, Short answer · 12 questions · 20 minutes | They hadn’t seen each other for more than twenty years. They couldn’t write, they couldn’t phone, and both of them weighed four tons!
+rub Questions 1–6: the passage has six paragraphs, A–F. Choose the correct heading for each paragraph. Write i–viii. Questions 7–12: answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer.
+post Is there somebody that you haven’t seen for a long time? What would you say first?
+---
+H Questions 1–6
+P <b>List of headings</b><br>i The answer in an old photograph<br>ii A hard life in the circus<br>iii A night of noise and bent iron<br>iv How to train a young elephant<br>v A quiet arrival at a new home<br>vi Like mother and daughter<br>vii What scientists think about it<br>viii An accident on the motorway
+M Paragraph A :: v :: Shirley <b>tới khu bảo tồn</b>.
+M Paragraph B :: ii :: Cuộc đời ở <b>rạp xiếc</b>, chân bị gãy.
+M Paragraph C :: iii :: Đêm đó hai con <b>gầm lên, bẻ cong song sắt</b>.
+M Paragraph D :: i :: Giấy tờ và hình cũ cho thấy chúng <b>từng ở chung</b>.
+M Paragraph E :: vi :: Chúng <b>không rời nhau</b> như mẹ con.
+M Paragraph F :: vii :: Nhà khoa học nói về <b>trí nhớ của voi</b>.
+H Questions 7–12
+N What did the keeper take off Shirley’s leg? [[a chain|chain|the chain|her chain|last chain]] :: tháo <b>chain</b> khỏi chân.
+N Where did Shirley work after the circus? [[a zoo|zoo|in a zoo|small zoo|a small zoo]] :: ở một <b>zoo</b> nhỏ.
+N What did the two elephants use to touch each other? [[their trunks|trunks|the trunks]] :: chạm nhau bằng <b>trunks</b>.
+N What time of year had they spent together long ago? [[the winter|winter|one winter|a winter]] :: ở chung một <b>winter</b>.
+N What did Shirley use to protect Jenny from the sun? [[her body|body|own body|her own body]] :: lấy <b>body</b> che nắng.
+N What kind of animals lead an elephant family? [[old females|females|old female|the females]] :: con <b>old females</b> dẫn đàn.
+---
+[A] On a hot evening in July 1999, a large lorry stopped in front of a barn in the hills of Tennessee. {{1 Inside was an elephant called Shirley, and she was 51 years old.}} She was the newest guest of a sanctuary, a place where old elephants can walk through the forest and never have to work again. The man who had looked after her for twenty-two years had come along. {{7 He bent down and took the chain off her leg for the last time}}, and then he stood there and cried. “She’ll never have to wear one again,” he said.
+[B] Shirley deserved a rest. Born in Asia, she had been caught when she was small and {{2 sold to a circus, where she spent more than twenty years. She had stood on two legs in front of millions of people. She had survived a fire on a ship. Another elephant had broken her back leg}}, and it had never healed properly, so she walked with difficulty. {{8 After that, she had lived in a small zoo in Louisiana.}} In all those years, she hadn’t met a single animal of her own kind.
+[C] That night, the keepers put Shirley in a stall behind a strong gate. One after another, the other elephants came to say hello. The last one was Jenny, who was much younger. As soon as she saw the newcomer, she became strangely nervous. {{9 The two of them put their trunks through the bars and touched each other’s faces.}} Jenny wanted to get closer. She pushed, and then Shirley pushed, too. {{3 They roared so loudly that nobody in the area could sleep, and the iron bars, which were as thick as an arm, began to bend.}} In the end, the keepers opened the gate. If they hadn’t, there would have been no gate left.
+[D] What was going on? Elephants are usually friendly to a stranger, but not like this. {{4 The next day, someone looked through the old papers of both animals, and there it was, together with a photograph.}} In the 1970s, {{10 Shirley and Jenny had spent one winter in the same circus.}} Shirley had been a strong young animal then, and Jenny a baby who had lost her mother. They hadn’t seen each other for more than twenty-two years.
+[E] {{5 From that day on, they were never more than a few metres apart. Shirley behaved exactly like a mother.}} When Jenny lay down to sleep in the grass, {{11 Shirley stood next to her and protected her from the sun with her body.}} They ate together, they bathed together, and if one of them went behind a tree, the other one called. This went on for seven years, until Jenny fell ill. On her last days, Shirley stayed beside her, and when it was over, she walked into the forest alone and didn’t eat for two days.
+[F] People often ask whether animals can really be friends, or whether we only see what we want to see. {{6 Those who study elephants are careful with big words, but on this point, they have few doubts.}} {{12 An elephant family is led by old females}}, and everybody’s life depends on what they remember: where there was water thirty years ago, and who was kind. An elephant that forgot its friends wouldn’t survive for long. So they don’t need photographs, as we do. They only need a gate, and somebody who opens it.
+--- rlex
+barn | noun | a large building on a farm for animals or hay | nhà kho, chuồng | a farm building | The cows sleep in the [[barn]].
+chain | noun | many metal rings that are connected | dây xích | rings of metal | The dog broke its [[chain]] and ran away.
+rest | noun | time when you don’t work | sự nghỉ ngơi | a break | You look tired. You need a [[rest]].
+heal | verb | to become healthy again | lành lại | get better | The cut on my hand will [[heal]] in a week.
+keeper | noun | a person who looks after animals in a zoo | người chăm thú | somebody who looks after animals | The [[keeper]] gave the monkey a banana.
+strangely | adverb | in an unusual way | một cách lạ lùng | in an unusual way | The street was [[strangely]] quiet that night.
+roar | verb | to make a very loud, deep noise like a lion | gầm | shout like a lion | We heard a lion [[roar]] in the dark.
+thick | adjective | not thin | dày | the opposite of thin | The walls of the castle are two metres [[thick]].
+apart | adverb | away from each other | cách nhau | not together | The two villages are only a mile [[apart]].
+beside | preposition | next to | bên cạnh | next to | Come and sit [[beside]] me.
+--- rtrans
+Shirley deserved a rest. :: Shirley xứng đáng được nghỉ ngơi.|Shirley phải nghỉ việc.|Shirley từ chối nghỉ ngơi. :: deserve: xứng đáng.
+In all those years, she hadn’t met a single animal of her own kind. :: Suốt những năm ấy, nó chưa gặp một con vật nào cùng loài.|Suốt những năm ấy, nó chỉ gặp một con vật cùng loài.|Suốt những năm ấy, nó chưa gặp con vật nào tử tế. :: of her own kind: cùng loài với nó.
+One after another, the other elephants came to say hello. :: Lần lượt từng con, những con voi khác tới chào.|Tất cả những con voi khác cùng chạy tới chào một lúc.|Hết con này tới con kia, đàn voi lần lượt bỏ đi. :: one after another: lần lượt từng con.
+As soon as she saw the newcomer, she became strangely nervous. :: Vừa thấy con voi mới tới, nó bồn chồn một cách lạ lùng.|Trước khi thấy con voi mới tới, nó đã rất bồn chồn.|Vừa tới nơi, nó thấy một con voi lạ đang bồn chồn. :: As soon as: vừa … thì.
+In the end, the keepers opened the gate. :: Cuối cùng, người chăm voi mở cổng.|Ở cuối con đường, người chăm voi xây một cái cổng.|Cuối cùng, người chăm voi khóa chặt cổng lại. :: in the end: cuối cùng.
+If they hadn’t, there would have been no gate left. :: Nếu họ không mở thì cũng chẳng còn cái cổng nào.|Nếu họ không mở thì cái cổng đã được yên.|Họ không mở, nên cái cổng bị phá mất. :: If + had V3, would have V3.
+They hadn’t seen each other for more than twenty-two years. :: Chúng đã không gặp nhau hơn hai mươi hai năm.|Chúng đã sống bên nhau hơn hai mươi hai năm.|Chúng gặp nhau lần đầu cách đây hai mươi hai năm. :: each other: lẫn nhau.
+This went on for seven years, until Jenny fell ill. :: Chuyện ấy kéo dài bảy năm, cho tới khi Jenny ngã bệnh.|Chuyện ấy bắt đầu bảy năm sau khi Jenny ngã bệnh.|Jenny bị bệnh suốt bảy năm rồi mới khỏi. :: go on: tiếp diễn.
+People often ask whether animals can really be friends, or whether we only see what we want to see. :: Người ta hay hỏi liệu động vật có thể thật sự là bạn, hay ta chỉ thấy điều mình muốn thấy.|Người ta hay hỏi vì sao động vật không thể là bạn, và ta muốn thấy điều gì ở chúng.|Người ta hay hỏi liệu động vật có muốn gặp lại bạn cũ như ta mong không. :: whether: liệu … có.
+An elephant that forgot its friends wouldn’t survive for long. :: Con voi nào quên bạn mình thì sẽ không sống được lâu.|Con voi nào sống lâu thì sẽ quên mất bạn mình.|Con voi bị bạn bỏ quên vẫn sống rất lâu. :: survive: sống sót.
+So they don’t need photographs, as we do. :: Vì vậy chúng không cần ảnh như ta cần.|Vì vậy chúng cần ảnh giống như ta.|Vì vậy chúng không thích bị ta chụp ảnh. :: as we do: như ta cần.
+They only need a gate, and somebody who opens it. :: Chúng chỉ cần một cái cổng, và ai đó mở nó ra.|Chúng chỉ cần một cái cổng mà không ai mở được.|Chỉ có chúng mới biết cách mở cái cổng đó. :: somebody who opens it: người mở nó.
+

@@ -1,0 +1,177 @@
+=== 23
+--- gram Ten mistakes about people | Little words of Units 21 and 22 · 12 questions | “I’m married with Tom since two years.” Poor Tom! Let’s repair this marriage, and a few other sentences, too.
+R With or without? | married **to** · get on **with** · fall out **with** · rely **on** · proud **of** | She’s married **to** a pilot.
+R Wishes | wish + past (now) · wish + had + V3 (past) | I wish I **had** a sister.
+R Contrast | although + S + V · despite + noun / -ing | **Despite** being twins, they look different.
+R Quantity | few / a few + plural · little / a little + no plural | I have **a few** close friends.
+She has been married [[to]] a magician for ten years. :: married <b>to</b>.
+He fell out ___ his best friend over a pizza. :: with|from|of :: fall out <b>with</b>.
+You can always rely [[on]] my sister. :: rely <b>on</b>.
+I wish I ___ shouted at you yesterday. :: hadn’t|didn’t|haven’t :: Tiếc về quá khứ: <b>hadn’t</b> + V3.
+[[Although]] they argue every day, they can’t live without each other. (A…) :: <b>Although</b> + S + V.
+Despite ___ next door, they have never met. :: living|they live|lived :: Despite + <b>V-ing</b>.
+I have a [[few]] good friends, and that’s enough. (not many) :: a <b>few</b> + số nhiều.
+Find the mistake: “We know each other since 2015.” :: know|each|since :: Từ 2015 tới nay: <b>have known</b>.
+Find the mistake: “My parents made me to apologise.” :: to|made|me :: make somebody + V, không có to.
+Find the mistake: “There is few trust between them.” :: few|between|them :: trust không đếm được: <b>little</b>.
+~They have been best friends since they were four. :: have been + since.
+~My brother let me use his bike for a week. :: let + người + V.
+--- build Build your writing – Best friends in Harlow | Step 2: sentences · Step 3: a short report | Two charts about friends. Show, group and compare, but don’t say why. You’re a camera today!
+C {"kind":"multi","charts":[{"kind":"line","title":"Adults in Harlow who saw their best friend at least once a week, 1995–2025 (%)","x":[1995,2005,2015,2025],"series":[["Men",[58,49,36,25]],["Women",[56,54,48,44]]],"unit":"%"},{"kind":"gbar","title":"Where adults in Harlow met their best friend, by age group, 2025 (%)","x":["18–34","35–54","55 and over"],"series":[["At school",[38,31,24]],["At work",[14,30,39]]],"unit":"%"}]}
+What does the line graph show? :: how often people saw their best friend|where people met their best friend|how many friends people had :: Tên biểu đồ đường: saw … at least once a week.
+In 1995, the figures for men and women were almost the [[same]]. (s…) :: gần <b>bằng nhau</b>.
+The figure for men more than [[halved]] over the thirty years. (HALF) :: 58 xuống 25: hơn một nửa, <b>halved</b>.
+Which sentence compares both lines? :: The fall was much sharper for men than for women.|The figure for men was 25% in 2025.|Women like their friends more than men do. :: So sánh hai nhóm.
+In the youngest group, school was the most common place, [[whereas]] the oldest group named work first. (w…) :: <b>whereas</b>: trong khi.
+Among the over-55s, ___ had met their best friend at work. :: nearly two in five|one in five|more than half :: 39% gần bằng hai phần năm.
+The middle group is special, [[because|as|since]] the two figures are almost equal. (b…) :: 31% và 30% gần bằng nhau.
+Find the mistake: “The figure for women fell to 12 points.” :: to|figure|for :: Giảm một lượng: fell <b>by</b>.
+~School becomes less important as people get older. :: as + S + V: khi càng.
+~Only a quarter of men saw their best friend every week. :: a quarter of + danh từ.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The line graph shows how many adults in Harlow saw their best friend at [[least]] once a week between 1995 and 2025, and the bar chart [[compares]] where three age groups had met this person.
+[[Overall]], people see their best friends less often than in the past, and older adults are more [[likely]] to have found them at work.
+In 1995, there was [[hardly]] any difference between men and women, [[with]] 58% and 56%. After that, the figure for men fell [[sharply]] to only a quarter, [[while]] almost half of all women still met their best friend every week.
+Among the 18–34s, 38% had met their best friend at school, which is more than [[twice]] the figure for work. In the middle group, the two places were [[equally]] common. The oldest group is the [[only]] one in which work came [[first]], with 39%.
+--- lnew The heaviest love letters in the world | Note completion · 10 questions | One little padlock weighs almost nothing. But what happens if a million couples have the same idea?
+rub Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post Would you put a lock on a bridge? What else could a couple do with it?
+---
+H The beginning
+N In the Serbian story, Nada was a [[teacher]]. :: Nada là <b>teacher</b>.
+N Her fiancé, a soldier, fell in love with somebody else in [[Greece]]. :: anh yêu người khác ở <b>Greece</b>.
+N The girls of the town wrote their names on locks and threw the keys into the [[river]]. :: ném chìa khóa xuống <b>river</b>.
+H How it travelled
+N In 2006, an Italian writer made the idea famous in a [[novel]]. :: nổi tiếng nhờ một <b>novel</b>.
+N In Rome, so many locks were put on the bridge that a [[lamp]] bent. :: cây <b>lamp</b> bị cong.
+H The bridge in Paris
+N In June 2014, a part of the [[fence]] fell down. :: một phần <b>fence</b> đổ xuống.
+N Altogether, the locks weighed [[45|forty-five]] tonnes. :: cả thảy <b>forty-five</b> tấn.
+N Today, there are walls of [[glass]] on the bridge. :: bây giờ là tường <b>glass</b>.
+N Some of the locks were sold to help [[refugees]]. :: tiền giúp <b>refugees</b>.
+H Advice
+N A mayor in Italy asks couples to plant a [[tree]] instead. :: thay bằng trồng <b>tree</b>.
+---
+Lecturer: Good morning, everybody. Last week, we looked at love letters. Today, I’d like to talk about love letters that weigh two hundred grams each and can only be opened with a key.
+Lecturer: You’ve probably seen them. Two people write their names on a padlock, fix it to a bridge, kiss and throw the key into the water. It looks like an old tradition. In fact, it’s quite a new one.
+Lecturer: Where does it come from? Nobody can prove it, but the most famous story takes place in a small town in Serbia, before the First World War. A young woman called Nada, who was a teacher, met a soldier on a bridge every evening. They promised to marry.
+Lecturer: Then the war came, and he was sent to Greece. There he met another woman, and he never came home. Nada, they say, died of a broken heart.
+Lecturer: The other girls in the town didn’t want this to happen to them. So they wrote their own names and those of their boyfriends on locks, put them on Nada’s bridge and dropped the keys into the river.
+Lecturer: For a long time, hardly anybody outside Serbia knew about this. Then, in 2006, an Italian writer published a novel in which a young couple put a lock on a bridge in Rome. I know that many of you thought of a film, but the film came later.
+Lecturer: Within months, teenagers were standing in line on the real bridge. They used a lamp for their locks, and there were so many that it bent under the weight. The city had to put up special steel posts.
+Lecturer: And then it reached Paris. The Pont des Arts is a light little bridge for people on foot. By 2014, you could no longer see the water through the metal. One evening in June, a piece of the fence, more than two metres long, simply fell down. Luckily, it fell onto the bridge, and nobody was hurt.
+Lecturer: A year later, the city took all of them away. Guess how heavy they were. Ten tonnes? Twenty? No, forty-five. That’s about as much as seven or eight elephants.
+Lecturer: They’ve put up walls of glass now, so there’s nothing left to hang a lock on. People were angry at first, but at least we can see the river again.
+Lecturer: What can you do with a million locks? Most of them were melted. But some were sold, and the money, about a quarter of a million euros, was given to organisations that help refugees. I find that rather beautiful. So perhaps those locks did some good in the end.
+Lecturer: Would I do it myself? I’m an engineer’s daughter, so no. I prefer the idea of a mayor in the north of Italy. When couples ask him about locks, he gives them a shovel and says, “Plant a tree. It gets stronger every year. A lock only gets rusty.”
+--- lex
+padlock | noun | a small lock that you can carry and hang on a gate | ổ khóa | a small lock for a gate | Somebody had put a [[padlock]] on the garden gate.
+weigh | verb | to have a certain weight | nặng, cân nặng | be so and so many kilos | How much does an elephant [[weigh]]?
+promise | verb | to say that you will certainly do something | hứa | give your word | [[Promise]] me that you’ll write!
+fence | noun | a wall of wood or metal around a garden or a field | hàng rào | a wall of wood or metal | The dog jumped over the [[fence]].
+bend | verb | to change from straight to curved | uốn cong, cong lại | become curved | The branches [[bend]] under the heavy snow.
+steel | noun | a strong metal that is made from iron | thép | a strong metal | The new bridge is made of [[steel]].
+melt | verb | to become liquid because of heat | tan chảy | turn into water, for example | Eat your ice cream before it starts to [[melt]]!
+refugee | noun | a person who had to leave his or her country because of war | người tị nạn | somebody who had to leave home | The [[refugee]] family arrived with one small bag.
+shovel | noun | a tool for moving earth or snow | cái xẻng | a tool for digging | We need a [[shovel]], because the car is under the snow.
+rusty | adjective | covered with a brown layer, like old iron | gỉ sét | brown with age | My old bike is so [[rusty]] that it screams.
+--- lmiss
+Gap 1 – “Nada was a ___” :: a job|a country|an adjective :: was a + nghề nghiệp.
+Gap 2 – “fell in love with somebody else in ___” :: a country or a town|a person|a feeling :: in + nơi chốn.
+Gap 3 – “threw the keys into the ___”. Which words may you hear for “threw”? :: dropped|found|lost :: threw = dropped.
+Gap 4 – “made the idea famous in a ___”. Two things will be mentioned. Which one is right? :: the one that came first|the one that came later|both of them :: Bộ phim ra sau.
+Gap 6 – “a part of the ___ fell down”. For “a part of”, you may hear ___. :: “a piece of”|“all of”|“a photo of” :: a part = a piece.
+Gap 7 – You’ll hear some wrong numbers first. How will you know? :: She’ll say “no”.|She’ll say “sorry”.|She’ll laugh at the end. :: Cô tự đoán rồi nói “No”.
+Gap 8 – “walls of ___” :: a material|a number|a town :: walls of + chất liệu.
+Gap 10 – “___ instead” tells you that the mayor ___. :: has a better idea|agrees with the locks|is getting married :: instead: thay vào đó.
+--- lseg
+1 :: What is surprising about this tradition? :: It isn’t very old.|It comes from Paris.|It is against the law. :: In fact, it’s quite a new one.
+2 :: How sure is the speaker about the Serbian story? :: She isn’t sure that it’s true.|She has proved it.|She thinks it’s a lie. :: Nobody can prove it.
+4 :: Why did the girls use locks? :: They wanted to keep their boyfriends.|They wanted to help Nada.|They wanted to close the bridge. :: didn’t want this to happen to them.
+6 :: What did the city of Rome do? :: It put up something stronger.|It closed the bridge.|It sold the lamp. :: special steel posts.
+7 :: How was the bridge in Paris different? :: It was not built for heavy things.|It was very old and wide.|It was full of cars. :: a light little bridge for people on foot.
+9 :: Why did they use this material for the new walls? :: You can’t hang anything on it.|It was cheaper than metal.|People had asked for it. :: there’s nothing left to hang a lock on.
+10 :: What happened to most of the locks? :: They were melted.|They were sold.|They were given back. :: Most of them were melted.
+11 :: Why does the mayor prefer a tree? :: It grows, but a lock gets old.|It is cheaper than a lock.|It is easier to carry. :: It gets stronger every year.
+--- ldic
+Lecturer :: Two people write their names on a [[padlock]], fix it to a bridge, kiss and throw the key into the water.
+Lecturer :: They [[promised]] to marry.
+Lecturer :: Nada, they say, died of a [[broken]] heart.
+Lecturer :: I know that many of you thought of a film, but the film came [[later]].
+Lecturer :: Within months, teenagers were standing in [[line]] on the real bridge.
+Lecturer :: Luckily, it fell onto the bridge, and nobody was [[hurt]].
+Lecturer :: People were angry at first, but at least we can see the river [[again]].
+Lecturer :: So perhaps those locks did some good in the [[end]].
+=== 24
+--- gram The last check before you hand it in | Full sentences, commas, it and they · 12 questions | The test is over, but the red pen isn’t. Find what’s wrong before the examiner does!
+R Full sentence? | **Because / Although / While** … needs a second half | **They are tired because** they work a lot.
+R Not two in one | although **or** but, because **or** so | **Although** he’s rich, he’s lonely. (no “but”)
+R It or they? | a family, this trend → **it** · people, children → **they** | This trend has a cost, and **it** is high.
+R The reason | The reason **is that** … · one **of the** reasons + **is** | **One of the reasons is** money.
+One of the reasons ___ that flats are small. :: is|are|have :: One of … <b>is</b>.
+Which one is correct? :: Although she lives alone, she is never lonely.|Although she lives alone, but she is never lonely.|She lives alone, but although she is never lonely. :: Đã có although thì không dùng but.
+The main reason is [[that]] people move more often. :: The reason is <b>that</b>.
+Many people live alone, and [[they]] are not all unhappy. (people) :: people: <b>they</b>.
+Which is a full sentence? :: They eat alone because they work late.|Because they work late.|Although working late. :: Có mệnh đề chính.
+Living alone has [[its]] good sides, too. (it) :: sở hữu của it: <b>its</b>, không có dấu ’.
+This trend has both good ___ bad sides. :: and|or|but :: both … <b>and</b>.
+Find the mistake: “Because rents are high, so many students share.” :: so|Because|share :: because hoặc so, không dùng cả hai.
+Find the mistake: “People is free to choose.” :: is|free|choose :: People <b>are</b>.
+Find the mistake: “The number of people who lives alone is growing.” :: lives|number|is :: people who <b>live</b>.
+~Although they live far apart, they talk every evening. :: Although + S + V, không có but.
+~One of the reasons is that families are smaller. :: One of the reasons is that.
+--- build Build your writing – Grandma is calling | Step 2: sentences · Step 3: a short report | Your Writing test was an essay. Before you write your report at home, warm up with a small one.
+C {"kind":"multi","charts":[{"kind":"line","title":"Children in Norby who saw a grandparent every week, 1990–2020 (%)","x":[1990,2000,2010,2020],"series":[["In villages",[81,74,65,60]],["In the city",[52,40,27,24]]],"unit":"%"},{"kind":"gbar","title":"How children in Norby talked to their grandparents, 2020 (%)","x":["under 7","7–12","13–18"],"series":[["By video call",[46,37,15]],["By text message",[2,21,58]]],"unit":"%"}]}
+Which one is a good introduction? :: The charts show how often children in Norby saw their grandparents and how they kept in touch.|The charts show that grandparents are sad because nobody visits them any more.|The line graph is about 81%, and the bar chart is about 46%. :: Nói biểu đồ thể hiện gì.
+In both places, the figures went [[down]] over the period. (d…) :: cả hai đều <b>giảm</b>.
+In the city, the figure was more than halved, from 52% [[to]] 24%. :: from … <b>to</b>.
+Village children were ___ more likely to see a grandparent than city children. :: always|never|sometimes :: Lúc nào cũng cao hơn.
+The older the children are, the [[more]] messages they write. (many) :: The older …, the <b>more</b> …
+In 2020, 58% of teenagers sent messages, ___ only 15% made video calls. :: but|so|because :: Đối lập: <b>but</b>.
+Video calls were [[three]] times as common among the youngest as among teenagers. (46 and 15) :: 46 khoảng gấp <b>ba</b> lần 15.
+Find the mistake: “The figure of villages fell slowly.” :: of|figure|slowly :: the figure <b>for</b>.
+~Hardly any child under seven wrote a message. :: Hardly any + danh từ số ít.
+~The gap between city and village became wider. :: become + so sánh hơn.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The line graph shows how many children in Norby saw a grandparent every week between 1990 and 2020. The bar chart [[gives]] information about how they kept in [[touch]] in 2020.
+Overall, weekly visits became [[less]] common everywhere, [[especially]] in the city. It is also clear that the [[way]] in which children talk to their grandparents [[depends]] on their age.
+In 1990, [[four]] out of five village children saw a grandparent every week. Thirty years later, this figure had fallen to 60%. In the city, it [[dropped]] from about a half to just [[under]] a quarter.
+As for the bar chart, 46% of the youngest children used video calls, [[compared]] with only 15% of the teenagers. For text messages, the picture is the [[opposite]]. Only 2% of the under-sevens wrote them, [[whereas]] 58% of the oldest group did.
+--- lex
+treasure | noun | something that is very valuable | kho báu | gold and jewels, for example | The pirates buried their [[treasure]] on the beach.
+receive | verb | to get something that somebody has sent you | nhận | get | Did you [[receive]] my postcard?
+wooden | adjective | made from trees | bằng gỗ | made of wood | My grandfather eats with a [[wooden]] spoon.
+bank | noun | a place where you keep your money | ngân hàng | a place for money | The [[bank]] is closed, and my purse is empty.
+spelling | noun | the way in which a word is written | chính tả | the right letters in a word | Your [[spelling]] is terrible, but your stories are great.
+spy | noun | a person who secretly collects information | gián điệp | somebody with a secret job | The [[spy]] wore a false beard.
+refuse | verb | to say no to something | từ chối | say no | I [[refuse]] to eat cold soup.
+envelope | noun | a paper cover for a letter | phong bì | a letter goes inside it | She forgot to put a stamp on the [[envelope]].
+fold | verb | to bend paper or cloth so that one part covers the other | gấp | make a sheet of paper smaller | [[Fold]] the paper twice, and you’ve got a card.
+layer | noun | one thin sheet that lies on top of another | lớp | one on top of another | There’s a [[layer]] of dust on the piano.
+--- lmiss
+Gap 1 – “about ___ years old”. You may hear a year instead. What should you write? :: the age|the year|both :: Đề hỏi tuổi, không hỏi năm.
+Gap 2 – “ran a ___ office” :: a word that goes before “office”|a year|a verb :: từ đứng trước office.
+Gap 3 – “the person who received a letter had to ___” :: a verb|an adjective|a name :: had to + động từ nguyên mẫu.
+Gap 5 – “They called it their ___”. Listen for ___. :: a name for the box|the name of a town|a price :: call it + tên gọi.
+Gap 6 – “rich and poor people, actors, soldiers and ___” :: more people, plural|one place|a feeling :: Danh sách người, số nhiều.
+Gap 8 – “600 letters had never been ___” :: a past participle|a noun|a number :: had been + V3.
+Gap 9 – “People ___ the paper”. There were no envelopes, so the paper had to ___. :: close itself|be very expensive|be blue :: Không phong bì thì gấp lại.
+Gap 10 – “built to look inside ___”. Later you hear about a ___. :: dentist|teacher|driver :: Nhắc tới nha sĩ.
+--- lseg
+1 :: What is so special about these letters? :: Nobody ever received them.|They are very old.|A king wrote them. :: not one of them ever arrived.
+2 :: Who paid for a letter in those days? :: the person who got it|the person who wrote it|the post office :: the one who received it, who had to pay.
+3 :: Why did Simon and Marie keep the letters? :: They hoped to earn money one day.|They wanted to read them.|They were too tired to burn them. :: then he’ll have to pay us.
+4 :: Why are they “pure gold” for the museum? :: We can hear ordinary people in them.|They could be sold.|They are written on yellow paper. :: Here, we can hear everybody.
+5 :: Why did the singer need money? :: She wanted to travel back.|She wanted to buy a house.|She had lost her job. :: to send her money for the journey back.
+6 :: Why didn’t the museum just open the letters? :: It would have damaged them.|It was against the law.|The paper was wet. :: would you break them open after three hundred years?
+7 :: How can they read a letter now? :: A computer opens it on a screen.|A dentist opens it carefully.|They hold it against a lamp. :: a computer unfolds the letter on the screen.
+8 :: How did Jacques feel when he wrote the letter? :: impatient|in love|afraid :: he was rather angry, because it was the second time.
+--- ldic
+Guide :: Good afternoon, and please come a little [[closer]].
+Guide :: But it’s one of the greatest [[treasures]] in our museum.
+Guide :: Most post offices threw such letters [[away]].
+Guide :: I’m afraid that it wasn’t a very [[good]] one.
+Guide :: One letter always makes me [[sad]].
+Guide :: He looked at the letter and [[refused]] to take it.
+Guide :: That folding is a small work of [[art]].
+Guide :: It sees where the ink lies, [[layer]] by layer.

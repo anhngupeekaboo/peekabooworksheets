@@ -1,0 +1,157 @@
+=== 35
+--- gram Ten traps of the whole course | Units 19 to 24 in one page · 12 questions | Six Units, thirty-five Days and a lot of socks, grandmothers and toasters. Here are the traps that catch everybody. Don’t let them catch you today!
+R Money and work | outweigh · **work** (no plural) · rise **in** (what), **by** (how much) | Prices rose **by** 5%.
+R People | I wish I **had** · despite + **-ing** · **few** / **a few** | **Despite being** poor, they shared everything.
+R Time and clothes | when + **present** · fit / suit / match · opinion before colour | I’ll call **when** I **arrive**.
+R Things | made **of** / **from** · cause … **to** · turned **into** · asked where **it was** | He asked where **it was**.
+The benefits [[outweigh]] the drawbacks, in my opinion. (outweigh) :: số nhiều: <b>outweigh</b>, nặng hơn.
+The number of shops fell ___ 40 to 25. :: from|by|at :: <b>from</b> … to.
+There was a sharp rise ___ the price of eggs. :: in|by|of :: a rise <b>in</b> + cái gì.
+I wish I [[knew]] the answer. (know) :: Ước ở hiện tại: <b>knew</b>.
+Despite [[losing]] the match, they danced all night. (lose) :: Despite + <b>V-ing</b>.
+As soon as the lesson ___, we’ll run to the bakery. :: ends|will end|ended :: as soon as + <b>hiện tại</b>.
+The hat fits me, but it doesn’t [[suit]] me. (s…) :: <b>suit</b>: hợp với người.
+A storm caused the lights ___ out. :: to go|go|going :: cause … <b>to</b> + V.
+Find the mistake: “He asked me where did I live.” :: did I live|asked|me :: where <b>I lived</b>.
+Find the mistake: “There is few milk in the fridge.” :: few|There|in :: milk không đếm được: <b>little</b>.
+~The old station was turned into a concert hall. :: turned into.
+~Few people know how a drinks machine works. :: Few + danh từ số nhiều.
+--- build Build your writing – Who goes to the museum? | Step 2: sentences · Step 3: a short report | You’ve done Listening and Reading. Writing is next! Warm up your hand with two small charts and a few quiet people in big rooms.
+C {"kind":"multi","charts":[{"kind":"line","title":"Visitors to two museums in Selworth, 2005–2025 (thousands)","x":[2005,2010,2015,2020,2025],"series":[["Art Museum",[90,84,75,40,62]],["Science Museum",[60,71,85,44,105]]],"unit":"thousand"},{"kind":"gbar","title":"Visitors by age group, 2025 (%)","x":["under 18","18–59","60 and over"],"series":[["Art Museum",[12,40,48]],["Science Museum",[55,35,10]]],"unit":"%"}]}
+In 2005, the Art Museum had more visitors [[than]] the Science Museum. :: more … <b>than</b>.
+The Science Museum overtook the Art Museum ___ 2010 and 2015. :: between|since|until :: <b>between</b> … and.
+Both museums lost many visitors [[between]] 2015 and 2020. (b…) :: <b>between</b> … and.
+After 2020, the figure for the Science Museum more than [[doubled]]. (DOUBLE) :: 44 lên 105: hơn gấp đôi.
+In 2025, more than half of the visitors to the Science Museum ___ under 18. :: were|was|are being :: visitors số nhiều: <b>were</b>.
+The Art Museum, in [[contrast]], was most popular with older people. (CONTRAST) :: in <b>contrast</b>: ngược lại.
+Which is the best overview? :: Overall, the Science Museum became the more popular one, especially with young people.|Overall, the Art Museum had 90,000 visitors in 2005, 84,000 in 2010 and 75,000 in 2015.|Overall, science is more interesting than art. :: Xu hướng chính của cả hai biểu đồ.
+Find the mistake: “The number of visitors were falling.” :: were|number|visitors :: The number … <b>was</b>.
+~Almost half of the visitors were over sixty. :: 48%: almost half.
+~The Art Museum has never reached its old figure again. :: never … again.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The line graph shows the number of visitors to two museums [[between]] 2005 and 2025, and the bar chart [[compares]] the age of these visitors in 2025.
+Overall, the Science Museum became more popular [[than]] the Art Museum, and the two museums attracted very [[different]] age groups.
+In 2005, the Art Museum was clearly in first [[place]], with 90,000 visitors. This figure fell [[steadily]] to 75,000 in 2015, [[while]] the Science Museum rose to 85,000. Both of them then [[lost]] almost half of their visitors by 2020. After that, they recovered, but [[only]] the Science Museum reached a new record.
+As for age, 55% of the visitors to the Science Museum were under 18, compared [[with]] only 12% in the Art Museum. Among the over-60s, the picture was the [[opposite]]: they made [[up]] almost half of the visitors to the Art Museum.
+--- rnew The boy who jumped the wrong way | True / False / Not Given, Sentence completion · 12 questions · 20 minutes | He was the worst jumper in his team. So he turned round, looked at the sky and jumped backwards. First, everybody laughed. Then everybody did it!
+rub Questions 1–6: TRUE, FALSE or NOT GIVEN. Questions 7–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post What do you do differently from everybody else? Could it be an advantage?
+---
+H Questions 1–6
+T As a schoolboy, Dick was good at the normal way of jumping. :: FALSE :: Cậu <b>không phối hợp nổi</b> kiểu nhảy thông thường.
+T He invented his new jump in a single afternoon. :: FALSE :: Kiểu nhảy thay đổi <b>từng chút một</b>.
+T The new mat made his way of jumping safer. :: TRUE :: Đệm mút thay cho dăm gỗ nên <b>ngã lưng không sao</b>.
+T His parents tried to stop him. :: NOT GIVEN :: Bài <b>không nói</b> cha mẹ cậu nghĩ gì.
+T His trainer at university changed his mind after a very high jump. :: TRUE :: Sau cú nhảy cao, thầy <b>quay phim và dạy lại</b>.
+T Dick broke the world record in Mexico City. :: FALSE :: Chỉ phá kỷ lục <b>Olympic</b>, ba lần thử kỷ lục thế giới đều hỏng.
+H Questions 7–12
+P Before the new mats, jumpers landed on [[woodchips]] or sand. :: đáp xuống <b>woodchips</b>, dăm gỗ.
+P A newspaper compared him to a [[fish]] on the floor of a boat. :: giống con <b>fish</b> trên sàn thuyền.
+P Another paper called him the [[laziest]] jumper in the world. :: <b>laziest</b>, lười nhất.
+P He runs up to the bar in a [[curve]]. :: chạy theo đường <b>curve</b>, đường cong.
+P At the next Games, in Munich, 28 out of [[forty|40]] jumpers used his way. :: 28 trong số <b>forty</b>.
+P Later, he worked as an [[engineer]]. :: sau này làm <b>engineer</b>.
+---
+In 1963, Dick Fosbury was sixteen, very tall and rather unhappy. He loved the high jump, but the high jump didn’t love him. {{1 In those days, good jumpers went over the bar with their face down and one leg first. Dick simply couldn’t do it. His arms, his legs and his head all seemed to have different plans.}} He couldn’t even clear the height that you needed to take part in a school competition.
+So he went back to an old-fashioned way of jumping that children use, more or less sitting up. It was ugly, but it worked a little better. {{2 Then, from one competition to the next, something strange happened. His hips went up a bit more, his shoulders went back a bit further, and one day, he noticed that he was lying on his back in the air.}} Nobody had taught him this. There was no rule against it, either. The judges looked it up.
+He was lucky, too. {{7 For as long as anybody could remember, jumpers had landed in a heap of sand or woodchips, so it was wise to come down on your feet.}} {{3 Just at that time, Dick’s school bought a thick, soft mat. You could fall on it on your neck, and nothing happened.}} An idea needs the right moment, and sometimes it also needs the right mattress.
+The newspapers had a wonderful time. {{8 One reporter thought that he looked like a fish that is flopping around on the floor of a boat.}} Under a photo in his local paper stood the words “Fosbury flops over bar”. A flop is a failure, of course, but Dick liked the sound of it, and the name stuck. {{9 Another paper printed his picture and called him the world’s laziest high jumper.}}
+At university, his trainer was not amused. He wanted Dick to learn to jump like everybody else, and for a year, he trained him in the old way, without success. {{5 Then Dick cleared a height that broke the record of his university, backwards. The trainer said no more about it. Instead, he got a camera, filmed the jump and began to teach it to others.}}
+In October 1968, 80,000 people were sitting in the stadium in Mexico City. {{10 They saw a thin young man who stood still for a long time, closed and opened his hands, ran towards the bar in a curve, turned his back on it and flew over, head first.}} At the beginning, they laughed. After a while, they became very quiet, because he cleared every height at the first attempt. In the end, he won the gold medal with 2.24 metres. {{6 It was a new Olympic record. He also tried to break the world record, but he knocked the bar down three times.}}
+{{11 Four years later, at the Games in Munich, 28 of the forty jumpers turned their backs on the bar.}} Today, practically everybody does. {{12 Dick himself didn’t become rich or particularly famous. He finished his studies, became an engineer and built roads and paths in a small town in the mountains.}} He was often asked how he had dared to do something so crazy. He said that it hadn’t felt crazy at all. He had only wanted to stay in the team.
+--- rlex
+bar | noun | here: the long stick that jumpers must go over | thanh xà | you jump over it | She touched the [[bar]], but it didn’t fall.
+leg | noun | the part of your body that you walk with | chân | you stand on it | My left [[leg]] has fallen asleep.
+hip | noun | the part of your body where your leg begins | hông | above your leg | My grandmother broke her [[hip]] on the ice.
+shoulder | noun | the part of your body between your neck and your arm | vai | next to your neck | The parrot sat on his [[shoulder]].
+mat | noun | a thick, soft piece of material for landing or exercise | tấm đệm, thảm tập | you do yoga on it | We do our exercises on a blue [[mat]].
+land | verb | to come down onto the ground | đáp xuống | come down | The cat always manages to [[land]] on its feet.
+failure | noun | somebody or something that is not successful | sự thất bại | the opposite of success | My first cake was a complete [[failure]].
+curve | noun | a line that bends | đường cong | a round line | The road makes a [[curve]] behind the church.
+attempt | noun | the act of trying to do something | lần thử | a try | He opened the jar at the third [[attempt]].
+dare | verb | to be brave enough to do something | dám | be brave enough | I didn’t [[dare]] to open the letter.
+--- rtrans
+He loved the high jump, but the high jump didn’t love him. :: Cậu mê nhảy cao, nhưng nhảy cao lại chẳng mê cậu.|Cậu mê nhảy cao, nhưng cậu nhảy không thích ai xem.|Cậu không thích nhảy cao, nên cậu nhảy rất dở. :: nói vui: cậu không có năng khiếu.
+It was ugly, but it worked a little better. :: Trông nó xấu, nhưng hiệu quả hơn một chút.|Trông nó xấu, nên không hiệu quả chút nào.|Nó ít xấu hơn, nhưng khó tập hơn một chút. :: work: có hiệu quả.
+Nobody had taught him this. :: Không ai dạy cậu điều này cả.|Cậu không dạy điều này cho ai cả.|Không ai nghĩ cậu sẽ học được điều này. :: had taught: đã dạy.
+There was no rule against it, either. :: Cũng không có quy định nào cấm chuyện đó.|Cũng không ai tuân theo quy định đó.|Có một quy định cấm chuyện đó, nhưng rất cũ. :: a rule against: quy định cấm.
+The judges looked it up. :: Các trọng tài đã tra lại luật.|Các trọng tài đã ngước nhìn lên.|Các trọng tài đã khen ngợi cú nhảy. :: look up: tra cứu.
+An idea needs the right moment, and sometimes it also needs the right mattress. :: Một ý tưởng cần đúng thời điểm, và đôi khi cần cả đúng tấm nệm.|Một ý tưởng hay thường đến khi ta đang nằm trên nệm.|Một ý tưởng đúng lúc thì không cần tới tấm nệm nào. :: the right moment: đúng thời điểm.
+The newspapers had a wonderful time. :: Báo chí được một phen thích thú.|Báo chí đã có một thời rất vàng son.|Tờ báo ra đúng giờ một cách tuyệt vời. :: have a wonderful time: rất vui thích.
+Dick liked the sound of it, and the name stuck. :: Dick thích cách nó vang lên, và cái tên ấy gắn luôn từ đó.|Dick thích âm thanh đó, nhưng cái tên thì bị quên mất.|Dick thích âm nhạc, nên cái tên bị kẹt lại. :: the name stuck: cái tên được dùng luôn.
+At university, his trainer was not amused. :: Ở đại học, huấn luyện viên của cậu không thấy vui chút nào.|Ở đại học, huấn luyện viên của cậu không có gì để giải trí.|Ở đại học, cậu không được huấn luyện viên nào nhận. :: not amused: không thấy vui, bực mình.
+He wanted Dick to learn to jump like everybody else, and for a year, he trained him in the old way, without success. :: Thầy muốn Dick nhảy giống mọi người, và suốt một năm thầy tập cho cậu kiểu cũ mà không thành công.|Thầy muốn mọi người nhảy giống Dick, và suốt một năm thầy dạy họ nhưng không thành công.|Thầy muốn Dick nhảy giống mọi người, và một năm sau thì cậu thành công với kiểu cũ. :: without success: không thành công.
+At the beginning, they laughed. :: Lúc đầu, họ cười.|Họ bắt đầu cười từ trước khi cậu nhảy.|Cuối cùng, họ cũng bật cười. :: At the beginning: lúc đầu.
+He had only wanted to stay in the team. :: Cậu chỉ muốn được ở lại trong đội thôi.|Chỉ mình cậu muốn ở lại trong đội.|Cậu chỉ muốn ở nhà với đội của mình. :: only wanted: chỉ muốn.
+=== 36
+--- gram The last twelve questions | Essay grammar, one more time · 12 questions | This is the last grammar page of the course. It’s a little sad, isn’t it? Wipe away your tears, sharpen your pencil, and show us what you’ve got!
+R Open | while … , others … · regard … **as** · I am convinced **that** | **While** some agree, **others** don’t.
+R Argue | point **out** that · the fact **that** · not only … **but also** | Critics **point out that** it’s old.
+R Limit | although + S + V · despite + noun · **unless** · as long **as** | It’s fine **as long as** it’s safe.
+R Finish | in conclusion · not to … **but to** | The answer is **not to** sell it **but to** use it.
+[[While]] some people love old films, others fall asleep. (W…) :: <b>While</b> …, others ….
+Many people regard the old tower ___ a symbol of the town. :: as|like|for :: regard … <b>as</b>.
+I am convinced [[that]] children need more music. :: convinced <b>that</b> + câu.
+Critics point ___ that a piano is expensive. :: out|on|up :: point <b>out</b>.
+Music is not only fun [[but]] also good for the memory. :: not only … <b>but</b> also.
+The fact that it’s difficult ___ mean that it’s useless. :: doesn’t|don’t|isn’t :: Chủ ngữ “The fact”: <b>doesn’t</b>.
+Nobody will learn it [[unless]] they practise. (if … not) :: <b>unless</b>: trừ khi.
+Old houses are wonderful, as ___ as the roof is dry. :: long|far|soon :: as <b>long</b> as: miễn là.
+Find the mistake: “Despite it is old, the bridge is safe.” :: Despite|safe|bridge :: Trước S + V: <b>Although</b>.
+Find the mistake: “In the conclusion, I agree with the first view.” :: the conclusion|agree|with :: <b>In conclusion</b>, không có the.
+~The answer is not to give up but to try again. :: not to … but to ….
+~It depends on whether the child enjoys it. :: depend on whether.
+--- build Build your writing – Every child a violin? | Step 2: sentences · Step 3: a very short essay | Essay question: “Some people think that every child should learn to play a musical instrument. Others believe that this is a waste of time for most children. Discuss both these views and give your own opinion.” Cover your ears, and write!
+Which introduction sentence is best? :: While some people want every child to learn an instrument, others regard this as a waste of time.|There are many instruments in the world, for example the violin, the piano and the drums.|I think every child should play something. :: Nêu hai quan điểm trong một câu.
+It is easy to [[understand]] why many parents are against it. (u…) :: It is easy to <b>understand</b> why.
+An instrument costs money, and the first year ___ terrible. :: sounds|sound|is sounding :: số ít: <b>sounds</b>.
+Which sentence shows the limit of this view? :: However, the first year of everything is difficult.|In addition, lessons are far too expensive.|For example, my neighbour plays the drums. :: However: giới hạn của quan điểm kia.
+To my mind, learning an instrument teaches children to be [[patient]]. (PATIENCE) :: be + tính từ: <b>patient</b>.
+Imagine a girl ___ has practised the same song for a month. :: who|which|whose :: người: <b>who</b>.
+When she finally plays it [[without]] a mistake, she learns what work can do. (w…) :: <b>without</b> a mistake: không lỗi.
+Find the mistake: “Not every child need to become a star.” :: need|every|become :: every child số ít: <b>needs</b>.
+~Schools should lend instruments to families with little money. :: lend something to somebody.
+~A year is enough to find out if a child likes it. :: enough to + V.
+--- cloze Step 3 | Put the short essay together · 12 gaps
+[[While]] some people want every child to learn an instrument, others regard this [[as]] a waste of time. In my view, every child should at [[least]] try it for a year.
+It is easy to understand [[why]] many parents are against it. Instruments and lessons cost a lot of money, and the first year sounds terrible. [[However]], the first year of everything is difficult, and nobody tells children to stop reading [[because]] of that.
+To my [[mind]], the greatest benefit is not the music. An instrument teaches us [[to]] be patient. Imagine a girl [[who]] has practised the same song for a month. When she finally plays it [[without]] a mistake, she learns something that no game can teach.
+In conclusion, not every child will become a star. The [[answer]] is not to force them for ten years [[but]] to open the door and let them listen.
+--- lex
+collector | noun | a person who keeps many things of one kind | nhà sưu tầm | he has thousands of stamps, perhaps | The [[collector]] paid a fortune for one old stamp.
+cupboard | noun | a piece of furniture with doors and shelves | cái tủ | you keep plates in it | The biscuits are in the top [[cupboard]], but don’t tell Dad.
+climb | verb | to go up something, often with your hands and feet | leo trèo | go up | Don’t [[climb]] on that chair!
+rabbit | noun | a small animal with long ears | con thỏ | an animal with long ears | The [[rabbit]] has eaten all our carrots.
+ashamed | adjective | feeling bad about something that you have done | xấu hổ | feeling bad about a mistake | I’m [[ashamed]] of my terrible handwriting.
+proper | adjective | right, or as it should be | đúng, đàng hoàng | real, as it should be | You need a [[proper]] coat, not a T-shirt.
+microphone | noun | a thing that makes your voice louder or records it | micrô | you speak into it | Please speak into the [[microphone]].
+boil | verb | to become so hot that there is steam | sôi, đun sôi | get to 100 degrees | The water is starting to [[boil]].
+cemetery | noun | a place where dead people are buried | nghĩa trang | a place for the dead | It’s very quiet in the old [[cemetery]].
+prize | noun | something that you get for winning | giải thưởng | winners get one | The first [[prize]] is a week in Rome.
+--- lmiss
+Gap 1 – “Tom used to work as a ___” :: a job|a place|an age :: as a + nghề nghiệp.
+Gap 2 – “a word for a gap in a ___”. A “gap” is a ___. :: hole|stone|rabbit :: gap: khe hở, cái lỗ.
+Gap 3 – “writes every word on a small ___”. He also mentions a letter, but that was ___. :: only the first time|his favourite way|his wife’s idea :: Lần đầu ghi tạm lên thư.
+Gap 4 – “about ___ words”. You’ll also hear a number of ___. :: boxes|farmers|prizes :: Có một con số bẫy.
+Gap 5 – “special numbers for counting ___” :: a plural noun or animals|a verb|a person’s name :: counting + danh từ số nhiều.
+Gap 6 – “the light on a ___ morning” :: an adjective|a number|a verb :: a … morning: tính từ.
+Gap 7 – “over ___” :: a number|a wall|a language :: people over + tuổi.
+Gap 8 – “the best conversations in the ___” :: a room, perhaps|a year|a feeling :: in the + nơi chốn.
+--- lseg
+1 :: How did Tom start to collect words? :: It happened by chance.|He had planned it for years.|His wife asked him to. :: By accident, like most good things.
+3 :: What changed for Tom when he learned the word? :: He saw the holes with new eyes.|He stopped walking past them.|He closed the holes. :: It was like seeing them for the first time.
+5 :: Why doesn’t Tom use a computer? :: It isn’t practical in the rain.|It’s too expensive.|His wife needs it. :: you can’t put a computer in your shirt pocket when it’s raining.
+9 :: When did farmers say “tethera”? :: only when they counted sheep|when they counted children|when they were angry :: for counting their sheep, and only for that.
+11 :: What does Tom keep secret? :: his favourite word|the lady’s name|his address :: I’m not going to tell you which.
+13 :: Why can’t Tom take a holiday? :: The people he talks to are very old.|He has no money.|He has to look after the sheep. :: When they go, a whole dictionary goes with them.
+15 :: What happened when he brought a microphone? :: People didn’t talk naturally.|The milk boiled over.|Nobody came. :: talked like the King.
+17 :: Why was Tom so happy about the boy? :: He was using an old word.|He was wearing warm clothes.|He had won a prize. :: he said that he was nithered.
+--- ldic
+Host :: He hasn’t got a cupboard full of [[coins]], and he’s never bought anything at an auction.
+Tom :: They leave it there on [[purpose]], so that rabbits and hares can get through.
+Tom :: One word, one card, with the [[name]] of the person who gave it to me.
+Tom :: They fill eleven [[shoe]] boxes.
+Tom :: That’s like asking a [[father]].
+Tom :: In normal English, you need a whole [[sentence]] for it.
+Tom :: When the milk [[boils]] over, that’s when the good words come out.
+Tom :: When a child complains in a word, that word’s [[alive]].

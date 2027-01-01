@@ -1,0 +1,455 @@
+=== 6
+--- use
+A good [[employer]] says thank you more than once a year. (EMPLOY) :: <b>employer</b>: người sử dụng lao động.
+The company gives every ___ a free lunch on Fridays. :: employee|employer|entrepreneur :: <b>employee</b>: người làm công.
+The hotel ___ were friendly, but the cat was even friendlier. :: staff|promotion|workload :: <b>staff</b>: toàn bộ nhân viên.
+She sold her first candles at school. She’s a born [[entrepreneur]]. (e…) :: <b>entrepreneur</b>: doanh nhân.
+He’s ___, so he can’t shout at his boss. He IS the boss! :: self-employed|retired|rewarding :: <b>self-employed</b>: tự làm chủ.
+They pay the [[salary]] on the last day of the month. (s…) :: <b>salary</b>: tiền lương tháng.
+With only two cooks left, my ___ has doubled. :: workload|skill|salary :: <b>workload</b>: khối lượng công việc.
+Listening is a [[skill]] that you can learn. (s…) :: <b>skill</b>: kỹ năng.
+Teaching a child to read is hard, but very [[rewarding]]. (REWARD) :: <b>rewarding</b>: xứng đáng, làm ta vui.
+After two years in the kitchen, she got a [[promotion]] and a bigger hat. (PROMOTE) :: <b>promotion</b>: sự thăng chức.
+He didn’t like the new rules, so he decided to ___. :: resign|retire|hire :: <b>resign</b>: xin nghỉ việc.
+My grandmother wants to [[retire]] at 65 and learn to surf. (stop working) (r…) :: <b>retire</b>: nghỉ hưu.
+--- gram Participle clauses | Working …, Made …, Having done … · 12 questions | Sitting on the sofa, the biscuits looked delicious. Really? Were the biscuits sitting on the sofa? Be careful who does what!
+R Shorter: active | the man **who works** here → the man **working** here | The people **waiting** outside are cold.
+R Shorter: passive | the goods **which are made** in Spain → the goods **made** in Spain | a cake **baked** by my dad
+R At the start | **V-ing** … , S + V · **V3** … , S + V · same person! | **Not knowing** the answer, I smiled.
+R First this, then that | **Having + V3** … , S + V | **Having finished** my soup, I left.
+The woman ___ next to the window is my boss. :: sitting|sat|sits :: who is sitting: <b>sitting</b>.
+Shoes [[made]] (make) in this factory last for years. :: Bị động: <b>made</b>.
+[[Working]] (work) at night, he hardly ever sees his children. :: Chủ động, cùng chủ ngữ: <b>Working</b>.
+___ in 1890, the bridge is still in use. :: Built|Building|Having built :: Cây cầu được xây: <b>Built</b>.
+[[Having]] lost his keys, he slept in the garden. (have) :: <b>Having</b> + V3: việc xảy ra trước.
+___ what to say, she offered him a biscuit. :: Not knowing|Knowing not|Not known :: Phủ định: <b>Not</b> + V-ing.
+Letters [[written]] (write) by hand are rare today. :: Bị động: <b>written</b>.
+Having ___ there for forty years, she knew every door. :: worked|working|work :: Having + <b>V3</b>.
+Find the mistake: “The man worked in the kitchen is my uncle.” :: worked|kitchen|uncle :: Đang làm, chủ động: <b>working</b>.
+Find the mistake: “Walking home, the rain started.” :: Walking home|the rain|started :: Cơn mưa không đi bộ: While <b>I was walking</b> home.
+~Paid by the hour, they worked very slowly. :: Paid: được trả tiền.
+~Having read the contract, she refused to sign it. :: Having + V3: sau khi đã đọc.
+--- build Build your writing – How did you find your first job? (two pies) | Step 2: sentences · Step 3: what grew, what shrank | First find the partners: the same word in both pies. Then ask: up, down or still the same?
+C {"kind":"multi","charts":[{"kind":"pie","title":"How people in Marlow found their first job, 2000","data":[["newspaper adverts",36,"📰"],["family and friends",30,"👪"],["asking at the door",20,"🚪"],["job centre",10,"🏢"],["websites",4,"💻"]]},{"kind":"pie","title":"How people in Marlow found their first job, 2025","data":[["newspaper adverts",3,"📰"],["family and friends",27,"👪"],["asking at the door",6,"🚪"],["job centre",12,"🏢"],["websites",52,"💻"]]}]}
+Which way became the most popular in 2025? :: websites|family and friends|newspaper adverts :: 52%.
+Which figure stayed almost the same? :: family and friends|asking at the door|websites :: 30% và 27%.
+The share of websites rose [[from]] 4% to 52%. :: rise <b>from</b> … to ….
+Newspaper adverts [[fell]] to only 3%. (fall) :: Quá khứ: <b>fell</b>.
+By ___ did the share of newspaper adverts fall? :: 33 points|36 points|3 points :: 36 − 3 = 33.
+In 2025, more than [[half]] of the people found their job online. (1/2) (h…) :: 52%: hơn một nửa.
+The share of people asking at the door fell ___ 20% to 6%. :: from|by|of :: fall <b>from</b> … to ….
+Find the mistake: “The number of job centres rose from 10% to 12%.” :: number|rose|12% :: Là phần trăm: the <b>share / proportion</b>.
+~Websites were by far the most popular way in 2025. :: by far the most popular.
+~Hardly anybody reads newspaper adverts any more. :: Hardly anybody: hầu như không ai.
+--- cloze Step 3 | Put the changes together · 12 gaps
+The biggest [[change]] was online. In 2000, [[only]] 4% of the people in Marlow had found their first job on a website. Twenty-five years [[later]], this figure had [[risen]] to 52%, which was [[more]] than half.
+Newspaper adverts went in the opposite [[direction]]. [[Having]] been the most popular way in 2000, they [[fell]] to just 3%. The share of people [[asking]] at the door dropped [[by]] 14 points. Family and friends, on the other [[hand]], stayed important, with 30% in the first year [[and]] 27% in the second.
+--- para Your turn: lunch at work | 65
+C {"kind":"multi","charts":[{"kind":"pie","title":"Where workers in Felton ate lunch, 2000","data":[["canteen",45,"🍽️"],["at home",25,"🏠"],["in a café",12,"☕"],["at their desk",10,"🖥️"],["outdoors",8,"🌳"]]},{"kind":"pie","title":"Where workers in Felton ate lunch, 2025","data":[["canteen",20,"🍽️"],["at home",30,"🏠"],["in a café",13,"☕"],["at their desk",28,"🖥️"],["outdoors",9,"🌳"]]}]}
+T Look at the two pie charts. Write four sentences: the biggest fall, the biggest rise, something that hardly changed, and a comparison in 2025.
+S The biggest fall | **The biggest change was** … **which fell from** … | 20
+S The biggest rise | **By contrast,** … **rose by** … | 16
+S No change | … **hardly changed** … | 12
+S Compare | **In 2025,** … **followed by** … | 15
+K You used “from … to” and “by”
+K You used one participle (rising, falling, having been …)
+K All your numbers are correct
+M The biggest change was in the canteen, which fell from 45% to 20%. By contrast, the share of people eating at their desk rose by 18 points, reaching 28%. Cafés and places outdoors hardly changed at all, with 13% and 9% in the second year. In 2025, home was the most popular place for lunch, followed by the desk. Having been first in 2000, the canteen was only third.
+--- rnew The woman who shot peas at windows | True / False / Not Given, Sentence completion · 12 questions · 20 minutes | Before there were alarm clocks, somebody else had to get you out of bed. And some of these people had a very good aim!
+rub Questions 1–6: TRUE, FALSE or NOT GIVEN. Questions 7–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post Who or what gets you out of bed in the morning? Would you prefer peas?
+---
+H Questions 1–6
+T Factories closed their gates to workers who came late. :: TRUE :: Cổng <b>đóng</b>, người tới trễ mất tiền công.
+T Alarm clocks did not exist in the nineteenth century. :: FALSE :: Có nhưng <b>đắt và không đáng tin</b>.
+T Mary Smith used a stick to knock on the windows. :: FALSE :: Bà <b>thổi đậu khô qua ống</b>.
+T Mary Smith earned more than the factory workers. :: NOT GIVEN :: Bài chỉ nói bà lấy vài xu, <b>không so sánh</b>.
+T In some places, policemen woke people up for money. :: TRUE :: <b>Cảnh sát</b> đi tuần đêm kiếm thêm tiền.
+T The job disappeared completely before 1950. :: FALSE :: Ở vài thị trấn nó còn tới đầu những năm <b>1970</b>.
+H Questions 7–12
+N A worker who was late lost part of his [[wages]]. :: mất một phần <b>wages</b>.
+N The usual tool was a long stick made of [[bamboo]]. :: gậy dài bằng <b>bamboo</b>.
+N A knocker-up did not leave a house until the customer came to the [[window]]. :: chờ tới khi khách ra <b>window</b>.
+N Loud knocking on the door was bad for business because the [[neighbours]] woke up for free. :: <b>neighbours</b> được đánh thức miễn phí.
+N Miners wrote the time on small boards in the [[wall]] of their houses. :: bảng nhỏ trên <b>wall</b>.
+N Knocker-ups slept during the day, like an [[owl]]. :: ngủ ngày như con <b>owl</b>.
+---
+[A] Imagine a dark street in London, a hundred years ago. It is half past three in the morning, and everybody is asleep. An old woman comes round the corner, stops under a window and puts a long thin tube to her mouth. Pfft! Something hits the glass. Pfft! A tired face appears behind the curtain, and the woman walks on. She isn’t a bad neighbour. She is doing her job.
+[B] When the big factories were built, a new problem was born with them. Working in the fields, people had got up with the sun. Now a whistle told them when to begin, and it blew at five or six o’clock. {{1 The gates were shut a few minutes later}}, {{7 and anybody standing outside lost part of their wages.}} {{2 There were alarm clocks, but they were expensive, and they often stopped in the middle of the night.}} So people paid a human clock instead. In the north of England, they were called “knocker-ups”.
+[C] Having collected the addresses of their customers, the knocker-ups made a plan, and then they walked the same way every morning. {{8 Most of them carried a light bamboo stick, long enough to reach a bedroom on the first floor}}, with a bit of wire at the end, which made a noise on the glass. {{9 A good knocker-up never left before the customer had shown his face at the window.}} After all, he had paid for it. At first, some of them had simply knocked on the front door. {{10 But this woke all the neighbours, too, and the neighbours hadn’t paid a penny!}}
+[D] The most famous of them all was Mary Smith, who worked in the east of London in the 1930s. {{3 She didn’t like sticks. She used a tube and dried peas}}, and she could hit a window on the third floor. For a few pennies a week, she woke railway workers, bakers and, once, even a mayor. A photo taken at that time shows her in a big hat, blowing with all her might. Her daughter learned the business from her, peas and all.
+[E] It was not only a job for old people. {{5 In some towns, policemen walking through the streets at night earned a little extra money in this way.}} In the mining towns of the north-east, where men started work at every hour of the day and night, {{11 there were small boards in the wall next to the front door. The miners wrote on them with chalk when they wanted to be woken.}} It was the first “alarm” which you could set yourself.
+[F] Of course, there is one question that everybody asks: who woke the knocker-up? Children made a tongue-twister out of it, but the answer is simple. {{12 They slept like an owl, in the daytime, and stayed awake all night.}} When electric light and cheap clocks arrived, there was less and less for them to do. {{6 Still, in a few factory towns, somebody was walking through the streets with a long stick until the early 1970s.}} Having lost the last of their customers, they could finally do what everybody else had always done: sleep until somebody knocked.
+--- rlex
+pea | noun | a small, round, green vegetable | hạt đậu | a small green vegetable | He put a [[pea]] on his fork and looked at it sadly.
+tube | noun | a long, thin, empty pipe | cái ống | a thin pipe | The water runs through a plastic [[tube]].
+curtain | noun | a piece of cloth that you pull across a window | rèm cửa | it covers a window | Close the [[curtain]], please. The sun is too bright.
+whistle | noun | a small thing that makes a high sound when you blow into it | còi | you blow into it | The teacher blew her [[whistle]], and the game began.
+blow | verb | to send air out of your mouth | thổi | send out air | [[Blow]] on your soup if it’s too hot.
+gate | noun | a door in a fence or outside a large building | cổng | an outside door | Please close the [[gate]], or the sheep will run away.
+wire | noun | a long, thin piece of metal | dây kim loại | thin metal string | The picture hangs on a piece of [[wire]].
+mayor | noun | the most important person in a town council | thị trưởng | the head of a town | The [[mayor]] opened the new swimming pool.
+chalk | noun | a white stick for writing on a board | phấn | the teacher writes with it | The teacher wrote the date with a piece of [[chalk]].
+awake | adjective | not asleep | thức, tỉnh | not sleeping | The baby was [[awake]] all night, and so were we.
+--- rtrans
+It is half past three in the morning, and everybody is asleep. :: Lúc đó là ba rưỡi sáng, và ai cũng đang ngủ.|Lúc đó là ba rưỡi chiều, và ai cũng buồn ngủ.|Lúc đó là hai giờ rưỡi sáng, và chẳng ai ngủ được. :: half past three: ba rưỡi.
+Something hits the glass. :: Có gì đó đập vào cửa kính.|Có ai đó làm vỡ cái ly.|Có gì đó rơi ra từ cửa kính. :: hit: đập vào, trúng.
+She isn’t a bad neighbour. She is doing her job. :: Bà không phải hàng xóm xấu. Bà đang làm công việc của mình.|Bà không phải hàng xóm tốt. Bà đang đi tìm việc làm.|Bà không có hàng xóm xấu, vì bà đi làm suốt ngày. :: do her job: làm công việc của mình.
+When the big factories were built, a new problem was born with them. :: Khi các nhà máy lớn được xây lên, một vấn đề mới cũng ra đời theo.|Khi các nhà máy lớn được xây lên, một vấn đề cũ đã được giải quyết.|Những người sinh ra trong vấn đề mới đã xây các nhà máy lớn. :: be born with them: ra đời cùng chúng.
+Working in the fields, people had got up with the sun. :: Khi còn làm đồng, người ta thức dậy theo mặt trời.|Người ta thức dậy rồi mới thấy mặt trời trên đồng.|Khi làm đồng, người ta mong mặt trời mau lặn. :: get up with the sun: dậy khi mặt trời mọc.
+So people paid a human clock instead. :: Vì vậy, người ta trả tiền cho một “chiếc đồng hồ” bằng người.|Vì vậy, người ta mua đồng hồ cho mọi người.|Vì vậy, người ta bán đồng hồ để trả tiền công. :: instead: thay vào đó.
+Having collected the addresses of their customers, the knocker-ups made a plan, and then they walked the same way every morning. :: Sau khi gom địa chỉ của khách, người đánh thức lên kế hoạch, rồi sáng nào cũng đi cùng một lộ trình.|Trước khi gom địa chỉ của khách, người đánh thức đi dạo mỗi sáng theo một đường khác nhau.|Khách hàng gom địa chỉ của người đánh thức, rồi sáng nào cũng đi tìm họ. :: Having + V3: sau khi đã.
+After all, he had paid for it. :: Dù gì thì ông ta cũng đã trả tiền cho việc đó.|Sau cùng thì ông ta mới trả tiền cho việc đó.|Tất cả mọi người đều trả tiền cho ông ta. :: After all: dù gì thì.
+At first, some of them had simply knocked on the front door. :: Lúc đầu, vài người chỉ đơn giản là gõ cửa trước.|Lúc đầu, vài người không dám gõ cửa trước.|Người đầu tiên gõ cửa trước thì được trả tiền. :: At first: lúc đầu.
+It was the first “alarm” which you could set yourself. :: Đó là chiếc “báo thức” đầu tiên mà bạn có thể tự đặt giờ.|Đó là lần đầu tiên bạn nghe thấy tiếng báo thức.|Đó là chiếc “báo thức” đầu tiên do chính bạn làm ra. :: set: đặt giờ.
+Of course, there is one question that everybody asks: who woke the knocker-up? :: Dĩ nhiên, có một câu ai cũng hỏi: ai đánh thức người đi đánh thức?|Dĩ nhiên, người đi đánh thức hỏi mọi người một câu: ai đã dậy rồi?|Dĩ nhiên, không ai hỏi người đi đánh thức dậy lúc mấy giờ. :: who woke …: ai đánh thức.
+When electric light and cheap clocks arrived, there was less and less for them to do. :: Khi có đèn điện và đồng hồ rẻ, họ ngày càng ít việc để làm.|Khi có đèn điện và đồng hồ rẻ, họ ngày càng bận rộn hơn.|Họ làm ngày càng ít vì đèn điện và đồng hồ quá đắt. :: less and less: ngày càng ít.
+
+=== 7
+--- gram Job, work, career, profession | and make a living, at work, out of work · 12 questions | “I have a work” sounds strange. You can have a job, two jobs or no job. But work is like water: you can’t count it!
+R Job | **a job, jobs** · apply **for** a job · lose **your job** | She has **two jobs**.
+R Work | no “a”, no “s” · **at work** · **out of work** · a lot of **work** | I’m **at work** until six.
+R Career | many years, step by step · a career **in** + field | a career **in** medicine
+R Profession, living | a lawyer **by profession** · **earn / make a living** (as / by V-ing) | He **makes a living** by selling kites.
+I’ve got a lot of ___ to do before Friday. :: work|works|jobs :: work không đếm được.
+My father is a baker [[by]] profession. :: <b>by</b> profession.
+She applied [[for]] a job in a zoo. :: apply <b>for</b> a job.
+He had a long ___ in politics. :: career|work|job :: Nhiều năm, từng bước: <b>career</b>.
+How can you make a [[living]] as a clown? (LIVE) :: make a <b>living</b>: kiếm sống.
+When the mine closed, a thousand people were out ___ work. :: of|from|off :: out <b>of</b> work: thất nghiệp.
+Please don’t phone me when I’m [[at]] work. :: <b>at</b> work: ở chỗ làm.
+Nursing is a difficult but wonderful ___. :: profession|living|work :: Nghề cần đào tạo: <b>profession</b>.
+Find the mistake: “She is looking for a work in Madrid.” :: a work|looking|in :: a <b>job</b> hoặc work (không có a).
+Find the mistake: “He made a career on music.” :: on|made|career :: a career <b>in</b> music.
+~He earns his living by repairing old pianos. :: earn a living by V-ing.
+~She has been out of work since last summer. :: out of work: thất nghiệp.
+--- build Build your writing – How did you find your first job? (introduction and overview) | Step 2: sentences · Step 3: two first paragraphs | Two years, two sentences at the start: what do the pies show, and what changed most? Numbers must wait outside!
+C {"kind":"multi","charts":[{"kind":"pie","title":"How people in Marlow found their first job, 2000","data":[["newspaper adverts",36,"📰"],["family and friends",30,"👪"],["asking at the door",20,"🚪"],["job centre",10,"🏢"],["websites",4,"💻"]]},{"kind":"pie","title":"How people in Marlow found their first job, 2025","data":[["newspaper adverts",3,"📰"],["family and friends",27,"👪"],["asking at the door",6,"🚪"],["job centre",12,"🏢"],["websites",52,"💻"]]}]}
+The two pie charts ___ how people in Marlow found their first job in 2000 and 2025. :: compare|compares|are compared :: Chủ ngữ số nhiều: <b>compare</b>.
+The charts cover a [[period]] of 25 years. (p…) :: <b>a period of</b>: một giai đoạn.
+Which sentence is an overview? :: Overall, websites replaced newspapers as the main way to find work.|In 2000, 20% of the people asked at the door.|I think that websites are very useful. :: Ý chính, không có con số.
+Newspapers were [[replaced]] by websites. (replace) :: Bị động: be replaced <b>by</b>.
+___ been the main source in 2000, newspaper adverts almost disappeared. :: Having|Being|Had :: <b>Having been</b>: trước đó đã là.
+What else belongs in the overview? :: Family and friends remained important.|The job centre had 12% in 2025.|The pies are green and blue. :: Điều không đổi cũng là ý chính.
+The role of family and friends [[hardly]] changed. (almost not) (h…) :: <b>hardly</b>: hầu như không.
+Find the mistake: “Overall, it can be seen that 52% used websites.” :: 52%|can be seen|used :: Overview không nêu con số.
+~Websites became the main way to find a job. :: become the main way.
+~The charts show how people found work in two different years. :: how + S + V.
+--- cloze Step 3 | Introduction and overview · 12 gaps
+The two pie [[charts]] compare the ways [[in]] which people in Marlow found their [[first]] job in 2000 and 2025. They show [[five]] different ways, such [[as]] newspaper adverts and websites.
+[[Overall]], the Internet changed [[everything]]. Newspaper adverts, [[which]] had been the most popular way, were [[overtaken]] by websites. At the same [[time]], the role of family and friends [[remained]] almost the same, [[while]] fewer people simply knocked on a door and asked.
+--- para Your turn: lunch at work (introduction and overview) | 55
+C {"kind":"multi","charts":[{"kind":"pie","title":"Where workers in Felton ate lunch, 2000","data":[["canteen",45,"🍽️"],["at home",25,"🏠"],["in a café",12,"☕"],["at their desk",10,"🖥️"],["outdoors",8,"🌳"]]},{"kind":"pie","title":"Where workers in Felton ate lunch, 2025","data":[["canteen",20,"🍽️"],["at home",30,"🏠"],["in a café",13,"☕"],["at their desk",28,"🖥️"],["outdoors",9,"🌳"]]}]}
+T Write the introduction (one sentence) and the overview (two sentences) for these charts.
+S Introduction | **The two pie charts compare** … **in 2000 and 2025** | 18
+S What changed most? | **Overall,** … **while** … | 20
+S What stayed the same? | … **remained** … | 15
+K There are no percentages in your overview
+K You changed the words of the title
+K You named a loser, a winner and something that stayed the same
+M The two pie charts compare the places where workers in Felton had their midday meal in 2000 and 2025. / Overall, the canteen lost its first place, while more and more people had lunch in front of their computers. Home became the most common place to eat. By contrast, the share of those who went to a café or sat outdoors remained almost the same over the whole period.
+--- rnew The crossword that was a job interview | Matching headings, Sentence completion · 12 questions · 20 minutes | You solve a puzzle in a newspaper. A few weeks later, you get a strange letter from the army. What have you done?
+rub Questions 1–6: the passage has six paragraphs, A–F. Choose the correct heading for each paragraph. Write i–viii. Questions 7–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post What strange test would you give to people who want to work for you?
+---
+H Questions 1–6
+P <b>List of headings</b><br>i A race against the clock<br>ii A secret kept for many years<br>iii An angry man and his hundred pounds<br>iv Why the newspaper stopped printing puzzles<br>v An invitation without an explanation<br>vi What crosswords and codes have in common<br>vii A house full of unusual people<br>viii The best-paid job in the army
+M Paragraph A :: iii :: Một bức thư chê ô chữ quá dễ và <b>cược 100 bảng</b>.
+M Paragraph B :: i :: Cuộc thi giải ô chữ trong <b>12 phút</b>.
+M Paragraph C :: v :: Lá thư mời mà <b>không nói lý do</b>.
+M Paragraph D :: vi :: Giải mật mã <b>giống giải ô chữ</b>.
+M Paragraph E :: vii :: Kỳ thủ, nhà thơ, chuyên gia giấy cói cùng ở <b>Bletchley Park</b>.
+M Paragraph F :: ii :: Họ <b>giữ bí mật</b> hàng chục năm.
+H Questions 7–12
+N Mr Gavin thought that the crosswords of the newspaper could be solved in a few [[minutes]]. :: chỉ mất vài <b>minutes</b>.
+N One of the fast people was not counted because of a [[spelling]] mistake. :: lỗi <b>spelling</b>.
+N The letters asked people to come and see an [[officer]] in London. :: gặp một <b>officer</b>.
+N Both crosswords and codes look like complete [[nonsense]] at first. :: thoạt nhìn là <b>nonsense</b>.
+N Some of the people at Bletchley Park came to work by [[bike]]. :: đi làm bằng <b>bike</b>.
+N At home, many of them said that they did boring [[office]] work. :: nói là làm việc <b>office</b>.
+---
+[A] In the winter of 1941, the readers of a London newspaper, the Daily Telegraph, had a quarrel. Some of them had written that the daily crossword was becoming too easy. {{7 It could be done in a few minutes, they said, on the bus, with a sandwich in the other hand.}} {{1 A certain Mr Gavin did not believe a word of it. He was so angry that he sent a hundred pounds to the newspaper.}} If anybody could solve a crossword in less than twelve minutes, in front of witnesses, the money would go to a good cause.
+[B] The editor liked the idea and invited everybody to his office on a Saturday afternoon in January. {{2 About twenty-five people sat down at small tables, just like at school. Somebody gave a sign, and the clocks began to run.}} Five of them finished before the twelve minutes were over, the fastest in less than eight. {{8 One of the five, unfortunately, had made a spelling mistake, so he wasn’t counted.}} They were all given a cup of tea, and a few days later, the same puzzle appeared in the paper, so that the readers could try it in their own kitchens. Everybody thought that this was the end of the story.
+[C] It wasn’t. {{3 Several weeks later, some of the people who had taken part received a letter. It was marked “confidential”, and it was very short.}} {{9 It asked them to come and see an officer in London “on a matter of national importance”.}} It didn’t say a word about the reason. One man, who worked as a clerk in an office, showed it to his wife, and they both wondered what he had done wrong.
+[D] Britain was at war. Every day, the enemy sent thousands of radio messages, and each of them was written in code. {{4 The army was looking for people who could break these codes, and somebody had noticed that it is very much like solving a crossword.}} {{10 In both cases, you look at something which seems to be complete nonsense.}} You try a letter here and a letter there. You need patience, a lot of imagination and the courage to cross everything out and begin again. A person who can do that in twelve minutes, with others watching, doesn’t need a long interview.
+[E] So they were sent to Bletchley Park, a large country house an hour north of London. {{5 It must have been the strangest workplace in the country. There were chess champions, poets, students of Ancient Egypt, and a professor who chained his cup to the radiator so that nobody could steal it.}} Most of the staff, however, were young women, working in three shifts, day and night. {{11 Having slept in cold rooms in the villages nearby, they came to work by bike}}, in rain and snow. Together, they read the enemy’s messages, and many historians believe that they made the war at least two years shorter.
+[F] The most surprising part of the story is what they did afterwards: nothing. They had promised never to talk about their work, and they didn’t. {{12 When their children asked them about the war, they said that they had done some boring office work.}} {{6 It wasn’t until the 1970s that they were allowed to tell the truth. There were married couples who had both worked there and had never told each other.}} For thirty years, each of them had been sitting at the breakfast table opposite another codebreaker, with the crossword between them.
+--- rlex
+solve | verb | to find the answer to a problem | giải | find the answer | Can you [[solve]] this riddle?
+quarrel | noun | an angry argument | cuộc cãi nhau | an argument | They had a [[quarrel]] about the last piece of cake.
+witness | noun | a person who sees something happen | nhân chứng | somebody who saw it | There was only one [[witness]], and it was a parrot.
+editor | noun | the person who decides what is in a newspaper | tổng biên tập | the head of a newspaper | The [[editor]] threw my article into the bin.
+confidential | adjective | secret, not for everybody | mật | secret | This report is [[confidential]]. Don’t show it to anybody.
+enemy | noun | a country or person that you are fighting against | kẻ thù | the opposite of a friend | The castle has a high wall against the [[enemy]].
+code | noun | secret writing | mật mã | a secret language | The twins write their messages in [[code]].
+patience | noun | the ability to wait without getting angry | sự kiên nhẫn | being able to wait | Fishing needs a lot of [[patience]].
+courage | noun | the ability to do something dangerous or difficult | lòng can đảm | being brave | It took a lot of [[courage]] to say sorry.
+nearby | adverb | not far away | gần đó | close | Is there a bank [[nearby]]?
+--- rtrans
+In the winter of 1941, the readers of a London newspaper, the Daily Telegraph, had a quarrel. :: Mùa đông năm 1941, độc giả của một tờ báo ở London, tờ Daily Telegraph, đã cãi nhau.|Mùa đông năm 1941, độc giả ở London không mua được tờ báo Daily Telegraph.|Mùa đông năm 1941, tờ Daily Telegraph đăng bài về một vụ cãi nhau giữa các nhà báo. :: have a quarrel: cãi nhau.
+A certain Mr Gavin did not believe a word of it. :: Một ông Gavin nào đó không tin lấy một lời.|Ông Gavin chắc chắn không hiểu một từ nào.|Một ông Gavin nào đó tin từng lời. :: not believe a word: không tin chút nào.
+Everybody thought that this was the end of the story. :: Ai cũng nghĩ câu chuyện tới đây là hết.|Ai cũng nghĩ câu chuyện tới đây mới bắt đầu.|Ai cũng thích phần kết của câu chuyện. :: the end of the story: hết chuyện.
+It didn’t say a word about the reason. :: Thư không nói lời nào về lý do.|Thư chỉ dùng một từ để nói lý do.|Thư nói rằng chẳng có lý do gì cả. :: not say a word about: không nói gì về.
+One man, who worked as a clerk in an office, showed it to his wife, and they both wondered what he had done wrong. :: Một người làm thư ký văn phòng đưa thư cho vợ xem, và cả hai tự hỏi anh đã làm gì sai.|Một người làm thư ký văn phòng giấu thư không cho vợ xem, vì anh đã làm sai.|Một người đưa thư cho vợ xem, và cả hai đều thấy lá thư viết sai. :: wonder: tự hỏi.
+Every day, the enemy sent thousands of radio messages, and each of them was written in code. :: Mỗi ngày, kẻ thù gửi hàng ngàn điện tín, và bức nào cũng viết bằng mật mã.|Mỗi ngày, kẻ thù nhận hàng ngàn điện tín, nhưng chỉ một bức viết bằng mật mã.|Ngày nào quân ta cũng gửi hàng ngàn điện tín bằng mật mã cho kẻ thù. :: in code: bằng mật mã.
+You try a letter here and a letter there. :: Bạn thử một chữ cái chỗ này, một chữ cái chỗ kia.|Bạn gửi một lá thư tới đây, một lá thư tới đó.|Bạn đọc thử hết lá thư này tới lá thư khác. :: letter ở đây là chữ cái.
+It must have been the strangest workplace in the country. :: Hẳn đó là nơi làm việc lạ lùng nhất nước.|Đó phải trở thành nơi làm việc lạ lùng nhất nước.|Đó không thể là nơi làm việc lạ lùng nhất nước. :: must have been: hẳn đã là.
+Most of the staff, however, were young women, working in three shifts, day and night. :: Tuy nhiên, phần lớn nhân viên là phụ nữ trẻ, làm theo ba ca, cả ngày lẫn đêm.|Tuy nhiên, chỉ có ba phụ nữ trẻ làm việc ở đó, cả ngày lẫn đêm.|Tuy nhiên, phần lớn nhân viên làm ca đêm để ban ngày được nghỉ. :: in three shifts: theo ba ca.
+Together, they read the enemy’s messages, and many historians believe that they made the war at least two years shorter. :: Cùng nhau, họ đọc được tin của kẻ thù, và nhiều sử gia tin rằng họ đã rút ngắn cuộc chiến ít nhất hai năm.|Cùng nhau, họ đọc được tin của kẻ thù, và nhiều sử gia tin rằng cuộc chiến vì thế kéo dài thêm hai năm.|Cùng với kẻ thù, họ viết tin cho các sử gia suốt ít nhất hai năm. :: make … shorter: rút ngắn.
+The most surprising part of the story is what they did afterwards: nothing. :: Phần bất ngờ nhất là sau đó họ đã làm gì: chẳng làm gì cả.|Phần bất ngờ nhất là sau đó họ vẫn tiếp tục làm việc.|Sau đó, chẳng có gì bất ngờ trong câu chuyện của họ. :: what they did: điều họ đã làm.
+They had promised never to talk about their work, and they didn’t. :: Họ đã hứa không bao giờ nói về công việc của mình, và họ đã không nói.|Họ đã hứa không bao giờ nói về công việc của mình, nhưng họ đã nói.|Họ chưa bao giờ hứa giữ bí mật, nên họ nói hết. :: they didn’t: họ đã không nói (giữ lời).
+
+=== 8
+--- gram What for? | to, in order to, so that, so as not to · 12 questions | Why did the chicken cross the road? To get to the other side! Now you can say it in four different ways.
+R to / in order to + V | I save **to buy** a boat. **In order to save** time, he eats in the car. | never “for to”
+R so that + S + can / could | She speaks slowly **so that** everybody **can** follow. | a new person is possible
+R not: two ways | **in order not to** + V · **so as not to** + V | He whispered **so as not to wake** the baby.
+R for | **for** + noun · **for** + V-ing (what a thing is used for) | a knife **for cutting** bread
+She set three alarm clocks in [[order]] not to be late. (o…) :: in <b>order</b> not to V.
+He wrote everything down ___ he wouldn’t forget it. :: so that|in order|so as :: <b>so that</b> + câu.
+I called the office [[to]] ask about the job. :: <b>to</b> + V: để.
+We took off our shoes so as ___ make any noise. :: not to|to not|don’t :: so as <b>not to</b> + V.
+This machine is used for [[packing]] (pack) biscuits. :: for + <b>V-ing</b>: công dụng.
+The sign is in four languages so that visitors [[can]] read it. (c…) :: so that + S + <b>can</b>.
+He learned Italian ___ work in Rome. :: in order to|so that|for :: in order to + V.
+She left early so that she ___ catch the last bus. :: could|can|to :: Quá khứ: <b>could</b>.
+Find the mistake: “I came here for to learn.” :: for to|came|here :: Chỉ dùng <b>to</b>.
+Find the mistake: “He spoke quietly so that not to wake us.” :: so that|quietly|wake :: <b>so as</b> not to.
+~They closed one line to save money. :: to + V chỉ mục đích.
+~I wrote my name on the lid so that nobody would eat it. :: so that … would.
+--- build Build your writing – How did you find your first job? (the body) | Step 2: sentences · Step 3: two body paragraphs | One paragraph for the losers, one for the winners and the quiet ones. Nobody is forgotten!
+C {"kind":"multi","charts":[{"kind":"pie","title":"How people in Marlow found their first job, 2000","data":[["newspaper adverts",36,"📰"],["family and friends",30,"👪"],["asking at the door",20,"🚪"],["job centre",10,"🏢"],["websites",4,"💻"]]},{"kind":"pie","title":"How people in Marlow found their first job, 2025","data":[["newspaper adverts",3,"📰"],["family and friends",27,"👪"],["asking at the door",6,"🚪"],["job centre",12,"🏢"],["websites",52,"💻"]]}]}
+Which two belong in the paragraph about the losers? :: newspaper adverts and asking at the door|websites and the job centre|family and websites :: Hai cách giảm mạnh.
+The most [[noticeable]] change was the decline of newspaper adverts. (NOTICE) :: <b>noticeable</b>: dễ nhận thấy.
+…, which fell ___ 36% ___ 3%. :: from … to|by … to|from … by :: fall <b>from … to</b>.
+Asking at the door became less common, [[too]], dropping to 6%. (also) :: <b>too</b>: cũng vậy.
+[[By]] contrast, websites saw the largest increase. (B…) :: <b>By contrast</b>: trái lại.
+…, [[making]] them the most popular way in 2025. (make) :: Mệnh đề phân từ: <b>making</b>.
+The figure for the job centre ___ changed, rising by only two points. :: barely|badly|bravely :: <b>barely</b>: hầu như không.
+Find the mistake: “Websites increased from 48 points.” :: from|Websites|points :: increase <b>by</b> 48 points.
+~More than one person in four still asked family and friends. :: one person in four: 1/4.
+~Newspaper adverts fell sharply, from 36% to just 3%. :: fall sharply.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+The most [[noticeable]] change was the decline of newspaper adverts, [[which]] fell sharply, from 36% to [[just]] 3%. Asking at the door became less common, [[too]]. One person in [[five]] had tried it in 2000, but [[only]] 6% did so in 2025.
+By [[contrast]], websites saw the largest [[increase]]. Their share rose [[from]] 4% to 52%, [[making]] them the main way to find a job. The [[figures]] for the other two groups barely changed. Family and friends lost three points, [[whereas]] the job centre gained two.
+--- para Your turn: lunch at work (the body) | 90
+C {"kind":"multi","charts":[{"kind":"pie","title":"Where workers in Felton ate lunch, 2000","data":[["canteen",45,"🍽️"],["at home",25,"🏠"],["in a café",12,"☕"],["at their desk",10,"🖥️"],["outdoors",8,"🌳"]]},{"kind":"pie","title":"Where workers in Felton ate lunch, 2025","data":[["canteen",20,"🍽️"],["at home",30,"🏠"],["in a café",13,"☕"],["at their desk",28,"🖥️"],["outdoors",9,"🌳"]]}]}
+T Write the two body paragraphs for these charts.
+S The loser | **The most noticeable change was** … **which fell from** … | 25
+S So what? | **…, making it** … **in 2025** | 12
+S The winners | **By contrast,** … **rising from** … **to** … | 30
+S The quiet ones | **The figures for** … **barely changed** … | 18
+K Every group is mentioned once
+K You used “by” for points and “to” for the last number
+K You used at least two participles
+M The most noticeable change was the decline of the canteen, which fell from 45% to 20% in twenty-five years. Having been almost twice as popular as any other place in 2000, it was only in third position at the end. / By contrast, more and more people stayed at their desk. This figure nearly tripled, rising from 10% to 28%. Lunch at home also became a little more common and reached 30%, making it the first choice in 2025. The figures for cafés and for places outdoors barely changed, each of them gaining just one point.
+--- lex
+harbour | noun | a place where ships can stay safely | bến cảng | a place for ships | The ships wait in the [[harbour]] until the storm is over.
+actually | adverb | in fact | thật ra | in fact | I’m [[actually]] older than I look.
+colleague | noun | a person that you work with | đồng nghiệp | somebody who works with you | My [[colleague]] talks to the printer.
+leave | verb | to go away from a place | rời đi | go away | The last train will [[leave]] at midnight.
+manage | verb | to be able to do something difficult | xoay xở được | be able to do | Don’t help me. I can [[manage]] alone!
+get used to | phrase | to find something normal after some time | quen với | it becomes normal | You’ll soon [[get used to]] the cold water.
+ground | noun | the surface of the earth under your feet | mặt đất | what you walk on | The [[ground]] was covered with leaves.
+apart from | phrase | not counting somebody or something | ngoài … ra | except for | Everybody was there [[apart from]] the bride.
+corner | noun | the place where two streets meet | góc đường | where two streets meet | There’s a post office on the [[corner]].
+alarm clock | noun | a clock that wakes you up | đồng hồ báo thức | it wakes you up | My [[alarm clock]] rang, and I threw a shoe at it.
+--- lmiss
+Gap 1 – “selling tickets for the ___ trips”. Two jobs are mentioned. Which one do you write about? :: the one that the girl wants|the first one that you hear|both of them :: Việc đầu tiên có thể là bẫy.
+Gap 2 – “double R, I, double T” is ___. :: rritt|rittr|ritrt :: Nghe kỹ chữ đôi.
+Gap 3 – You hear two numbers about the pay. Which one do you need? :: the one for now|the one for last year|the higher one plus the lower one :: Hỏi mức lương hiện tại.
+Gap 4 – “Free every ___” :: a day of the week|a month|an hour :: every + ngày trong tuần.
+Gap 5 – “The day starts at ___”. The website’s time may be ___. :: for the first boat, not for her|the right answer|about the weather :: 8 giờ là giờ tàu chạy.
+Gap 7 – “shoes that don’t ___” :: a verb|a noun|a colour :: don’t + động từ.
+Gap 8 – “one foreign language, for example ___” :: a language that she speaks|a language that she doesn’t speak|a country :: Nghe xem cô ấy nói được tiếng gì.
+Gap 10 – “a copy of her ___” :: a document|a drink|a piece of clothing :: copy of: bản sao giấy tờ.
+--- lseg
+1 :: Where did Ella see the advertisement? :: at the university|on the harbour website|in a newspaper :: I saw your advertisement at the university.
+6 :: Who will send the contract? :: Mr Garritt|the clerk on the phone|the university :: the contract comes from my colleague.
+8 :: What has changed since last year? :: The pay is a little higher.|The working day is shorter.|There are fewer boats. :: we’ve gone up a little.
+10 :: Why is Monday a bad day to be free? :: Big ships arrive on that day.|The harbour is closed.|Mr Garritt is on holiday. :: Mondays are busy, because the big ships come in.
+12 :: Why must she come before the first boat? :: People are already waiting.|She has to clean the boat.|The bus comes later. :: people start queuing long before that.
+16 :: What does she have to bring herself? :: shoes|a raincoat|an umbrella :: please bring your own shoes.
+19 :: Why does she speak Italian? :: Her mother is from Rome.|She studied in Rome.|She learned it at the harbour. :: my mother’s from Rome.
+24 :: Why is Friday important? :: Mr Garritt leaves for his holiday.|The job begins then.|The office moves. :: Mr Garritt goes on holiday then.
+--- ldic
+Clerk :: Ah, [[lovely]].
+Ella :: I was more [[interested]] in the other one, selling tickets.
+Ella :: And would I have to work [[every]] day?
+Clerk :: You’d be [[free]] on Tuesdays.
+Ella :: There’s a bus at half past six, I think. I’ll [[manage]].
+Clerk :: You’ll need it, [[even]] in July.
+Clerk :: We’ve got [[nobody]] for that at the moment.
+Ella :: Is there [[somewhere]] to buy a sandwich?
+
+=== 9
+--- gram If … at work | conditions: if, unless, as long as, provided that · 12 questions | If you’re late again, you’ll get no biscuits. Unless, of course, you bring some yourself!
+R Real | **If** + present, **will / can** + V | **If** you **work** hard, you**’ll get** a bonus.
+R Imagine | **If** + past, **would** + V | **If** I **were** the boss, we**’d start** at ten.
+R Other words for if | **as long as** · **provided that** · **on condition that** | You can stay **as long as** you’re quiet.
+R If not | **unless** + positive verb | She won’t stay **unless** they pay her more.
+If we finish early, the boss [[will]] buy us ice cream. :: If + hiện tại, <b>will</b> + V.
+If I [[had]] (have) more time, I would learn to fly. :: Tưởng tượng: If + <b>quá khứ</b>.
+You can work from home ___ you answer the phone. :: as long as|unless|whether :: <b>as long as</b>: miễn là.
+Nobody will buy it ___ it gets cheaper. :: unless|if|provided that :: <b>unless</b>: trừ khi.
+If he were less ambitious, he [[would]] sleep better. :: would + V.
+We’ll export our tea to Japan, [[provided]] that the price is right. (PROVIDE) :: <b>provided that</b>: với điều kiện là.
+If I ___ you, I’d ask for a longer contract. :: were|am|would be :: If I <b>were</b> you.
+What would you do if your company [[closed]] (close) tomorrow? :: If + quá khứ.
+Find the mistake: “If I will get the job, I’ll call you.” :: will get|call|job :: Sau If: <b>get</b>.
+Find the mistake: “I won’t go unless you don’t come, too.” :: don’t come|won’t go|too :: unless + động từ khẳng định: you <b>come</b>.
+~If the work were less tedious, more people would stay. :: If + were, would + V.
+~You can leave early as long as the work is done. :: as long as: miễn là.
+--- build Build your writing – Three cafés (a bar chart and a table) | Step 2: sentences · Step 3: two pictures, one story | The bars tell you how many guests came. The table tells you how much they paid. Put them together, and you know who is rich!
+C {"kind":"multi","charts":[{"kind":"gbar","title":"Guests a day in three cafés in Milford, 2015 and 2025","x":["Café Luna","The Kettle","Bean There"],"series":[["2015",[200,150,60]],["2025",[120,150,240]]],"unit":""},{"kind":"table","title":"Average bill per guest (euros)","cols":["2015","2025"],"rows":[["Café Luna",5,12],["The Kettle",6,7],["Bean There",8,6]]}]}
+Which café lost guests? :: Café Luna|The Kettle|Bean There :: 200 xuống 120.
+The number of guests at Bean There [[quadrupled]]. (× 4) (q…) :: 60 × 4 = 240: <b>quadrupled</b>.
+What is the surprising connection? :: Café Luna had fewer guests, but each of them paid more.|The Kettle had more guests, and they paid less.|Bean There had fewer guests in 2025. :: Nối hai hình với nhau.
+As [[for]] the average bill, it more than doubled at Café Luna. :: <b>As for</b>: còn về.
+Bean There was the only café [[where]] people paid less. :: the only café <b>where</b>.
+The number of guests at The Kettle ___ the same. :: remained|remains|was remained :: Quá khứ, chủ động: <b>remained</b>.
+[[Turning]] to the table, we can see a different picture. (TURN) :: <b>Turning to</b>: chuyển sang.
+Find the mistake: “The average bill at Café Luna rose at €7.” :: at €7|average|rose :: rose <b>by</b> €7.
+~Café Luna had fewer guests but earned more from each one. :: fewer + danh từ số nhiều.
+~In terms of guests, Bean There was the clear winner. :: In terms of: xét về.
+--- cloze Step 3 | Put the overview and the body together · 12 gaps
+Overall, the three cafés went in [[different]] directions. Bean There became the busiest café, [[whereas]] Café Luna lost guests but [[became]] more expensive.
+In 2015, Café Luna was in first [[place]] with 200 guests a day. [[Ten]] years later, this number had fallen [[by]] 80. Bean There, on the other hand, [[saw]] a rise from 60 to 240 guests, which was four [[times]] as many.
+[[As]] for the average bill, the picture is the other way round. At Café Luna, it [[more]] than doubled and reached 12 euros. Bean There was the [[only]] café where people [[paid]] less than before.
+--- para Your turn: three bookshops | 95
+C {"kind":"multi","charts":[{"kind":"gbar","title":"Books sold per week in three bookshops in Elmsley, 2015 and 2025","x":["Page One","Old Tree","Inkwell"],"series":[["2015",[900,300,400]],["2025",[500,600,400]]],"unit":""},{"kind":"table","title":"Number of staff","cols":["2015","2025"],"rows":[["Page One",12,5],["Old Tree",3,8],["Inkwell",4,4]]}]}
+T Write the overview and two short body paragraphs.
+S Overview | **Overall,** … **whereas** … | 20
+S The bars | **In 2015,** … **Ten years later,** … | 35
+S The bridge | **As for the staff,** … | 20
+S The connection | **The only shop where** … | 15
+K The overview speaks about both pictures
+K You used “as for” or “turning to” once
+K You said which shop did not change
+M Overall, Old Tree grew in both respects, whereas Page One became much smaller. Nothing changed at Inkwell. / In 2015, Page One sold 900 books a week, which was three times as many as Old Tree. Ten years later, it had lost its first place. Its sales had fallen to 500, while those of Old Tree had doubled and reached 600. / As for the staff, the picture is similar. Page One kept only five of its twelve employees. By contrast, Old Tree took on five new people. Inkwell, selling 400 books a week with a team of four, was the only shop where both figures remained the same.
+--- lex
+survive | verb | to stay alive or get through something difficult | sống sót, vượt qua | get through it | How did they [[survive]] a week without the Internet?
+danger | noun | the chance that something bad happens | mối nguy | something that isn’t safe | The sign says: “[[Danger]]! Thin ice!”
+belong | verb | to be somebody’s thing | thuộc về | be somebody’s | Does this umbrella [[belong]] to you?
+introduce | verb | to tell somebody another person’s name | giới thiệu | say who somebody is | Let me [[introduce]] you to my sister.
+in a hurry | phrase | wanting to do something fast | đang vội | having no time | He left his lunch on the bus because he was [[in a hurry]].
+complain | verb | to say that you are not happy about something | phàn nàn | say that something is bad | The guests [[complain]] about the noise every night.
+terrible | adjective | very bad | tệ hại | very bad | The weather was [[terrible]], so we stayed in the tent.
+whole | adjective | all of something | toàn bộ | all of it | She ate the [[whole]] cake and felt ill.
+mistake | noun | something that is not right | lỗi | something wrong | Everybody makes a [[mistake]] now and then.
+biscuit | noun | a small, flat, dry cake | bánh quy | a small, dry cake | Would you like a [[biscuit]] with your tea?
+--- lmiss
+Gap 1 – “ask about the ___” :: a thing in the office|a time|an adjective :: ask about + danh từ.
+Gap 2 – “Learn three ___ before lunch” :: a plural noun|a verb|a place :: three + danh từ số nhiều.
+Gap 3 – “Best place to meet people”. The first idea in the interview is ___. :: wrong|always right|about money :: Nơi đầu tiên được nhắc là bẫy (kitchen).
+Gap 4 – “Write down every question in a small ___” :: something made of paper|a room|a person :: Vật để ghi chép.
+Gap 5 – “Don’t complain about the ___” :: something that people in the office use or drink|a day|a verb :: complain about + danh từ.
+Gap 7 – “say so ___” :: an adverb|an adjective|a number :: say so + trạng từ.
+Gap 8 – “five minutes of ___” :: what you ask your boss for|a kind of food|a game :: Điều sếp nói về bạn.
+Gap 9 – “no ___” comes after words for ___. :: food|furniture|weather :: Đang nói về đồ ăn.
+--- lseg
+0 :: What does the host say about tonight? :: Many people will lie awake.|Nobody will work tonight.|Kate will start a new job. :: most of them won’t sleep tonight.
+1 :: Why was the man angry with Kate? :: She took his seat.|She forgot his name.|She came late. :: a chair that had belonged to the same man.
+4 :: Why is the printer a good place? :: People have to wait there.|It is next to the kitchen.|The boss sits there. :: It’s slow, it’s often broken.
+5 :: What happens to most of the questions? :: You find the answer yourself.|The boss answers them.|You forget them. :: half of them will have answered themselves.
+7 :: What do we learn about the host? :: He chose the bad machine.|He doesn’t drink coffee.|He never has lunch. :: I’m afraid it was me.
+8 :: Why should you sit with other people? :: to understand the company|to find a better lunch|to avoid your boss :: you’ll understand how the whole company works.
+9 :: What is the difference between ten minutes and ten days? :: After ten days, the mistake is serious.|After ten days, everybody laughs.|After ten minutes, nobody knows it. :: After ten days, it’s a serious problem.
+13 :: What should you do at the weekend? :: rest and not think about work|answer all your messages|visit your new colleagues :: Go outside, sleep.
+--- ldic
+Kate :: The first [[danger]] comes in the first minute.
+Kate :: People will [[introduce]] you to forty colleagues, and you’ll forget all of them.
+Kate :: It works like [[magic]].
+Kate :: Everybody thinks so, but in the kitchen, people are in a [[hurry]].
+Kate :: The coffee will be [[terrible]].
+Kate :: And then, of course, you’ll make a [[mistake]].
+Kate :: Four of them [[answered]].
+Kate :: People will remember you, but not in the [[way]] you’d like.
+
+=== 10
+--- gram The report grammar of Unit 20 | Participles, purpose, if, by and to · 14 questions | Fourteen questions between you and your coffee break. Work fast, work well, and don’t look at your phone!
+R Participles | **rising** to 30% · **Having been** first, … · workers **living** nearby | Cars fell to 29%, **losing** half of their share.
+R Numbers | rise **by** 10 points · **from** 20% **to** 30% · a rise **of** / **in** | a rise **of** 5 points **in** sales
+R What for? | **to / in order to** + V · **so that** + S + can | They cycle **to save** money.
+R Conditions | **if** · **unless** · **as long as** | I’ll stay **unless** they move the office.
+The share of cars fell, [[losing]] 29 points in ten years. (lose) :: Mệnh đề phân từ: <b>losing</b>.
+Having ___ last in 2015, walking overtook the bus. :: been|being|was :: Having <b>been</b>.
+Sales rose [[by]] 15%, from 100 to 115. :: rise <b>by</b> + mức tăng.
+There was a sharp fall ___ the number of letters. :: in|of|by :: a fall <b>in</b> + danh từ.
+Workers ___ near the office came on foot. :: living|lived|live :: who live: <b>living</b>.
+Many people cycle in [[order]] to stay fit. :: in <b>order</b> to V.
+Nobody will take the bus unless it [[becomes]] (become) faster. :: unless + hiện tại.
+The company built showers ___ cyclists could wash. :: so that|in order to|so as to :: <b>so that</b> + câu.
+The report [[written]] (write) by the two trainees was the best. :: Bị động: <b>written</b>.
+If the train were cheaper, I ___ it every day. :: would take|will take|took :: If + were, <b>would</b> + V.
+Twice as [[many]] people came by bike as by bus. :: twice as <b>many</b> … as.
+Find the mistake: “The figure rose of 10 points.” :: of|figure|points :: rose <b>by</b>.
+~Having been the most popular in 2015, the car came second. :: Having been …, S + V.
+~The number of cyclists more than tripled over ten years. :: more than triple: tăng hơn ba lần.
+--- build Build your writing – What do young people want from a job? | Step 2: sentences · Step 3: a very short report | Here is a small report before you repair the big one. Two years, four wishes, one story!
+C {"kind":"gbar","title":"What young people in Harlow want most from a job, 2005 and 2025 (%)","x":["Good pay","Free time","Nice colleagues","Promotion"],"series":[["2005",[60,20,35,42]],["2025",[55,48,37,21]]],"unit":"%"}
+Which wish grew the most? :: free time|nice colleagues|good pay :: 20% lên 48%.
+Good pay was the most important wish in [[both]] years. (2) (b…) :: <b>both</b>: cả hai.
+Promotion lost ___ of its share. :: half|a third|a quarter :: 42% còn 21%.
+The share of people who wanted free time more than [[doubled]]. (× 2) (d…) :: 20 lên 48: <b>more than doubled</b>.
+Which sentence is the best overview? :: Overall, free time became much more important, while fewer people dreamed of a promotion.|Overall, 60% wanted good pay in 2005.|Overall, there are four wishes and two years. :: Ý chính, không có con số.
+The figure for nice colleagues hardly [[changed]], rising by two points. (change) :: hardly + động từ: <b>changed</b>.
+Good pay remained in first place, ___ it lost five points. :: although|because|so :: Tương phản: <b>although</b>.
+Find the mistake: “Free time was more important as promotion in 2025.” :: as|Free time|in :: more … <b>than</b>.
+~Fewer young people dreamed of a promotion in 2025. :: dream of + danh từ.
+~In 2005, promotion was twice as important as free time. :: twice as … as.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The bar chart [[shows]] what young people in Harlow wanted most from a job in 2005 and 2025.
+Overall, free time [[became]] much more important, [[while]] the wish for a promotion got [[weaker]]. Good pay came [[first]] in both years.
+In 2005, 60% of the young people chose good pay, and this figure [[fell]] only slightly, [[to]] 55%. Nice colleagues [[gained]] two points. The [[other]] two wishes changed places. The figure for free time rose [[by]] 28 points, [[reaching]] 48%. At the same time, the share of people hoping for a promotion [[halved]].
+--- rnew The factory that went home early | Multiple choice, Summary completion · 12 questions · 20 minutes | In the worst year of the crisis, a rich man told his workers to work less. Everybody thought that he had gone mad!
+rub Questions 1–6: choose A, B, C or D. Questions 7–12: complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+post What would you do with two free hours every day?
+---
+H Questions 1–6
+C Why did Kellogg introduce shorter shifts? | so that more people could have a job | because the machines were too loud | because his workers were ill | so that he could save electricity :: A :: Để thêm một ca, <b>thêm 300 việc làm</b>.
+C How did the pay change? | It stayed exactly the same. | Workers got more for each hour. | Everybody earned more per week at once. | It fell by half. :: B :: Lương mỗi giờ <b>được tăng</b>, nhưng tổng hơi ít hơn lúc đầu.
+C What did Kellogg find out after five years? | His workers were bored at home. | The factory had lost money. | Six hours of work produced almost as much as eight. | Women worked faster than men. :: C :: Chi phí thấp, làm được <b>gần bằng tám giờ</b>.
+C How did the town change? | Shops had to close earlier. | People moved away. | There was more crime. | People had time for clubs, gardens and sports. :: D :: Thư viện, vườn, đội bóng đều <b>đông hơn</b>.
+C Why did many men want to return to eight hours after the war? | They wanted more money for things like cars. | They were ordered to do so. | They had no hobbies. | They wanted to meet their friends. :: A :: Muốn mua <b>xe, tủ lạnh</b>.
+C What is the writer’s opinion at the end? | Nobody should work at all. | We have forgotten an idea that is worth another look. | Modern machines have given us more free time. | The women were lazy. :: B :: Người viết tiếc một ý tưởng <b>đáng nghĩ lại</b>.
+H Questions 7–12 · The last six-hour workers
+P After the war, one department after another voted for longer [[days]]. :: bỏ phiếu cho <b>days</b> dài hơn.
+P A group of workers, mostly [[women]], wanted to keep the short shift. :: chủ yếu là <b>women</b>.
+P Other people made [[jokes]] about them and called the short shift the “sissy shift”. :: bị đem ra làm <b>jokes</b>.
+P They kept their six hours until [[1985]]. :: giữ tới <b>1985</b>.
+P On the last day, they met in a [[bar]] next to the factory. :: gặp nhau ở <b>bar</b>.
+P They had brought a [[coffin]] for the six-hour day. :: mang theo <b>coffin</b>.
+---
+In December 1930, millions of Americans had no work. Factories were closing every week, and people queued in the snow for a bowl of soup. It was the worst crisis that the country had ever seen. In Battle Creek, a small town in Michigan, there was a factory that made something cheap and crunchy for breakfast, and it was doing quite well. {{1 Its owner, W. K. Kellogg, could have been pleased with that. Instead, he had an idea. His factory was running day and night, in three shifts of eight hours. If each shift took only six hours, there would be room for a fourth one, and three hundred more families would have somebody with a job.}}
+He didn’t want his workers to pay for it, so {{2 he raised their pay for each hour, first by an eighth and a little later once more. At the beginning, they still took home a few dollars less every week}}, but hardly anybody complained. They ran through the gate at two in the afternoon, like children after the last lesson.
+Other factory owners laughed. Work less and earn more? The man must be mad! But Kellogg was good at numbers. With only six hours, nobody needed a long lunch break, people made fewer mistakes, and there were far fewer accidents. {{3 After five years, he told a newspaper that his workers now produced nearly as much in six hours as they had done in eight.}} They were proud of it, too.
+And then there was the town itself. Two extra hours don’t sound like much, but for a mother with four children, they were a small revolution. {{4 The library had to buy new books. People planted vegetables, joined singing clubs, built canoes and started football teams}}, and fathers learned what their children did in the afternoon. Visitors from universities came to see it all. Some of them believed that they were looking at the future, and that by the year 2000, nobody would work more than four hours a day.
+Why don’t we, then? After the Second World War, the mood changed. {{5 Shops were full of cars, fridges and televisions, and many men said that they needed the money more than the time.}} {{7 One department after another voted for longer days.}} {{8 But about a quarter of the workers, most of them women, refused.}} They had got used to having a life. {{9 The others made jokes about them and called the short shift the “sissy shift”}}, but it didn’t bother them. {{10 They held on to their six hours until 1985}}, when the company told them that it would move its machines to another town unless they gave up.
+{{11 On the evening of their last short day, they met in a bar next to the factory.}} {{12 They had brought a coffin with them, made of wood and painted black, and in it lay the six-hour day.}} One of them read a poem. Everybody laughed a lot and cried a little.
+Our machines are now a hundred times faster than those of 1930, and we answer emails at midnight. {{6 I don’t say that we should all run home at two o’clock. But once in a while, when I eat my breakfast standing up, I think of Battle Creek, and I wonder why we buried such a good idea without even asking whether it was really dead.}}
+--- rlex
+crisis | noun | a very difficult and dangerous time | khủng hoảng | a very bad time | The country is in a deep [[crisis]].
+bowl | noun | a deep, round dish | cái bát | a deep dish | He ate a [[bowl]] of rice with his eyes closed.
+crunchy | adjective | making a noise when you bite it | giòn | not soft in your mouth | I like [[crunchy]] apples, not soft ones.
+accident | noun | something bad that happens by chance | tai nạn | a crash, for example | There was an [[accident]] on the bridge this morning.
+plant | verb | to put a seed or a young tree in the ground | trồng | put it into the ground | We want to [[plant]] tomatoes on the balcony.
+join | verb | to become a member of a group | tham gia | become a member | Why don’t you [[join]] our chess club?
+department | noun | one part of a company or shop | phòng, ban | a part of a company | She works in the sales [[department]].
+vote | verb | to choose by raising your hand or writing on a paper | bỏ phiếu | choose together | The children [[vote]] for pizza every time.
+refuse | verb | to say no | từ chối | say no | I [[refuse]] to eat anything with eight legs.
+bury | verb | to put something in the ground | chôn | put under the ground | Our dog likes to [[bury]] my socks in the garden.
+--- rtrans
+In December 1930, millions of Americans had no work. :: Tháng 12 năm 1930, hàng triệu người Mỹ không có việc làm.|Tháng 12 năm 1930, một triệu người Mỹ được nghỉ làm.|Tháng 12 năm 1930, hàng triệu người Mỹ không muốn đi làm. :: have no work: không có việc.
+Factories were closing every week, and people queued in the snow for a bowl of soup. :: Tuần nào cũng có nhà máy đóng cửa, và người ta xếp hàng trong tuyết để xin một bát xúp.|Nhà máy đóng cửa cuối tuần, nên người ta đi bán xúp trong tuyết.|Tuần nào nhà máy cũng phát cho công nhân một bát xúp nóng. :: queue for: xếp hàng chờ.
+His factory was running day and night, in three shifts of eight hours. :: Nhà máy của ông chạy cả ngày lẫn đêm, chia ba ca, mỗi ca tám tiếng.|Nhà máy của ông chạy tám ngày đêm liền, mỗi ngày ba tiếng.|Nhà máy của ông chạy ba tiếng ban ngày và tám tiếng ban đêm. :: shift: ca làm.
+They ran through the gate at two in the afternoon, like children after the last lesson. :: Hai giờ chiều họ chạy ùa qua cổng, như trẻ con sau tiết học cuối.|Hai giờ chiều họ chạy tới cổng đón con sau tiết học cuối.|Hai đứa trẻ chạy qua cổng vào buổi chiều, sau tiết học cuối. :: like children: như trẻ con.
+The man must be mad! :: Ông này hẳn là điên rồi!|Ông này phải nổi giận mới được!|Ông này không thể nào điên được! :: must be: hẳn là.
+But Kellogg was good at numbers. :: Nhưng Kellogg giỏi tính toán.|Nhưng Kellogg có số điện thoại đẹp.|Nhưng Kellogg chỉ thích những con số lớn. :: good at numbers: giỏi con số.
+Two extra hours don’t sound like much, but for a mother with four children, they were a small revolution. :: Thêm hai tiếng nghe chẳng bao nhiêu, nhưng với người mẹ bốn con, đó là cả một cuộc cách mạng nhỏ.|Thêm hai tiếng làm việc là quá nhiều với một người mẹ bốn con.|Hai tiếng ồn ào thì chẳng đáng gì với một người mẹ có bốn đứa con. :: don’t sound like much: nghe không nhiều.
+After the Second World War, the mood changed. :: Sau Thế chiến thứ hai, tâm trạng mọi người thay đổi.|Sau Thế chiến thứ hai, tiền tệ thay đổi.|Trước Thế chiến thứ hai, tâm trạng mọi người thay đổi. :: mood: tâm trạng.
+They had got used to having a life. :: Họ đã quen với việc có một cuộc sống riêng.|Họ đã từng có một cuộc sống khác.|Họ đã dùng cả đời để kiếm sống. :: get used to + V-ing: quen với.
+One of them read a poem. :: Một người trong số họ đọc một bài thơ.|Một người trong số họ viết một bài hát.|Chỉ một người trong số họ biết đọc. :: poem: bài thơ.
+Everybody laughed a lot and cried a little. :: Ai cũng cười nhiều và khóc một chút.|Ai cũng khóc nhiều và cười một chút.|Nhiều người cười, chỉ một người khóc. :: a lot / a little: nhiều / một chút.
+Our machines are now a hundred times faster than those of 1930, and we answer emails at midnight. :: Máy móc ngày nay nhanh gấp trăm lần hồi năm 1930, vậy mà nửa đêm ta vẫn trả lời email.|Máy móc ngày nay nhanh gấp trăm lần hồi năm 1930, nên ta không phải trả lời email ban đêm.|Trong một trăm năm nữa, máy móc sẽ trả lời email thay ta lúc nửa đêm. :: a hundred times faster than: nhanh gấp trăm lần.
+
