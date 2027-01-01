@@ -21,7 +21,7 @@ PK.match=(val,answers)=>{const v=PK.norm(val);return answers.some(a=>PK.norm(a)=
 PK.shuffle=(a,seed)=>{a=a.slice();let s=seed||Math.floor(Math.random()*1e9);const r=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ---------------- FLOW ---------------- */
 PK.flow=(mount,items,opt={})=>{
- const L=Object.assign({first:'First Attempt',retry:'Retry',final:'Final Review',check:'✔ Nộp bài',recheck:'✔ Nộp lại câu sai',retryBtn:'↻ Retry',finalBtn:'👀 Final Review',reset:'⟲ Làm lại từ đầu',allowBlank:false,unit:'câu'},opt);
+ const L=Object.assign({first:'First Attempt',retry:'Retry',final:'Final Review',check:'✔ Nộp bài',recheck:'✔ Nộp lại câu sai',retryBtn:'↻ Retry – làm lại câu sai',finalBtn:'👀 Final Review – xem đáp án',reset:'⟲ Làm lại từ đầu',allowBlank:false,unit:'câu'},opt);
  const stageEl=h('div',{class:'stage'});const scores=h('div',{class:'scores'});
  const bCheck=h('button',{class:'btn',type:'button'},L.check);
  const bRetry=h('button',{class:'btn gold',type:'button',hidden:true},L.retryBtn);
@@ -33,7 +33,7 @@ PK.flow=(mount,items,opt={})=>{
  let stage='first',retries=0;const N=items.length;
  const setStage=(s,t)=>{stage=s;stageEl.textContent=t;opt.onStage&&opt.onStage(s)};
  const pill=(t,sc)=>scores.append(h('span',{class:'pill'},t+': ',h('b',{},sc+'/'+N)));
- const start=()=>{scores.innerHTML='';msg.textContent='';retries=0;items.forEach(i=>i.reset());setStage('first','📝 Lần 1');bCheck.textContent=L.check;bCheck.hidden=false;bRetry.hidden=true;bFinal.hidden=true;bReset.hidden=true};
+ const start=()=>{scores.innerHTML='';msg.textContent='';retries=0;items.forEach(i=>i.reset());setStage('first','📝 Lần 1 · '+L.first+' – làm tất cả các '+L.unit);bCheck.textContent=L.check;bCheck.hidden=false;bRetry.hidden=true;bFinal.hidden=true;bReset.hidden=true};
  bCheck.onclick=()=>{
   const open=items.filter(i=>!i.locked);
   const blank=open.filter(i=>!i.answered()).length;
@@ -43,13 +43,13 @@ PK.flow=(mount,items,opt={})=>{
   pill(stage==='first'?L.first:L.retry,sc);bCheck.hidden=true;
   if(sc===N){msg.textContent='🎉 Tuyệt vời! Đúng hết '+N+'/'+N+'. Bấm Final Review để xem lại đáp án và giải thích.';bRetry.hidden=true;bFinal.hidden=false}
   else{const w=N-sc;
-   if(stage==='first'){msg.textContent='Bạn đúng '+sc+'/'+N+'.';bRetry.hidden=false;bFinal.hidden=false}
-   else{msg.textContent='Sau Retry: đúng '+sc+'/'+N+'.';bRetry.hidden=true;bFinal.hidden=false}}
+   if(stage==='first'){msg.textContent='Bạn đúng '+sc+'/'+N+'. Có '+w+' '+L.unit+' sai (đánh dấu ✗). Đáp án chưa được hiện – hãy bấm Retry để làm lại chỉ những '+L.unit+' sai.';bRetry.hidden=false;bFinal.hidden=false}
+   else{msg.textContent='Sau Retry: đúng '+sc+'/'+N+'. Bấm Final Review để xem đáp án đúng và giải thích.';bRetry.hidden=true;bFinal.hidden=false}}
   opt.onCheck&&opt.onCheck(stage,sc);try{document.dispatchEvent(new CustomEvent('pk:score',{detail:{el:mount,stage:stage,score:sc,total:N}}))}catch(e){}
   bar.scrollIntoView({behavior:'smooth',block:'nearest'});
  };
- bRetry.onclick=()=>{retries++;const wrong=items.filter(i=>!i.ok);wrong.forEach(i=>{i.lock(false);i.retry()});setStage('retry','🔁 Lần 2 · '+wrong.length+' '+L.unit+' sai');bCheck.textContent=L.recheck;bCheck.hidden=false;bRetry.hidden=true;bFinal.hidden=true;msg.textContent='';const f=wrong[0];f&&f.focus&&f.focus()};
- bFinal.onclick=()=>{items.forEach(i=>{i.lock(true);i.reveal()});setStage('final','👀 Đáp án');bRetry.hidden=true;bFinal.hidden=true;bCheck.hidden=true;bReset.hidden=false;msg.textContent=''};
+ bRetry.onclick=()=>{retries++;const wrong=items.filter(i=>!i.ok);wrong.forEach(i=>{i.lock(false);i.retry()});setStage('retry','🔁 Lần 2 · '+L.retry+' – chỉ làm lại '+wrong.length+' '+L.unit+' sai');bCheck.textContent=L.recheck;bCheck.hidden=false;bRetry.hidden=true;bFinal.hidden=true;msg.textContent='';const f=wrong[0];f&&f.focus&&f.focus()};
+ bFinal.onclick=()=>{items.forEach(i=>{i.lock(true);i.reveal()});setStage('final','👀 Lần 3 · '+L.final+' – đáp án & giải thích');bRetry.hidden=true;bFinal.hidden=true;bCheck.hidden=true;bReset.hidden=false;msg.textContent='Đáp án đúng đã hiện màu xanh. Đọc phần giải thích để hiểu vì sao nhé!'};
  bReset.onclick=()=>{start();mount.parentElement.scrollIntoView({behavior:'smooth'})};
  start();
  return {start};
