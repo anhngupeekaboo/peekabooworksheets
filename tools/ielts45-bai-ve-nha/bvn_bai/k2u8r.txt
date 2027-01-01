@@ -1,0 +1,268 @@
+=== 28
+--- use
+The ___ smiled and asked me about my hometown. :: examiner|paragraph|spelling :: <b>examiner</b>: giám khảo.
+Start a new [[paragraph]] for each main idea. (p…) :: <b>paragraph</b>: đoạn văn.
+Words like “however” and “as a result” ___ your ideas. :: link|repeat|raise :: <b>link</b>: liên kết.
+Could you [[repeat]] the question, please? I didn’t hear it. (r…) :: <b>repeat</b>: lặp lại.
+Use a [[variety]] of words, not “good” in every sentence. (v…) :: <b>a variety of</b>: sự đa dạng.
+Check your ___. “Recieve” is wrong. :: spelling|attitude|examiner :: <b>spelling</b>: chính tả.
+His answer was short and [[clear]]. Everybody understood it. (c…) :: <b>clear</b>: rõ ràng.
+An example about your cat is not ___ to an essay about tourism. :: relevant|accurate|clear :: <b>relevant to</b>: liên quan đến.
+The numbers in your report must be [[accurate]]. (a…) :: <b>accurate</b>: chính xác.
+She has a positive ___ to exams. :: attitude|destination|variety :: <b>attitude to</b>: thái độ đối với.
+The island is a popular [[destination]] for young families. (d…) :: <b>destination</b>: điểm đến.
+The hotel has ___ its prices again. :: raised|risen|rose :: Có tân ngữ its prices: <b>raised</b>.
+--- gram It, this, one, which | Small words that stop repeating · 12 questions | “The castle … the castle … the castle …” Stop! Let a small word do the work.
+R A thing or a figure | the castle: **it** · the visitors: **they** | The castle is old. **It** was built in 1390.
+R A whole idea | **this** / **this means that** | Flights are cheap. **This** helps tourism.
+R Not the same one | **one** / **ones** / **another** | The old bridge fell, so they built a new **one**.
+R New words | visitors: tourists, guests · rose: grew, climbed | **Visitors** spend money, and **these guests** create jobs.
+The water park opened in 1998. ___ now has 85,000 visitors a year. :: It|They|This one is :: the water park số ít: <b>It</b>.
+Many tourists come in July. [[They]] stay for two or three days. (the tourists) :: Số nhiều: <b>They</b>.
+The bus is free for students. [[This]] helps families with little money. (the whole idea; T…) :: <b>This</b>: thay cho cả ý câu trước.
+My camera is broken. I need a new ___. :: one|it|them :: a new <b>one</b>: một cái mới.
+Which word is a good synonym of “visitors” in a report about hotels? :: guests|locals|examiners :: <b>guests</b>: khách.
+The figure rose in 2010, and it [[grew]] again in 2015. (grow) :: Dùng động từ khác để không lặp rose.
+Find the mistake: “The tourists they spend a lot of money.” :: they|spend|lot :: Lặp chủ ngữ: bỏ <b>they</b>.
+Find the mistake: “The museum and the castle are old. It need repairs.” :: It|repairs|old :: Hai nơi: <b>They</b> need repairs.
+“The number fell to 50,000, ___ was the lowest point.” :: which|this|it :: Trong cùng một câu: , <b>which</b>.
+Which sentence repeats too much? :: The castle is old and the castle is big and the castle is popular.|The castle is old, big and popular.|The castle, which is old and big, is popular. :: Lặp the castle ba lần.
+~The old bridge was dangerous, so they built a new one. :: a new one = a new bridge.
+~Entry is free, and this attracts young families. :: this: việc vào cửa miễn phí.
+--- build Build your writing – From weak to strong | Step 2: sentences · Step 3: a better report | The student who wrote this report was in a hurry. Be the examiner, and then be the doctor!
+C {"kind":"line","unit":"","title":"Where people in Tarn watched films (thousands of people)","x":[2000,2005,2010,2015,2020,2025],"series":[["At the cinema",[50,45,40,35,10,25]],["On TV",[70,70,65,50,40,30]],["On a phone or tablet",[0,2,10,30,60,70]]]}
+The student wrote: “Overall, in 2000, 70,000 people watched films on TV.” What is wrong? :: An overview has no single numbers.|The number is wrong.|The verb is wrong. :: Câu tổng quan chỉ nêu xu hướng.
+Which overview is better? :: Overall, phones and tablets became the most popular way to watch films.|Overall, there are three lines in the graph.|Overall, people like films very much. :: Nêu được thay đổi lớn nhất.
+In 2025, 30,000 people watched films on TV, [[compared]] with 70,000 in 2000. (c…) :: <b>compared with</b>: so với.
+Change “went up very much”: the number of phone users ___. :: rose dramatically|was very up|went high a lot :: động từ + trạng từ: <b>rose dramatically</b>.
+~In contrast, fewer people watched films on TV. :: In contrast, + câu.
+The figure for cinemas fell to its [[lowest]] point in 2020. (low) :: its <b>lowest</b> point.
+Find the mistake: “The number of people at the cinema recover to 25,000.” :: recover|people|number :: Quá khứ: <b>recovered</b>.
+Change one word: “It rose from 2 to 10. Then it rose to 30.” The second “rose” can be ___. :: climbed|fell|levelled off :: <b>climbed</b>: cùng nghĩa với rose.
+Phones overtook TV between 2015 and ___. :: 2020|2010|2005 :: Năm 2015: 30 và 50; năm 2020: 60 và 40.
+~Phones moved from last place to first place. :: moved from … to …
+--- cloze Step 3 | Put the strong report together · 12 gaps
+The line graph shows [[how]] people in Tarn watched films between 2000 and 2025. [[Overall]], phones and tablets became the most popular [[choice]], while television and the cinema lost viewers. In 2000, TV was in first [[place]], with 70,000 people, [[compared]] with 50,000 at the cinema. Nobody used a phone for films, because phones were still [[used]] for phone calls.
+By 2015, the [[figure]] for TV had [[fallen]] to 50,000. From then [[onwards]], phones and tablets grew dramatically, and they [[overtook]] TV before 2020. The number of people at the cinema dropped to its [[lowest]] point, 10,000, in 2020, but it [[recovered]] to 25,000 five years later. Popcorn, it seems, tastes better in the dark.
+--- para Your turn: be the doctor | 45
+T Read this weak paragraph about the town of Lowen. It has poor linking, repeated words and five grammar mistakes. Write it again in three or four sentences. “The museum is good. The museum have many visitor. The visitors they like the museum because is free. The café near the museum sell many cakes.”
+S One idea | **The museum is popular with** … **because** … | 15
+S A link | **This means that** … / **As a result,** … | 15
+S An example | **For example, the café** … | 15
+K You did not write “the museum” four times
+K Your verbs match their subjects: it <b>has</b>, the café <b>sells</b>
+K You used at least one linking word
+M The museum is popular with visitors because it is free. It attracts families and students who can’t pay for expensive tickets. As a result, small businesses in the area have more customers. For example, the café which is next to the entrance sells about two hundred cakes every weekend.
+--- lex
+region | noun | a large area of a country | vùng, khu vực | a part of a country | This [[region]] is famous for its cheese.
+outside | preposition | not in a place | bên ngoài | not in | Visitors must park [[outside]] the town.
+electric | adjective | using electricity | chạy điện | with a battery, not with petrol | The [[electric]] bus is very quiet.
+in trouble | phrase | having a problem | gặp khó khăn | having a problem | The library is [[in trouble]], because it needs money.
+leak | verb | to let water come in or go out | bị dột, rò rỉ | let water in | The roof [[leaks]] when it rains.
+count | verb | to say how many there are | đếm | find the number | Can you [[count]] the coins, please?
+lose your voice | phrase | to be unable to speak | mất giọng | not be able to speak | I [[lost my voice]] at the football match.
+thief | noun | a person who steals | kẻ trộm | a person who steals | The [[thief]] took my bag from the café.
+steal | verb | to take something that isn’t yours | ăn trộm | take and not ask | Someone tried to [[steal]] my phone.
+owner | noun | the person that something belongs to | chủ sở hữu | the person who has it | The [[owner]] of the café makes the cakes himself.
+--- lmiss
+Questions 1–5 – “Which town?” The news speaks about Ashby, then Brook, then Carlton. The five sentences are ___. :: mixed|in the same order|only about Ashby :: Dạng Matching: thứ tự câu hỏi bị trộn.
+Question 2 – “A child had the idea.” You may hear ___. :: how old the child is|the word “child”|the child’s address :: Ví dụ: nine years old.
+Question 4 – “People gave money to help.” Listen for a word like ___. :: pounds|minutes|kilometres :: Nói về tiền: pounds.
+Question 5 – “Visitors now have to walk.” Maybe they can’t use their ___. :: cars|shoes|phones :: Phải đi bộ vì không được đi xe.
+Gap 6 – “cars are not allowed near the ___” :: a place|a price|a person :: near the + nơi chốn.
+Gap 7 – “costs ___ pence” :: a number under 100, probably|a year, probably|a name, probably :: pence: xu, 100 pence = 1 pound.
+Gap 9 – “People in Brook collected £ ___.” You may hear the money that they ___ for first. :: hoped|paid|looked :: Số tiền mong đợi khác số thực tế.
+Gap 10 – “steals ___ from tourists” :: something nice to eat, maybe|a day, maybe|a feeling, maybe :: steal + đồ vật.
+--- lseg
+1 :: What was the problem in Ashby last summer? :: too many cars|too many ducks|too many cafés :: there were so many cars near the lake.
+1 :: How do shop owners feel now, probably? :: pleased|worried|angry :: today, every café was full.
+2-3 :: What happened last month? :: Water damaged some books.|A girl lost some books.|The library closed. :: rain damaged 300 books.
+3 :: What did Lily do for twelve hours? :: She read to people.|She repaired a roof.|She sold books. :: She read stories aloud outside the supermarket.
+3 :: How much more than they hoped did the library get? :: £1,000|£3,000|£4,000 :: 4,000 trừ 3,000 là 1,000.
+4-5 :: Who is Captain? :: a bird|a sailor|a café owner :: A big seabird, which people call Captain.
+5 :: Which ice cream does Captain like? :: strawberry|chocolate|all kinds :: he only likes strawberry.
+5 :: Why isn’t the owner worried about Captain? :: He can find food without help.|He flies south in winter.|He doesn’t eat in winter. :: he learned to open the kitchen window.
+--- ldic
+Reporter :: From today, visitors to Ashby have to leave their cars [[outside]] the town.
+Reporter :: The [[ducks]] could not cross the road.
+Reporter :: They can take a small [[electric]] bus, which costs only fifty pence.
+Woman :: She read stories [[aloud]] outside the supermarket for twelve hours.
+Woman :: Lily has lost her [[voice]], but she is very happy.
+Man :: Carlton has an unusual [[thief]].
+Man :: The café is going to close for the [[winter]] next week.
+Man :: Last year, he learned to open the kitchen [[window]].
+
+=== 29
+--- gram Could, should, can be done | Verbs for solutions · 12 questions | The question says “What can be done?” Put on your cape. You are going to save the museum!
+R What to do | **could** / **should** + verb | Schools **could organise** visits.
+R Passive | **can be** / **should be** + V3 | The tickets **should be** cheaper. More guides **can be trained**.
+R How | **by** + V-ing | Museums can attract children **by offering** games.
+R Result | **If** + present, **will / can** | **If** tickets **are** cheap, more people **will come**.
+Parents ___ take their children to a museum once a month. :: could|could to|are could :: could + động từ nguyên mẫu.
+Museums can attract teenagers by [[offering]] (offer) games. :: <b>by</b> + V-ing.
+New videos can be [[made]] (make) by students. :: can be + V3.
+~One solution is to make the tickets cheaper. :: One solution is to + động từ.
+Find the mistake: “Schools should to plan more trips.” :: to plan|Schools|trips :: should + <b>plan</b>, không có to.
+Find the mistake: “More money should be spend on museums.” :: spend|More|museums :: should be + V3: <b>spent</b>.
+If a museum is fun, children ___ to come back. :: will want|would wanted|wants :: If + hiện tại, will + động từ.
+Which sentence answers “What can be done?” :: Museums could open in the evening.|Museums are often empty.|People have no free time. :: Câu hỏi về giải pháp, không phải lý do.
+The government [[should]] help small museums. (It is a good idea.) (s…) :: <b>should</b>: nên.
+A good way to ___ this problem is to ask young people for ideas. :: solve|do|answer to :: <b>solve a problem</b>: giải quyết vấn đề.
+~Museums can attract families by organising games. :: by + V-ing: bằng cách.
+~If tickets are free, more students will come. :: If + hiện tại đơn, will + động từ.
+--- build Build your writing – Save the museum! | Step 2: sentences · Step 3: two body paragraphs | Last month, this museum had three visitors. One of them only wanted the toilet. Help!
+The question: “In some towns, fewer people visit museums. Why is this happening? What can be done?” The second question asks for ___. :: solutions|effects|opinions :: What can be done? hỏi giải pháp.
+Which idea is a reason? :: Many exhibits never change.|Museums could show short films.|Tickets should be free for children. :: could, should là giải pháp.
+~Many people think that museums are boring. :: think that + câu.
+Another important factor is the [[price]] of the tickets. (p…) :: <b>the price of</b>: giá của.
+There are, however, several [[ways]] to change this. (w…) :: <b>several ways to</b> + động từ: nhiều cách để.
+~First of all, museums could offer more activities. :: First of all, + câu.
+Visitors remember more when they can ___ things. :: touch|touching|touched :: can + động từ nguyên mẫu.
+Find the mistake: “Schools could to bring a class every month.” :: to bring|class|month :: could + <b>bring</b>.
+Which example fits “museums could offer activities”? :: For example, children can make a small pot and take it home.|For example, the museum is next to the bank.|For example, tickets cost £12. :: Ví dụ phải minh họa cho hoạt động.
+Which sentence is a good result? :: As a result, they will tell their friends and come back.|As a result, museums are old buildings.|As a result, I don’t know. :: Kết quả nối tiếp ví dụ về trẻ em.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+The main [[reason]] for this is that many museums never change. [[Visitors]] who have seen the old coins once do not want to see them again. Another important [[factor]] is the price. A family [[with]] three children often has to [[pay]] more for a museum than for a day at the lake.
+There are, [[however]], several ways to change this. First of all, museums could offer activities [[instead]] of long texts. For [[example]], children can make a small pot and take it home. What is [[more]], schools could [[bring]] a class every month. If children [[enjoy]] their first visit, they [[will]] come back with their parents, and perhaps the parents will stop looking for the toilet.
+--- lex
+sign | noun | a board with words or a picture that tells you something | biển báo | a board with information | Follow the [[sign]] to the exit.
+notice | verb | to see something and think about it | để ý thấy | see | I didn’t [[notice]] the small door behind the plant.
+fail | verb | to not work, or not do what you want | thất bại | not work | If nobody understands a sign, it has [[failed]].
+designer | noun | a person who plans how things look | nhà thiết kế | a person who plans how things look | The [[designer]] chose yellow letters.
+suitcase | noun | a big bag with clothes for a trip | va li | a big bag for a trip | My [[suitcase]] is too heavy to carry.
+letter | noun | A, B or C, for example | chữ cái | a part of a word | The first [[letter]] of my name is T.
+shape | noun | a circle or a square, for example | hình dạng | the form of something | The sign has the [[shape]] of a star.
+get lost | phrase | to not know where you are | bị lạc | not find the way | It’s easy to [[get lost]] in the old town.
+in a hurry | phrase | wanting to do something fast | đang vội | with no time | He was [[in a hurry]] and forgot his ticket.
+ceiling | noun | the top of a room, over your head | trần nhà | the top part of a room | There is a big lamp on the [[ceiling]].
+--- lmiss
+The title is “How signs help us to find our way”. The talk may mention places like ___. :: airports and hospitals|forests and farms|beds and gardens :: Nơi công cộng cần biển báo.
+Gap 1 – “in less than ___ seconds” :: a small number|a year|a big price :: less than … seconds: con số nhỏ.
+Gap 2 – “people speak many ___” :: a plural noun|an adjective|a singular noun :: many + danh từ số nhiều.
+Gap 3 – “use pictures instead of ___” :: something that you can read|something that you can eat|a kind of transport :: instead of: thay vì.
+Gap 4 – “black letters on ___” :: a colour|a day|a place to sleep :: Chữ đen trên nền màu.
+Gap 6 – “cannot see ___ and green” :: another colour|another person|a number :: … and green: một màu khác.
+Gap 8 – “patients got lost less often, and ___ saved time” :: a group of people|a part of the building|a colour :: Chủ ngữ của saved: người.
+Gap 10 – “ask a ___ to find the way” :: a person|a question|a machine for tickets :: ask a + người.
+--- lseg
+0 :: What does the speaker say about a good sign? :: You don’t think about it.|It is very big.|It is next to the door. :: you probably didn’t notice it. That means that it was a good one.
+1 :: When has a sign failed? :: when people must stop and think|when people walk fast|when it has a picture :: If people have to stop and think, the sign has failed.
+2 :: When did designers start to use pictures? :: in the 1960s|in the 1950s|last year :: So in the 1960s.
+3 :: Why are black letters on yellow a good idea? :: We can see them from far away.|They are cheap to paint.|They look modern. :: our eyes can see this from far away.
+3 :: What should a sign have as well as a colour? :: a shape or a picture|a long text|another language :: It needs a shape or a picture as well.
+4 :: Why did the nurses save time? :: Fewer people asked for the way.|They walked faster.|They had fewer patients. :: they didn’t have to explain the way.
+5 :: Where do people in a hurry NOT look? :: up|down|straight ahead :: look down or straight ahead, not at the ceiling.
+6 :: Why shouldn’t you ask the designer? :: The designer knows the way.|The designer is too busy.|The designer doesn’t like questions. :: because he knows the building.
+--- ldic
+Man :: You probably [[followed]] a sign, and you probably didn’t notice it.
+Man :: Every day, thousands of [[travellers|travelers]] walk through them.
+Man :: A small plane, a [[suitcase]], a cup of coffee.
+Man :: Some people can’t see the [[difference]] between red and green.
+Man :: Another clever idea is to paint lines on the [[floor]].
+Man :: They got [[lost]] less often, and the nurses saved time.
+Man :: The first is to put too many [[signs]] in one place.
+Man :: If they come back [[smiling]], your signs are good.
+
+=== 30
+--- gram Lead to, cause, make, help | Verbs for effects · 12 questions | One thing happens, and another thing follows. Here are the verbs that hold hands!
+R To + noun | **lead to** · **result in** | New houses **lead to** more traffic.
+R + noun | **cause** problems · **create** jobs | Visitors **create** jobs.
+R Make | **make** + somebody / something + adjective | Noise **makes** people **tired**.
+R Help, allow | **help** + O + verb · **allow** + O + **to** verb | This **allows** farmers **to earn** more.
+More visitors lead [[to]] higher prices. :: <b>lead to</b>: dẫn đến.
+Too much noise makes people ___. :: angry|angrily|to be angry :: make + người + tính từ.
+Volunteers help the farmers ___ the fruit. :: pick|picking|picked :: help + O + động từ nguyên mẫu.
+Free buses allow old people [[to]] travel more. :: <b>allow somebody to</b> do something.
+Find the mistake: “Tourism creates to new jobs.” :: to|new|jobs :: create + danh từ trực tiếp.
+Find the mistake: “The festival results to a lot of rubbish.” :: results to|festival|rubbish :: <b>results in</b>.
+Cheap flights [[cause]] (cause) more pollution every year. :: Chủ ngữ số nhiều: <b>cause</b>.
+Which one is a positive effect? :: It creates jobs for young people.|It causes traffic jams.|It makes flats more expensive. :: Tạo việc làm là mặt tốt.
+High rents make it ___ for young families to stay. :: difficult|difficulty|difficultly :: make it + tính từ + for … to.
+One effect ___ this trend is that shops close in winter. :: of|for|to :: <b>effect of</b> something: tác động của.
+~Volunteers help small farms to save money. :: help + O + (to) V.
+~New houses make the village more expensive. :: make + O + tính từ so sánh hơn.
+--- build Build your writing – Holiday homes: Body 2 and the conclusion | Step 2: sentences · Step 3: two paragraphs | A quiet village, forty new holiday homes and one old baker. What happens next?
+The question: “More and more people buy a second home in a village. Why do they do this? What effects does it have on the village?” What goes in Body 2? :: the effects|the reasons|the introduction :: Body 1: lý do; Body 2: tác động.
+This trend has [[both]] positive and negative effects on villages. (b…) :: <b>both … and …</b>
+~On the one hand, old houses are repaired. :: On the one hand, + câu bị động.
+Builders and gardeners whose work was seasonal ___ now earn money all year. :: can|cans|to :: can + động từ nguyên mẫu.
+On the other hand, houses become [[so]] expensive that young people leave. :: <b>so</b> + tính từ + that.
+Which example fits “the village becomes too quiet”? :: For instance, the only baker in my aunt’s village closed his shop in winter.|For instance, villages are often small.|For instance, I like fresh bread. :: Ví dụ phải cho thấy làng vắng người.
+Find the mistake: “As a result, there is nobody which can buy his bread.” :: which|nobody|bread :: Chỉ người: <b>who</b>.
+In conclusion, people buy second homes ___ the peace and the fresh air. :: because of|because|so that :: because of + danh từ.
+~This brings both money and silence to villages. :: brings … to …
+Which sentence must NOT be in a conclusion? :: For example, my uncle has a second home in Da Lat.|In conclusion, this trend has good and bad sides.|If owners come more often, villages can stay alive. :: Kết bài không thêm ví dụ mới.
+--- cloze Step 3 | Put Body 2 and the conclusion together · 12 gaps
+This trend has both positive [[and]] negative effects on villages. On the [[one]] hand, old houses are [[repaired]], and builders have more work. For instance, my cousin, [[whose]] company makes windows, has never been so busy. On the [[other]] hand, houses become [[so]] expensive that young people have to move away. Many holiday homes are [[empty]] from October to May, so shops lose their [[customers]]. As a [[result]], the only baker in my aunt’s village now closes in winter.
+In conclusion, people buy second homes [[because]] of the peace and the fresh air, and this [[brings]] both money and silence to villages. If the owners [[come]] more often, the baker will be very happy, and so will his cat.
+--- para Your turn: effects and a conclusion | 60
+T More and more people buy a second home in a village. Imagine a village near the sea. Write four sentences: one positive effect with an example, one negative effect, and a conclusion.
+S Positive | **On the one hand,** … **create** / **help** … | 14
+S Example | **For instance,** … | 14
+S Negative | **On the other hand,** … **lead to** / **make** … | 14
+S Conclusion | **In conclusion,** … | 18
+K You used two verbs for effects: <b>lead to</b>, <b>create</b>, <b>make</b>, <b>help</b>
+K Your example is about one person or one place
+K There is no new example in the conclusion
+M On the one hand, new owners help small businesses, because they need furniture, food and boats. For instance, a fisherman in the village now earns extra money by teaching them to sail. On the other hand, holiday homes lead to higher prices, and some families can’t afford to live near the sea. In conclusion, second homes bring work to a village, but they also make life harder for the people who were born there.
+--- lex
+postcard | noun | a card with a picture that you send by post | bưu thiếp | a card with a picture | I sent my teacher a [[postcard]] from Hoi An.
+address | noun | the street and the town where someone lives | địa chỉ | where someone lives | Write the [[address]] on the right side.
+closed | adjective | not open | đóng kín | not open | The letter was [[closed]], so nobody could read it.
+dangerous | adjective | able to hurt you | nguy hiểm | not safe | Is it [[dangerous]] to swim here?
+the same … as | phrase | not different from | cùng … với | not different from | My hat is [[the same]] colour as your bag.
+golden age | phrase | the best time of something | thời hoàng kim | the best time | It was the [[golden age]] of the railway.
+post | verb | to send by mail | gửi (thư) | send by mail | I [[posted]] the card this morning.
+hobby | noun | something you like to do in your free time | sở thích | a free-time activity | Her [[hobby]] is collecting old maps.
+grandparents | noun | the parents of your mother or father | ông bà | your parents’ parents | My [[grandparents]] have lived here for fifty years.
+fridge | noun | a cold box for food | tủ lạnh | a cold box for food | The milk is in the [[fridge]].
+--- lmiss
+Gap 1 – “first sold in Austria in ___” :: a year|a city|a shop :: in + năm.
+Gap 2 – “cost ___ as much as a letter” :: a word like “twice”|a word like “shop”|a word like “slowly” :: … as much as: twice, half, three times.
+Gap 3 – “people worried that the ___ would read their messages” :: a person|a date|an animal :: Người đọc được thư: chỉ người.
+Gap 4 – “the top of a famous ___ in Paris” :: a tall building|a long river|a small shop :: the top of: đỉnh của.
+Gap 5 – “on the same side as the ___” :: a thing on the card|a street in the city|a time of day :: Một phần của tấm bưu thiếp.
+Gap 6 – “the post arrived ___ times a day” :: a number|an adjective|a place :: … times a day: số lần.
+Gap 8 – “kept their cards in an ___”. The missing word starts with ___. :: a, e, i, o or u|b, c or d|a number :: an + từ bắt đầu bằng nguyên âm.
+Gap 10 – “somebody wrote it by ___” :: a part of the body|a kind of transport|a person’s name :: by hand: bằng tay.
+--- lseg
+1 :: What was on the first postcards? :: only words|only a picture|a picture and words :: They had no picture at all.
+2 :: Why was a letter better for secrets? :: You can close it.|You can read it fast.|It is cheaper. :: A letter is closed, but a card is open.
+3 :: What does the speaker call the picture postcard? :: a souvenir|a letter|a photo :: the first modern souvenir.
+4 :: What was the back of the early cards for? :: the address|the message|the picture :: The back was only for the address.
+5 :: When could you read a card that was posted at breakfast? :: on the same day|after two days|a week later :: was often read before lunch.
+6 :: When did families show their cards to guests? :: on Sundays|every evening|in the holidays :: on Sunday afternoons.
+7 :: What do people send today? :: their own photos|longer letters|cards from a shop :: if you can send your own in two seconds.
+8 :: What does the speaker think of postcards? :: They are special.|They are old and useless.|They are too slow. :: A card is different. Somebody chose it, wrote it by hand.
+--- ldic
+Man :: One side was for the [[address]], and the other side was for a short message.
+Man :: People loved them for a [[simple]] reason.
+Man :: Some newspapers even called the postcard [[dangerous]].
+Man :: The years between 1900 and 1914 were the [[golden]] age of the postcard.
+Man :: Collecting cards became a popular [[hobby]], too.
+Man :: We send far [[fewer]] cards than our [[grandparents]] did.
+Man :: A photo on a screen is [[forgotten]] by the evening.
+Man :: That’s why so many of us still keep them on the [[fridge]].
+--- rlex
+cheat | verb | to do something that is not fair to win | gian lận | break the rules to win | It’s not fair to [[cheat]] in a test.
+discussion | noun | a talk about something important | cuộc thảo luận | a serious talk | We had a long [[discussion]] about the book.
+decade | noun | ten years | thập kỷ | ten years | She has lived abroad for more than a [[decade]].
+experiment | noun | a scientific test | thí nghiệm | a test | The [[experiment]] needed two groups of students.
+punctuation | noun | marks like . , ? | dấu câu | marks like a comma | Check your [[punctuation]] before you send the essay.
+allow | verb | to say that somebody can do something | cho phép | say yes to | Our teacher [[allows]] dictionaries in class.
+in silence | phrase | with no talking and no noise | trong im lặng | with no noise | They read the letter [[in silence]].
+complaint | noun | something you say when you are not happy | lời phàn nàn | saying that something is bad | My only [[complaint]] is about the coffee.
+blind | adjective | not able to see | mù | not able to see | This book is for people who are [[blind]].
+depend on | phrasal verb | to need somebody or something | phụ thuộc vào | need | Old people in the village [[depend on]] the bus.
+--- rtrans
+When she told her book club, one member laughed and said that listening was cheating. :: Khi cô kể với câu lạc bộ sách, một thành viên cười và nói nghe sách là gian lận.|Khi cô kể với câu lạc bộ sách, mọi người cười vì cô đã gian lận.|Khi câu lạc bộ kể cho cô, cô cười và nói họ nên nghe sách. :: one member: một thành viên · cheating: gian lận.
+Sales of audiobooks have grown every year for more than a decade. :: Doanh số sách nói năm nào cũng tăng, suốt hơn mười năm nay.|Doanh số sách nói mười năm mới tăng một lần.|Hơn mười năm trước, doanh số sách nói đã ngừng tăng. :: have grown every year: năm nào cũng tăng · decade: mười năm.
+Afterwards, both groups answered the same questions, and their results were almost the same. :: Sau đó, cả hai nhóm trả lời cùng bộ câu hỏi, và kết quả gần như giống nhau.|Sau đó, hai nhóm trả lời câu hỏi khác nhau, nhưng kết quả giống nhau.|Sau đó, cả hai nhóm trả lời cùng bộ câu hỏi, và kết quả khác xa nhau. :: both groups: cả hai nhóm · almost: gần như.
+For a simple story, the brain does not care how the words arrive. :: Với truyện đơn giản, não không quan tâm từ ngữ tới bằng cách nào.|Với truyện đơn giản, não không hiểu từ ngữ tới từ đâu.|Người có bộ não đơn giản không quan tâm tới từ ngữ. :: does not care how: không quan tâm bằng cách nào.
+He adds, however, that readers of difficult texts have one advantage: they can stop and go back. :: Tuy nhiên, ông nói thêm rằng người đọc văn bản khó có một lợi thế: họ có thể dừng và xem lại.|Tuy nhiên, ông nói thêm rằng người đọc văn bản khó thường dừng lại và bỏ cuộc.|Tuy nhiên, ông nói thêm rằng văn bản khó có một lợi thế: không ai phải đọc lại. :: advantage: lợi thế · go back: quay lại đọc.
+Children must learn to read with their eyes first. :: Trẻ em trước hết phải học đọc bằng mắt.|Trẻ em trước hết phải học cách nhìn vào mắt người khác.|Trẻ em phải học đọc trước khi khám mắt. :: first: trước hết.
+Spelling and punctuation cannot be heard. :: Chính tả và dấu câu thì không nghe được.|Chính tả và dấu câu thì không khó.|Không ai muốn nghe về chính tả và dấu câu. :: cannot be heard: bị động, không thể được nghe thấy.
+For thousands of years, he points out, stories were told aloud around a fire. :: Ông chỉ ra rằng suốt hàng nghìn năm, truyện được kể thành tiếng quanh đống lửa.|Ông chỉ ra rằng hàng nghìn năm trước, người ta đốt truyện quanh đống lửa.|Ông chỉ ra rằng suốt hàng nghìn năm, người ta đọc truyện thầm bên đống lửa. :: point out: chỉ ra · aloud: thành tiếng.
+If I cannot say it easily, it is badly written. :: Nếu tôi không đọc lên trôi chảy được thì câu đó viết dở.|Nếu tôi nói dở thì tôi không thể viết.|Nếu câu đó viết hay thì tôi không đọc lên được. :: badly written: viết dở.
+For them, an audiobook is not the easy way. It is the only way. :: Với họ, sách nói không phải cách dễ. Đó là cách duy nhất.|Với họ, sách nói là cách dễ nhất, nhưng không phải duy nhất.|Với họ, sách nói là cách khó. Họ không có cách nào. :: the only way: cách duy nhất.
+Listening and reading are different skills, and most of us need both. :: Nghe và đọc là hai kỹ năng khác nhau, và phần lớn chúng ta cần cả hai.|Nghe và đọc là hai kỹ năng giống nhau, nên phần lớn chúng ta chỉ cần một.|Nghe và đọc là hai kỹ năng khác nhau, và ít người cần cả hai. :: most of us: phần lớn chúng ta · both: cả hai.

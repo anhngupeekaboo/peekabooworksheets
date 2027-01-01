@@ -6,6 +6,8 @@ Khối mới: vt (bảng từ có tiếng), mt (nối từ), seg (nghe từng đ
 import glob, html, json, os, random, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 IPA = json.load(open(os.path.join(HERE, '..', '..', 'theme', 'fc', 'ipa.json'), encoding='utf-8')); IPA.setdefault('council', '/ˈkaʊnsl/')
+for _l in open(os.path.join(HERE, 'bvn_ipa.txt'), encoding='utf-8'):   # phiên âm thêm cho từ chưa có trong kho thẻ từ
+    _w, _i = _l.split(None, 1); IPA.setdefault(_w, '/' + _i.strip() + '/')
 e, J = html.escape, lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 rub = lambda t: f'<div class="rub"><p>{t}</p></div>'
 
@@ -234,6 +236,7 @@ def build(B):
 def pre_(x, L, M, more):
     W, Q = lex(L); Q += qs(M['l']) if M else []
     for p in (x.get('pre') or []):
+        if len(Q) >= 20: break   # mỗi bài tối đa 20 câu
         if isinstance(p[2], int): o = p[1]; Q.append((p[0], '|'.join([o[p[2]]] + [y for i, y in enumerate(o) if i != p[2]]), p[3]))
     x['pre'] = None; n = len(W)
     return [{'b': 'vt', 'tag': 'Pre 1', 'title': f'Words, phrases and synonyms · {n} words', 'last': 'Synonym', 'rows': [w[:5] for w in W]},
@@ -277,7 +280,37 @@ DE = {1: {1: ('L', 'Changes in Barford', 'listening-dang-3/bai-1'), 2: ('L', 'Ho
           13: ('L', 'A volunteer club', 'listening-dang-2/bai-23'), 14: ('L', 'Health club customer research', 'listening-dang-2/bai-3'), 15: ('R', 'Life expectancy', 'reading/bai-1'),
           16: ('L', 'City transport lost property enquiry', 'listening-dang-2/bai-5'), 17: ('R', 'The development of the London underground railway', 'cambridge/c17t1p1'), 18: ('L', 'City bike-sharing schemes', 'listening-dang-5/bai-3'), 19: ('R', 'Cutty Sark: the fastest sailing ship of all time', 'cambridge/c13t4p1'), 20: ('L', 'A boat trip', 'listening-dang-3/bai-13'), 21: ('R', 'The growth of bike-sharing schemes around the world', 'cambridge/c14t1p2'),
           22: ('R', 'The history of glass', 'cambridge/c12t8p1'), 23: ('L', 'Air conditioning', 'listening-dang-4/bai-11'), 24: ('L', 'The history of the pencil', 'listening-dang-2/bai-21'), 25: ('L', 'Start-ups', 'listening-dang-2/bai-32'), 26: ('R', 'The story of silk', 'cambridge/c11t3p1'), 27: ('R', 'The Desolenator: producing clean water', 'cambridge/c15t3p2'),
-          28: ('L', 'Boat trip round Tasmania', 'listening-dang-5/bai-4'), 29: ('L', 'Wind power', 'listening-dang-2/bai-18'), 30: ('R', 'Driverless cars', 'cambridge/c15t1p2')}}
+          28: ('L', 'Boat trip round Tasmania', 'listening-dang-5/bai-4'), 29: ('L', 'Wind power', 'listening-dang-2/bai-18'), 30: ('R', 'Driverless cars', 'cambridge/c15t1p2')},
+      2: {1: ('R', 'Wildlife', 'reading/bai-15'),
+          2: ('L', 'Whale migration', 'listening-dang-2/bai-25'),
+          3: ('R', 'Chimp sign language', 'reading/bai-9'),
+          4: ('R', 'Flying tortoises', 'cambridge/c12t7p1'),
+          5: ('L', 'A zoo', 'listening-dang-4/bai-9'),
+          6: ('R', 'Bats to the rescue', 'cambridge/c17t4p1'),
+          7: ('R', 'Oxytocin', 'cambridge/c13t2p2'),
+          8: ('L', 'Mindfulness', 'listening-dang-2/bai-24'),
+          9: ('R', 'Why being bored is stimulating – and useful, too', 'cambridge/c13t1p2'),
+          10: ('L', 'A study skills tutorial', 'listening-dang-2/bai-20'),
+          11: ('R', 'The secret of staying young', 'cambridge/c14t4p1'),
+          12: ('R', 'Why we need to protect polar bears', 'cambridge/c16t1p1'),
+          13: ('L', 'Animal park job enquiry', 'listening-dang-2/bai-11'),
+          14: ('R', 'Saying thanks', 'reading/bai-48'),
+          15: ('L', 'Sumatran Orangutan', 'listening-dang-2/bai-30'),
+          16: ('R', 'Changes in reading habits', 'cambridge/c16t4p2'),
+          17: ('R', 'Gifted children and learning', 'cambridge/c10t2p2'),
+          18: ('R', 'Language’s information rate', 'reading/bai-8'),
+          19: ('R', 'Silbo Gomero – the whistle ‘language’ of the Canary Islands', 'cambridge/c15t4p2'),
+          20: ('L', 'Children’s literature', 'listening-dang-4/bai-5'),
+          21: ('R', 'The Dead Sea Scrolls', 'cambridge/c17t2p1'),
+          22: ('R', 'Ecotourism', 'reading/bai-28'),
+          23: ('R', 'What destroyed the civilisation of Easter Island?', 'cambridge/c11t2p2'),
+          24: ('R', 'The Lost City', 'cambridge/c12t6p2'),
+          25: ('R', 'Case Study: Tourism New Zealand website', 'cambridge/c13t1p1'),
+          26: ('L', 'Angkor Wat', 'listening-dang-2/bai-17'),
+          27: ('R', 'The White Horse of Uffington', 'cambridge/c16t2p1'),
+          28: ('R', 'The Context, Meaning and Scope of Tourism', 'cambridge/c10t3p1'),
+          29: ('L', 'Silver Tulip Hotel', 'listening-dang-2/bai-1'),
+          30: ('L', 'An ancient castle', 'listening-dang-5/bai-7')}}
 # Day đã giao cho lớp trước 01/01/2027: giữ số bài cũ (điểm lưu theo đường dẫn), bài mới lấy số tiếp theo
 GIU = {(1, 1), (1, 2)}
 no = lambda x, n: x.get('no', n)   # số thư mục bai-N của một bài

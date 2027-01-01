@@ -11,7 +11,7 @@ index e3a4cd402..2faa14e15 100644
              for n, x in enumerate(d[part], 1):
                  if n <= sh: continue
 diff --git a/tools/ielts45/build.py b/tools/ielts45/build.py
-index 268bfbaf5..61d43fa98 100644
+index 268bfbaf5..ab1452c78 100644
 --- a/tools/ielts45/build.py
 +++ b/tools/ielts45/build.py
 @@ -2,7 +2,7 @@
@@ -126,6 +126,15 @@ index 268bfbaf5..61d43fa98 100644
      if home:
          on += row('', '🎤', d['app'].replace('Speaking app: ', 'Speaking: '), 'Record and submit in the Speaking app')
          bk = ''.join(row('', '✏️', t, 'Write in the book and bring it to the next lesson') for t in d['book'].split(' · '))
+@@ -427,7 +444,7 @@ def hub(d, part, items, subs):
+ 
+ # ------------------------------------------------------------ audio
+ F, M = 'en-GB-SoniaNeural', 'en-GB-RyanNeural'
+-VOICE = {'Marco': M, 'Woman': F, 'Man': M, 'Teacher': F, 'Student': 'en-GB-LibbyNeural', 'Captain': F, 'Ada': F, 'Announcer': 'en-GB-ThomasNeural', 'Anna': F, 'Daniel': M, 'Ben': M, 'Lena': 'en-GB-LibbyNeural', 'Mai': 'en-GB-LibbyNeural', 'Tom': M, 'Mrs Green': F, 'Reporter': M, 'Rosa': F, 'Nam': 'en-GB-ThomasNeural', 'Lucy': 'en-GB-LibbyNeural', 'Lily': 'en-GB-LibbyNeural'}
++VOICE = {'Marco': M, 'Woman': F, 'Man': M, 'Teacher': F, 'Student': 'en-GB-LibbyNeural', 'Captain': F, 'Ada': F, 'Announcer': 'en-GB-ThomasNeural', 'Anna': F, 'Daniel': M, 'Ben': M, 'Lena': 'en-GB-LibbyNeural', 'Mai': 'en-GB-LibbyNeural', 'Tom': M, 'Mrs Green': F, 'Reporter': M, 'Rosa': F, 'Nam': 'en-GB-ThomasNeural', 'Lucy': 'en-GB-LibbyNeural', 'Lily': 'en-GB-LibbyNeural', 'Mrs Carver': F, 'Nina': F, 'Presenter': M}
+ 
+ NORMAL = int(os.environ.get('I45_NORMAL', '25'))   # I45_NORMAL=99: giữ mọi bài nghe ở tốc độ chậm
+ RATE = lambda d, x: '+0%' if NORMAL < 99 and (OLD(d) >= NORMAL or x['title'].startswith('Test – ')) else '-10%'   # bài nghe: chậm ở Day 1–24, tốc độ thường từ Day 25 và trong mọi bài thi thử
 @@ -471,12 +488,12 @@ def build(d, part, jobs, joins):
      out = os.path.join(ROOT, folder(d, part)); shutil.rmtree(out, ignore_errors=True) if '--clean' in sys.argv else None
      os.makedirs(out + '/assets', exist_ok=True)

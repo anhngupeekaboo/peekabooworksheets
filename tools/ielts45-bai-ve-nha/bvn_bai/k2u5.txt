@@ -1,0 +1,570 @@
+=== 1
+--- use
+The centre protects all the [[wildlife]] in this forest: animals, birds and plants. (w…) :: <b>wildlife</b>: động thực vật hoang dã, không đếm được.
+There are more than 300 [[species]] of sharks in the sea. (s…) :: <b>species</b>: loài. Số ít và số nhiều viết giống nhau.
+The forest is the natural ___ of the orangutan. :: habitat|nest|prey :: <b>habitat</b>: môi trường sống.
+Only 70 of these cats are left. They are seriously ___. :: endangered|tame|protected :: <b>endangered</b>: có nguy cơ tuyệt chủng.
+New laws [[protect]] the birds from hunters. (p…) :: <b>protect … from</b>: bảo vệ khỏi.
+Owls usually [[hunt]] at night. (h…) :: <b>hunt</b>: săn mồi.
+Mice are the ___ of owls. Owls catch and eat them. :: prey|pets|species :: <b>prey</b>: con mồi.
+Most desert plants can ___ for months without rain. :: survive|breed|hunt :: <b>survive</b>: sống sót.
+There are four eggs in the [[nest]]. (n…) :: <b>nest</b>: tổ chim.
+These birds ___ in spring, and the babies leave home in summer. :: breed|hunt|survive :: <b>breed</b>: sinh sản.
+Would you like to keep a snake as a [[pet]]? (p…) :: <b>keep … as a pet</b>: nuôi làm thú cưng.
+The squirrels in the park are so ___ that they take nuts from your hand. :: tame|wild|rare :: <b>tame</b>: dạn người, ngược với wild.
+--- gram The number of, the amount of | Rise and fall in the past · 12 questions | In class, you counted birds and weighed fish. At home, build the two most useful subjects in a report!
+R Things you can count | **the number of** + plural noun + **singular** verb | **The number of otters was** very low in 2000.
+R Things you can’t count | **the amount of** + uncountable noun | **The amount of rubbish fell** to five tonnes.
+R Verbs in the past | rise: **rose** · fall: **fell** · grow: **grew** · go: **went** | The number **rose** to 60.
+R By or to? | **by** = the difference · **to** = the new number | From 10 to 25: it rose **by 15**, it rose **to 25**.
+The [[number]] of eagles in the valley has changed. :: eagles đếm được: <b>the number of</b>.
+The ___ of water in the lake fell last summer. :: amount|number|species :: water không đếm được: <b>the amount of</b>.
+The number of tigers ___ very low in 1990. :: was|were|are :: Chủ ngữ là the number (số ít): <b>was</b>.
+The number of frogs [[fell]] (fall) between 2000 and 2005. :: fall, quá khứ là <b>fell</b>.
+The amount of plastic in the sea [[rose]] (rise) every year. :: rise, quá khứ là <b>rose</b>.
+From 200 to 250: the number rose ___ 50. :: by|to|at :: 50 là phần chênh lệch: <b>by</b>.
+From 200 to 250: the number rose [[to]] 250. :: 250 là con số mới: <b>to</b>.
+Find the mistake: “The amount of visitors increased.” :: amount|visitors|increased :: visitors đếm được: <b>number</b>.
+Find the mistake: “The number of bears were 40 in 2010.” :: were|bears|in :: the number … <b>was</b>.
+How ___ food does a baby elephant need? :: much|many|few :: food không đếm được: <b>how much</b>.
+The population [[grew]] (grow) from 15 to 90 in ten years. :: grow, quá khứ là <b>grew</b>.
+Which sentence is correct? :: The number of nests fell to 12.|The number of nest fell to 12.|The amount of nests fell to 12. :: the number of + danh từ số nhiều.
+--- build Build your writing – The otters of the River Tam | Step 2: sentences · Step 3: a paragraph about one graph | One line, six numbers, one happy ending. Tell the story of this graph!
+C {"kind":"line","unit":"","title":"Number of otters on the River Tam","x":[2000,2005,2010,2015,2020,2025],"series":[["Otters",[12,8,10,25,45,60]]]}
+In 2000, there [[were]] only 12 otters on the river. :: otters số nhiều, quá khứ: <b>were</b>.
+Over the next five years, the number ___ to 8. :: fell|rose|grew :: Từ 12 xuống 8: <b>fell</b>.
+~The number of otters fell slightly between 2000 and 2005. :: fell slightly: giảm nhẹ. between … and …
+There was a slight [[increase|rise]] between 2005 and 2010. (from 8 to 10) :: <b>There was a slight increase</b>: tăng nhẹ.
+There was a ___ rise in the number of otters after 2010. :: sharp|sharply|sharper :: Trước danh từ rise dùng tính từ: <b>sharp</b>.
+~There was a sharp rise between 2010 and 2025. :: There was a + tính từ + rise.
+After falling to 8 in 2005, the number [[rose|increased|grew]] to 60 in 2025. (went up) :: <b>After falling to …, the number rose to …</b>
+From 2015 to 2020, the number rose ___ 20. :: by|to|at :: Từ 25 lên 45, chênh 20: <b>by</b>.
+Which sentence is an overview? :: Overall, the number of otters rose sharply over the period.|In 2015, there were 25 otters on the River Tam.|Otters are clever animals that live in rivers. :: Câu tổng quan nói về xu hướng của cả giai đoạn.
+~Overall, the number of otters was much higher in 2025. :: Overall + so sánh đầu và cuối giai đoạn.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+The line graph shows how the [[number]] of otters on the River Tam [[changed]] from 2000 [[to]] 2025. [[Overall]], the figure fell at first, but then it rose [[sharply]].
+In 2000, there [[were]] only 12 otters. The number [[fell]] to 8 over the [[next]] five years, and there was only a [[slight]] increase by 2010. After that, there was a sharp [[rise]] in the number of otters. It reached 45 in 2020, and it rose [[by]] another 15 in the last five years. In 2025, the figure was five [[times]] as high as in 2000.
+--- para Your turn: three sentences about frogs | 40
+C {"kind":"line","unit":"","title":"Number of frogs in Denby Pond","x":[2000,2005,2010,2015,2020,2025],"series":[["Frogs",[300,200,100,120,250,400]]]}
+T The graph below shows the number of frogs in Denby Pond from 2000 to 2025. Write three sentences. Use three different patterns from today’s class.
+S From … to … | **From** … **to** …, **the number of frogs fell** … | 12
+S There was a … | **There was a** slight / sharp **rise in** … | 12
+S After falling to … | **After falling to** …, **the number** … | 12
+K You wrote <b>the number of frogs</b>, not “the amount of frogs”
+K Your verbs are in the past
+K You used <b>by</b> and <b>to</b> correctly
+M From 2000 to 2010, the number of frogs in Denby Pond fell sharply from 300 to 100. There was a slight rise in the number of frogs over the next five years. After falling to 100 in 2010, the number rose to 400 in 2025, which was the highest figure in the graph.
+--- lex
+otter | noun | a brown animal with thick fur that swims in rivers | con rái cá | a river animal with thick fur | The [[otter]] came out of the river with a fish.
+owl | noun | a bird with big eyes that hunts at night | con cú | a bird that flies at night | An [[owl]] can turn its head almost all the way round.
+bat | noun | a small animal that flies at night and sleeps upside down | con dơi | a flying animal that is not a bird | A [[bat]] uses its ears to find its way in the dark.
+fox | noun | a wild animal like a small dog with a thick tail | con cáo | a wild animal like a small dog | The [[fox]] has a red coat and a thick tail.
+entrance | noun | the door or gate where you go in | lối vào | the way in | Please show your ticket at the [[entrance]].
+exactly opposite | phrase | directly on the other side | ngay đối diện | right across from | The café is [[exactly opposite]] the gate.
+come to | phrasal verb | to reach a place | đi tới, gặp | reach | Walk straight on until you [[come to]] a bridge.
+show off | phrasal verb | to do something so that people look at you | khoe, làm trò | try to get attention | My little brother loves to [[show off]] in front of guests.
+on their own | phrase | without help from other people | tự mình | without help | The chicks can’t find food [[on their own]].
+win | verb | to get a prize in a competition | thắng, giành được | get a prize | You can [[win]] a free ticket for the whole family.
+--- lmiss
+Before a map question, find ___ first. :: where you start|the biggest place|the last question :: Luôn tìm điểm xuất phát trên bản đồ.
+“We’ll turn left and walk all the way round.” Follow the path from the ___. :: left side|right side|middle part :: Rẽ trái trước, nên đi bên trái hồ trước.
+“The last place before we’re back here” is ___ the entrance. :: near|far from|opposite :: Sắp về lại chỗ cũ nên gần lối vào.
+Gap 6 – “Feeding the otters ___ a.m.” :: a time|a number of otters|a place :: Trước a.m. là giờ.
+Gap 7 – “Talk about bats takes ___ minutes” :: a number|a day|a noun :: takes … minutes: con số.
+Gap 8 – “Bring for the bat house a ___” :: something that you can carry or wear|an animal|a time :: bring a + danh từ số ít.
+Gap 9 – “Do not feed the ___” :: a kind of animal|a kind of food|a place :: feed + con vật.
+Gap 10 – “Prize for the best photo: a free ___” :: a singular noun|a plural noun|a verb :: a free + danh từ số ít.
+--- lseg
+0 :: What kind of animals live in the park? :: animals from this area|animals from Africa|animals from zoos :: All our animals are <b>local</b> species.
+1-2 :: Which animals do they see first? :: the otters|the foxes|the bats :: turning left, the first animals we come to are the otters.
+3 :: Why may visitors not see the foxes? :: They are often asleep.|They are in the hospital.|They only come out to eat. :: They like to sleep in the morning.
+4 :: Where is the bat house? :: on the far side of the lake|next to the entrance|in the middle of the lake :: Exactly opposite this entrance, on the other side.
+5-6 :: What is the animal hospital for? :: animals that need help|animals that are for sale|visitors who feel ill :: animals that can’t survive on their own.
+7 :: What is wrong on the website? :: a time|a name|a price :: It says eleven on the website, but that’s wrong.
+9 :: Why must visitors not feed the ducks? :: Bread is bad for them.|They bite people.|They eat only fish. :: It’s bad for them, and they’re already too fat to fly.
+10 :: How can you win a prize? :: Send in a photo.|Answer a question.|Feed the animals. :: Send us your best one.
+--- ldic
+Woman :: All our animals are [[local]] species, and many of them are [[endangered]].
+Woman :: We’ll turn [[left]] and walk all the way [[round]].
+Woman :: There are three of them, and they love [[showing]] off.
+Woman :: They like to [[sleep]] in the morning, just like my son.
+Woman :: We look after animals that can’t [[survive]] on their own.
+Woman :: It’s [[cold]] in there, so bring a [[jacket]].
+Woman :: Please don’t give [[bread]] to the ducks.
+Woman :: Send us your [[best]] one, and you can [[win]] a free ticket for next year.
+
+=== 2
+--- use
+Every autumn, these butterflies [[migrate]] to Mexico. (m…) :: <b>migrate</b>: di cư.
+The [[distance]] between the two islands is 90 kilometres. (d…) :: <b>distance</b>: khoảng cách.
+How much does a baby panda ___? About 100 grams. :: weigh|feed|breed :: <b>weigh</b>: cân nặng.
+The ___ was behind the birds, so they flew faster. :: wind|record|chick :: <b>wind</b>: gió.
+Whales [[feed]] on very small sea animals. (f…) :: <b>feed on</b>: ăn (nói về động vật).
+A few days after birth, the ___ leave the nest and learn to swim. :: chicks|researchers|records :: <b>chick</b>: chim non.
+The [[researchers]] put a small device on each bird. (r…) :: <b>researcher</b>: nhà nghiên cứu.
+Nobody has run faster. She holds the world ___. :: record|distance|wind :: <b>hold the record</b>: giữ kỷ lục.
+Which ___ of bird makes the longest journey? :: species|habitat|nest :: <b>species</b>: loài.
+Penguins [[breed]] in large groups on the ice. (b…) :: <b>breed</b>: sinh sản.
+A thick coat protects the animal ___ the cold. :: from|of|by :: <b>protect … from</b>.
+Only the strongest birds [[survive]] the long journey. (s…) :: <b>survive</b>: sống sót.
+--- gram Sharp or sharply? | Adjectives and adverbs for changes · 12 questions | “A sharp rise” and “rose sharply” mean the same thing. Learn both, and you can say everything twice!
+R Before a noun | **adjective** + rise / fall | There was **a sharp rise** in 2010.
+R After a verb | rose / fell + **adverb (-ly)** | The number **rose sharply** in 2010.
+R Fast or slow | quick: **quickly** · slow: **slowly** · gradual: **gradually** | The figure fell **gradually**.
+R Compare two speeds | **more quickly than** · **more slowly than** | A rose **more quickly than** B.
+The number of eagles rose [[slowly]] (slow) after 2005. :: Sau động từ rose dùng trạng từ: <b>slowly</b>.
+There was a ___ fall in the amount of rubbish. :: gradual|gradually|more gradually :: Trước danh từ fall dùng tính từ.
+There was a slight increase. = The number increased [[slightly]]. :: slight → <b>slightly</b>.
+The number fell sharply. = There was a [[sharp]] fall. :: sharply → <b>sharp</b>.
+Chart A went up 10 times and chart B only twice. A rose ___ than B. :: more quickly|more quick|quicklier :: So sánh hơn của trạng từ: <b>more quickly than</b>.
+Find the mistake: “The figure increased slight in 2020.” :: slight|increased|figure :: Sau động từ: <b>slightly</b>.
+Find the mistake: “There was a rapidly rise in spring.” :: rapidly|was|spring :: Trước danh từ rise: <b>rapid</b>.
+The number fell ___, from 50 to 49. :: slightly|sharply|quickly :: Chỉ giảm 1: <b>slightly</b>.
+The population of deer grew [[quickly]] (quick) in the new park. :: quick → <b>quickly</b>.
+The amount of plastic fell more ___ than the number of boats. :: slowly|slow|slower :: more + trạng từ: <b>slowly</b>.
+Which one has the same meaning as “There was a gradual rise”? :: The number rose gradually.|The number rose suddenly.|The number rose gradual. :: a gradual rise = rose gradually.
+The number did not change. It remained [[stable]]. (s…) :: <b>remain stable</b>: giữ nguyên. Sau remain là tính từ.
+--- build Build your writing – Otters and rubbish | Step 2: sentences · Step 3: a paragraph about two charts | Two charts, one river. Can you see the link between them?
+C {"kind":"multi","title":"The River Tam","charts":[{"kind":"line","unit":"","title":"A. Number of otters on the river","x":[2000,2005,2010,2015,2020,2025],"series":[["Otters",[12,8,10,25,45,60]]]},{"kind":"gbar","unit":" t","title":"B. Rubbish in the river (tonnes)","x":[2000,2005,2010,2015,2020,2025],"series":[["Rubbish",[30,40,36,20,10,5]]]}]}
+Between 2000 and 2005, the number of otters fell, ___ the amount of rubbish rose. :: whereas|because|so :: Hai xu hướng ngược nhau: <b>whereas / while</b>.
+~As the river became cleaner, the number of otters rose. :: As + S + V, S + V: khi … thì …
+At the same [[time]], the amount of rubbish fell to 20 tonnes. :: <b>At the same time,</b>: cùng lúc đó.
+Chart B uses tonnes. We write “the ___ of rubbish”. :: amount|number|species :: rubbish không đếm được.
+Which two figures moved in opposite directions after 2010? :: otters up, rubbish down|otters down, rubbish up|otters up, rubbish up :: Rái cá tăng, rác giảm.
+From 2015 to 2020, the amount of rubbish fell by [[half|50%]], from 20 to 10 tonnes. (50%) :: fell by <b>half</b>: giảm một nửa.
+~The amount of rubbish fell, while the number of otters rose. :: while nối hai xu hướng ngược nhau.
+Find the mistake: “As the rubbish disappeared, but the otters came back.” :: but|As|back :: Đã có As thì không dùng but.
+During the same ___, the number of otters rose from 10 to 60. :: period|distance|record :: <b>during the same period</b>.
+Join: “There was less rubbish. There were more otters.” :: As the amount of rubbish fell, the number of otters rose.|As the amount of rubbish rose, the number of otters fell.|The amount of rubbish fell as high as the number of otters. :: Ít rác hơn nghĩa là rubbish fell.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+The two charts tell one story. In the first five years, the [[amount]] of rubbish in the river rose [[from]] 30 to 40 tonnes, [[whereas]] the number of otters [[fell]] from 12 to 8.
+[[After]] 2005, things began to change. Volunteers cleaned the river, and the amount of rubbish fell [[slightly]] to 36 tonnes in 2010. [[During]] the next five years, it fell much [[more]] quickly, to 20 tonnes. At the [[same]] time, the number of otters more than [[doubled]], from 10 to 25. [[As]] the river became cleaner, more otters [[survived]]. In 2025, there were 60 otters and only five tonnes of rubbish!
+--- para Your turn: join the two charts | 45
+C {"kind":"multi","title":"Mill Wood","charts":[{"kind":"line","unit":"","title":"A. Number of owls in Mill Wood","x":[2005,2010,2015,2020,2025],"series":[["Owls",[40,30,28,45,70]]]},{"kind":"gbar","unit":"","title":"B. Number of old trees in the wood","x":[2005,2010,2015,2020,2025],"series":[["Old trees",[900,600,580,600,620]]]}]}
+T The charts below show the number of owls and the number of old trees in Mill Wood from 2005 to 2025. Write three sentences. Each sentence must use both charts.
+S The same trend | **Similarly,** … / … **also** … | 14
+S Joined with “as” | **As the number of** …, **the number of** … | 14
+S A different speed | …, **whereas** … **only slightly** | 14
+K Each sentence has information from both charts
+K You used <b>As</b>, <b>Similarly</b> and <b>whereas</b>
+K You used an adverb with -ly after the verb
+M Between 2005 and 2010, the number of old trees fell sharply. Similarly, the number of owls decreased from 40 to 30. As the number of trees fell, the birds lost their nests. After 2015, the number of owls rose quickly to 70, whereas the number of old trees increased only slightly, from 580 to 620.
+--- rlex
+compass | noun | a thing that shows you where north is | la bàn | a tool that shows north | A [[compass]] always points to the north.
+magnet | noun | a piece of metal that pulls iron towards it | nam châm | a metal that pulls iron | The [[magnet]] holds the photo on the fridge.
+hatch | verb | when an egg hatches, a baby animal comes out | nở (trứng) | come out of an egg | The eggs [[hatch]] after sixty days.
+current | noun | water that moves in one direction | dòng hải lưu | moving water | The [[current]] carried the small boat to the south.
+shell | noun | the hard part that covers some animals | mai, vỏ | a hard cover | A turtle cannot leave its [[shell]].
+decade | noun | a period of ten years | thập kỷ | ten years | She has studied turtles for a [[decade]].
+return | verb | to come or go back | quay về | come back | The birds [[return]] to the same island every spring.
+lay eggs | phrase | to produce eggs from the body | đẻ trứng | produce eggs | Female turtles [[lay eggs]] in the sand at night.
+tiny | adjective | very small | tí hon | very small | The baby turtle was [[tiny]], only five centimetres long.
+mystery | noun | something that people cannot explain | điều bí ẩn | something nobody can explain | For years, this journey was a [[mystery]].
+--- rnew The turtle with a map in its head
+P On a warm night in August, a tiny turtle breaks its shell and climbs out of the sand on a beach in Florida. It is <<1:only five centimetres long>>, and nobody is there to help it. Its mother <<8:left the beach two months ago>>. The little turtle runs to the sea as fast as it can, because crabs and birds are waiting for their dinner.
+P Then it starts one of the longest journeys in the animal world. It swims into a strong ocean current, and this current carries it slowly round the whole Atlantic Ocean. <<2:The trip takes about ten years.>> The turtle feeds on <<3:small animals that live in floating plants>>. It sees no roads, no signs and, for most of the time, <<9:no land at all>>.
+P How does it know where to go? For a long time, this was a mystery. In the 1990s, <<4:an American researcher called Ken Lohmann>> built a large pool of water with a magnet system around it. He put baby turtles in the pool. When he changed the magnets, <<5:the turtles changed their direction>>. They could feel the magnetic field of the Earth! It is as if every turtle is born with a compass and a map in its head.
+P The most surprising part comes later. After twenty or thirty years, a female turtle is ready to breed. She may live <<6:thousands of kilometres away>>, but she swims back to the same coast where she hatched. She climbs the beach at night, makes a hole in the sand and lays <<7:about a hundred eggs>>. Then she returns to the sea and never sees her babies.
+P The journey is dangerous. Scientists think that <<11:only one in a thousand baby turtles lives long enough to breed>>. Bright hotel lights are one of the problems: the little turtles think that <<10:the lights are the sea>>, and they run the wrong way. In many towns, people now turn off the lights near the beach in summer. It is a small thing, but for a traveller of five centimetres, it can be the difference between life and death.
+G The journey of a sea turtle
+N The start
+- length of a baby turtle: {1} centimetres
+- time for the trip round the Atlantic: about ten {2}
+- food: small animals in floating {3}
+N Ken Lohmann’s test
+- a pool of water with a {4} system
+- new magnets: the turtles changed their {5}
+N Coming home
+- a female may live thousands of {6} away
+- she lays about a {7} eggs
+F The mother turtle watches her eggs until they hatch.
+F For most of the trip, the turtle cannot see land.
+F Some baby turtles go to the hotels because of the lights.
+F Most baby turtles live long enough to have babies.
+F Turtles swim faster in summer than in winter.
+A five|5 :: only <b>five</b> centimetres long.
+A years :: The trip takes about ten <b>years</b>.
+A plants :: small animals that live in floating <b>plants</b>.
+A magnet :: a large pool of water with a <b>magnet</b> system around it.
+A direction :: the turtles changed their <b>direction</b>.
+A kilometres|kilometers :: thousands of <b>kilometres</b> away.
+A hundred|100 :: about a <b>hundred</b> eggs.
+A FALSE :: Mẹ đã rời bãi biển từ hai tháng trước.
+A TRUE :: for most of the time, no land at all: phần lớn thời gian không thấy đất liền.
+A TRUE :: Rùa con tưởng ánh đèn là biển nên chạy nhầm về phía khách sạn.
+A FALSE :: only one in a thousand: chỉ một phần nghìn, không phải phần lớn.
+A NOT GIVEN :: Bài không so sánh tốc độ bơi mùa hè và mùa đông.
+O Which animal journey is more surprising: the turtle’s or the Arctic tern’s? Why?
+--- rtrans
+It is only five centimetres long, and nobody is there to help it. :: Nó chỉ dài năm xăng-ti-mét, và không có ai ở đó để giúp nó.|Nó chỉ dài năm xăng-ti-mét, nhưng nó không cần ai ở đó giúp cả.|Nó dài hơn năm xăng-ti-mét, và không cần ai giúp. :: only: chỉ · nobody is there: không có ai ở đó.
+The little turtle runs to the sea as fast as it can, because crabs and birds are waiting for their dinner. :: Chú rùa nhỏ chạy ra biển nhanh hết sức, vì cua và chim đang chờ bữa tối.|Chú rùa nhỏ chạy ra biển nhanh hơn cua và chim để kịp tìm bữa tối ở đó.|Chú rùa nhỏ chờ cua và chim ăn tối xong rồi mới chạy ra biển. :: as fast as it can: nhanh hết sức có thể.
+It swims into a strong ocean current, and this current carries it slowly round the whole Atlantic Ocean. :: Nó bơi vào một dòng hải lưu mạnh, và dòng nước này từ từ đưa nó đi vòng quanh cả Đại Tây Dương.|Nó bơi ngược một dòng hải lưu mạnh, nên đi rất chậm trong Đại Tây Dương.|Nó bơi vào một dòng hải lưu mạnh, và dòng nước này nhanh chóng đưa nó từ Đại Tây Dương trở về bờ. :: current: dòng hải lưu · round the whole: quanh toàn bộ.
+For a long time, this was a mystery. :: Trong một thời gian dài, đây là một điều bí ẩn.|Cách đây rất lâu, đây là một câu chuyện cổ.|Trong một thời gian dài, không ai để ý tới điều này. :: mystery: điều bí ẩn · for a long time: trong thời gian dài.
+When he changed the magnets, the turtles changed their direction. :: Khi ông thay đổi nam châm, lũ rùa đổi hướng bơi.|Khi lũ rùa đổi hướng bơi, ông thay nam châm khác.|Khi ông lấy nam châm ra, lũ rùa ngừng bơi. :: direction: hướng.
+It is as if every turtle is born with a compass and a map in its head. :: Cứ như thể con rùa nào sinh ra cũng có sẵn la bàn và bản đồ trong đầu.|Nếu con rùa nào cũng có la bàn, nó sẽ tìm được bản đồ.|Con rùa nào sinh ra cũng phải học cách dùng la bàn và bản đồ. :: as if: cứ như thể · compass: la bàn.
+She may live thousands of kilometres away, but she swims back to the same coast where she hatched. :: Nó có thể sống cách xa hàng nghìn cây số, nhưng vẫn bơi về đúng bờ biển nơi nó đã nở ra.|Nó có thể sống hàng nghìn năm, nhưng vẫn bơi về bờ biển cũ.|Nó có thể bơi hàng nghìn cây số, nhưng không bao giờ tìm được bờ biển nơi nó đã nở ra. :: thousands of kilometres away: cách xa hàng nghìn cây số · hatch: nở.
+She climbs the beach at night, makes a hole in the sand and lays about a hundred eggs. :: Nó bò lên bãi biển vào ban đêm, đào một cái hố trong cát và đẻ khoảng một trăm quả trứng.|Nó bò lên bãi biển vào ban đêm, tìm một cái hố trong cát và ăn khoảng một trăm quả trứng.|Nó đào một trăm cái hố trong cát rồi đẻ trứng vào đó. :: lay eggs: đẻ trứng · hole: cái hố.
+Then she returns to the sea and never sees her babies. :: Rồi nó quay về biển và không bao giờ thấy con mình.|Rồi nó đưa các con quay về biển.|Rồi nó quay về biển và chờ các con bơi tới đó. :: return: quay về · never: không bao giờ.
+Scientists think that only one in a thousand baby turtles lives long enough to breed. :: Các nhà khoa học cho rằng cứ một nghìn con rùa con thì chỉ một con sống đủ lâu để sinh sản.|Các nhà khoa học cho rằng mỗi con rùa sinh ra một nghìn con rùa con.|Các nhà khoa học cho rằng rùa con phải sống một nghìn ngày mới sinh sản được. :: one in a thousand: một phần nghìn · long enough to: đủ lâu để.
+Bright hotel lights are one of the problems. :: Ánh đèn sáng của khách sạn là một trong những vấn đề.|Khách sạn không đủ ánh đèn là một vấn đề.|Ánh đèn khách sạn là vấn đề duy nhất. :: one of the problems: một trong những vấn đề.
+In many towns, people now turn off the lights near the beach in summer. :: Ở nhiều thị trấn, người ta nay tắt đèn gần bãi biển vào mùa hè.|Ở nhiều thị trấn, người ta nay bật đèn gần bãi biển vào mùa hè.|Ở nhiều thị trấn, người ta không ra bãi biển buổi tối vào mùa hè. :: turn off: tắt; turn on: bật.
+
+=== 3
+--- use
+The octopus is a strange sea ___ with eight arms. :: creature|brain|skin :: <b>creature</b>: sinh vật.
+Crows are very [[intelligent]]: they can use tools. (i…) :: <b>intelligent</b>: thông minh.
+The snake ___ from its box last night. We can’t find it. :: escaped|tasted|hunted :: <b>escape from</b>: trốn thoát khỏi.
+The cat always [[hides]] (hide) under the bed when guests come. :: <b>hide</b>: trốn, ẩn nấp. Ngôi ba số ít thêm s.
+An elephant has very thick ___, but it can feel a fly on it. :: skin|brain|prey :: <b>skin</b>: da.
+You think with your [[brain]]. (b…) :: <b>brain</b>: não.
+I don’t like this soup. It ___ of fish. :: tastes|hides|hunts :: <b>taste of</b>: có vị.
+Cats are [[curious]]. They look into every box. (c…) :: <b>curious</b>: tò mò.
+The spider waits for its ___ in the middle of its web. :: prey|habitat|skin :: <b>prey</b>: con mồi.
+Wolves ___ in groups, so they can catch large animals. :: hunt|hide|escape :: <b>hunt</b>: săn mồi.
+Two [[researchers]] spent a year on the island with the seals. (r…) :: <b>researcher</b>: nhà nghiên cứu.
+When people build roads, many animals lose their [[habitat]]. (h…) :: <b>habitat</b>: môi trường sống.
+--- gram How many, how much, how long | Questions inside sentences · 12 questions | The best introductions have a question inside them, but no question mark. Here is the secret!
+R Count | shows **how many** + noun + **S + V** | The chart shows **how many dogs lived** in the city.
+R Can’t count | shows **how much** + noun + **S + V** | It shows **how much water people used**.
+R Changes | shows **how** + S + **changed** | The graph shows **how the population changed**.
+R No “did”, no “was” first | S before V | how many parks **there were**, not “how many parks were there”
+The chart shows how [[many]] cats there were in Kingsford. :: cats đếm được: how <b>many</b>.
+The table shows how ___ money people spent on pet food. :: much|many|few :: money không đếm được: how <b>much</b>.
+Which order is correct? The chart shows how many ___. :: parks there were|were there parks|there were parks :: Mệnh đề sau how many: danh từ + S + V.
+Find the mistake: “The graph shows how did the number change.” :: did|shows|number :: Không dùng did: how the number <b>changed</b>.
+The chart shows how the population of foxes [[changed]] (change) between 2000 and 2020. :: how + S + động từ quá khứ.
+The first chart shows the number of dogs. = It shows how many dogs there [[were]]. :: dogs số nhiều: <b>there were</b>.
+The chart illustrates the amount of fish. = It illustrates how ___ fish people ate. :: much|many|long :: Nói về lượng cá ăn: how <b>much</b>.
+~The chart shows how many people had a dog. :: how many + danh từ + động từ.
+~The graph shows how much food they needed. :: how much food + S + V.
+The table shows ___ people kept pets: for friendship, for safety or for work. :: why|how many|when :: Ba lý do: <b>why</b>.
+The chart shows how ___ the birds travelled: 300, 500 and 900 kilometres. :: far|much|many :: Khoảng cách: how <b>far</b>.
+Find the mistake: “It shows how many dog there were.” :: dog|were|how :: how many + số nhiều: <b>dogs</b>.
+--- build Build your writing – Dogs and dog parks | Step 2: sentences · Step 3: introduction and overview | Before the numbers, give the examiner the big picture: two charts, two trends.
+C {"kind":"multi","title":"The city of Kingsford","charts":[{"kind":"line","unit":"","title":"A. Number of pet dogs","x":[2000,2005,2010,2015,2020,2025],"series":[["Dogs",[5000,6000,8000,12000,15000,15500]]]},{"kind":"gbar","unit":"","title":"B. Number of dog parks","x":[2000,2005,2010,2015,2020,2025],"series":[["Parks",[2,2,4,8,12,16]]]}]}
+The first chart [[shows|illustrates]] how many pet dogs there were in Kingsford. :: <b>The first chart shows</b> how many …
+The second ___ gives information about the number of dog parks. :: one|first|ones :: the second <b>one</b> = the second chart.
+~The second one shows how many dog parks there were. :: how many + danh từ + there were.
+Your introduction must include ___. :: the place and the years|the highest number|your opinion :: Mở bài nêu chủ đề, nơi chốn và thời gian.
+Overall, ___ figures rose over the whole period. :: both|all|each :: Hai con số: <b>both</b>.
+Which overview is better? :: Overall, both figures rose, but the number of dogs grew slowly at the end.|Overall, there were 5,000 dogs in 2000, and then there were 15,500.|Overall, people in Kingsford love dogs, and dogs love parks. :: Tổng quan nêu xu hướng, không liệt kê số và không nêu ý kiến.
+It is also [[clear]] that there were eight times as many parks in 2025 as in 2000. (c…) :: <b>It is also clear that</b> + đặc điểm thứ hai.
+Find the mistake: “Overall, the both figures followed a similar pattern.” :: the|followed|pattern :: <b>both figures</b>, không có the.
+over a period ___ 25 years :: of|in|for :: <b>over a period of</b> 25 years.
+~Overall, both figures followed a similar pattern. :: follow a similar pattern: diễn biến giống nhau.
+--- cloze Step 3 | Put the introduction and the overview together · 12 gaps
+The [[first]] chart shows how [[many]] pet dogs there [[were]] in the city of Kingsford over a [[period]] of 25 years, [[while]] the second [[one]] gives information [[about]] the number of dog parks.
+[[Overall]], both figures [[rose]] over the whole period. It is also [[clear]] that the number of dogs grew very [[slowly]] in the last five years, whereas the city continued to open [[new]] parks.
+--- para Your turn: an introduction and an overview | 45
+C {"kind":"multi","title":"Port Ellis","charts":[{"kind":"line","unit":"","title":"A. Number of seals near Port Ellis","x":[2005,2010,2015,2020,2025],"series":[["Seals",[900,700,400,300,350]]]},{"kind":"gbar","unit":"","title":"B. Number of fishing boats","x":[2005,2010,2015,2020,2025],"series":[["Boats",[20,45,80,95,90]]]}]}
+T The charts below show the number of seals near Port Ellis and the number of fishing boats there from 2005 to 2025. Write the introduction and the overview only.
+S Introduction | **The first chart shows how many** …, **while the second one** … | 22
+S Overview | **Overall,** …, **whereas** … | 18
+K You wrote <b>how many seals there were</b>, without “did”
+K You named the place and the years
+K There are no exact numbers in your overview
+M The first chart shows how many seals there were near Port Ellis from 2005 to 2025, while the second one illustrates the number of fishing boats in the same area. Overall, the number of seals fell sharply, whereas the number of boats rose. It is also clear that both figures changed only slightly in the last five years.
+--- lnew The parrot who ordered pizza
+G Missing pet – report form
+- Owner’s family name | {1}
+- Kind of animal | grey {2}
+- Name of the pet | {3}
+- Age | {4} years old
+- Left the house on | {5}
+- How it escaped | it opened the {6}
+- Colour of its tail | {7}
+- Favourite food | {8}
+- Last seen on the roof of the | {9}
+- Owner’s phone number | 0161 496 {10}
+V Announcer: A woman is calling an animal rescue centre about her missing pet. Listen and complete the form.
+V Ben: Good morning, Animal Rescue. This is Ben. How can I help?
+V Mrs Carver: Oh, hello. My bird has escaped, and I’m very worried. My name’s Carver. That’s C, A, R, V, E, R.
+V Ben: Don’t worry, Mrs Carver. Let’s fill in the form. What kind of bird is it?
+V Mrs Carver: He’s a grey parrot. His name is Professor, because he’s more intelligent than my husband.
+V Ben: Professor. Lovely! And how old is he?
+V Mrs Carver: People always think that he’s young, but he’s 31. Parrots can live for sixty years, you know.
+V Ben: Amazing. When did he leave the house?
+V Mrs Carver: We were away all weekend. My neighbour saw him in his cage on Sunday night, and on Monday he was gone. So, Monday.
+V Ben: Was the door of the cage open?
+V Mrs Carver: No, the door was locked. He opened the window! He’s very curious. He watches my hands, and then he tries everything himself.
+V Ben: I see. What does he look like? You said that he’s grey.
+V Mrs Carver: His body is grey, but his tail is bright red. You can’t miss it.
+V Ben: Good. And what does he like to eat? We can use food to catch him.
+V Mrs Carver: The book says fruit, but his favourite is cheese. That’s why he likes pizza so much.
+V Ben: Pizza?
+V Mrs Carver: Yes. He can speak in my voice. Last month, he learned to use our smart speaker, and he ordered two large pizzas. I thought it was my son!
+V Ben: That’s the best story I’ve heard this year. Has anybody seen him since Monday?
+V Mrs Carver: A boy saw him in the park on Tuesday, but then he flew away. This morning, he was on the roof of the library.
+V Ben: We’ll send someone there now. Can I have your phone number?
+V Mrs Carver: It’s 0161 496 0285. And please hurry. It’s nearly lunchtime, and he knows our address!
+A Carver :: Đánh vần C-A-R-V-E-R.
+A parrot :: He’s a grey <b>parrot</b>.
+A Professor :: His name is <b>Professor</b>.
+A 31|thirty-one :: he’s <b>31</b>; sixty là tuổi thọ của loài.
+A Monday :: Tối Chủ nhật vẫn còn trong lồng, <b>Monday</b> thì biến mất.
+A window :: Cửa lồng vẫn khóa. He opened the <b>window</b>.
+A red :: his tail is bright <b>red</b>; thân mới là màu xám.
+A cheese :: his favourite is <b>cheese</b>; fruit là sách nói.
+A library :: This morning, he was on the roof of the <b>library</b>; công viên là hôm thứ Ba.
+A 0285 :: 0161 496 <b>0285</b>.
+O Would you like to have a very intelligent pet? What problems could it cause?
+--- lex
+parrot | noun | a bird with bright colours that can copy words | con vẹt | a bird that can talk | My [[parrot]] says “Good morning” in three languages.
+missing | adjective | lost; nobody knows where it is | bị mất tích | lost | There is a photo of the [[missing]] cat on the tree.
+cage | noun | a box with metal bars for an animal | cái lồng | a home with metal bars | The bird flew out of its [[cage]].
+locked | adjective | closed with a key | đã khóa | closed with a key | The gate was [[locked]], so we climbed over it.
+tail | noun | the long part at the back of an animal | cái đuôi | the back part of an animal | The dog moves its [[tail]] when it is happy.
+bright | adjective | strong in colour and easy to see | tươi, rực rỡ | strong in colour | Frogs with [[bright]] colours often have poison.
+roof | noun | the top part of a building | mái nhà | the top of a house | Two birds built a nest on our [[roof]].
+order | verb | to ask for food or goods that you will pay for | đặt, gọi món | ask for food | Let’s [[order]] a pizza tonight.
+voice | noun | the sound you make when you speak | giọng nói | the sound of a person speaking | The bird can copy my mother’s [[voice]].
+hurry | verb | to do something quickly | khẩn trương, nhanh lên | be quick | We have to [[hurry]]. The train leaves in five minutes.
+--- lmiss
+Gap 1 – “Owner’s family name”. The speaker will probably ___. :: spell it|say it very fast|write it down :: Tên riêng thường được đánh vần.
+Gap 2 – “grey ___” :: a kind of animal|a colour|a number :: Sau tính từ grey là tên con vật.
+Gap 4 – “___ years old”. You may hear another number about ___. :: other parrots|the phone number|the price :: Chú ý số tuổi của chính con vật này.
+Gap 5 – “Left the house on ___” :: a day|a place|a person :: on + thứ.
+Gap 6 – “it opened the ___” :: a thing in a house|a day of the week|a kind of bird :: open the + danh từ.
+Gap 7 – “Colour of its tail”. The body may have ___ colour. :: another|no|the same :: Đừng nhầm màu thân với màu đuôi.
+Gap 8 – “Favourite food”. Listen for the word ___. :: favourite|book|hungry :: Câu có favourite mới là đáp án.
+Gap 9 – “Last seen on the roof of the ___”. “Last” means ___. :: most recently|for a very long time|at the end of the street :: last seen: được thấy gần đây nhất.
+--- lseg
+2 :: How does Mrs Carver feel? :: worried|angry|bored :: I’m very worried.
+4 :: Why is the parrot called Professor? :: He is very clever.|He is very old.|He lives in a college. :: he’s more intelligent than my husband.
+8 :: When did the neighbour last see the bird in its cage? :: on Sunday night|on Monday morning|on Friday night :: on Sunday night.
+10 :: How does the parrot learn? :: He watches and copies.|He reads books.|He goes to lessons. :: He watches my hands, and then he tries everything himself.
+13-14 :: Why does Ben ask about food? :: He wants to catch the bird.|He wants to buy a pizza.|He is hungry now. :: We can use food to catch him.
+16 :: Who ordered the two pizzas? :: the parrot|the son|the husband :: he ordered two large pizzas.
+18 :: Where was the parrot on Tuesday? :: in the park|on the roof|at home :: A boy saw him in the park on Tuesday.
+20 :: Why does Mrs Carver say “he knows our address”? :: The bird may order lunch again.|The bird may come home alone.|The bird may write a letter. :: Gần giờ trưa, chú vẹt có thể lại đặt pizza.
+--- ldic
+Mrs Carver :: My bird has [[escaped]], and I’m very [[worried]].
+Mrs Carver :: Parrots can [[live]] for sixty years, you know.
+Mrs Carver :: No, the door was [[locked]].
+Mrs Carver :: He’s very [[curious]].
+Mrs Carver :: His body is grey, but his [[tail]] is [[bright]] red.
+Ben :: We can use [[food]] to [[catch]] him.
+Mrs Carver :: He can speak in my [[voice]].
+Mrs Carver :: This morning, he was on the [[roof]] of the library.
+
+=== 4
+--- use
+Be careful! That dog may ___. :: bite|track|escape :: <b>bite</b>: cắn.
+The [[poison]] of this small frog can kill ten people. (p…) :: <b>poison</b>: chất độc.
+Polar bears have ___ fur, so they don’t feel the cold. :: thick|brave|local :: <b>thick</b>: dày.
+Bees [[attack]] people only when they are afraid. (a…) :: <b>attack</b>: tấn công.
+The small bird was very [[brave]]: it fought with a snake. (b…) :: <b>brave</b>: dũng cảm.
+We found a large ___ in the mud. It had four toes. :: footprint|poison|creature :: <b>footprint</b>: dấu chân.
+Scientists [[track]] the wolves with small radios. (t…) :: <b>track</b>: theo dấu, theo dõi.
+___ people know the forest well because they have always lived there. :: Local|Thick|Curious :: <b>local</b>: người địa phương.
+No living [[creature]] can survive in this hot water. (c…) :: <b>creature</b>: sinh vật.
+Hunters killed so many rhinos that the species is now ___. :: endangered|brave|tame :: <b>endangered</b>: có nguy cơ tuyệt chủng.
+The baby elephant was ___ and touched my camera. :: curious|thick|endangered :: <b>curious</b>: tò mò.
+The mouse [[escaped]] (escape) through a hole in the wall. :: <b>escape</b>: trốn thoát.
+--- gram Twice as high, by half | Comparing numbers over time · 12 questions | Big reports need big comparisons. Learn five ways to compare two numbers, and never write “very increased” again!
+R Two times | **doubled** · **twice as high as** | From 4 to 8: the number **doubled**.
+R Three times | **tripled** · **three times as high as** | From 5 to 15: it **tripled**.
+R More than | **more than doubled** · **almost tripled** | From 4 to 9: it **more than doubled**.
+R Down | fell **by half** · fell **by two thirds** | From 90 to 30: it fell **by two thirds**.
+From 50 to 100: the number [[doubled]] (double). :: Gấp đôi: <b>doubled</b>.
+From 20 to 60: the number ___. :: tripled|doubled|halved :: 20 x 3 = 60: <b>tripled</b>.
+From 80 to 40: the number fell by [[half]]. :: Còn một nửa: fell by <b>half</b>.
+From 10 to 25: the number more ___ doubled. :: than|as|then :: <b>more than doubled</b>: hơn gấp đôi.
+From 10 to 29: the number ___ tripled. :: almost|more than|exactly :: 29 gần bằng 30: <b>almost</b>.
+In 2020, the figure was four times [[as]] high as in 2000. :: four times <b>as</b> high as.
+Find the mistake: “The number very increased.” :: very|increased|number :: increased <b>sharply</b>, không dùng very với động từ.
+Find the mistake: “The figure was twice as higher as before.” :: higher|twice|was :: twice as <b>high</b> as.
+60 birds and 20 birds: there were three ___ as many birds. :: times|more|by :: three <b>times</b> as many.
+From 120 to 40: the number fell by two [[thirds]]. :: Giảm 80 trên 120: <b>two thirds</b>.
+~The figure was twice as high as in 2010. :: twice as high as: cao gấp đôi.
+~The number of wolves more than doubled. :: more than doubled: hơn gấp đôi.
+--- build Build your writing – Dogs and dog parks (the body) | Step 2: sentences · Step 3: two body paragraphs | Yesterday, you wrote the big picture. Today, add the numbers!
+C {"kind":"multi","title":"The city of Kingsford","charts":[{"kind":"line","unit":"","title":"A. Number of pet dogs","x":[2000,2005,2010,2015,2020,2025],"series":[["Dogs",[5000,6000,8000,12000,15000,15500]]]},{"kind":"gbar","unit":"","title":"B. Number of dog parks","x":[2000,2005,2010,2015,2020,2025],"series":[["Parks",[2,2,4,8,12,16]]]}]}
+Which plan is better? :: Body 1: 2000 to 2010 · Body 2: 2010 to 2025|Body 1: dogs are fun · Body 2: parks are green|Body 1: the year 2000 · Body 2: the year 2005 :: Chia theo hai giai đoạn, mỗi đoạn dùng cả hai biểu đồ.
+Looking first ___ the period from 2000 to 2010, both figures rose. :: at|for|to :: <b>Looking first at</b> …
+From 2000 to 2010, the number of dogs rose ___ 3,000. :: by|to|at :: 8,000 trừ 5,000: <b>by</b> 3,000.
+~The number of parks remained stable at two until 2005. :: remained stable at + con số.
+It then [[doubled]] to four in 2010. (from 2 to 4) :: Gấp đôi: <b>doubled</b>.
+[[Turning]] to the next fifteen years, both figures rose more quickly. (T…) :: <b>Turning to</b>: chuyển sang phần tiếp theo.
+Between 2010 and 2020, the number of dogs ___ doubled, from 8,000 to 15,000. :: almost|more than|exactly :: 15,000 gần bằng 16,000: <b>almost doubled</b>.
+~There were four times as many parks in 2025. :: four times as many + danh từ số nhiều (so với 4 công viên năm 2010).
+In 2025, there were 16 parks, which ___ eight times as high as the figure in 2000. :: was|were|are :: which thay cho con số: <b>was</b>.
+Find the mistake: “In the last five years, the number of dogs rose only slight.” :: slight|last|rose :: Sau động từ: <b>slightly</b>.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+[[Looking]] first at the period from 2000 to 2010, the number of dogs rose [[gradually]] from 5,000 to 8,000. In the first five years, the number of dog parks [[remained]] stable at two, but it [[doubled]] to four in 2010.
+[[Turning]] to the next fifteen years, the number of dogs increased more [[quickly]]. It reached 12,000 in 2015, which was 4,000 [[more]] than in 2010. [[Similarly]], the number of parks rose from four to eight. However, there was only a [[slight]] increase in the number of dogs [[after]] 2020, while four new parks opened. By 2025, Kingsford had sixteen dog parks, which was eight [[times]] as [[many]] as in 2000. Some people say that it needs a cat park next!
+--- lex
+champion | noun | the winner of a race or competition | nhà vô địch | the winner | Last year’s [[champion]] was only twelve years old.
+edge | noun | the part that is furthest from the middle | mép, rìa | the outside part | Don’t put your glass on the [[edge]] of the table.
+cloth | noun | a piece of material | tấm vải | a piece of material | Clean the table with a wet [[cloth]].
+wet | adjective | covered with water | ướt | not dry | The grass is [[wet]] because it rained last night.
+shell | noun | the hard part on the back of a snail or a turtle | vỏ, mai | a hard cover | The snail went back into its [[shell]].
+fall asleep | phrase | to start to sleep | ngủ thiếp đi | start to sleep | I always [[fall asleep]] during long films.
+in front | phrase | before the others in a race | dẫn đầu | leading the race | Our runner is [[in front]], and she looks strong!
+prize | noun | something you get when you win | giải thưởng | something for the winner | The first [[prize]] is a new bicycle.
+salad | noun | a cold dish of vegetables | món rau trộn | a dish of green vegetables | I’d like a tomato [[salad]], please.
+thirsty | adjective | needing to drink | khát nước | needing a drink | The dogs were [[thirsty]], so we gave them water.
+--- lmiss
+Question 1 – “Where does the race start?” Listen for a ___. :: place|time|person :: Where: hỏi nơi chốn.
+Question 2 – “Why do they put water on the cloth?” Cloth is ___. :: a piece of material|a kind of food|a small animal :: cloth: tấm vải.
+Question 3 – “What happened last year?” Be careful: the speaker may talk about ___. :: this year, too|the weather only|another country :: Nghe kỹ từ “last year”.
+In a multiple-choice question, a wrong answer often ___. :: uses a word from the recording|has a spelling mistake|is very short :: Đáp án bẫy thường có từ xuất hiện trong bài nghe.
+Gap 5 – “The first race was in ___.” :: a year|an animal|a price :: in + năm.
+Gap 6 – “The race is ___ centimetres long.” :: a number|an adjective|a name :: … centimetres: con số.
+Gap 7 – “The record is two ___.” :: a plural noun|a singular noun|a verb :: two + danh từ số nhiều.
+Gap 9 – “Today’s champion is called ___.” :: a name|a colour|a place :: is called + tên.
+--- lseg
+1 :: Why did the players have a snail race in 1974? :: The rain stopped their match.|They didn’t like football.|They were hungry. :: it rained, and the players found snails everywhere.
+3 :: When does a snail win? :: when it reaches the edge|when it reaches the middle|when it eats the cloth :: The first snail to reach the edge is the champion.
+5 :: What does a snail do on a dry table? :: It stays in its shell.|It moves faster.|It drinks some water. :: If it’s dry, they just stay at home. I mean, inside!
+6-7 :: Why did people wait last year? :: Some snails were sleeping.|The weather was bad.|The table was broken. :: Two of the snails fell asleep.
+8-9 :: How do people know their snail? :: by its number|by its colour|by its size :: We put a number on every shell.
+10 :: What does Rocket do before he wins? :: He eats the cloth.|He goes the wrong way.|He falls asleep. :: Rocket is eating the cloth.
+12-13 :: Why is the prize not money? :: Snails can’t use it.|The village is poor.|Money is not safe. :: What can a snail do with money?
+15 :: What do the snails do after the race? :: They eat Lily’s flowers.|They go to another race.|They sleep for a year. :: And then they eat my flowers.
+--- ldic
+Lily :: There was a football [[match]] that day, but it [[rained]].
+Reporter :: I can see a round table with a wet [[cloth]].
+Lily :: The first snail to reach the [[edge]] is the [[champion]].
+Lily :: Nobody has been [[faster]] than that.
+Lily :: Two of the snails fell [[asleep]], and we waited for an hour.
+Lily :: We put a number on every [[shell]].
+Lily :: What a [[brave]] little [[creature]]!
+Lily :: He gets a gold cup, and it’s full of [[salad]].
+
+=== 5
+--- gram All the tools of Unit 5 | Number, amount, by, to, times · 14 questions | Today is a test day. Check every tool before you write your report!
+R Subjects | **the number of** birds · **the amount of** food | **The amount of** fish **was** small.
+R Changes | rose / fell **by** 10 · **to** 50 | It fell **by 10, to 50**.
+R Two ways | a **sharp** fall = fell **sharply** | There was **a slight rise**. It **rose slightly**.
+R Comparisons | **twice as high as** · **more than doubled** | The figure was **twice as high as** in 2000.
+The [[amount]] of food that a beaver needs is small in summer. :: food không đếm được.
+The number of beavers ___ now more than one thousand. :: is|are|have :: the number là số ít: <b>is</b>.
+From 40 to 25: the number fell ___ 15. :: by|to|at :: 15 là phần chênh lệch: fell <b>by</b> 15.
+From 10 to 30: there was a [[sharp]] (sharply) rise. :: Trước danh từ rise: <b>sharp</b>.
+From 110 to 112: the number increased ___. :: slightly|sharply|slight :: Thay đổi rất nhỏ: <b>slightly</b>.
+Find the mistake: “There were less storks in 2010 than in 2000.” :: less|were|than :: storks đếm được: <b>fewer</b>.
+Find the mistake: “In 2025, the number of factories were only three.” :: were|only|In :: the number … <b>was</b>.
+While the number of factories fell, the number of storks [[rose]] (rise). :: rise, quá khứ là <b>rose</b>.
+From 10 to 110: the figure was eleven times as ___ as in 2010. :: high|higher|highest :: as + tính từ gốc + as.
+Only a ___ storks survived the winter of 2010. :: few|little|much :: storks đếm được: a <b>few</b>.
+There is very ___ water in the river this year. :: little|few|many :: water không đếm được: <b>little</b>.
+The chart shows how many factories there [[were]] on the river. :: how many + danh từ + there <b>were</b>.
+~The number of storks fell sharply until 2010. :: until 2010: cho tới năm 2010.
+~There were fewer factories at the end. :: fewer + danh từ đếm được số nhiều.
+--- build Build your writing – Storks and factories (Body 2) | Step 2: sentences · Step 3: a paragraph | In your homework today, you write Body 1. Here is Body 2, the happy part of the story!
+C {"kind":"multi","title":"Lyn Valley","charts":[{"kind":"line","unit":"","title":"A. Number of storks in the Lyn Valley","x":[2000,2005,2010,2015,2020,2025],"series":[["Storks",[40,20,10,30,70,110]]]},{"kind":"gbar","unit":"","title":"B. Number of factories on the River Lyn","x":[2000,2005,2010,2015,2020,2025],"series":[["Factories",[12,14,15,9,5,3]]]}]}
+Body 2 is about the period ___. :: from 2010 to 2025|from 2000 to 2010|before 2000 :: Sau 2010 cả hai xu hướng đổi chiều.
+[[Turning]] to the period after 2010, the picture was very different. (T…) :: <b>Turning to</b> …: mở thân bài 2.
+The number of storks [[tripled]] (triple) between 2010 and 2015. :: Từ 10 lên 30: <b>tripled</b>.
+~It then more than doubled to 70 in 2020. :: more than doubled to + con số.
+At the same time, the number of factories fell ___ 15 to 9. :: from|by|at :: <b>from</b> 15 <b>to</b> 9.
+In 2025, there were [[only]] three factories on the river. (o…) :: <b>only</b>: chỉ còn, nhấn mạnh số nhỏ.
+~As the number of factories fell, more storks returned. :: As + S + V, S + V.
+The number of storks reached 110 in 2025, ___ was the highest figure in the first chart. :: which|who|it :: Nối thêm thông tin: <b>which</b>.
+Which link word is correct? “The number of storks rose, ___ the number of factories fell.” :: whereas|so that|because of :: Hai xu hướng ngược nhau.
+Which sentence should NOT be in a report? :: I think that factories are bad for birds.|There were nine factories in 2015.|Both figures changed after 2010. :: Báo cáo Task 1 không nêu ý kiến cá nhân.
+--- cloze Step 3 | Put Body 2 together · 12 gaps
+[[Turning]] to the period after 2010, both trends changed. The number of storks [[tripled]] in only five years, [[from]] 10 to 30, and it continued to rise [[sharply]]. In 2025, there were 110 storks in the valley, which was the [[highest]] figure in the chart and almost [[three]] [[times]] as high as in 2000.
+[[During]] the same period, the number of factories fell. There [[were]] nine in 2015, and this figure [[dropped]] to five in 2020 and only three in 2025. [[As]] the factories closed, the river became cleaner, and more storks came [[back]].
+--- lex
+volunteer | noun | a person who works without money | tình nguyện viên | someone who works for free | Each [[volunteer]] works four hours on Saturday.
+get dirty | phrase | to become not clean | bị bẩn | become not clean | Put on old shoes. You will [[get dirty]].
+gate | noun | a door in a fence or an outside wall | cổng | an outside door | Please close the [[gate]], or the goats will run away.
+pick up | phrasal verb | to take something in your hands and lift it | nhấc lên, bế lên | lift with your hands | Don’t [[pick up]] a baby bird. Its mother is near.
+bone | noun | one of the hard white parts inside your body | xương | a hard part inside the body | The dog buried its [[bone]] in the garden.
+pond | noun | a small area of water | cái ao | a very small lake | Frogs lay their eggs in the [[pond]].
+shy | adjective | afraid or nervous with other people | nhút nhát | not brave with people | The new puppy is [[shy]] and hides under the table.
+donkey | noun | a grey animal like a small horse with long ears | con lừa | an animal like a small horse | The [[donkey]] carried our bags up the hill.
+build | verb | to make a house or other thing | xây, dựng | make | They want to [[build]] a new house for the hens.
+arrive | verb | to come to a place | đến nơi | come | Two new rabbits will [[arrive]] on Monday.
+--- lmiss
+Gap 1 – “the farm opened in ___” :: a year|a place|a person :: opened in + năm.
+Gap 2 – “number of animals today”. You may also hear ___. :: the number at the start|the price of a ticket|the names of the animals :: Đề hỏi today, không hỏi lúc mới mở.
+Gap 3 – “volunteers start at ___ a.m.” :: a time|a day|a place :: start at + giờ.
+Gap 4 – “bring your own ___” :: something that you need|an animal|a time :: your own + danh từ.
+Gap 5 – “the shop sells eggs and ___” :: a noun|a verb|an adjective :: eggs and + danh từ.
+Questions 6–10 are matching questions. There are six letters and five animals, so ___. :: you will not use one letter|you need one letter twice|one animal has no answer :: Sáu đáp án cho năm con vật: dư một.
+“often escape” – what might the speaker say? :: “close the gate behind you”|“they are 27 years old”|“they arrived last month” :: Hay trốn nên phải đóng cổng.
+“will get a new home soon” – what might the speaker say? :: “we are going to build a new one”|“visitors must not pick them up”|“they are a little shy” :: new home: nhà mới, sắp được xây.
+--- lseg
+1 :: What was there before the farm? :: a place for cars|a primary school|a small shop :: in an old car park.
+2 :: What does the farm give to the volunteers? :: gloves and boots|a hot lunch|some old clothes :: We give you gloves and boots.
+3 :: What is new in the shop? :: honey|eggs|flowers :: since last year, our own honey.
+4 :: What must you do near the goats? :: Close the gate.|Wear your gloves.|Be very quiet. :: always close the gate behind you.
+5 :: Why is it dangerous to pick up a rabbit? :: It can fall and break a bone.|It can bite you.|It can run away. :: Rabbits have thin bones, and a fall can kill them.
+6 :: How do the ducks feel? :: a bit nervous|very hungry|quite angry :: they are still a little shy.
+7 :: What do we learn about Hector? :: He is older than the others.|He is bigger than a horse.|He is new on the farm. :: he is the oldest animal here.
+8 :: Who does the man want to find? :: a person who can build|a person who can cook|a person who has chickens :: If you are good with a hammer, please tell me!
+--- ldic
+Man :: We started with four [[chickens]], and today we have 75 [[animals]].
+Man :: Wear old clothes, because you will get [[dirty]].
+Man :: There is a small shop next to the [[gate]].
+Man :: They are [[intelligent]] and [[curious]], and they often escape.
+Man :: Rabbits have thin [[bones]], and a fall can kill them.
+Man :: On the [[pond]], you can see our six ducks.
+Man :: The grey [[donkey]] in the field is called Hector.
+Man :: Their house is too [[small]] now.
+--- rlex
+mud | noun | wet, soft earth | bùn | wet earth | My boots were covered in [[mud]].
+dam | noun | a wall that stops a river | cái đập | a wall across a river | The [[dam]] stops the water, and a lake appears behind it.
+appear | verb | to start to be seen | xuất hiện | start to be seen | After the rain, mushrooms [[appear]] everywhere.
+branch | noun | a part of a tree that grows out from its middle | cành cây | an arm of a tree | The bird sat on a [[branch]] and sang.
+fur | noun | the thick hair of an animal | bộ lông | animal hair | The cat’s [[fur]] is black and white.
+disappear | verb | to become impossible to see or find | biến mất | vanish | In winter, the insects [[disappear]].
+flood | noun | a lot of water that covers dry land | trận lụt | water over the land | After the [[flood]], the whole village was under water.
+complain | verb | to say that you are not happy with something | phàn nàn | say that you are not happy | The neighbours [[complain]] about the noise every day.
+solution | noun | the answer to a problem | giải pháp | an answer to a problem | We need a [[solution]] that helps farmers and animals.
+notice | verb | to see something and know it is there | nhận ra, để ý | see or feel | Did you [[notice]] the new sign on the gate?
+--- rtrans
+It is the work of a beaver, a brown animal about one metre long, with a flat tail and orange front teeth that never stop growing. :: Đó là công trình của một con hải ly, loài vật màu nâu dài khoảng một mét, có đuôi dẹt và răng cửa màu cam mọc dài mãi.|Đó là công trình của một con hải ly, loài vật màu cam dài khoảng một mét, có đuôi dẹt và răng cửa không bao giờ mọc lại.|Đó là chỗ làm việc của người nuôi hải ly, loài vật màu nâu có đuôi dài một mét. :: front teeth: răng cửa · never stop growing: không ngừng mọc.
+With these teeth, it can cut down a small tree in a few minutes. :: Với bộ răng này, nó có thể hạ một cái cây nhỏ trong vài phút.|Với bộ răng này, nó ăn hết một cái cây nhỏ trong vài phút.|Với bộ răng này, nó leo lên một cái cây nhỏ trong vài phút. :: cut down a tree: đốn cây.
+The dam stops the water, and a deep pond appears behind it. :: Cái đập chặn nước lại, và một cái ao sâu hiện ra phía sau.|Nước làm vỡ cái đập, và một cái ao sâu hiện ra phía sau.|Cái đập chặn nước lại, nên cái ao phía sau khô cạn. :: dam: đập · appear: xuất hiện.
+The door is under the water, so other animals cannot get in. :: Cửa nằm dưới nước nên các con vật khác không vào được.|Cửa nằm trên mặt nước nên các con vật khác dễ dàng vào.|Cửa nằm dưới nước nên hải ly không ra được. :: get in: vào trong.
+However, people hunted them for their thick fur, and about four hundred years ago, the last ones disappeared. :: Tuy nhiên, người ta săn chúng để lấy bộ lông dày, và khoảng bốn trăm năm trước, những con cuối cùng đã biến mất.|Tuy nhiên, người ta nuôi chúng để lấy bộ lông dày, và khoảng bốn trăm năm nay, chúng vẫn còn đó.|Tuy nhiên, người ta săn chúng để lấy thịt, và bốn trăm con cuối cùng đã biến mất. :: fur: bộ lông · the last ones: những con cuối cùng.
+In 2009, researchers brought a few families from Norway to a forest in Scotland as a test. :: Năm 2009, các nhà nghiên cứu đưa vài gia đình hải ly từ Na Uy tới một khu rừng ở Scotland để thử nghiệm.|Năm 2009, vài gia đình người Na Uy tới một khu rừng ở Scotland để làm bài kiểm tra.|Năm 2009, các nhà nghiên cứu đưa vài gia đình hải ly từ Scotland tới một khu rừng ở Na Uy để thử nghiệm. :: families ở đây là gia đình hải ly · as a test: để thử nghiệm.
+Fish, frogs and insects live in the new ponds, and birds come to feed on them. :: Cá, ếch và côn trùng sống trong những cái ao mới, và chim tới đó để ăn chúng.|Cá, ếch và côn trùng sống trong những cái ao mới, và người ta tới cho chim ăn.|Cá, ếch và côn trùng rời những cái ao mới, vì chim tới ăn chúng. :: feed on: ăn (con gì).
+After heavy rain, they hold back the water, so the river rises more slowly and there are fewer floods. :: Sau mưa lớn, chúng giữ nước lại, nên nước sông dâng chậm hơn và ít lũ lụt hơn.|Sau mưa lớn, chúng thả nước ra, nên nước sông dâng nhanh hơn và nhiều lũ lụt hơn.|Sau mưa lớn, chúng giữ nước lại, nên con sông cạn dần và không còn nước. :: hold back: giữ lại · fewer floods: ít lụt hơn.
+Farmers complain that the ponds cover their fields and that the animals cut down their fruit trees. :: Nông dân phàn nàn rằng ao nước tràn lên ruộng của họ và lũ hải ly đốn cây ăn trái của họ.|Nông dân vui vì ao nước tưới ruộng của họ và lũ hải ly trồng cây ăn trái.|Nông dân phàn nàn rằng họ phải đào ao và trồng cây ăn trái cho lũ hải ly. :: complain: phàn nàn · cover: phủ lên.
+In some places, beavers are caught and moved to rivers far from farms. :: Ở một số nơi, hải ly bị bắt và được chuyển tới những con sông xa nông trại.|Ở một số nơi, hải ly tự di chuyển tới những con sông gần nông trại.|Ở một số nơi, hải ly bị bắt và được nuôi trong nông trại. :: are caught and moved: bị bắt và được chuyển đi (bị động).
+Researchers are now testing a simple solution: a pipe through the dam that keeps the pond small. :: Các nhà nghiên cứu đang thử một giải pháp đơn giản: một ống nước xuyên qua đập để giữ cho ao không lớn.|Các nhà nghiên cứu đang thử một giải pháp đơn giản: một con đập nhỏ thay cho ống nước.|Các nhà nghiên cứu đã tìm ra một giải pháp khó: lấp cái ao nhỏ bằng ống nước. :: solution: giải pháp · pipe: ống nước.
+
+=== 6
+--- lex
+nature reserve | noun | an area where plants and animals are protected | khu bảo tồn thiên nhiên | a protected area for wildlife | You mustn’t pick flowers in a [[nature reserve]].
+tower | noun | a tall, narrow building | tòa tháp | a tall, narrow building | From the top of the [[tower]], you can see the sea.
+bridge | noun | something that you use to cross a river | cây cầu | the way over a river | Walk over the [[bridge]] and turn left.
+further | adverb | at a longer distance | xa hơn | more far away | The lake is a bit [[further]] than the wood.
+belong to | phrase | to be the property of someone | thuộc về | be owned by | This field and the trees [[belong to]] my uncle.
+deer | noun | a wild animal with long legs; some have horns | con hươu, nai | a shy forest animal with long legs | We saw a [[deer]] with its baby in the wood.
+crow | noun | a large black bird with a loud voice | con quạ | a big black bird | A [[crow]] can remember your face.
+steal | verb | to take something that is not yours | ăn trộm | take without asking | Monkeys [[steal]] food from the tourists.
+private | adjective | only for one person or group, not for everyone | tư nhân, riêng | not open to everyone | You can’t swim here. It’s a [[private]] beach.
+helper | noun | a person who helps | người phụ giúp | someone who gives help | Every [[helper]] gets a free lunch.
+--- lmiss
+There is an arrow with N on the map. North is ___ of the map. :: at the top|at the bottom|on the left :: Mũi tên N chỉ hướng bắc ở phía trên.
+“Keep going north” means ___. :: don’t stop or turn|go back|cross the river :: keep going: cứ đi tiếp.
+“Just beside the river” means ___ the river. :: very near|far from|under :: just beside: ngay cạnh.
+“A bit further from the river”: the place is ___ the one you heard before. :: behind|in front of|inside :: Xa sông hơn nên nằm phía sau.
+Gap 6 – “Count the birds for ___ hours.” :: a number|a place|a colour :: for … hours: con số.
+Gap 7 – “in a ___ notebook”. You may hear two colours. You need the colour for ___. :: the helpers|the visitors|the birds :: Bài dành cho người phụ giúp đếm chim.
+Gap 8 – “The most intelligent bird here is the ___.” :: a kind of bird|a number|an adjective :: is the + danh từ chỉ loài chim.
+Gap 10 – “Lunch is in the car park at ___.” :: a time|a price|a person :: at + giờ.
+--- lseg
+1 :: What can the helpers do at the visitor centre? :: leave their bags|buy a good map|eat their lunch :: You can leave your bags there.
+2 :: Why must nobody go to the place on the left? :: It is private.|It is too far.|It is full of water. :: That’s private.
+3 :: Who will cross the bridge with the man? :: the other helpers|the four helpers in the tower|all the visitors :: Bốn người làm ở tháp, số còn lại đi với ông.
+4 :: What lives in the oak tree? :: owls|deer|crows :: owls breed in it.
+5 :: Why must they be quiet near the deer? :: The deer are shy.|The deer are asleep.|The deer may attack. :: They’re shy creatures.
+6 :: Who uses the red notebook? :: the visitors|the helpers|the manager :: The red one is for our visitors.
+7 :: What did the two crows do? :: They got some food.|They danced for money.|They fell into the river. :: one stole my sandwich while another one was dancing.
+8 :: Why are dark clothes better? :: Birds can’t see them easily.|They are warmer.|They don’t get dirty. :: birds can see white clothes from a long distance.
+--- ldic
+Man :: Thank you for getting up so [[early]].
+Man :: The bird [[tower]] is the one next to the river.
+Man :: It’s a wonderful [[habitat]] for [[insects]].
+Man :: It’s 400 years old, and owls [[breed]] in it.
+Man :: They’re shy [[creatures]].
+Man :: You’re going to [[count]] birds for two hours.
+Man :: It’s the most [[intelligent]] bird here.
+Man :: Birds can see them from a long [[distance]].

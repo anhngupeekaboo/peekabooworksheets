@@ -1,0 +1,497 @@
+=== 16
+--- use
+Adult ___ classes teach people to read and write. :: literacy|novel|fiction :: <b>literacy</b>: khả năng đọc viết.
+The [[author]] of this book signed my copy. (a…) :: <b>author</b>: tác giả.
+It is a long [[novel]]: 600 pages about one family. (n…) :: <b>novel</b>: tiểu thuyết.
+I always read one ___ before I go to sleep. :: chapter|author|character :: <b>chapter</b>: chương.
+My favourite [[character]] in the story is the old teacher. (c…) :: <b>character</b>: nhân vật.
+The ___ is very clever. You never know what will happen next. :: plot|literacy|author :: <b>plot</b>: cốt truyện.
+Stories about people who never lived are called ___. :: fiction|biographies|news :: <b>fiction</b>: truyện hư cấu.
+I read a [[biography]] of Marie Curie. It tells her whole life. (b…) :: <b>biography</b>: tiểu sử.
+Her first book was [[published]] (publish) in 2019. :: <b>be published</b>: được xuất bản.
+You can ___ six books from the library for three weeks. :: borrow|lend|publish :: <b>borrow … from</b>: mượn từ.
+Can you [[recommend]] a good book for my sister? (r…) :: <b>recommend</b>: giới thiệu.
+The story was so ___ that I missed my bus stop. :: gripping|boring|literate :: <b>gripping</b>: lôi cuốn.
+--- gram Grew, fell, climbed | Verbs for trends in the past · 12 questions | “Rose” and “fell” are tired. Give them a holiday, and call some new verbs!
+R Up | grow: **grew** · climb: **climbed** · go up: **went up** | The number of e-books **grew** quickly.
+R Down | fall: **fell** · drop: **dropped** · decline: **declined** | The figure **declined** until 2022.
+R Times | x 2: **doubled** · x 3: **tripled** · ÷ 2: **halved** | The number **halved**, from 90 to 45.
+R At the start | **stood at** + number | In 2000, the figure **stood at** 300.
+The number of readers [[grew]] (grow) from 200 to 500. :: grow, quá khứ là <b>grew</b>.
+The price of paper [[dropped]] (drop) in 2015. :: drop, gấp đôi p: <b>dropped</b>.
+In 2010, the figure stood ___ 40,000. :: at|by|to :: <b>stand at</b> + con số.
+From 80 to 40: the number ___. :: halved|doubled|tripled :: Còn một nửa: <b>halved</b>.
+From 12 to 36: the number [[tripled]] (triple). :: 12 x 3 = 36.
+Which verb does NOT mean “went down”? :: climbed|declined|dropped :: climbed: tăng lên.
+Find the mistake: “The number of letters fell down by 20.” :: down|letters|by :: Chỉ viết <b>fell by</b>, không có down.
+Find the mistake: “The figure growed slowly.” :: growed|figure|slowly :: quá khứ bất quy tắc: <b>grew</b>.
+The number of readers went [[up]] from 15 to 20. :: <b>go up</b>: tăng.
+Sales ___ from 30 to 29 in the last year. :: dropped slightly|halved|climbed slightly :: Giảm rất ít: <b>dropped slightly</b>.
+~The number of letters declined steadily after 2005. :: declined steadily: giảm đều.
+~The number of parcels doubled in ten years. :: doubled: tăng gấp đôi.
+--- build Build your writing – Letters, postcards and parcels | Step 2: sentences · Step 3: a paragraph about three lines | Who still writes letters? This post office has the answer, and three lines to describe!
+C {"kind":"line","unit":"","title":"Items sent from Denby Post Office (thousands)","x":[2000,2005,2010,2015,2020,2025],"series":[["Letters",[90,80,60,40,30,25]],["Postcards",[40,36,30,20,10,8]],["Parcels",[10,15,20,35,60,75]]]}
+The numbers on this graph are in thousands. “90” means ___ letters. :: 90,000|90|9,000 :: thousands: nhân với 1,000.
+In 2000, the number of letters stood [[at]] 90,000. :: <b>stood at</b> + con số.
+~The number of letters declined steadily after 2000. :: declined steadily: giảm đều.
+The number of postcards ___ between 2000 and 2015, from 40,000 to 20,000. :: halved|doubled|tripled :: Còn một nửa: <b>halved</b>.
+In contrast, the number of parcels [[grew]] (grow) quickly. :: Quá khứ của grow: <b>grew</b>.
+~The number of parcels tripled between 2010 and 2020. :: Từ 20 lên 60: tripled.
+Parcels [[overtook]] (overtake) letters between 2015 and 2020. :: <b>overtake</b>, quá khứ <b>overtook</b>: vượt qua.
+Which figure reached its lowest point in 2025? :: letters|parcels|both letters and parcels :: Thư giảm suốt giai đoạn; bưu kiện tăng.
+Find the mistake: “The number of postcards dropped by 8,000 in 2025, its lowest point.” :: by|number|point :: Con số cuối cùng là 8,000: dropped <b>to</b>.
+Which sentence is an overview? :: Overall, people sent fewer letters and postcards, but more parcels.|In 2000, people sent 90,000 letters, 40,000 postcards and 10,000 parcels.|Overall, I think that letters are more romantic than messages. :: Tổng quan nêu xu hướng, không liệt kê số, không nêu ý kiến.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+In 2000, the number of letters [[stood]] at 90,000, and they were the most [[popular]] item. After that, the figure [[declined]] every five years, and it reached its [[lowest]] point, 25,000, in 2025. The number of postcards also [[went]] down. It [[halved]] between 2000 and 2015, and in 2025, people sent [[only]] 8,000 of them.
+In [[contrast]], the number of parcels [[grew]] from 10,000 to 75,000. It [[tripled]] between 2010 and 2020, and parcels [[overtook]] letters during this period. Perhaps nobody writes “I love you” on paper now, but everybody [[orders]] shoes online.
+--- para Your turn: new verbs | 40
+C {"kind":"line","unit":"","title":"Books sold at Lane Street Bookshop each year","x":[2010,2015,2020,2025],"series":[["Novels",[6000,4000,3000,3200]],["Comics",[1000,2000,4000,4500]]]}
+T The graph shows how many novels and comics a bookshop sold from 2010 to 2025. Write four sentences. Use four different trend verbs.
+S At the start | **In 2010, the number of** … **stood at** … | 10
+S Down | … **declined** / **dropped** / **halved** … | 10
+S Up | … **grew** / **climbed** / **doubled** … | 10
+S The surprise | … **overtook** … | 10
+K You did not use “rose” and “fell” more than once
+K Your verbs are in the past: <b>grew</b>, <b>dropped</b>, <b>overtook</b>
+K You used <b>at</b>, <b>to</b> and <b>by</b> correctly
+M In 2010, the number of novels stood at 6,000, compared with only 1,000 comics. The number of novels halved by 2020, and then it climbed slightly to 3,200. In contrast, the number of comics doubled between 2010 and 2015, and it doubled again by 2020. As a result, comics overtook novels between 2015 and 2020.
+--- lex
+detective story | noun | a story in which someone finds the person who did a crime | truyện trinh thám | a story about a crime | In a good [[detective story]], the last page is a surprise.
+gardener | noun | a person who works in a garden | người làm vườn | a person who looks after plants | The [[gardener]] planted roses next to the gate.
+cover | noun | the outside part of a book | bìa sách | the front of a book | Don’t choose a book only by its [[cover]].
+copy | noun | one book of a title | bản (sách) | one book of many | The library has three [[copies]] of this novel.
+library card | noun | a card that lets you borrow books | thẻ thư viện | a card for borrowing books | You need a [[library card]] to borrow books.
+leave | verb | to forget to take something with you | để quên | forget to take with you | Don’t [[leave]] your phone on the bus.
+fair | adjective | right and equal for everyone | công bằng, hợp lý | right for everyone | Everyone gets the same. That’s [[fair]].
+pay for | phrase | to give money and get something | trả tiền cho | give money and get | I’ll [[pay for]] the coffee this time.
+member | noun | a person who belongs to a club | thành viên | a person in a club | Only a [[member]] can borrow books here.
+bring back | phrasal verb | to return something | mang trả lại | return | Please [[bring back]] the book by Friday.
+--- lmiss
+Gap 1 – “Name: Rosa ___”. The speaker ___ it. :: spells|sings|forgets :: Họ được đánh vần từng chữ.
+Gap 2 – “Card number”. It may have ___. :: letters and numbers|only colours|a long sentence :: Mã thẻ có thể gồm cả chữ và số.
+Gap 3 – “The ___ Garden”. You hear two book titles. You need the book that she ___. :: lost|found|bought :: Phiếu này dành cho sách bị mất.
+Gap 5 – “Borrowed on ___ March” :: a date|a month|a year :: on + ngày + March.
+Gap 6 – “Colour of the cover”. The speaker may ___. :: say one colour and then change it|say the price of the cover|spell the colour :: Câu “No, wait” báo hiệu đổi ý.
+Gap 7 – “Probably left on the ___” :: a place or a kind of transport|a person|a time :: left on the + danh từ.
+Gap 8 – “Price of a new copy”. There are two prices: one for shops and one for ___. :: members|children|teachers :: Cô là thành viên nên trả giá thành viên.
+Gap 10 – “Best time to call her: after ___ p.m.” :: a time|a day|a place :: after … p.m.: giờ.
+--- lseg
+1-2 :: What does the man say about lost books? :: It is a common problem.|It is a big problem.|It never happens. :: it happens every day.
+6-7 :: How many books does Rosa have at the moment? :: two|one|three :: You’ve got two books at the moment.
+8-9 :: What do many people think about the book? :: It is about flowers.|It is about a crime.|It is for children. :: No, everyone thinks that!
+9-10 :: Why doesn’t the man need to read the book now? :: Rosa told him the end.|He has read it twice.|It is too long. :: The gardener did it. Oh, sorry!
+12-13 :: What is true about the cover? :: It is not really black.|It is not really green.|It has no colour. :: It looks black, but it’s dark green.
+15 :: Why did Rosa take the train on Monday? :: There were no buses.|The train is cheaper.|She likes trains. :: there weren’t any buses on Monday.
+16 :: How much cheaper is the book for members? :: £1.50|£8.50|£10 :: 10 trừ 8.50 bằng 1.50.
+18-19 :: Why must the library call after 6 p.m.? :: Rosa is at work before that.|Rosa is asleep before that.|The library is closed before that. :: I finish work at half past five.
+--- ldic
+Woman :: I’m afraid I’ve [[lost]] one of your books.
+Man :: Don’t [[worry]], it happens every day.
+Woman :: I’ve still got the [[other]] one.
+Woman :: The [[gardener]] did it.
+Man :: You [[borrowed]] the first book on the 2nd of March.
+Man :: What does the [[cover]] look like?
+Woman :: So I [[think]] I [[left]] it on the train.
+Man :: If nobody finds it, you’ll have to [[pay]] for a new [[copy]].
+
+=== 17
+--- use
+I want to apply ___ a place at the art college. :: for|to|at :: <b>apply for</b>: nộp đơn xin.
+More than 200 students [[enrolled]] (enrol) on the course last week. :: <b>enrol on</b>: ghi danh.
+You need a teaching [[qualification]] for this job. (q…) :: <b>qualification</b>: bằng cấp.
+At the end of the course, you get a ___ with your name on it. :: certificate|deadline|tutor :: <b>certificate</b>: chứng chỉ.
+The ___ is Friday. After that, you can’t send your homework. :: deadline|certificate|knowledge :: <b>deadline</b>: hạn chót.
+My online [[tutor]] answers my questions every evening. (t…) :: <b>tutor</b>: gia sư, người hướng dẫn.
+We have to finish two written ___ this month. :: assignments|tutors|qualifications :: <b>assignment</b>: bài được giao.
+The school wants to [[raise]] money for new computers. (r…) :: <b>raise money</b>: gây quỹ. raise cần tân ngữ.
+Reading to children is good for their ___. :: literacy|deadline|certificate :: <b>literacy</b>: khả năng đọc viết.
+My teacher [[recommended]] (recommend) this dictionary. :: <b>recommend</b>: giới thiệu.
+She has a good [[knowledge]] of history. (k…) :: <b>knowledge of</b>: kiến thức về. Không đếm được.
+Reading the news every day will ___ your English. :: improve|enrol|apply :: <b>improve</b>: cải thiện.
+--- gram From verb to noun | Say one trend in two ways · 12 questions | “Grew steadily” or “a steady growth”? If you can say it both ways, the examiner will smile twice!
+R Grow | grew **steadily** = a **steady growth in** | There was **a steady growth in** online courses.
+R Drop | dropped **dramatically** = a **dramatic drop in** | There was **a dramatic drop in** paper letters.
+R Rise and fall | rose = **a rise in** · fell = **a fall in** | There was **a slight rise in** the price.
+R How much | a rise **of** 20 · a fall **of** 10% | There was a rise **of** 300 students.
+The number of letters dropped dramatically. = There was a dramatic [[drop]] in the number of letters. :: dropped, danh từ là <b>drop</b>.
+The number of students grew steadily. = There was a steady [[growth]] in the number of students. (grow) :: grow, danh từ là <b>growth</b>.
+There was a rise ___ the number of parcels. :: in|of|at :: a rise <b>in</b> + cái gì.
+From 100 to 130: there was a rise ___ 30. :: of|in|to :: a rise <b>of</b> + con số.
+Find the mistake: “There was a slightly fall in 2015.” :: slightly|was|in :: Trước danh từ: <b>slight</b>.
+Find the mistake: “There was a grow in online learning.” :: grow|was|learning :: Danh từ: <b>growth</b>.
+Which sentence has the same meaning as “The figure fell gradually”? :: There was a gradual fall in the figure.|There was a sudden fall in the figure.|The figure was a gradual fall. :: gradually → a gradual fall.
+Petrol prices always ___ in summer. (go up, no object) :: rise|raise|are raised :: <b>rise</b>: tự tăng, không có tân ngữ.
+The library ___ its prices last year. (made them higher) :: raised|rose|rise :: <b>raise</b> + tân ngữ: làm tăng.
+There was a [[sharp]] (sharply) increase in e-books. :: Trước danh từ increase: <b>sharp</b>.
+~There was a steady growth in online courses. :: There was a + tính từ + growth + in.
+~There was a dramatic drop in paper letters. :: a dramatic drop in: sự giảm mạnh.
+--- build Build your writing – Better sentences about the post office | Step 2: sentences · Step 3: a paragraph | Same graph, better sentences. Put two facts into one long line!
+C {"kind":"line","unit":"","title":"Items sent from Denby Post Office (thousands)","x":[2000,2005,2010,2015,2020,2025],"series":[["Letters",[90,80,60,40,30,25]],["Postcards",[40,36,30,20,10,8]],["Parcels",[10,15,20,35,60,75]]]}
+The number of parcels grew dramatically. = There was a dramatic [[growth]] in the number of parcels. :: Danh từ của grow: <b>growth</b>.
+The number of parcels rose to 20,000 in 2010 ___ climbing quickly to 60,000. :: before|while|until :: <b>before</b> + V-ing: trước khi.
+~While the number of letters fell, the number of parcels rose. :: While + xu hướng 1, xu hướng 2.
+The number of letters declined steadily until 2020, ___ it stood at 30,000. :: when|which|who :: 2020, <b>when</b> …: lúc đó.
+Parcels overtook letters between 2015 and ___. :: 2020|2010|2025 :: Năm 2015: 35 và 40; năm 2020: 60 và 30.
+The [[gap]] between letters and postcards became smaller. (g…) :: <b>the gap between A and B</b>: khoảng cách.
+Find the mistake: “There was a steadily decline in the number of letters.” :: steadily|was|letters :: Trước danh từ decline: <b>steady</b>.
+~There was a steady decline in the number of letters. :: a steady decline in: sự giảm đều.
+In 2000, the gap between letters and parcels was ___. :: 80,000|100,000|50,000 :: 90,000 trừ 10,000.
+Join: “Postcards fell to 10,000 in 2020. Then they fell to 8,000.” :: Postcards fell to 10,000 in 2020 before dropping to 8,000.|Postcards fell to 10,000 in 2020 before dropped to 8,000.|Postcards fell to 8,000 before dropping to 10,000. :: before + <b>V-ing</b>, đúng thứ tự thời gian.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+[[While]] people sent fewer letters and postcards, there was a dramatic [[growth]] in the number of parcels. It [[rose]] gradually from 10,000 to 20,000 in the first ten years [[before]] climbing to 60,000 in 2020. By the end, the figure had [[reached]] 75,000.
+There was a [[steady]] decline [[in]] the number of letters, from 90,000 to 25,000. Parcels [[overtook]] letters between 2015 [[and]] 2020, and after that, the [[gap]] between them became wider. Postcards were in last [[place]] at the end of the period. The postman now needs a bigger [[van]], not a bigger bag!
+--- para Your turn: two long sentences | 40
+C {"kind":"line","unit":"","title":"Books sold at Lane Street Bookshop each year","x":[2010,2015,2020,2025],"series":[["Novels",[6000,4000,3000,3200]],["Comics",[1000,2000,4000,4500]]]}
+T The graph shows how many novels and comics a bookshop sold from 2010 to 2025. Write three long sentences. Put two facts into each one.
+S Two lines | **While the number of** … **fell, the number of** … | 14
+S Two periods | … **before** + V-ing … | 13
+S A noun for the trend | **There was a** … **growth** / **drop in** … | 13
+K Each sentence has two facts
+K After <b>before</b>, you wrote a verb with -ing
+K You used one trend as a noun
+M While the number of novels fell overall, the number of comics rose in every period. The number of novels dropped from 6,000 to 3,000 in ten years before climbing slightly to 3,200. There was a dramatic growth in the number of comics, from only 1,000 in 2010 to 4,500 in 2025.
+--- lex
+web design | noun | the job of making websites | thiết kế trang web | making websites | She studied [[web design]] and made a page for our school.
+camera | noun | a machine for taking photos | máy ảnh | a machine for taking photos | My [[camera]] is old, but the photos are beautiful.
+company | noun | a business | công ty | a business | My father’s [[company]] sells office furniture.
+pleased | adjective | happy about something | hài lòng | happy | My tutor was [[pleased]] with my essay.
+level | noun | how good or difficult something is | trình độ | how hard or easy it is | The [[level]] of the course was too low for me.
+technology | noun | computers, machines and modern tools | công nghệ | computers and modern machines | My grandfather is not afraid of new [[technology]].
+alone | adjective | without other people | một mình | without other people | I don’t like to study [[alone]].
+joke | noun | something funny that you say | câu đùa | something funny | Nobody laughed at his [[joke]].
+take a break | phrase | to stop working for a short time | nghỉ giải lao | stop for a short time | You should [[take a break]] every hour.
+keep going | phrase | to continue and not stop | tiếp tục | not stop | It was hard, but she wanted to [[keep going]].
+--- lmiss
+Question 1 – “Which course does Lena choose?” She may speak about ___ courses before she says the answer. :: three|no|ten :: Ba đáp án là ba khóa học, chỉ một được chọn.
+Question 2 – “Why does she choose it?” Listen after the word ___. :: “because”|“good morning”|“how much” :: Lý do thường đứng sau because, so, but.
+Question 3 – “twice a week” is the same as ___. :: on Tuesdays and Thursdays|every Tuesday|every two weeks :: twice a week: hai lần mỗi tuần.
+Question 4 – “What was wrong with Ben’s last course?” Listen for a ___. :: problem|new price|phone number :: What was wrong: có vấn đề gì.
+Gap 6 – “study at the same ___ every day” :: a singular noun|a verb|a number :: the same + danh từ số ít.
+Gap 7 – “put your phone in another ___” :: a place|a time of day|a person :: in another + nơi chốn.
+Gap 9 – “take a break every ___ minutes” :: a number|a noun|a person’s name :: every … minutes.
+Gap 10 – “plan a small ___” :: a noun|an adjective|an adverb with -ly :: a small + danh từ số ít.
+--- lseg
+1 :: Why didn’t Lena choose history? :: There is too much reading.|It is too expensive.|It starts too late. :: there’s too much reading.
+3 :: What is the problem with photography? :: She needs to buy something.|She has done it before.|She doesn’t like photos. :: I’d need a new camera.
+4-5 :: What does Lena say about the price? :: Ben is right about it.|Ben is wrong about it.|She doesn’t know it. :: “Isn’t that the most expensive one?” “It is.”
+7 :: When can Lena do the exercises? :: at any time|only on Tuesdays|every morning :: when I like.
+9-10 :: How many answers did Ben get from his tutor? :: none|one|five :: he never answered.
+12 :: What do most people think is hard about online courses? :: the computers|the jokes|the price :: People think it’s the technology.
+15-16 :: How often does Lena look at her phone? :: every five minutes|every forty minutes|once an hour :: I look at it every five minutes.
+18 :: What happened when Ben studied for hours? :: He forgot everything.|He finished early.|He felt very proud. :: I couldn’t remember anything.
+--- ldic
+Lena :: First, I thought about history, but there’s too much [[reading]].
+Lena :: My [[company]] needs a new website.
+Lena :: I can do the [[exercises]] when I like.
+Ben :: I wrote five emails to my [[tutor]], and he never [[answered]].
+Ben :: Nobody laughs at your [[jokes]]!
+Ben :: Then it becomes a [[habit]].
+Ben :: [[Join]] a study group, so you can ask other students for [[help]].
+Ben :: I plan a small [[prize]] at the end of the week.
+
+=== 18
+--- use
+First, [[skim]] the text quickly to get the main idea. (s…) :: <b>skim</b>: đọc lướt lấy ý chính.
+To find a name or a date, ___ the page. :: scan|read aloud|claim :: <b>scan</b>: đọc quét tìm thông tin.
+I can’t [[concentrate]] on my homework when the TV is on. (c…) :: <b>concentrate on</b>: tập trung vào.
+After the story, there are ten ___ questions. :: comprehension|average|technique :: <b>comprehension</b>: sự hiểu.
+Taking notes is a good study [[technique]]. (t…) :: <b>technique</b>: kỹ thuật, cách làm.
+Some people ___ that they can read a book in ten minutes. I don’t believe them. :: claim|skim|scan :: <b>claim</b>: khẳng định, cho là.
+The teacher read the poem [[aloud]] to the class. (a…) :: <b>read aloud</b>: đọc thành tiếng.
+We met a famous writer at the book ___. :: fair|chapter|technique :: <b>book fair</b>: hội sách.
+The [[average]] person reads about 240 words a minute. (a…) :: <b>average</b>: trung bình.
+Fast readers are not always ___. They make mistakes. :: accurate|aloud|average :: <b>accurate</b>: chính xác.
+The last ___ of the book is the shortest. :: chapter|author|fair :: <b>chapter</b>: chương.
+The [[author]] wrote the first page thirty times. (a…) :: <b>author</b>: tác giả.
+--- gram Before falling, after reaching | V-ing after before, after and by · 12 questions | Graphs never stop moving. These little words help you to follow them!
+R First this, then that | **before** + **V-ing** | It rose to 50 **before falling** to 40.
+R Second after first | **after** + **V-ing** | **After reaching** a peak, the figure dropped.
+R At that time or earlier | **by** + year + **had** + V3 | **By 2020**, the number **had doubled**.
+R From that time | **from** 2015 **onwards** | **From 2015 onwards**, the figure was stable.
+The number climbed to 90 before [[dropping]] (drop) to 70. :: before + V-ing: <b>dropping</b>, gấp đôi p.
+After ___ its lowest point in 2012, the figure recovered. :: reaching|reached|reach :: after + V-ing.
+By 2015, the number of readers [[had]] halved. :: by + năm quá khứ: <b>had</b> + V3.
+From 2018 ___, e-books were in first place. :: onwards|until|before :: <b>from … onwards</b>: từ … trở đi.
+Find the mistake: “The figure rose before fall again.” :: fall|rose|again :: before + <b>falling</b>.
+Find the mistake: “After reach a peak in 2010, sales declined.” :: reach|peak|declined :: After <b>reaching</b>.
+The figure levelled [[off]] at 50. It did not change after that. :: <b>level off</b>: chững lại.
+Which sentence tells us the order “up, then down”? :: It grew to 80 before declining.|It declined before growing to 80.|After declining, it grew to 80. :: Tăng tới 80 rồi mới giảm.
+___ the end of the period, the three figures were similar. :: By|In|On :: <b>By the end of the period</b>.
+By 2020, the library ___ ten new branches. :: had opened|has opened|opens :: by + năm quá khứ: had + V3.
+~The figure fell to 20 before rising again. :: before + V-ing.
+~After reaching a peak, the number declined slowly. :: After + V-ing, S + V.
+--- build Build your writing – The post office: introduction and overview | Step 2: sentences · Step 3: introduction and overview | No small numbers today. Stand far away from the graph and describe the big picture!
+C {"kind":"line","unit":"","title":"Items sent from Denby Post Office (thousands)","x":[2000,2005,2010,2015,2020,2025],"series":[["Letters",[90,80,60,40,30,25]],["Postcards",[40,36,30,20,10,8]],["Parcels",[10,15,20,35,60,75]]]}
+The line graph shows [[how]] the number of items sent from Denby Post Office changed. :: The graph shows <b>how</b> + S + V.
+It covers a period ___ 25 years. :: of|in|from :: <b>a period of</b> 25 years.
+Your introduction must name ___. :: all three items|only letters|the highest number :: Nêu đủ ba loại: letters, postcards, parcels.
+~Overall, letters and postcards became less popular. :: became less popular: ít phổ biến đi.
+… while there was a strong ___ in the number of parcels. :: growth|grow|grew :: a strong + danh từ: <b>growth</b>.
+By the [[end]] of the period, parcels were in first place. :: <b>By the end of the period,</b>
+Find the mistake: “Overall, in 2005 there were 80,000 letters.” :: 80,000|Overall|letters :: Câu tổng quan không có số cụ thể.
+Say it in new words: “letters were the most popular” = letters were in ___. :: first place|last place|the middle :: in first place: đứng đầu.
+~Parcels moved from last place to first place. :: moved from … to …
+Which overview is complete? :: It names the trends of all three lines.|It names the trend of the highest line.|It gives the numbers for the first year. :: Tổng quan phải nhắc đủ các đường chính.
+--- cloze Step 3 | Put the introduction and the overview together · 12 gaps
+The line graph [[shows]] how the number of letters, postcards and parcels that people [[sent]] from Denby Post Office [[changed]] over a [[period]] of 25 years.
+[[Overall]], letters and postcards became much [[less]] popular, [[while]] there was a strong [[growth]] in the number of parcels. It is also [[clear]] that parcels [[moved]] from last place to first place, and that, [[by]] the end of the period, people sent more parcels than letters and postcards [[together]].
+--- lex
+guide | noun | a person who shows visitors around | hướng dẫn viên | someone who shows you around | Our [[guide]] knew a story about every room.
+steel | noun | a very strong metal | thép | a strong metal | The bridge is made of [[steel]].
+ground floor | noun | the floor at the level of the street | tầng trệt | the lowest floor | The children’s books are on the [[ground floor]].
+upstairs | adverb | on a higher floor | ở tầng trên | on a higher floor | The quiet rooms are [[upstairs]].
+be allowed to | phrase | to have permission to do something | được phép | can, because it’s OK | You aren’t [[allowed to]] eat in the library.
+view | noun | what you can see from a place | quang cảnh, tầm nhìn | what you see from there | There is a lovely [[view]] of the river from the roof.
+shelf | noun | a flat piece of wood where you put books | kệ sách | a place for books | Please put the book back on the [[shelf]].
+up to | phrase | not more than | tối đa | not more than | You can borrow [[up to]] twelve books.
+return | verb | to give something back | trả lại | give back | You must [[return]] the book in three weeks.
+opening hours | noun | the time when a place is open | giờ mở cửa | from nine to eight, for example | The [[opening hours]] are on the door.
+--- lmiss
+A, B and C are three parts of the building. In the talk, the guide may ___. :: talk about A, then B, then C|only talk about A|spell the letters :: Người hướng dẫn thường đi theo thứ tự các tầng.
+“The computers”: be careful, they may be in a ___ place now. :: different|dangerous|cheap :: Bài nghe so sánh thư viện cũ và mới.
+Question 1 – “the children’s books”. People with small children don’t want to ___. :: climb stairs|read books|drink coffee :: Gợi ý: sách thiếu nhi ở tầng dễ đến.
+Gap 6 – “The new building cost ___ million pounds.” You may hear a plan and ___. :: the real price|the phone number|the year :: Số dự kiến khác số thực tế.
+Gap 7 – “Its walls are made of ___.” :: a material|a colour|a number :: made of + chất liệu.
+Gap 8 – “borrow up to ___ books at a time” :: a number|a title|an author :: up to + con số.
+Gap 9 – “A robot called Max brings back the ___.” :: a plural noun|a time|an adjective :: the + danh từ.
+Gap 10 – “On Sundays, the library closes at ___.” The closing time from Monday to Saturday is ___. :: different|the same|a secret :: Chú ý phân biệt Sunday và các ngày khác.
+--- lseg
+1 :: Why did the building cost more than they planned? :: because of the roof|because of the walls|because of the robot :: because of the roof.
+2 :: What is good about walls of wood? :: The temperature inside is nice.|They are cheaper than glass.|They look like a forest. :: warm in winter and cool in summer.
+4 :: What was wrong with the old library? :: People couldn’t work quietly.|It had no computers.|It was too small. :: it was too noisy for people who wanted to work.
+5 :: How can you get a study room? :: Book it on the internet.|Ask the guide.|Come before nine. :: You can book one online.
+6 :: What is next to the café? :: a place to read the news|a place to buy trees|a place to use computers :: next to it, you can read today’s newspapers.
+7 :: How long can visitors keep the books? :: three weeks|twelve days|one month :: keep them for three weeks.
+8 :: What does the guide think about Max? :: He is more polite than some people.|He is slower than some people.|He is too small for the job. :: He always says “Excuse me”, which is more than some people do!
+9 :: How many hours is the library open on Sundays? :: six|four|eleven :: Từ 10 giờ sáng tới 4 giờ chiều là sáu tiếng.
+--- ldic
+Woman :: My name’s Helen, and I’ll be your [[guide]].
+Woman :: Its walls are made of [[wood]], so it’s [[warm]] in winter and cool in summer.
+Woman :: We’re now on the [[ground]] floor.
+Woman :: On your left, you can see the [[children’s|children's]] books.
+Woman :: You can [[book]] one online for two [[hours]].
+Woman :: It has fifty trees and a lovely [[view]] of the river.
+Woman :: If you’ve got a library card, you can [[borrow]] up to twelve books at a time.
+Woman :: He carries them back to the right [[shelf]].
+
+=== 19
+--- use
+There is a funny ___ about the president in today’s newspaper. :: cartoon|genre|attitude :: <b>cartoon</b>: tranh biếm họa.
+The [[illustrations]] in this children’s book were painted by hand. (i…) :: <b>illustration</b>: tranh minh họa.
+Comedy is my favourite film [[genre]]. (g…) :: <b>genre</b>: thể loại.
+The ___ between the two friends in this scene is very funny. :: dialogue|edition|genre :: <b>dialogue</b>: lời thoại.
+“The Little Prince” is a children’s ___. People still love it after eighty years. :: classic|cartoon|dialogue :: <b>classic</b>: tác phẩm kinh điển.
+Her [[attitude]] to comics has changed. Now she loves them. (a…) :: <b>attitude to</b>: thái độ đối với.
+This book was [[translated]] (translate) into forty languages. :: <b>translate into</b>: dịch sang.
+I have the first ___ of this book, from 1965. :: edition|plot|attitude :: <b>edition</b>: ấn bản.
+The main [[character]] is a boy who can talk to birds. (c…) :: <b>main character</b>: nhân vật chính.
+I liked the pictures, but the ___ was boring: nothing happened. :: plot|author|edition :: <b>plot</b>: cốt truyện.
+The company [[publishes]] (publish) twenty comics a month. :: <b>publish</b>: xuất bản; thêm es ở ngôi ba số ít.
+Which comic do you ___ for a ten-year-old? :: recommend|translate|illustrate :: <b>recommend</b>: giới thiệu.
+--- gram By far, nearly, in contrast | Words that make numbers speak · 12 questions | Numbers are quiet. Your words must tell the reader which ones are big, small or surprising!
+R A clear winner | **by far the most** + adjective | Letters were **by far the most popular**.
+R Close | **nearly / almost / about** | **Nearly** half of the students read comics.
+R Behind | **followed by** … · **in last place** | Books came first, **followed by** comics.
+R The other side | **In contrast,** … · **whereas** | **In contrast,** comics tripled.
+90, 20 and 10: the first figure is by [[far]] the highest. :: <b>by far</b> + so sánh nhất.
+Letters came first, ___ by postcards and parcels. :: followed|follow|following :: <b>followed by</b>: theo sau là.
+49 out of 100 students read comics. That is ___ half. :: nearly|more than|exactly :: Gần một nửa: <b>nearly</b>.
+Novels dropped to 3,000. In [[contrast]], comics climbed to 4,000. :: <b>In contrast,</b>
+The figure for postcards was 8,000, ___ was the lowest in the graph. :: which|who|it :: Mệnh đề thêm thông tin về con số: <b>which</b>.
+Comics nearly caught up ___ novels in 2015. :: with|to|by :: <b>catch up with</b>: đuổi kịp.
+Find the mistake: “Parcels were very far the most popular.” :: very|Parcels|most :: <b>by far</b> the most popular.
+Find the mistake: “The number of comics catched up with novels.” :: catched|number|with :: catch, quá khứ: <b>caught</b>.
+In 2025, parcels were in ___ place, because nothing was higher. :: first|last|second :: Không gì cao hơn nên đứng đầu.
+Compared [[with]] 2000, the number of letters was very low. :: <b>compared with</b>: so với.
+~Letters were by far the most popular item. :: by far the most + tính từ.
+~Comics nearly caught up with novels in 2015. :: nearly + động từ quá khứ.
+--- build Build your writing – The post office: two body paragraphs | Step 2: sentences · Step 3: two body paragraphs | Find the turning point, cut the graph in two, and write one paragraph for each half.
+C {"kind":"line","unit":"","title":"Items sent from Denby Post Office (thousands)","x":[2000,2005,2010,2015,2020,2025],"series":[["Letters",[90,80,60,40,30,25]],["Postcards",[40,36,30,20,10,8]],["Parcels",[10,15,20,35,60,75]]]}
+Which year is the best turning point? :: 2015, before parcels overtook letters|2005, because it is the second year|2025, because the graph ends there :: Sau 2015 bưu kiện vượt thư.
+In 2000, letters were by far the most popular, ___ 90,000 items. :: with|by|to :: with + con số.
+~Postcards were in second place, at 40,000. :: in second place, at + con số.
+By 2015, the number of letters [[had]] fallen to 40,000. :: By + năm: <b>had</b> + V3.
+From 2015 ___, the picture was very different. :: onwards|until|during :: <b>From 2015 onwards</b>.
+The number of parcels more than [[doubled]] (double) between 2015 and 2025. :: 35 lên 75: hơn gấp đôi.
+~In contrast, postcards fell to their lowest point. :: their lowest point: mức thấp nhất của chúng.
+In 2025, people sent three times as many parcels ___ letters. :: as|than|like :: 75 và 25: <b>three times as many … as</b>.
+Find the mistake: “Parcels overtaked letters between 2015 and 2020.” :: overtaked|letters|between :: Quá khứ: <b>overtook</b>.
+The most dramatic [[growth]] (grow) was in the number of parcels. :: the most dramatic + danh từ.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+In 2000, letters were by [[far]] the most popular item, with 90,000, [[followed]] by postcards, at 40,000. Only 10,000 parcels were sent in that year. [[However]], the number of letters declined steadily, and by 2015, it [[had]] fallen to 40,000. Postcards [[halved]] over the same period. In [[contrast]], the figure for parcels rose [[to]] 35,000.
+From 2015 [[onwards]], the picture was different. The most [[dramatic]] growth was in parcels. They [[overtook]] letters, and the number reached a peak of 75,000 in 2025, which was three [[times]] as high as the figure for letters. Postcards fell to their lowest [[point]], 8,000. Most of them, perhaps, came from grandmothers.
+--- lex
+find out | phrasal verb | to get information about something | tìm hiểu | get information | We want to [[find out]] who reads comics today.
+teenager | noun | a person between 13 and 19 years old | thiếu niên | a person from 13 to 19 | Every [[teenager]] in my class has a phone.
+guess | verb | to give an answer when you are not sure | đoán | say without knowing | Can you [[guess]] how old she is?
+comedy | noun | a funny story, film or play | hài kịch | a funny film or story | We watched a [[comedy]] and laughed for two hours.
+adventure | noun | an exciting and dangerous journey or story | phiêu lưu | an exciting story or trip | I like [[adventure]] stories with ships and islands.
+introduction | noun | the first part of a text | phần mở đầu | the first part of a text | The [[introduction]] is too long. Make it shorter.
+leave out | phrasal verb | to not include something | bỏ ra, không đưa vào | not include | You can [[leave out]] the last paragraph.
+useful | adjective | helping you to do something | hữu ích | helpful | The dictionary was very [[useful]] for the project.
+interview | noun | a talk in which one person asks questions | cuộc phỏng vấn | a talk with questions | The [[interview]] with the artist was the best part.
+holiday | noun | a day when there is no school or work | ngày nghỉ | a day without school | Monday is a [[holiday]], so the shops are closed.
+--- lmiss
+Question 1 – “What is the project about?” The teacher’s first idea may be ___. :: wrong|too long|a secret :: Giáo viên hỏi lại, học sinh có thể đính chính.
+Question 2 – “What surprised the students?” Listen for phrases like ___. :: “We couldn’t believe it”|“Come in”|“That’s enough” :: Câu thể hiện sự ngạc nhiên.
+Question 3 – “What does the teacher think of their introduction?” You need an opinion about its ___. :: length|colour|price :: too short, too long: nói về độ dài.
+Question 4 – “What do they decide to leave out?” “Leave out” means ___. :: not include|put outside|read again :: leave out: bỏ ra, không đưa vào.
+Gap 5 – “Number of people”. You may hear the number that they ___ first. :: wanted|paid|forgot :: Số dự định khác số thực tế.
+Gap 6 – “Place: outside a ___” :: a building in a town|a day|a person :: outside a + danh từ nơi chốn.
+Gap 9 – “they help people to ___” :: a verb|a noun|a number :: help people to + động từ.
+Gap 10 – “Talk to the class on ___”. The first day in the conversation may not be ___. :: possible|sunny|funny :: Ngày đầu tiên được nhắc có thể bị đổi.
+--- lseg
+0-1 :: Why aren’t they drawing comics? :: Tom finds it too hard.|The teacher said no.|They have no paper. :: Drawing them is too hard for me!
+3-4 :: What did Mai think before the project? :: Only young people read comics.|Only old people read comics.|Nobody reads comics. :: I thought that only teenagers read them.
+5-6 :: Why did they stop asking people? :: because of the weather|because of the police|because of the time :: it started to rain.
+8 :: Why was the cinema a good place? :: People had time to talk.|The film was about comics.|It was next to the school. :: People were waiting there, and they were happy to talk.
+11-12 :: What does the teacher do in bed? :: read comics|watch films|write books :: “Most people read comics in bed.” “Me, too!”
+14 :: How long should the introduction be? :: half a page|one page|two pages :: Can you make it half a page?
+15-17 :: What will NOT be in the project? :: the prices|the photos|the interview :: Nobody needs it. Let’s leave that out.
+18-20 :: Why can’t they give the talk on Monday? :: There is no school.|The teacher is busy.|Mai is ill. :: Monday’s a holiday.
+--- ldic
+Tom :: We wanted to find [[out]] who reads comics today.
+Mai :: More than [[half]] of the readers were over thirty!
+Tom :: The [[bookshop]] was closed that day, so we stood [[outside]] a cinema.
+Mai :: Comedy was popular, but [[adventure]] was in first place.
+Mai :: The [[main]] reason is that comics help people to relax.
+Teacher :: Now, I’ve read your [[introduction]].
+Tom :: What about the list of [[prices]] at the end?
+Mai :: I’d like to keep the [[photos]] and the interview.
+
+=== 20
+--- gram All the tools of Unit 7 | Verbs, nouns, before + V-ing, by far · 14 questions | One last check before your report. Ten small tools, zero small mistakes!
+R Verbs | **grew** · **overtook** · **halved** · **levelled off** | Apps **overtook** websites in 2020.
+R Nouns | **a steady growth in** · **a drop of** 20 | There was **a steady growth in** news apps.
+R Order | **before** + V-ing · **by** 2015, … **had** + V3 | **By 2015**, the figure **had halved**.
+R Big and small | **by far the most** · **followed by** · **nearly** | Newspapers came first, **followed by** websites.
+The number of websites [[grew]] (grow) every year. :: Quá khứ của grow.
+The figure for websites [[levelled|leveled]] off at 60,000. :: <b>level off</b>: chững lại.
+In 2005, newspapers were ___ the most popular. :: by far|very far|so far :: <b>by far</b> + so sánh nhất.
+It rose to 60,000 before [[dropping]] (drop) to 50,000. :: before + V-ing.
+By 2015, the number of newspaper readers ___. :: had halved|has been halved|halves :: By + năm quá khứ: had + V3.
+Find the mistake: “There was a dramatically growth in news apps.” :: dramatically|was|apps :: Trước danh từ: <b>dramatic</b>.
+Find the mistake: “The price of newspapers raised last year.” :: raised|price|last :: Không có tân ngữ: <b>rose</b>.
+Newspapers came first, followed ___ websites. :: by|with|from :: <b>followed by</b>.
+From 2015 [[onwards]], news apps were very popular. :: <b>from … onwards</b>.
+Apps nearly ___ up with websites in 2018. :: caught|catched|catch :: Quá khứ của catch: <b>caught</b>.
+There was a drop ___ 20,000 in ten years. :: of|in|by :: a drop <b>of</b> + con số.
+Which one is NOT correct? :: The figure rose until 60.|The figure rose to 60.|The figure rose by 60. :: until đi với thời gian, không đi với con số.
+~By 2020, apps had overtaken news websites. :: had + V3: had overtaken.
+~There was a steady decline in newspaper readers. :: a steady decline in: sự giảm đều.
+--- build Build your writing – The news in Dalby (Body 2) | Step 2: sentences · Step 3: a paragraph | In your homework today, you write the report until 2015. Here is the second half, when the phones win!
+C {"kind":"line","unit":"","title":"How adults in Dalby read the news (thousands of people)","x":[2005,2010,2015,2020,2025],"series":[["Printed newspapers",[80,60,40,30,20]],["News websites",[20,40,60,55,50]],["News apps",[2,5,30,60,80]]]}
+Body 2 covers the years from ___. :: 2015 to 2025|2005 to 2015|2005 to 2025 :: Thân bài 1 đã viết tới năm 2015.
+From 2015 [[onwards]], the picture changed. :: <b>From 2015 onwards</b>.
+~The number of app users doubled in five years. :: Từ 30 lên 60: doubled.
+Apps [[overtook]] (overtake) websites in 2020. :: Quá khứ của overtake.
+In 2025, 80,000 people used news apps, ___ was the highest figure. :: which|who|where :: which thay cho con số phía trước.
+After reaching a peak of 60,000 in 2015, the figure for websites ___ to 50,000. :: declined slightly|halved|climbed slightly :: 60 xuống 50: giảm nhẹ.
+~In contrast, newspapers fell to their lowest point. :: their lowest point.
+Find the mistake: “The number of newspaper readers halved by 2015 and 2025.” :: by|halved|readers :: <b>between</b> 2015 and 2025.
+In 2025, there were four times as many app users ___ newspaper readers. :: as|than|with :: four times as many … <b>as</b>.
+Which sentence does NOT belong in the report? :: Apps are better because they are free.|Apps were the most popular choice in 2025.|The figure for websites reached a peak in 2015. :: Nêu lý do và ý kiến riêng không thuộc báo cáo.
+--- cloze Step 3 | Put Body 2 together · 12 gaps
+[[From]] 2015 onwards, the most [[dramatic]] growth was in news apps. The number of users [[doubled]] in only five years, from 30,000 to 60,000, and apps [[overtook]] news websites in 2020. In 2025, 80,000 people [[used]] them, [[which]] was the highest figure at the end of the period.
+[[After]] reaching a peak of 60,000 in 2015, the number of people who used websites [[fell]] slightly to 50,000. In [[contrast]], printed newspapers continued to lose [[readers]]. The figure [[halved]] between 2015 and 2025, and newspapers were in [[last]] place. However, they are still the best thing to put under a wet umbrella.
+--- lex
+set in | phrase | happening in a place or time (a story) | lấy bối cảnh ở | the story happens in | The novel is [[set in]] a small village in India.
+pilot | noun | a person who flies a plane | phi công | a person who flies planes | The [[pilot]] said “Good morning” to all the passengers.
+event | noun | something important that happens | sự kiện | something that happens | The book is about a real [[event]].
+charge | noun | the money that you pay for something | phí | money you must pay | There is no [[charge]] for children under six.
+part-time job | noun | work for some hours of the week | việc làm bán thời gian | work for a few hours a week | He has a [[part-time job]] in a restaurant.
+aloud | adverb | so that other people can hear | thành tiếng | so that others can hear | Please read the first page [[aloud]].
+desk | noun | a table where someone works | bàn làm việc | a table for work | The books are behind the [[desk]].
+meeting | noun | a time when people come together to talk | buổi họp mặt | people come together to talk | The first [[meeting]] is on Thursday.
+join | verb | to become a member | tham gia | become a member | Anyone over 18 can [[join]] the club.
+edition | noun | one form of a book that is printed at one time | ấn bản | a version of a book | The new [[edition]] has beautiful pictures.
+--- lmiss
+In this table, each ___ is one book club. :: row|colour|price :: Mỗi hàng ngang là một câu lạc bộ.
+Gap 1 – “a novel set in ___” :: a place|a person|a price :: set in + nơi chốn hoặc thời gian.
+Gap 2 – “£ ___ a month” :: a number|a noun|a day :: £ + con số.
+Gap 3 is in the “Day” column. You need ___. :: a day of the week|a date with a number|a year :: Cột Day: thứ trong tuần.
+Gap 4 – “the biography of a ___” :: a person’s job|a place|a book :: biography: tiểu sử của một người.
+Gap 5 – “a classic with new ___” :: a plural noun|a singular noun|a verb :: with new + danh từ số nhiều, không có a.
+Question 7 – “Why can Tom not join the Page Turners?” Listen for a ___. :: problem|prize|title :: Lý do không tham gia được.
+Question 10 – “What must Tom bring?” He may ask about ___ things, but only one is right. :: several|no|expensive :: Tom hỏi nhiều thứ, người phụ nữ chọn một.
+--- lseg
+1 :: Which club has the most members? :: the Page Turners|True Stories|Teen Readers :: The biggest one is the Page Turners.
+3 :: What do the three pounds pay for? :: drinks|books|the room :: for the coffee.
+5 :: What does the second club never read? :: fiction|biographies|history books :: only read books about real people and real events.
+7 :: What did the pilot do? :: She crossed Africa without other people.|She wrote a novel about Africa.|She taught women to fly. :: She flew across Africa alone.
+9-10 :: Why is Teen Readers not for Tom? :: He is too old.|He works on Saturdays.|He doesn’t like classics. :: I’m nineteen, so that’s not for me.
+12-13 :: Why is Tom worried? :: He reads slowly.|He can’t write well.|He hates reading aloud. :: I’m not a fast reader.
+15 :: Where are the books for club members? :: behind the desk|on the first floor|in a bookshop :: We keep ten copies behind the desk.
+16-18 :: When will Tom come back? :: on Thursday|on Tuesday|on Saturday :: See you on Thursday.
+--- ldic
+Tom :: I saw a [[poster]] about book clubs at the library.
+Woman :: It’s quite long, but the [[plot]] is [[gripping]].
+Woman :: The members only read books about [[real]] people and real events.
+Woman :: It’s the [[biography]] of a [[pilot]].
+Woman :: There’s no [[charge]] for young people.
+Tom :: I’ve got a part-time job in a [[restaurant]] on Tuesday evenings.
+Woman :: We read some pages [[aloud]] together.
+Woman :: We keep ten [[copies]] behind the desk for club members.
+--- rlex
+appear | verb | to start to be seen or used | xuất hiện | start to be seen | New words [[appear]] every week on the internet.
+editor | noun | a person who checks and changes texts before they are published | biên tập viên | a person who checks texts | The [[editor]] found three mistakes on the first page.
+mark | verb | to put a sign on something | đánh dấu | put a sign on | Please [[mark]] the new words with a red pen.
+sentence | noun | a group of words with a verb | câu | a group of words with a verb | Write one [[sentence]] with each new word.
+collection | noun | a group of things that belong together | bộ sưu tập | many things together | He has a [[collection]] of old comics.
+definition | noun | a short text that explains a word | định nghĩa | the meaning in words | Read the [[definition]] and guess the word.
+pronunciation | noun | the way you say a word | cách phát âm | how you say a word | The [[pronunciation]] of this word is difficult.
+describe | verb | to say what something is like | mô tả | say what it is like | Can you [[describe]] the main character?
+remove | verb | to take something away | xóa bỏ | take away | They will never [[remove]] this word from the dictionary.
+look up | phrasal verb | to find a word in a dictionary | tra (từ) | find in a dictionary | I had to [[look up]] five words on this page.
+--- rtrans
+Most of them disappear after a few months. :: Phần lớn những từ đó biến mất sau vài tháng.|Một vài từ trong số đó chỉ biến mất sau rất nhiều tháng.|Phần lớn những từ đó xuất hiện sau vài tháng. :: most of them: phần lớn trong số đó · disappear: biến mất.
+A few, however, end up in the dictionary. :: Tuy nhiên, một số ít cuối cùng lại vào được từ điển.|Tuy nhiên, một số ít từ nằm ở trang cuối cùng của từ điển.|Tuy nhiên, hầu như không từ nào vào được từ điển. :: end up in: rốt cuộc ở trong · a few: một số ít.
+When they see a word that is new to them, they mark it and copy the whole sentence into a huge collection. :: Khi thấy một từ mới với họ, họ đánh dấu và chép cả câu vào một kho dữ liệu khổng lồ.|Khi thấy một từ mới với họ, họ đánh dấu và chép riêng từ đó vào một cuốn sổ nhỏ.|Khi thấy một câu mới, họ sửa lại rồi đưa vào một kho dữ liệu khổng lồ. :: the whole sentence: cả câu.
+The sentence is important, because it shows how real people use the word. :: Câu đó quan trọng, vì nó cho thấy người thật dùng từ đó như thế nào.|Câu đó quan trọng, vì nó cho thấy từ nào là từ đúng.|Câu đó quan trọng, vì người thật phải nói được nó. :: how people use the word: cách người ta dùng từ.
+A word must appear in many different places, and writers must use it for several years, before the editors take it seriously. :: Một từ phải xuất hiện ở nhiều nơi và được người viết dùng trong vài năm thì biên tập viên mới coi trọng.|Một từ phải xuất hiện ở cùng một nơi trong rất nhiều năm, còn người viết thì không cần dùng, rồi biên tập viên mới để ý.|Biên tập viên dùng một từ trong vài năm rồi mới cho người viết dùng ở nhiều nơi. :: before … take it seriously: trước khi được coi trọng.
+A word that only one author uses, or that is popular for one summer, has no chance. :: Từ nào chỉ một tác giả dùng, hoặc chỉ nổi trong một mùa hè, thì không có cơ hội.|Từ nào một tác giả nổi tiếng dùng trong mùa hè thì có cơ hội.|Tác giả nào chỉ nổi tiếng trong một mùa hè thì không có cơ hội. :: has no chance: không có cơ hội; chủ ngữ là a word.
+The definition must be clear, and it cannot use words that are more difficult than the new word itself. :: Định nghĩa phải rõ ràng và không được dùng những từ khó hơn chính từ mới đó.|Định nghĩa phải rõ ràng và nên dùng những từ khó hơn từ mới đó một chút.|Định nghĩa càng khó thì từ mới càng rõ ràng. :: cannot: không được · itself: chính nó.
+They say that their job is to describe the language, not to control it. :: Họ nói công việc của họ là mô tả ngôn ngữ, không phải kiểm soát nó.|Họ nói công việc của họ là kiểm soát ngôn ngữ, không phải mô tả nó.|Họ nói công việc của họ là mô tả và kiểm soát ngôn ngữ. :: describe: mô tả · control: kiểm soát.
+If millions of people use a word, it belongs in the dictionary, even if teachers do not like it. :: Nếu hàng triệu người dùng một từ thì nó xứng đáng có trong từ điển, kể cả khi giáo viên không thích.|Nếu hàng triệu người dùng một từ thì nó thuộc về họ, và giáo viên không được dạy nó.|Nếu giáo viên không thích một từ thì nó không có trong từ điển, dù hàng triệu người dùng. :: belong in: đáng nằm trong · even if: kể cả khi.
+This is also why words are almost never removed. :: Đây cũng là lý do các từ hầu như không bao giờ bị xóa bỏ.|Đây cũng là lý do các từ thường xuyên bị xóa bỏ.|Đây cũng là lý do vì sao người ta không di chuyển các từ. :: almost never: hầu như không bao giờ · remove: xóa bỏ.
+An old word may be rare today, but somebody who is reading a book from 1850 still needs to look it up. :: Một từ cũ ngày nay có thể hiếm gặp, nhưng người đọc sách từ năm 1850 vẫn cần tra nó.|Một từ cũ ngày nay có thể hiếm gặp, nên không ai đọc sách từ năm 1850 nữa.|Một cuốn sách từ năm 1850 có thể rất hiếm, nhưng vẫn có người đi tìm nó. :: look up: tra từ · rare: hiếm.
+
+=== 21
+--- lex
+leather | noun | animal skin for making shoes and bags | da thuộc | animal skin for shoes | These old books have [[leather]] covers.
+bamboo | noun | a tall, strong plant with a hollow stem | tre | a tall plant that grows fast in Asia | The little house was made of [[bamboo]].
+invent | verb | to make something for the first time | phát minh | make for the first time | Who [[invented]] the first computer?
+sheet | noun | a flat piece of paper | tờ giấy | one piece of paper | Please take a clean [[sheet]] of paper.
+secret | noun | something that only a few people know | bí mật | something you don’t tell | Can you keep a [[secret]]?
+trader | noun | a person who buys and sells things | thương nhân | a person who buys and sells | The [[trader]] carried silk on twenty camels.
+silk | noun | a soft, expensive cloth | lụa | a soft, expensive cloth | She wore a blue [[silk]] dress.
+wasp | noun | a flying insect with yellow and black lines | ong bắp cày | an insect like a bee | A [[wasp]] sat on the edge of my glass.
+ordinary | adjective | normal, not special | bình thường | normal | Books were too expensive for [[ordinary]] people.
+weak | adjective | not strong | yếu | not strong | The bridge was too [[weak]] for the heavy lorry.
+--- lmiss
+The title is “A short history of paper”. The speaker will probably tell the story ___. :: from the past to today|from today to the past|in no order :: Lịch sử thường kể theo trình tự thời gian.
+Gap 1 – “people wrote on stone, leather and ___” :: a material|a person|a verb :: Cùng loại với stone, leather: chất liệu.
+Gap 2 – “Paper was invented in ___” :: a country|a number|an animal :: invented in + nơi chốn.
+Gap 3 – “made from old ___ and plants” :: a noun|a verb|a place :: old + danh từ.
+Gap 4 – “the method was a ___” :: a singular noun|a plural noun|an adjective :: a + danh từ số ít.
+Gap 6 – “A French scientist watched ___” :: living things|a year|a price :: watched: quan sát; “they used wood” cho biết là số nhiều.
+Gap 7 – “From about ___, factories made paper from trees” :: a year|a country|a colour :: From about + năm.
+Gap 10 – “uses less ___” :: an uncountable noun|a plural noun|a number :: less + danh từ không đếm được.
+--- lseg
+1 :: What was wrong with bamboo? :: It was too heavy.|It was too weak.|It was too expensive. :: a long letter was as heavy as a child!
+2 :: How did people make the first paper dry? :: They put it in the sun.|They used a machine.|They put it near a fire. :: dried them in the sun.
+3 :: Who took paper to the west? :: people who sold things|people who wrote books|people who made silk :: with traders, who carried silk and tea.
+4 :: What was the big problem in the eighteenth century? :: Europe needed more old clothes.|Europe needed more trees.|Nobody wanted paper. :: There were not enough old clothes in Europe.
+5 :: Who was the “very small teacher”? :: an insect|a child|a scientist :: some wasps … building a nest that looked just like paper.
+6 :: What happened when books became cheap? :: More people learned to read.|Fewer people bought newspapers.|Factories closed. :: millions of ordinary people learned to read.
+7 :: What is the “price” that the speaker talks about? :: We lost many forests.|Paper costs more today.|Books are too heavy. :: We’ve cut down a lot of forests.
+8 :: What should the students do with their notes? :: recycle them|sell them|write them again :: don’t throw your notes in the (wrong) bin.
+--- ldic
+Man :: Thousands of years ago, there was no [[paper]].
+Man :: People wrote on [[stone]], on leather, or, in some parts of Asia, on bamboo.
+Man :: The first [[sheets]] were not made from [[trees]].
+Man :: The method was a [[secret]].
+Man :: The answer came from a very small [[teacher]].
+Man :: They were eating wood and building a [[nest]] that looked just like paper.
+Man :: [[Millions]] of ordinary people [[learned|learnt]] to read.
+Man :: The good news is that paper can be used [[again]].

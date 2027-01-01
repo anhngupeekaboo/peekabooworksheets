@@ -1,0 +1,353 @@
+=== 12
+--- use
+Making chocolate is a long ___ with many steps. :: process|stage|habit :: <b>process</b>: quy trình.
+The first [[stage]] is the easiest. The next ones are harder. (s…) :: <b>stage</b>: giai đoạn.
+Every Friday, a lorry comes to [[collect]] our old newspapers. (c…) :: <b>collect</b>: thu gom.
+Please ___ the clothes into two groups: white and coloured. :: sort|pour|melt :: <b>sort … into</b>: phân loại thành.
+She [[poured]] (pour) some milk into the glass. :: <b>pour … into</b>: rót vào.
+To open the door, ___ the green button. :: press|heat|collect :: <b>press</b>: ấn, ép.
+Ships [[transport]] cars from Japan to Europe. (t…) :: <b>transport</b>: vận chuyển.
+___ the soup for five minutes, but don’t let it get too hot. :: Heat|Press|Sort :: <b>heat</b>: đun nóng.
+The ice [[melted]] (melt) in the sun. :: <b>melt</b>: tan chảy.
+The water gets hot ___, not all at once. :: gradually|sharply|suddenly :: <b>gradually</b>: dần dần.
+The weather can ___ the taste of the fruit. :: influence|survive|collect :: <b>influence</b>: ảnh hưởng tới.
+Only a few plants can [[survive]] in such a dry place. (s…) :: <b>survive</b>: sống sót.
+--- gram Is made, are collected | The present passive · 12 questions | In a process, nobody asks “Who did it?”. The passive is the secret language of factories!
+R One thing | **is** + V3 | The glass **is melted** at 1,500°C.
+R Many things | **are** + V3 | The bottles **are washed** with hot water.
+R Verbs with -ed | wash: **washed** · sort: **sorted** · press: **pressed** | The paper **is pressed** and dried.
+R Special verbs | make: **made** · cut: **cut** · take: **taken** · send: **sent** | The sheets **are cut** and **sent** to shops.
+Old newspapers ___ collected every week. :: are|is|be :: newspapers số nhiều: <b>are</b>.
+The paper is [[taken]] (take) to a factory. :: take, V3 là <b>taken</b>.
+The water ___ heated to 50 degrees. :: is|are|has :: water không đếm được: <b>is</b>.
+New boxes are [[made]] (make) from old paper. :: make, V3 là <b>made</b>.
+They wash the oranges. = The oranges [[are washed]]. (two words) :: The oranges + <b>are washed</b>.
+Workers sort the bottles. = The bottles ___ by workers. :: are sorted|is sorted|are sort :: are + V3 + by.
+Find the mistake: “The juice is pour into bottles.” :: pour|juice|bottles :: is + V3: <b>poured</b>.
+Find the mistake: “The cans are send to the shops.” :: send|cans|shops :: send, V3 là <b>sent</b>.
+The sheets of paper are [[cut]] (cut) into small pieces. :: cut, V3 vẫn là <b>cut</b>.
+Which sentence is better for a process? :: The mixture is heated for an hour.|We heat the mixture for an hour.|I heated the mixture for an hour. :: Quy trình dùng bị động hiện tại.
+~The new paper is rolled and dried. :: is + V3 + and + V3.
+~The bottles are filled with cold juice. :: are filled with: được đổ đầy bằng.
+--- build Build your writing – From old newspapers to new paper | Step 2: sentences · Step 3: describe a process | Eight pictures, one story. Follow the newspaper from your door to the shop!
+C {"kind":"flow","title":"How old newspapers become new paper","steps":[["📰","collect old newspapers"],["🚚","take them to a paper factory"],["📦","sort them"],["💧","mix them with water"],["🧼","wash the mixture to remove the ink"],["🔨","press it into thin sheets"],["🔥","dry the sheets with hot air"],["🛒","cut the paper and sell it"]]}
+The diagram shows how old newspapers ___ used again. :: are|is|do :: newspapers số nhiều: <b>are used</b>.
+Overall, there are eight [[stages]] in the process. (s…) :: <b>There are … stages in the process</b>.
+… beginning ___ the collection of old newspapers :: with|by|in :: <b>beginning with</b> … and <b>ending with</b> …
+~First, old newspapers are collected and taken to a factory. :: First, + S + are V3 and V3.
+Once they [[are]] sorted, they are mixed with water. :: Once + S + are V3: khi đã …
+After ___, the mixture is washed to remove the ink. :: that|then|it :: <b>After that,</b>
+~The mixture is then pressed into thin sheets. :: then đứng sau is: is then pressed.
+Find the mistake: “Next, the sheets are dry with hot air.” :: dry|Next|hot :: are + V3: <b>dried</b>.
+[[Finally]], the paper is cut and sold in shops. (the last step) :: <b>Finally,</b>: cuối cùng.
+Which sentence is the overview? :: There are eight stages, from the collection of newspapers to the sale of new paper.|First, old newspapers are collected, and then they are taken to a factory by lorry.|In my opinion, people should use less paper and read the news on their phones. :: Tổng quan: số bước, bước đầu và bước cuối.
+--- cloze Step 3 | Put the process together · 12 gaps
+The diagram shows [[how]] old newspapers are used to make new paper. [[Overall]], there are eight [[stages]] in the process, [[beginning]] with the collection of old newspapers and [[ending]] with the sale of new paper.
+[[First]], the newspapers are collected and [[taken]] to a paper factory, where they are sorted. They are then mixed [[with]] water. After [[that]], the mixture is washed to remove the ink. [[Once]] it is clean, it is pressed into thin sheets, and the sheets are [[dried]] with hot air. Finally, the paper is [[cut]] and sold in shops. Maybe your homework is on last month’s football news!
+--- para Your turn: describe five steps | 45
+C {"kind":"flow","title":"How honey gets to your table","steps":[["🐝","take the honey from the beehives"],["🏭","bring it to a small factory"],["🌡️","heat it to 40°C"],["🍯","pour it into jars"],["🛒","sell the jars in shops"]]}
+T The diagram shows how honey gets to our table. Write one overview sentence and describe the five steps.
+S Overview | **There are** … **stages, beginning with** … **and ending with** … | 15
+S Steps 1 and 2 | **First, the honey is** … **and** … | 12
+S Steps 3 to 5 | **After that,** … **Once it is** …, … **Finally,** … | 18
+K Every step has <b>is</b> or <b>are</b> + V3
+K You used three time words: First, After that, Finally
+K You did not write “I”, “we” or “they take”
+M There are five stages in the process, beginning with the beehives and ending with the shop. First, the honey is taken from the beehives and brought to a small factory. After that, it is heated to a temperature of 40°C. Once it is warm, it is poured into jars. Finally, the jars are sold in shops.
+--- lex
+recycle | verb | to use old materials again to make new things | tái chế | use again | We [[recycle]] paper, glass and plastic at school.
+bin | noun | a box for rubbish | thùng rác | a box for rubbish | Put the empty bottle in the green [[bin]].
+metal | noun | a hard material such as iron or gold | kim loại | iron or gold, for example | The bottle has a small [[metal]] top.
+glue | noun | a thing that sticks two things together | keo dán | it sticks things together | The paper came off because the [[glue]] was old.
+coin | noun | a small round piece of money | đồng xu | a round piece of money | I found a gold [[coin]] in the sand.
+mix | verb | to put two or more things together | trộn | put together | [[Mix]] the sand with some water.
+sand | noun | very small pieces of rock on a beach | cát | what you find on a beach | The children played in the [[sand]] all afternoon.
+liquid | adjective | like water, not hard | ở thể lỏng | like water | The [[liquid]] glass is very, very hot.
+blow | verb | to push air out of your mouth or a machine | thổi | push air out | [[Blow]] on your soup if it’s too hot.
+cool down | phrasal verb | to become less hot | nguội đi | become less hot | Wait until the cake can [[cool down]].
+--- lmiss
+In a flow chart, the answers come ___. :: in the same order as the talk|in any order|from the last to the first :: Sơ đồ quy trình theo đúng thứ tự bài nghe.
+Gap 1 – “collected by a ___” :: a noun|a verb|a number :: by a + danh từ.
+Gap 2 – “sorted by ___”. People can sort things by colour, size or ___. :: price|quickly|heat :: sorted by + tiêu chí (danh từ).
+Gap 4 – “washed with hot ___” :: a noun|an adjective|a verb :: hot + danh từ.
+Gap 5 – “smaller than a ___” :: a small thing|a big place|a person :: So sánh với một vật rất nhỏ.
+Gap 7 – “heated to ___ °C” :: a number|a name|a colour :: … °C: nhiệt độ, con số.
+Gap 9 – “cool down for one ___” :: a singular noun for time|a plural noun for time|an adjective :: one + danh từ số ít: hour, day, week.
+Gap 10 – “after ___ days” :: a number|a month|a place :: after … days: con số.
+--- lseg
+0 :: What does the woman say about glass? :: It can be used many times.|It is always new.|It is made by grandparents. :: Glass can be recycled again and again.
+1 :: What is the problem with the lorry? :: It makes a lot of noise.|It often comes late.|It is too small. :: It’s the noisiest lorry in town.
+2 :: Why are the bottles sorted? :: Mixed colours look bad.|Some bottles are too big.|Green glass is expensive. :: If you mix them, you get a very ugly bottle.
+3 :: What happens to the metal tops? :: They are used again.|They are burned.|They stay on the bottles. :: they’re recycled, too.
+6 :: What does the hot glass look like? :: honey|an orange|water :: looks like orange honey.
+7 :: What gives the bottle its shape? :: the mould|the sand|the water :: a mould, which gives the bottle its shape.
+8 :: What happens if glass cools too fast? :: It breaks.|It melts.|It changes colour. :: If they cool too fast, they break.
+9 :: Why does she say “You may already know each other”? :: The bottle may be made from your old one.|The worker may live near you.|The shop may be on your street. :: your old bottle can be back in the shop.
+--- ldic
+Woman :: Let me [[explain]] the [[process]].
+Woman :: The bottles are [[transported]] to a factory.
+Woman :: There, they’re [[sorted]] by [[colour|color]].
+Woman :: Each piece is [[smaller]] than a coin.
+Woman :: The pieces are mixed with a little [[sand]].
+Woman :: The glass [[melts]] and looks like orange honey.
+Woman :: Air is blown inside, and it takes only a few [[seconds]].
+Woman :: They cool down [[gradually]] for one hour.
+
+=== 13
+--- gram While, although, on the other hand | Two different ideas · 12 questions | Tomorrow, you write a report and an essay. Both need the same skill: put two different ideas together!
+R Two facts in a report | A …, **while / whereas** B … | Tennis lost members, **whereas** yoga gained 200.
+R A surprise | **Although** + S + V, S + V | **Although** dogs are fun, they need a lot of time.
+R Two sentences | **However,** … | Dogs are fun. **However,** they need a lot of time.
+R Two sides of an essay | **On the one hand,** … **On the other hand,** … | **On the one hand,** pets are good friends.
+The number of swimmers rose, [[while|whereas]] the number of tennis players fell. (w…) :: Hai xu hướng ngược nhau: <b>while / whereas</b>.
+___ a cat is cheaper than a dog, it still needs food and a doctor. :: Although|However|But :: Although + mệnh đề, mệnh đề.
+A pet is a good friend. ___, it can be expensive. :: However|Although|Whereas :: Sau dấu chấm, trước dấu phẩy: <b>However</b>.
+On the one [[hand]], children learn a lot from animals. :: <b>On the one hand,</b>
+On the ___ hand, some flats are too small for a dog. :: other|second|another :: <b>On the other hand,</b>
+Find the mistake: “Although it was raining, but we walked the dog.” :: but|raining|walked :: Đã có although thì bỏ but.
+Find the mistake: “However dogs are friendly, some people are afraid of them.” :: However|friendly|them :: Nối hai mệnh đề trong một câu: <b>Although</b>.
+In 2005, 400 people played tennis, compared [[with]] only 50 in the yoga club. :: <b>compared with</b>: so với.
+I agree that pets are useful. I do not think that every child needs one. So I ___ agree. :: partly|completely|never :: Đồng ý một phần: <b>partly agree</b>.
+Which pair has two opposite ideas? :: Yoga became popular. Tennis lost members.|Yoga became popular. More people joined.|Tennis lost members. Fewer people played. :: Hai ý ngược nhau mới dùng whereas.
+~Although the class was full, more people wanted to join. :: Although + S + V, S + V.
+~Yoga became more popular, whereas tennis lost many members. :: … , whereas …
+--- build Build your writing – Three hobby groups | Step 2: sentences · Step 3: a report with three lines | Tomorrow’s report may have more than one line. First find the winner, the loser and the surprise!
+C {"kind":"line","unit":"","title":"Members of three hobby groups in Alton","x":[2005,2010,2015,2020,2025],"series":[["Chess",[90,80,60,40,30]],["Cooking",[40,50,70,90,120]],["Photography",[20,40,80,60,50]]]}
+First, look at the whole graph. Which group lost members? :: chess|cooking|photography :: Chess giảm từ 90 xuống 30.
+Overall, cooking became the most popular hobby, whereas chess [[became]] (become) the least popular. :: become, quá khứ là <b>became</b>.
+~The number of chess players fell from 90 to 30. :: fell from … to …
+In 2005, chess was ___ popular hobby. :: the most|more|most :: So sánh nhất: <b>the most</b> popular.
+The cooking group [[tripled]] (triple) in size, from 40 to 120 members. :: Từ 40 lên 120: gấp ba.
+The figure for photography rose to 80 in 2015, but then it ___ to 50. :: fell|rose|doubled :: Từ 80 xuống 50: <b>fell</b>.
+Photography [[reached]] a peak of 80 members in 2015. (r…) :: <b>reached a peak of</b>: đạt đỉnh ở mức.
+Which plan is the best for the body? :: Body 1: cooking and photography · Body 2: chess|Body 1: 2005 · Body 2: 2010 · Body 3: 2015|Body 1: my favourite hobby · Body 2: my friends’ hobbies :: Nhóm các đường có xu hướng gần nhau vào một đoạn.
+In 2025, there were four times as [[many]] cooks as chess players. :: four times as <b>many</b> + danh từ đếm được + as.
+~It is also clear that photography reached a peak in 2015. :: It is also clear that + S + V.
+--- cloze Step 3 | Put the report together · 12 gaps
+The graph shows how [[many]] members three hobby groups in Alton had [[between]] 2005 and 2025. [[Overall]], cooking became the most popular hobby, [[whereas]] the chess group lost most of its members.
+[[Looking]] first at chess, there were 90 players in 2005, [[which]] was the highest figure at the time. The number fell [[gradually]] to only 30 in 2025.
+[[Turning]] to the other groups, the number of cooks [[rose]] every five years and reached 120. The photography group also grew at [[first]]. [[However]], after a [[peak]] of 80 members in 2015, the number dropped to 50. Perhaps the photographers went to eat with the cooks!
+--- rlex
+blush | verb | to become red in the face because you are embarrassed | đỏ mặt | go red in the face | I always [[blush]] when I speak in front of the class.
+cheek | noun | one of the two soft parts of your face | má | the side of your face | The baby has round, pink [[cheeks]].
+blood | noun | the red liquid in your body | máu | the red liquid in your body | The heart pushes [[blood]] round the body.
+control | verb | to make something do what you want | kiểm soát | make it do what you want | I can’t [[control]] my voice when I’m angry.
+apologise | verb | to say that you are sorry | xin lỗi | say sorry | You should [[apologise]] to your sister.
+trust | verb | to believe that someone is honest | tin tưởng | believe in someone | I [[trust]] my best friend with all my secrets.
+audience | noun | the people who watch or listen to a show | khán giả | people who watch a show | The [[audience]] laughed at every joke.
+pretend | verb | to act as if something is true when it is not | giả vờ | act as if it is true | He tried to [[pretend]] that he was ill.
+unique | adjective | the only one of its kind | độc nhất | the only one of its kind | Your voice is [[unique]]. Nobody else has it.
+rule | noun | what you can or can’t do | quy tắc | what you can or can’t do | Our family has one [[rule]]: no phones at dinner.
+--- rnew The red face
+P You walk into class, and everybody starts to laugh. You have two different shoes on. Your face feels hot, and you know what is happening: you are blushing. You cannot stop it, and if somebody says “Look, your face is red!”, <<1:it gets even redder>>.
+P What happens in the body is simple. When we feel embarrassed, <<2:the heart beats faster>> and sends more blood to the face. The skin of our cheeks is thin, and <<3:it has more blood vessels than the skin on our arms>>. So everyone can see it. Smiling is something that we can do on purpose, and we can even pretend to cry. But <<8:nobody can blush on purpose, not even a famous actor>>.
+P Why do we have such an annoying habit? <<4:The British scientist Charles Darwin>> wrote a whole chapter about it in 1872. He called blushing “the most human” of all our expressions, because <<9:no other animal does it>>. Monkeys can have red faces, but they do not turn red when they make a mistake. <<5:Small children do not blush either.>> It usually starts at the age of four or five, when they begin to think about other people’s opinions.
+P Today, many researchers believe that a red face is useful. In a Dutch experiment, people read short stories about someone who made a mistake, and they saw a photo of <<6:his or her face>>. Sometimes the person in the photo was blushing, and sometimes not. <<10:The readers liked and trusted the people with red faces more.>> Blushing is like an apology without words. It says, “I know the rules, and I’m sorry that I broke them.” And because nobody can control it, <<7:it must be honest>>.
+P So what should you do the next time your face turns red? Do not hide it, and do not worry. <<11:The feeling is much stronger for you than for your audience.>> Most people forget it after a minute. And perhaps they will remember something else: that you are a person they can trust, even with two different shoes.
+G Why do we blush?
+N In the body
+- if someone talks about it, the face gets even {1}
+- the {2} beats faster
+- the cheeks have more blood vessels than our {3}
+N What scientists say
+- wrote about it in 1872: Charles {4}
+- it starts at the age of {5} or five
+- Dutch experiment: short stories and a photo of a {6}
+- a red face must be {7}, because nobody can control it
+F Good actors can blush when they want to.
+F Monkeys blush when they make a mistake.
+F In the experiment, people trusted a blushing person more.
+F Other people notice your red face less than you think.
+F Women blush more often than men.
+A redder :: it gets even <b>redder</b>.
+A heart :: the <b>heart</b> beats faster.
+A arms :: more blood vessels than the skin on our <b>arms</b>.
+A Darwin :: The British scientist Charles <b>Darwin</b>.
+A four|4 :: at the age of <b>four</b> or five.
+A face :: a photo of his or her <b>face</b>.
+A honest :: because nobody can control it, it must be <b>honest</b>.
+A FALSE :: nobody can blush on purpose, not even a famous actor.
+A FALSE :: no other animal does it: khỉ không đỏ mặt khi mắc lỗi.
+A TRUE :: The readers liked and trusted the people with red faces more.
+A TRUE :: The feeling is much stronger for you than for your audience.
+A NOT GIVEN :: Bài không so sánh nam và nữ.
+O When did you last blush? What happened?
+--- rtrans
+You cannot stop it, and if somebody says “Look, your face is red!”, it gets even redder. :: Bạn không ngăn được, và nếu ai đó nói “Nhìn kìa, mặt bạn đỏ kìa!”, mặt càng đỏ hơn.|Bạn không ngăn được, nhưng nếu ai đó nói “Nhìn kìa, mặt bạn đỏ kìa!”, mặt sẽ hết đỏ.|Bạn có thể ngăn lại, trừ khi ai đó nói “Nhìn kìa, mặt bạn đỏ kìa!”. :: even redder: còn đỏ hơn nữa.
+When we feel embarrassed, the heart beats faster and sends more blood to the face. :: Khi ta xấu hổ, tim đập nhanh hơn và đưa nhiều máu hơn lên mặt.|Khi ta tức giận, tim đập chậm hơn và đưa ít máu hơn lên mặt.|Khi ta xấu hổ, tim đập nhanh hơn vì mặt cần ít máu hơn. :: embarrassed: xấu hổ · beat: đập.
+Smiling is something that we can do on purpose, and we can even pretend to cry. :: Mỉm cười là điều ta có thể chủ ý làm, và ta thậm chí có thể giả vờ khóc.|Mỉm cười là điều ta làm khi có lý do, còn khóc thì không cần.|Ta không thể cố tình mỉm cười, nhưng có thể giả vờ khóc. :: on purpose: cố ý · pretend: giả vờ.
+But nobody can blush on purpose, not even a famous actor. :: Nhưng không ai cố tình đỏ mặt được, kể cả diễn viên nổi tiếng.|Nhưng không ai cố tình đỏ mặt được, trừ diễn viên nổi tiếng.|Nhưng ai cũng cố tình đỏ mặt được, nhất là diễn viên nổi tiếng. :: not even: ngay cả … cũng không.
+He called blushing “the most human” of all our expressions, because no other animal does it. :: Ông gọi đỏ mặt là biểu cảm “người nhất”, vì không loài vật nào khác làm vậy.|Ông gọi đỏ mặt là biểu cảm phổ biến nhất, vì loài vật nào cũng làm vậy.|Ông cho rằng đa số loài người đỏ mặt, còn các loài vật khác thì ít hơn. :: expression: biểu cảm · no other animal: không loài vật nào khác.
+Monkeys can have red faces, but they do not turn red when they make a mistake. :: Khỉ có thể có mặt đỏ, nhưng chúng không đỏ mặt khi mắc lỗi.|Khỉ không có mặt đỏ, trừ khi chúng mắc lỗi.|Khỉ có thể đỏ mặt khi mắc lỗi, nhưng chúng không biết xin lỗi. :: turn red: chuyển sang đỏ.
+It usually starts at the age of four or five, when they begin to think about other people’s opinions. :: Nó thường bắt đầu lúc bốn hoặc năm tuổi, khi trẻ bắt đầu để tâm tới ý kiến của người khác.|Nó thường bắt đầu sau bốn hoặc năm năm, khi trẻ ngừng để tâm tới ý kiến của người khác.|Nó thường hết lúc bốn hoặc năm tuổi, khi trẻ bắt đầu có ý kiến riêng. :: at the age of: ở tuổi · other people’s opinions: ý kiến của người khác.
+The readers liked and trusted the people with red faces more. :: Người đọc thích và tin những người đỏ mặt hơn.|Người đọc thích những người đỏ mặt nhưng ít tin họ hơn.|Người đọc càng thích câu chuyện thì mặt càng đỏ. :: trust: tin tưởng · with red faces: có khuôn mặt đỏ.
+Blushing is like an apology without words. :: Đỏ mặt giống như một lời xin lỗi không cần nói ra.|Đỏ mặt là vì không biết nói lời xin lỗi.|Người hay đỏ mặt thường không thích xin lỗi. :: apology: lời xin lỗi · without words: không lời.
+The feeling is much stronger for you than for your audience. :: Cảm giác đó với bạn mạnh hơn nhiều so với người đang nhìn bạn.|Cảm giác đó với bạn cũng mạnh như với người đang nhìn bạn.|Người đang nhìn bạn có cảm giác đó mạnh hơn bạn nhiều. :: much stronger for you than for: với bạn thì mạnh hơn nhiều so với.
+Most people forget it after a minute. :: Hầu hết mọi người quên điều đó sau một phút.|Hầu hết mọi người nhớ điều đó rất lâu.|Hầu hết mọi người cần một phút để nhớ lại. :: forget: quên.
+
+=== 14
+--- gram Repair your test | The seven most common mistakes · 14 questions | Your test is over, so now be a doctor for sentences. Find what is wrong, and make it healthy!
+R Subject and verb | the number **was** · people **are** | **The number** of swimmers **was** 200.
+R Adjective or adverb | a **sharp** rise · rose **sharply** | The number **fell slightly**.
+R Although | no **but** in the same sentence | **Although** dogs are noisy, children love them.
+R Every, each | + **singular** noun + **singular** verb | **Every child needs** a friend.
+“The number of members were 340.” Correct: The number of members [[was]] 340. :: the number: số ít.
+“Tennis lost members gradual.” Correct: Tennis lost members [[gradually]]. :: Bổ nghĩa cho động từ: trạng từ.
+Find the mistake: “Every children should have a pet.” :: children|should|pet :: every + số ít: every <b>child</b>.
+Find the mistake: “I am agree with this opinion.” :: am|with|opinion :: agree là động từ: I <b>agree</b>.
+Find the mistake: “A dog need food and water every day.” :: need|food|every :: a dog + <b>needs</b>.
+Having a pet [[teaches]] (teach) children to be responsible. :: V-ing làm chủ ngữ: động từ số ít.
+Children who have a dog often feel less ___. :: lonely|alone|loneliness :: feel + tính từ: <b>lonely</b>.
+“In 2025 the yoga club has 340 members.” (the report is about the past) Correct: In 2025, the yoga club [[had]] 340 members. :: Báo cáo về quá khứ: <b>had</b>.
+There were twice ___ tennis players as swimmers in 2005. :: as many|as much|more :: twice <b>as many</b> + danh từ đếm được.
+Which word should you avoid in a formal essay? :: kids|children|parents :: Văn viết dùng <b>children</b>.
+Which sentence is finished? :: Because it is expensive, many families wait.|Because it is expensive and noisy.|Because of the food and the doctor. :: Câu có Because cần thêm mệnh đề chính.
+Pets cost ___ of money. :: a lot|much|many :: <b>a lot of</b> money trong câu khẳng định.
+~Not every family can look after a dog. :: Not every + danh từ số ít.
+~Although pets are fun, they need a lot of time. :: Although …, không có but.
+--- build Build your writing – Should every child have a pet? | Step 2: sentences · Step 3: the other side | In your homework, you repair one body paragraph. Here, practise the other side of the same essay!
+The question is “To what extent do you agree?”. You need ___. :: one clear opinion|two questions|three numbers :: Đề hỏi mức độ đồng ý: cần một ý kiến rõ ràng.
+On the other hand, a pet [[is]] not the right choice for every family. :: a pet số ít: <b>is</b>.
+~This is because many families live in small flats. :: This is because + S + V.
+A dog needs space to run. ___, it will feel stressed and bark all day. :: Otherwise|As a result|For example :: Nếu không thì: <b>Otherwise</b>.
+Looking after a pet also [[costs]] (cost) a lot of money. :: Chủ ngữ V-ing: động từ số ít.
+For ___, my neighbours bought a big dog when they lived on the tenth floor. :: example|result|opinion :: <b>For example,</b>
+They were at work all day, ___ the dog was alone and ate the sofa. :: so|because|although :: Kết quả: <b>so</b>.
+~As a result, they had to find a new home for it. :: had to + V: đã phải.
+Which opinion fits this paragraph? :: I partly agree with this view.|I completely agree with this view.|I have no opinion about this view. :: Đoạn này nêu mặt trái nên chỉ đồng ý một phần.
+Find the mistake: “In conclusion, I am believe that only some families should have a pet.” :: am|only|have :: I <b>believe</b>, không có am.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+On the [[other]] hand, a pet is not the [[right]] choice for every family. This is [[because]] animals need time, space and money, and some parents have very [[little]] of these. [[If]] nobody is at home during the day, a dog will feel lonely and noisy, and the neighbours will not be [[happy]] either.
+For [[example]], my neighbours bought a big dog when they [[lived]] in a flat on the tenth floor. They were at work all day, [[so]] the dog was alone. One evening, they came home and [[found]] only half of the sofa. As a [[result]], they had to give the dog [[to]] a farmer. Now it is happy, and they have a goldfish.
+--- lex
+it’s over | phrase | it has finished | xong rồi | it is finished | Put down your pens. [[It’s over]]!
+disaster | noun | something that went very badly | thảm họa | something very bad | My first cake was a [[disaster]].
+run out of time | phrase | to have no more time | hết giờ | have no more time | Work faster, or you will [[run out of time]].
+schedule | noun | a plan with days and times | thời gian biểu | a plan with times | My [[schedule]] for the week is on the fridge.
+podcast | noun | a talk that you can listen to on your phone | chương trình âm thanh trên mạng | a show to listen to online | I listen to a [[podcast]] on the bus.
+trumpet | noun | a musical instrument that you blow | kèn trumpet | an instrument that you blow | He plays the [[trumpet]] in the school band.
+share | verb | to use something together | dùng chung, chia sẻ | use together | Let’s [[share]] our notes before the next test.
+honest | adjective | telling the truth | thành thật | telling the truth | Be [[honest]]. How many pages did you read?
+rest | verb | to relax and do nothing | nghỉ ngơi | relax and do nothing | On Sunday, we [[rest]].
+half | noun | one of two equal parts | một nửa | 50% | We have finished the first [[half]] of the course.
+--- lmiss
+Question 1 – “hardest for Mai”. Tom also speaks about his problems. You need the problem of ___. :: Mai|Tom|their teacher :: Nghe kỹ ai đang nói.
+Question 2 – “He ran out of time” means that Tom ___. :: did not finish|ran to school|lost his watch :: run out of time: hết giờ.
+Question 3 – “What does their teacher tell them to do?” The speakers may also say what she ___. :: doesn’t want|looks like|eats :: Thường có câu She doesn’t want us to … trước.
+Question 4 – “Where will they study?” You may hear ___ places. :: three|no|twenty :: Ba đáp án là ba nơi, chỉ một nơi được chọn.
+Gap 5 – “learn ten new ___” :: a plural noun|a verb|a singular noun :: ten new + danh từ số nhiều.
+Gap 7 – “write one ___”. First they say one idea, then they change it. You write the ___ idea. :: last|first|longest :: Ý được đồng ý sau cùng mới là đáp án.
+Gap 8 – “speak English for ___ minutes” :: a number|a language|a day :: for … minutes.
+Gap 10 – “Their goal: band ___”. You may hear a cousin’s band, too. You need ___. :: the goal of Tom and Mai|the band of the cousin|the two bands :: Đề hỏi their goal.
+--- lseg
+0 :: How does Tom feel? :: very tired|very angry|quite bored :: I’m so tired that I could sleep on this chair.
+1-2 :: What was Tom’s problem with the writing test? :: He spent too long on Task 1.|He forgot his pen.|He didn’t like the topic. :: I spent forty minutes on Task 1.
+3 :: Why was Mai slow in the reading test? :: She read every word.|She read it twice.|She looked at the clock. :: I read every word, and that’s too slow.
+4-5 :: How often should they read their list of mistakes? :: once a week|every day|before each test :: read it once a week.
+7 :: Why can’t they study at Mai’s house? :: It is too noisy.|It is too far.|It is too small. :: My brother’s learning the trumpet.
+8 :: What does Tom say about cafés? :: They cost too much.|They close too early.|They have bad food. :: Cafés are expensive.
+11-13 :: What do they agree about Thursday? :: They will write a short text.|They will write an essay.|They will rest after school. :: a good paragraph is better than a bad essay.
+18-19 :: What will they do when they reach their goal? :: eat a pizza|visit a cousin|start a new course :: And then a very big pizza!
+--- ldic
+Tom :: I’m so [[tired]] that I could sleep on this [[chair]].
+Mai :: [[Reading]] was the hardest part for me.
+Tom :: We need a [[plan]] for the second half.
+Mai :: She wants us to keep a [[list]] of our [[mistakes]].
+Tom :: Let’s meet in the [[library]].
+Tom :: I know a [[funny]] one about animals.
+Mai :: A good paragraph is [[better]] than a bad essay.
+Tom :: My cousin got a 6, but let’s be [[honest]].
+
+=== 15
+--- gram Most people, tend to, may | Say it about people in general · 12 questions | “All students hate exams” is too strong. Good writers leave a small door open!
+R Most, some, few | **most / some / few** + plural noun | **Most students** study better in the morning.
+R A usual habit | **tend to** + V | Dogs **tend to** hide when they are afraid.
+R Not 100% sure | **may / can** + V | A short walk **may help** you to relax.
+R Be careful | **often, usually, in many cases** | People **often** forget names.
+Most ___ like to be with other people. :: people|person|of people :: most + danh từ số nhiều.
+Young people tend [[to]] go to bed later than their parents. :: <b>tend to</b> + V: thường có xu hướng.
+Too much homework ___ make some students anxious. :: may|is|does :: Khả năng: <b>may</b> + V.
+Find the mistake: “Most of students have a phone.” :: of|have|phone :: Most students, hoặc most <b>of the</b> students.
+Find the mistake: “People tends to remember bad news.” :: tends|People|bad :: people số nhiều: <b>tend</b>.
+Only 3 of the 50 students finished. = [[Few]] students finished. (F…) :: <b>few</b>: rất ít.
+Which sentence is better in an essay? :: Many children enjoy playing with animals.|All children always love every animal.|Children! They love animals so much! :: Tránh all, always khi không chắc đúng hết.
+He may ___ late, because the bus is slow. :: be|is|been :: may + V nguyên mẫu.
+Students who write a plan [[usually]] finish earlier. (not always, but in most cases: u…) :: <b>usually</b>: thường.
+Elderly people ___ to wake up early. :: tend|may|can :: tend + to + V.
+~Kind words can change the mood of a whole class. :: can + V nguyên mẫu.
+~Most people feel better after a short walk. :: most people + động từ số nhiều.
+--- build Build your writing – A strong conclusion | Step 2: sentences · Step 3: two conclusions | The conclusion is the last thing that the examiner reads. Two sentences are enough, but they must be good!
+A conclusion needs ___. :: your main answers in new words|a new example|a new question :: Kết luận nhắc lại ý chính bằng từ khác, không thêm ý mới.
+In [[conclusion]], people can sleep better if they change two small habits. (c…) :: <b>In conclusion,</b>
+~People can sleep better by keeping a fixed routine. :: by + V-ing: bằng cách.
+Students can arrive on time by ___ their bag in the evening. :: packing|pack|packed :: by + V-ing.
+The last sentence looks at the future. “If they are patient, they [[will]] succeed.” :: If + hiện tại, <b>will</b> + V.
+Which sentence should NOT be in a conclusion? :: For example, my uncle has three alarm clocks.|In conclusion, a fixed routine is the best solution.|If people follow this advice, they will feel better. :: Ví dụ mới không nằm ở kết luận.
+Find the mistake: “In conclusion, students can improve by study every day.” :: study|can|every :: by + V-ing: <b>studying</b>.
+Say it in new words: “start with one small step” = begin with a little [[change]]. (c…) :: Đổi từ: step thành <b>change</b>.
+~If they follow this advice, they will feel much better. :: If + hiện tại, will + V.
+Which two words go well together? :: follow advice|make advice|do advice :: <b>follow advice</b>: làm theo lời khuyên.
+--- cloze Step 3 | Put the two conclusions together · 12 gaps
+Essay 1 (sleep): In [[conclusion]], the best way to sleep better is to go to bed [[at]] the same time every night and to keep the phone away [[from]] the bed. [[If]] people do these two simple things, they [[will]] wake up in a good mood, and they may even [[enjoy]] Mondays.
+Essay 2 (late for school): To sum [[up]], students can arrive on time [[by]] preparing everything in the evening and by [[getting]] up a little earlier. These changes are [[small]], but they can [[save]] ten minutes every morning. That is enough time [[for]] breakfast, and nobody has to run after the bus.
+--- lex
+topic | noun | what a talk or a project is about | đề tài | the subject | Our [[topic]] is exam stress.
+article | noun | a text in a newspaper or magazine | bài báo | a text in a newspaper | I read an [[article]] about kindness.
+kind | adjective | nice and ready to help | tử tế | nice to people | It was [[kind]] of you to help me.
+measure | verb | to find out how big or strong something is | đo lường | find out how big it is | How can we [[measure]] happiness?
+interview | noun | a talk in which someone asks questions | cuộc phỏng vấn | a talk with questions | The [[interview]] took twenty minutes.
+score | noun | a number that shows how good something is | điểm số | the number of points | I gave the film a [[score]] of nine.
+expect | verb | to think that something will happen | nghĩ là, mong đợi | think that it will happen | We didn’t [[expect]] so many answers.
+message | noun | a short text that you send to someone | tin nhắn | a short text | I got a [[message]] from my old teacher.
+presentation | noun | a talk in front of a group | bài thuyết trình | a talk to a group | Our [[presentation]] has ten slides.
+title | noun | the name of a book, film or talk | tựa đề | the name of a talk | What’s the [[title]] of your project?
+--- lmiss
+Question 1 – “not choose the topic of exam stress”. The word NOT means that you need ___. :: the reason against it|the reason in favour of it|the name of their teacher :: Câu hỏi phủ định: vì sao không chọn.
+Question 2 – “record their mood” is the same as ___. :: write down how they feel|listen to a slow sad song|phone a friend every day :: record: ghi lại.
+Question 3 – “What surprised the students?” Listen for words like ___. :: “We didn’t expect that”|“Good morning, Mr Lewis”|“See you on Monday, then” :: Từ báo hiệu điều bất ngờ.
+Gap 5 – “people who finished the week”. You may also hear the number of people who ___. :: started|slept|paid :: Số người bắt đầu khác số người làm hết tuần.
+Gap 6 – “average mood on the last day: ___” :: a number with a point|a day of the week|a long adjective :: Điểm trung bình có thể là số thập phân.
+Gap 7 – “date of the presentation”. Dates often ___ in the conversation. :: change|disappear|rhyme :: Ngày tháng hay bị đổi trong hội thoại.
+“start with a ___, not with numbers” :: a singular noun|a verb|a plural noun :: a + danh từ số ít.
+“title: Kindness is ___” :: an adjective|a number|a date :: is + tính từ.
+--- lseg
+2-3 :: Where did the idea of kindness come from? :: an article|a film|the teacher :: Lucy read an article about kindness and mood.
+5 :: Which is an example of a kind thing in the project? :: buying a coffee for a friend|sleeping eight hours|writing a good essay :: buying a friend a coffee.
+7 :: Why didn’t they use interviews? :: They need too much time.|They cost too much money.|People don’t like them. :: they take too long.
+9 :: What did the students expect? :: Big things would help the most.|Small things would help the most.|Nothing would change. :: We expected that big things would have the biggest influence.
+10-11 :: What did Daniel do every evening? :: He called some people.|He wrote a diary.|He sent some flowers. :: I had to phone them every evening.
+13 :: How many people did not finish? :: fourteen|thirty-six|fifty :: 50 trừ 36 bằng 14.
+16-17 :: Why is the presentation not on the fourteenth? :: There is a school trip.|The teacher is ill.|The project is late. :: there’s a school trip that day.
+18-19 :: How long are the talk and the questions together? :: fifteen minutes|twelve minutes|three minutes :: 12 phút nói và 3 phút hỏi đáp.
+--- ldic
+Lucy :: We finished the [[experiment]] last Friday.
+Daniel :: At first, we wanted to study [[stress]] before exams.
+Lucy :: We asked people to do one [[kind]] thing every day for a week.
+Teacher :: How did you [[measure]] their [[mood]]?
+Lucy :: People felt [[better]] at the end of the week.
+Lucy :: In fact, the [[small]] things had the best [[results]].
+Daniel :: Some people [[forgot]] to send their scores.
+Teacher :: Start with a [[question]] for the class, not with numbers.
+--- rlex
+owner | noun | a person who has something | chủ, người nuôi | the person who has it | The dog’s [[owner]] lives next door.
+seriously | adverb | as something important, not as a joke | một cách nghiêm túc | not as a joke | Nobody took his idea [[seriously]] at first.
+screen | noun | the flat front part of a phone or computer | màn hình | the front of a phone or TV | The dog touched the [[screen]] with its nose.
+reward | noun | something you get because you did well | phần thưởng | a prize for good work | The dog gets a biscuit as a [[reward]].
+point | verb | to show something with your finger | chỉ tay | show with a finger | She [[pointed]] at the red cup.
+at once | phrase | immediately | ngay lập tức | without waiting | When I called, the dog came [[at once]].
+birth | noun | the time when a baby is born | lúc sinh ra | the start of life | They looked after the wolf from [[birth]].
+human | noun | a person | con người | a person | A [[human]] has two legs, and a dog has four.
+react | verb | to do something because of something else | phản ứng | answer with an action | How did your parents [[react]] to the news?
+guilty | adjective | feeling bad because you did something wrong | có lỗi | sorry for a mistake | The dog looked [[guilty]] next to the broken plate.
+--- rtrans
+Dog owners often say that their pet knows when they are sad. :: Người nuôi chó thường nói rằng thú cưng của họ biết khi nào họ buồn.|Người nuôi chó thường nói rằng họ biết khi nào thú cưng của mình buồn.|Người nuôi chó thường buồn khi thú cưng không hiểu mình. :: their pet knows when they are sad: con vật biết chủ buồn.
+For a long time, scientists did not take this seriously. :: Suốt thời gian dài, các nhà khoa học không coi trọng điều này.|Suốt thời gian dài, các nhà khoa học không dám nói điều này.|Từ lâu, các nhà khoa học đã nghiên cứu kỹ điều này. :: take … seriously: coi trọng, xem là nghiêm túc.
+The dogs received a reward when they touched the happy face with their nose. :: Lũ chó được thưởng khi chạm mũi vào khuôn mặt vui.|Lũ chó vui mừng khi được thưởng và được chạm vào mũi.|Lũ chó được thưởng khi chạm mũi vào mặt của chủ. :: receive a reward: nhận phần thưởng.
+Then the researchers showed them new faces that they had never seen before. :: Sau đó các nhà nghiên cứu cho chúng xem những khuôn mặt mới chưa từng thấy.|Sau đó các nhà nghiên cứu cho chúng xem lại những khuôn mặt đã thấy trước đó.|Sau đó các nhà nghiên cứu mới tới mà chúng chưa từng gặp bước vào. :: had never seen before: chưa từng thấy trước đó.
+They could tell the difference between a smile and an angry look. :: Chúng phân biệt được nụ cười với ánh nhìn tức giận.|Chúng kể được vì sao người ta cười hay tức giận.|Chúng không phân biệt được nụ cười với ánh nhìn tức giận. :: tell the difference: phân biệt, không phải “kể”.
+When a person points at one of two cups, a dog goes to the right cup at once. :: Khi một người chỉ vào một trong hai cái cốc, con chó đi ngay tới đúng cái cốc đó.|Khi một người chỉ vào hai cái cốc, con chó đi tới cái cốc bên phải.|Khi một người cầm hai cái cốc, con chó chọn một cái sau vài lần thử. :: the right cup ở đây là cái cốc đúng · at once: ngay lập tức.
+Wolves, the wild cousins of dogs, usually fail this test, even when people have looked after them from birth. :: Sói, họ hàng hoang dã của chó, thường không làm được, kể cả khi được người nuôi từ lúc mới sinh.|Sói, họ hàng hoang dã của chó, thường làm được, nếu được người nuôi từ lúc mới sinh.|Sói không làm được, vì chúng sinh ra trong rừng và không được ai nuôi. :: fail: không làm được · from birth: từ lúc sinh ra.
+Dogs have lived with humans for at least 15,000 years. :: Chó đã sống cùng con người ít nhất 15.000 năm.|Chó đã sống cùng con người chưa tới 15.000 năm.|15.000 năm trước, chó ngừng sống cùng con người. :: at least: ít nhất.
+Slowly, reading humans became part of the dog’s nature. :: Dần dần, đọc hiểu con người trở thành bản tính của loài chó.|Dần dần, con người học cách hiểu bản tính của loài chó.|Dần dần, loài chó trở về với thiên nhiên. :: nature ở đây là bản tính.
+They react to the sound of our voice more than to the words. :: Chúng phản ứng với giọng nói của ta nhiều hơn là với lời nói.|Chúng phản ứng với lời nói của ta nhiều hơn là với giọng nói.|Chúng không phản ứng với giọng nói lẫn lời nói của ta. :: more than to the words: nhiều hơn so với từ ngữ.
+When a dog looks “guilty” after eating your shoe, it is probably not sorry at all. :: Khi con chó trông “có lỗi” sau khi gặm giày của bạn, có lẽ nó chẳng hề hối lỗi.|Khi con chó trông “có lỗi” sau khi gặm giày của bạn, chắc nó đang rất hối lỗi.|Khi bạn mắng con chó vì gặm giày, có lẽ nó rất buồn. :: not … at all: chẳng … chút nào.

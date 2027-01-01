@@ -1,0 +1,510 @@
+=== 22
+--- use
+Many families on the coast work in ___. :: tourism|landmark|resort :: <b>tourism</b>: ngành du lịch.
+A [[tourist]] asked me the way to the station. (t…) :: <b>tourist</b>: khách du lịch.
+Paris is a popular ___ for a honeymoon. :: destination|sightseeing|guide :: <b>destination</b>: điểm đến.
+On the first day, we went [[sightseeing]] in the old town. (s…) :: <b>go sightseeing</b>: đi ngắm cảnh.
+The Eiffel Tower is a famous ___. :: landmark|souvenir|resort :: <b>landmark</b>: địa danh nổi tiếng.
+Our [[guide]] told us funny stories about the king. (g…) :: <b>guide</b>: hướng dẫn viên.
+I bought a small wooden elephant as a [[souvenir]]. (s…) :: <b>souvenir</b>: quà lưu niệm.
+They stayed at a beach ___ with three swimming pools. :: resort|abroad|landmark :: <b>resort</b>: khu nghỉ dưỡng.
+You should [[reserve]] a table, because the restaurant is always full. (r…) :: <b>reserve</b>: đặt trước.
+My sister wants to study ___. :: abroad|to abroad|in abroad :: <b>abroad</b> là trạng từ, không có to, in.
+I always [[pack]] my suitcase at the last minute. (p…) :: <b>pack</b>: đóng gói hành lý.
+The village is so ___ that you can hear the birds. :: peaceful|peace|peacefully :: so + tính từ: <b>peaceful</b>.
+--- gram Who, which, where, whose | One longer sentence from two short ones · 12 questions | Two short sentences are two small bags. Put everything in one suitcase!
+R A person | **who** / that + verb | I met a guide **who speaks** five languages.
+R A thing | **which** / that + verb | We took a bus **which goes** to the beach.
+R A place | **where** + somebody + verb | This is the hotel **where we stayed**.
+R It belongs to … | **whose** + noun | I know a man **whose son** is a pilot.
+The woman ___ sells the tickets is very friendly. :: who|which|whose :: Chỉ người: <b>who</b>.
+This is the café [[where]] we met. (a place) :: Nơi chốn + chủ ngữ + động từ: <b>where</b>.
+I have a friend ___ parents own a resort. :: whose|who|which :: whose + danh từ.
+We visited a temple [[which|that]] was 900 years old. (a thing) :: Chỉ vật: <b>which</b> hoặc <b>that</b>.
+Find the mistake: “The man which drove the bus was singing.” :: which|drove|singing :: Chỉ người: <b>who</b>.
+Find the mistake: “The photos that I took them are lovely.” :: them|that|took :: that đã thay cho photos, bỏ <b>them</b>.
+In which sentence can you leave out “that”? :: The souvenir that I bought is broken.|The shop that sells maps is closed.|The bus that goes to the beach is late. :: Sau that là chủ ngữ khác (I) thì bỏ được.
+Find the mistake: “This is the town where I was born in.” :: in|where|born :: where đã có nghĩa “ở đó”, bỏ <b>in</b>.
+The people [[who|that]] live here are used to noise. (people) :: Chỉ người: <b>who</b> hoặc <b>that</b>.
+We need a hotel ___ has a swimming pool. :: which|where|who :: Sau đó là động từ has: dùng <b>which</b>.
+~The guide who showed us the castle was very funny. :: who showed us …: bổ nghĩa cho the guide.
+~I met a man whose brother is a pilot. :: whose + danh từ brother.
+--- build Build your writing – Festivals: two questions | Step 2: sentences · Step 3: your notes as a paragraph | A new essay about towns and their festivals. Today you only need ideas, and a little music!
+How many questions are there? “More and more towns organise festivals. Why do they do this? What effects do festivals have on local people?” :: two|one|three :: Why …? và What effects …?
+The first question asks for [[reasons]]. (why?) :: Why …? hỏi lý do: <b>reasons</b>.
+Which idea answers question 1? :: Towns want to attract tourists.|The streets are noisy at night.|Local people can’t park their cars. :: Câu 1 hỏi lý do các thị trấn tổ chức lễ hội.
+Which idea answers question 2? :: Small shops earn more money.|Festivals are easy to plan.|Towns want to become famous. :: Câu 2 hỏi tác động tới người dân.
+One reason [[for]] this is that festivals bring visitors. :: <b>One reason for this is that</b> …
+Festivals ___ to more work for hotels and cafés. :: lead|bring|make :: <b>lead to</b>: dẫn đến.
+~Towns want to attract people who spend money. :: people who spend money: những người chi tiền.
+Noise is a problem for families ___ houses are near the stage. :: whose|who|which :: whose + danh từ houses.
+Find the mistake: “There is a flower festival who attracts thousands of people.” :: who|thousands|flower :: Chỉ vật: <b>which</b>.
+~This means that some streets are closed for days. :: This means that + câu.
+--- cloze Step 3 | Put your ideas together · 12 gaps
+One [[reason]] for this is that festivals [[attract]] visitors. People [[who]] come for the music also eat, sleep and buy [[souvenirs]] in the town. Another reason is [[that]] a festival can make a small place famous. For [[example]], my uncle’s village has an onion festival [[which]] is on television every year.
+Festivals also have effects [[on]] the people who live there. They [[lead]] to more work in hotels and cafés. This [[means]] that students can find a summer job. However, families [[whose]] houses are near the stage cannot [[sleep]] for three nights, and they smell of onions for a week.
+--- para Your turn: ideas about street food | 40
+T More and more tourists eat street food instead of meals in restaurants. Why do they do this? What effects does it have on the town? Write four sentences: two reasons and two effects.
+S Reason 1 | **One reason for this is that** … | 10
+S Reason 2 | **Another reason is that** … | 10
+S Effect 1 | **This leads to** … | 10
+S Effect 2 | **This means that** … | 10
+K You answered both questions
+K One sentence has <b>who</b>, <b>which</b> or <b>where</b>
+K After <b>lead to</b>, you wrote a noun
+M One reason for this is that street food is cheap and fast. Another reason is that tourists want to try dishes which local people really eat. This leads to more work for families who sell noodles or fruit. This means that some quiet streets are now crowded until midnight.
+--- lex
+book | verb | to arrange to have a room, a seat or a trip | đặt (phòng, vé) | reserve | We want to [[book]] a room with two beds.
+spring | noun | the season after winter | mùa xuân | the season after winter | The island is full of flowers in [[spring]].
+full | adjective | with no free places | kín chỗ | with no free places | I’m sorry, the hotel is [[full]] tonight.
+be afraid of | phrase | to feel fear about something | sợ | feel fear about | My wife is [[afraid of]] flying.
+journey | noun | going from one place to another | chuyến đi, hành trình | going from place to place | The [[journey]] by boat takes three hours.
+include | verb | to have something as a part | bao gồm | have as a part | The price [[includes]] breakfast.
+per person | phrase | for each person | mỗi người | for each person | The tour costs £20 [[per person]].
+towel | noun | a cloth for drying your body | khăn tắm | a cloth for drying yourself | Put a clean [[towel]] in your beach bag.
+path | noun | a small way for walking | đường mòn | a small way for walking | The [[path]] goes through the forest to the lake.
+rocky | adjective | with many big stones | nhiều đá | with many stones | It’s hard to walk on a [[rocky]] beach.
+--- lmiss
+Gap 1 – “Name: Martin ___”. Listen for the ___ of the name. :: spelling|meaning|colour :: Họ được đánh vần.
+Gap 3 – “Leaving on ___ May”. The first date may be ___. :: impossible|a surprise|a holiday :: Ngày đầu tiên có thể đã kín chỗ.
+Gap 4 – “Number of nights”. Be careful: the number of days may be ___. :: different|a secret|more useful :: Số ngày và số đêm khác nhau.
+Gap 5 – “Travelling by ___” :: a kind of transport|a person|a place :: by + phương tiện.
+Gap 6 – “Room with a view of the ___” :: something outside|something in the room|a price :: a view of: nhìn ra.
+Gap 8 – “Price per person £ ___”. You may hear the normal price and then a ___. :: lower one|longer one|louder one :: Có giảm giá nếu đặt hôm nay.
+Gap 9 – “to see ___” :: a plural noun|a number|an adverb :: Không có a/an: danh từ số nhiều.
+Gap 10 – “Must bring a pair of ___” :: things for your feet or hands, for example|one book|some money :: a pair of + danh từ số nhiều.
+--- lseg
+1 :: How many people are going on holiday? :: two|one|four :: a holiday for two people.
+5 :: How did they find out about Pearl Island? :: They saw photos.|They read a novel.|They went there last year. :: We saw some beautiful photos.
+7-8 :: Why can’t they leave on the 9th? :: There are no free places.|There is no boat.|The weather is bad. :: that week is full.
+9-10 :: When do they come home? :: in the evening|in the morning|at night :: you come home in the evening.
+11-12 :: What does the woman say about the boat? :: It is slower, but fun.|It is faster, but boring.|It is cheaper, but dangerous. :: It takes longer, but the journey is part of the fun.
+13-15 :: Why don’t they take a room with a view of the sea? :: It costs more.|It is too noisy.|It is not free. :: it’s £200 more.
+16 :: How do they pay £30 less? :: They book today.|They don’t eat lunch.|They stay longer. :: If you book today, it’s £30 less.
+18 :: How much does the boat trip cost for guests? :: nothing|£30|£200 :: It’s free for our guests.
+--- ldic
+Man :: I’d like to [[book]] a holiday for two people, please.
+Woman :: Oh, it’s [[wonderful]] in spring.
+Woman :: It’s seven days, but only six [[nights]].
+Man :: My [[wife]] is afraid of flying.
+Woman :: It takes [[longer]], but the [[journey]] is part of the fun.
+Woman :: [[Breakfast]] is included in the price.
+Man :: Is there anything [[special]] to do there?
+Woman :: But the paths are [[rocky]], so you must bring a pair of boots.
+
+=== 23
+--- use
+The castle is the most popular ___ in our town. :: attraction|attract|attractive :: the most popular + danh từ: <b>attraction</b>.
+The walls are [[ancient]]. They are 2,000 years old. (a…) :: <b>ancient</b>: cổ xưa.
+There is a ___ to the soldiers in the main square. :: monument|coast|destination :: <b>monument</b>: tượng đài.
+Thousands of shoes [[damage]] the old stone floor every day. (d…) :: <b>damage</b>: làm hư hại.
+Some small islands will ___ because the sea is rising. :: disappear|limit|protect :: <b>disappear</b>: biến mất.
+We drove along the [[coast]] with the sea on our left. (c…) :: <b>coast</b>: bờ biển.
+The museum wants to [[limit]] the number of visitors to 500 a day. (l…) :: <b>limit</b>: giới hạn.
+Swimming with the turtles was ___. I still dream about it. :: unforgettable|ancient|limited :: <b>unforgettable</b>: không thể quên.
+For many people, Japan is a dream [[destination]]. (d…) :: <b>destination</b>: điểm đến.
+The view from the top was ___. :: spectacular|spectacle|spectator :: was + tính từ: <b>spectacular</b>.
+We must [[protect]] the coral from boats. (p…) :: <b>protect … from</b>: bảo vệ khỏi.
+The [[locals]] know where the best soup is. (l…) :: <b>locals</b>: người dân địa phương.
+--- gram Although, in spite of, however | Put good and bad in one sentence · 12 questions | Every place has two sides. So does every good sentence about it!
+R Although | **Although** + S + V, S + V | **Although it rained**, we had a great day.
+R Despite | **Despite** / **In spite of** + noun / V-ing | **Despite the rain**, we had a great day.
+R However | S + V. **However,** S + V | It rained. **However,** we had a great day.
+R No “but” | ~~Although …, but …~~ | **Although** it is small, it is famous.
+___ the museum is small, it is fascinating. :: Although|Despite|However :: Sau đó là câu có chủ ngữ, động từ: <b>Although</b>.
+[[Despite]] the high prices, the hotel is always full. (D…) :: <b>Despite</b> + cụm danh từ.
+Find the mistake: “Although it was cold, but we went swimming.” :: but|cold|went :: Đã có Although thì bỏ <b>but</b>.
+The beach is beautiful. [[However]], it is very crowded in August. (H…) :: <b>However,</b> đứng đầu câu, có dấu phẩy.
+___ of the noise, she slept well. :: In spite|Despite|Although :: <b>In spite of</b>.
+Find the mistake: “Despite of the rain, we had fun.” :: of|Despite|fun :: Despite không đi với of.
+Despite ___ tired, he climbed the tower. :: being|he was|be :: Despite + V-ing.
+Tourism brings money, [[but]] it also brings noise. :: Nối hai vế trái ngược giữa câu: <b>but</b>.
+Same meaning: “Although the hotel was old, it was clean.” :: Despite its age, the hotel was clean.|Despite the hotel was old, it was clean.|The hotel was old because it was clean. :: Despite + cụm danh từ.
+Which one is correct? :: It is expensive. However, people love it.|It is expensive, however people love it.|However it is expensive, people love it. :: However mở đầu câu mới, sau đó có dấu phẩy.
+~Although tourism creates jobs, it also creates problems. :: Although + câu, câu.
+~Despite the long queue, nobody went home. :: Despite + cụm danh từ.
+--- build Build your writing – Festivals: longer sentences | Step 2: sentences · Step 3: a paragraph | Your ideas are good, but they are short. Give them longer legs!
+Towns ___ have no beach or castle need another attraction. :: which|who|where :: Chỉ vật: <b>which</b>.
+In streets [[where]] there are two stages, nobody can sleep. :: streets + where + câu.
+~There are festivals which celebrate only one vegetable. :: There are … which + động từ.
+The money ___ visitors spend helps small shops. :: that|who|where :: the money <b>that</b> visitors spend.
+[[Although]] festivals are noisy, they create jobs. (A…) :: <b>Although</b> + câu.
+Find the mistake: “People who they live near the stage are tired.” :: they|who|near :: who đã là chủ ngữ, bỏ <b>they</b>.
+Despite ___, many locals love the festival. :: the noise|it is noisy|noisy :: Despite + cụm danh từ.
+Cafés ___ tables are full all day need more waiters. :: whose|which|where :: whose + danh từ tables.
+Join: “Some families rent out a room. They earn extra money.” :: Families who rent out a room earn extra money.|Families which rent out a room they earn extra money.|Families whose rent out a room earn extra money. :: Families + who + động từ; không lặp chủ ngữ.
+~On the one hand, a festival brings visitors. :: On the one hand, + câu.
+--- cloze Step 3 | Put the long sentences together · 12 gaps
+Towns [[which]] have no famous landmark need another [[attraction]]. People [[who]] love music or good food will travel a long way for a festival, and the money [[that]] they spend helps local shops. There are also towns [[where]] half of the young people find their first [[job]] at a festival.
+[[Although]] a festival creates work, it also makes [[life]] harder for some residents. In streets where there is a stage, it is [[difficult]] to sleep. Families [[whose]] cars are parked in the centre cannot use them for three days. [[Despite]] this, most locals are [[proud]] of their festival, and they complain about it with a smile.
+--- para Your turn: longer sentences about street food | 45
+T More and more tourists eat street food instead of meals in restaurants. Why do they do this? What effects does it have on the town? Write three long sentences.
+S who | **Tourists who** … **can** … | 15
+S where | **In streets where there are** …, … | 15
+S Two sides | **Although** …, … | 15
+K Each sentence has two verbs
+K You did not write <b>but</b> after <b>although</b>
+K After <b>who</b>, you did not repeat “they”
+M Tourists who have little money can eat three different dishes for the price of one restaurant meal. In streets where there are many food stalls, families earn more money than before. Although street food is good for small businesses, it also leaves a lot of plastic on the ground.
+--- lex
+fisherman | noun | a person who catches fish | ngư dân | a person who catches fish | The [[fisherman]] sold his fish at the harbour.
+net | noun | a thing with holes for catching fish | lưới | a thing for catching fish | He repaired his [[net]] before the next trip.
+rude | adjective | not polite | bất lịch sự | not polite | It’s [[rude]] to shout at a waiter.
+curious | adjective | wanting to know about things | tò mò | wanting to know more | The children were [[curious]] about our camera.
+own | verb | to have something that is yours | sở hữu | have | My aunt [[owns]] a small hotel near the beach.
+employ | verb | to give somebody work | thuê, tuyển dụng | give a job to | The hotel [[employs]] twenty people in summer.
+nature | noun | plants, animals and the sea | thiên nhiên | plants and animals | We should be kind to [[nature]].
+grow up | phrasal verb | to change from a child to an adult | lớn lên | become an adult | I [[grew up]] on a small island.
+mixed feelings | phrase | both good and bad feelings about something | cảm xúc lẫn lộn | both good and bad feelings | I have [[mixed feelings]] about the new airport.
+airport | noun | a place where planes land | sân bay | a place for planes | The [[airport]] is an hour from our hotel.
+--- lmiss
+Questions 1–5 are “Who thinks this?”. Three people speak. The sentences are ___. :: in a different order|in the same order|all about one person :: Dạng Matching: ý kiến bị xáo trộn thứ tự.
+Question 1 – “given young people jobs” is the same as ___. :: employ young people|play with young people|ask young people :: employ: thuê, cho việc làm.
+Question 2 – “not as many fish as before”. You may hear “There ___ to be fish everywhere.” :: used|liked|had :: used to: ngày trước từng.
+Question 4 – “The summer is too short for the business.” You may hear a number of ___. :: months|euros|fish :: Ví dụ: three good months.
+Question 5 – “friendlier than people say”. The speaker ___ other people. :: disagrees with|is afraid of|works for :: Người nói không đồng ý với lời người khác.
+Question 6 – “in winter”. Listen for two numbers: one for winter and one for ___. :: summer|hotels|boats :: Hai con số cho hai mùa.
+Question 7 – “stopped using” is the same as ___. :: don’t use any more|want to use again|have never used :: not … any more: không còn nữa.
+Question 8 – “What does the fisherman do in summer now?” The word “now” tells you that something ___. :: has changed|is very fast|is too late :: now: bây giờ khác trước.
+--- lseg
+0 :: How many visitors come every day in summer? :: 3,000|300|900 :: 3,000 visitors arrive every day in summer.
+1 :: How long has Tom been a fisherman? :: forty years|fourteen years|four years :: a fisherman for forty years.
+2-3 :: What does Tom say is one reason for the problem? :: The water is warmer.|The boats are faster.|The birds eat the fish. :: The sea is getting warmer.
+5 :: What do visitors see with Tom? :: birds|whales|a museum :: show them the birds.
+7 :: What would happen without tourism? :: Young people would move away.|The hotel would be bigger.|The fish would come back. :: they would have to leave the island.
+10-11 :: What is the result of the hotel’s small change? :: a cleaner beach|cheaper rooms|more guests :: the beach is much cleaner.
+13 :: Why is Mai studying the sea? :: She wants to protect the island.|She wants to catch more fish.|She wants to leave the island. :: because I want to protect this place.
+16-17 :: How does Mai feel about the airport idea? :: glad that it won’t happen|sad that it won’t happen|excited about it :: No, thank goodness!
+--- ldic
+Tom :: Now, my [[nets]] are half [[empty]].
+Tom :: The people I meet are kind and [[curious]].
+Mrs Green :: I [[employ]] twenty young people.
+Mrs Green :: That’s why we don’t use [[plastic]] bottles any more.
+Mrs Green :: It was a small change, but the beach is much [[cleaner]].
+Mai :: I have mixed [[feelings]] about tourism.
+Mai :: We could use the [[money]] to protect the birds.
+Mai :: But next year, there’ll be a small [[museum]] about the sea.
+
+=== 24
+--- use
+There was a long ___ at the ticket office. We waited for an hour. :: queue|view|tower :: <b>queue</b>: hàng người xếp hàng.
+The oldest [[exhibit]] in the museum is a wooden spoon. (e…) :: <b>exhibit</b>: hiện vật trưng bày.
+We’ll meet at the main [[entrance]], next to the big door. (e…) :: <b>entrance</b>: lối vào.
+Students get a 10% ___ on their tickets. :: discount|queue|exhibit :: <b>discount on</b>: giảm giá.
+At 2 p.m., there is a cooking [[demonstration]]. You can watch the chef. (d…) :: <b>demonstration</b>: buổi trình diễn.
+There are 300 stairs to the top of the ___. :: tower|entrance|queue :: <b>tower</b>: tòa tháp.
+Our room had a [[view]] of the whole city. (v…) :: <b>a view of</b>: nhìn ra.
+The street is so ___ that cars can’t use it. :: narrow|wide|tall :: <b>narrow</b>: hẹp.
+The [[guide]] walked in front with a yellow umbrella. (g…) :: <b>guide</b>: hướng dẫn viên.
+The water park is a great [[attraction]] for families. (a…) :: <b>attraction</b>: điểm tham quan.
+Can I ___ two seats for the boat trip? :: reserve|discount|exhibit :: <b>reserve</b>: đặt trước.
+This stone [[monument]] is for the people who built the bridge. (m…) :: <b>monument</b>: đài tưởng niệm.
+--- gram Because, because of, thanks to | Words that give a reason · 12 questions | “Why?” is a child’s favourite question, and an examiner’s, too. Always have an answer ready!
+R + S + V | **because** / **as** / **since** | The town is crowded **because flights are cheap**.
+R + noun | **because of** / **due to** | The town is crowded **because of cheap flights**.
+R Good reason | **thanks to** + noun | **Thanks to the festival**, the town is famous.
+R Result | **As a result,** / **so** | Flights are cheap. **As a result,** more people travel.
+The show was cancelled ___ the rain. :: because of|because|so :: Trước cụm danh từ: <b>because of</b>.
+We didn’t go in [[because|as|since]] the queue was too long. (b…) :: Trước câu: <b>because</b>.
+[[Thanks]] to the internet, it is easy to find a room. :: <b>Thanks to</b>: nhờ có.
+Find the mistake: “We were late because of the bus was slow.” :: of|late|slow :: Sau đó là câu: <b>because</b> the bus was slow.
+Prices went up ___ to the festival. :: due|because|thanks for :: <b>due to</b> + cụm danh từ.
+Find the mistake: “Tickets are cheap. As result, many students come.” :: As result|cheap|many :: <b>As a result</b>.
+The main reason ___ this is the price. :: for|of|to :: <b>the reason for</b>.
+The reason [[why]] people love this place is the food. (w…) :: <b>the reason why</b> + câu.
+Same meaning: “because the weather was bad” :: because of the bad weather|because of the weather was bad|thanks to the bad weather :: because of + cụm danh từ; thanks to chỉ dùng cho điều tốt.
+The tower was closed, ___ we took photos from the street. :: so|because|due to :: Kết quả: <b>so</b>.
+~Thanks to social media, small towns can become famous. :: Thanks to + danh từ, câu.
+~The main reason for this is that flights are cheap. :: The main reason for this is that + câu.
+--- build Build your writing – Festivals: introduction and Body 1 | Step 2: sentences · Step 3: two paragraphs | Open the door of your essay politely, and then answer the first question!
+Which sentence opens this essay best? :: The number of towns that organise festivals has risen in recent years.|I love festivals because of the music and the food.|In this essay, I will write about festivals. :: Nêu chủ đề bằng từ mới, không kể chuyện riêng.
+There are [[several]] reasons for this trend, and it has different effects on residents. (s…) :: <b>several reasons for</b>: nhiều lý do.
+The introduction should mention ___. :: both questions|only the reasons|only one example :: Mở bài giới thiệu cả hai câu hỏi.
+~The main reason for this is money. :: The main reason for this is + danh từ.
+Visitors [[who|that]] come to a festival also need food and a bed. :: Chỉ người: <b>who</b> hoặc <b>that</b>.
+Another important ___ is the town’s image. :: factor|result|example :: <b>Another important factor</b>: một yếu tố quan trọng khác.
+Find the mistake: “For example, a town near my city have a kite festival.” :: have|near|kite :: a town số ít: <b>has</b>.
+Which sentence is a good result? :: As a result, its three hotels are full every May.|As a result, kites are made of paper.|As a result, I like kites. :: Kết quả phải nối với ý lễ hội thu hút khách.
+Put the four layers in order: ___. :: reason, explanation, example, result|example, result, reason, explanation|result, example, explanation, reason :: Bốn lớp của đoạn thân bài.
+~As a result, more people know the name of the town. :: As a result, + câu.
+--- cloze Step 3 | Put the introduction and Body 1 together · 12 gaps
+The [[number]] of towns which organise festivals has [[risen]] in recent years. There are several [[reasons]] for this trend, and it has both positive and negative [[effects]] on the people who live there.
+The [[main]] reason for this is that festivals bring money. Visitors who come for the music [[also]] need food and a bed. For [[example]], a small town near my city has a kite festival. [[As]] a result, its three hotels are full every May. Another important [[factor]] is the town’s image. [[Thanks]] to one good video, a place [[that]] nobody knew can become a popular destination. Last year, a journalist even wrote about the smallest [[kite]] in the world, and then he lost it.
+--- para Your turn: Body 1 about street food | 60
+T More and more tourists eat street food instead of meals in restaurants. Why do they do this? What effects does it have on the town? Write Body 1: the main reason, with an explanation, an example and a result.
+S Reason | **The main reason for this is that** … | 14
+S Explanation | … **who** / **which** / **because** … | 15
+S Example | **For example,** … | 18
+S Result | **As a result,** … | 13
+K Your paragraph has four layers: reason, explanation, example, result
+K You used <b>because</b> + a sentence or <b>because of</b> + a noun
+K The example is about a real person or place
+M The main reason for this is that tourists want to taste the real food of a country. Restaurants in hotels often cook the same dishes everywhere, because they are afraid of complaints. For example, my friend from Canada ate pizza in her hotel, but she found the best soup of her life on a plastic chair in Hue. As a result, she never went back to the hotel restaurant.
+--- lex
+merchant | noun | a person who bought and sold things in the past | thương gia | a trader in the past | The [[merchant]] sold salt and became rich.
+flood | verb | to cover a place with water | làm ngập | cover with water | The river [[floods]] the town every spring.
+fall asleep | phrase | to start to sleep | ngủ thiếp đi | start to sleep | I always [[fall asleep]] on long bus trips.
+ghost | noun | a dead person that some people think they can see | ma | a dead person who comes back | The children think that a [[ghost]] lives in the tower.
+strange | adjective | not normal, surprising | lạ | not normal | I heard a [[strange]] noise in the kitchen.
+hall | noun | a very big room | đại sảnh | a very big room | The great [[hall]] has a table for sixty people.
+touch | verb | to put your hand on something | chạm vào | put your hand on | Please don’t [[touch]] the exhibits.
+oven | noun | a hot box for baking | lò nướng | a hot box for baking | The bread is in the [[oven]].
+lead to | phrasal verb | to go to a place (a door, a path) | dẫn tới | go to | This door [[leads to]] the garden.
+at a time | phrase | together, in one moment | cùng một lúc | in one moment | Only eight people can go up [[at a time]].
+--- lmiss
+Question 1 – “Who built the castle?” The guide may first say what ___. :: most visitors think|you can buy|time it is :: Người hướng dẫn nêu điều khách thường nghĩ sai.
+Question 2 – “Why did he build it on the hill?” You may hear “The view is lovely, ___ that’s not the reason.” :: but|so|because :: but báo hiệu đáp án sai đang bị loại.
+Question 3 – “What happened in 1720?” Before you listen, think of words like ___. :: fire, war, sell|soup, chair, photo|red, old, tall :: Từ khóa của ba đáp án.
+Gap 5 – “a table for ___ people” :: a number|a name|an adjective :: for … people: con số.
+Gap 6 – “don’t sit on the ___” :: a plural noun|a number|a verb :: the + danh từ, đồ vật có thể ngồi.
+Gap 7 – “a very old ___” in the kitchen :: something for cooking|an old person|a wild animal :: Đồ vật trong bếp.
+Gap 9 – “Rule: no ___”. In the talk, you may hear “you can’t ___”. :: take …|find …|open … :: no photos = you can’t take photos.
+Gap 10 – “only ___ people at a time” :: a number|a colour|a day :: only … people: con số.
+--- lseg
+0 :: What is the weather like? :: cold|hot|rainy :: It’s warmer inside, but not much.
+1 :: How did the merchant become rich? :: He sold salt.|He knew a king.|He sold his house. :: He sold salt.
+2 :: What happened to his first house? :: Water destroyed it.|A fire destroyed it.|He gave it to the town. :: lost his first house in the water.
+3 :: How did the fire start? :: A cook was sleeping.|There was a war.|A guest was smoking. :: A cook fell asleep in the kitchen.
+4 :: How did they find out the truth about the ghost? :: with a camera|with a book|with a cat :: we put a camera in the hall.
+5 :: What can visitors do in the great hall? :: put a hand on the table|sit at the table|buy a chair :: You can touch it, but please don’t sit on the chairs.
+7 :: Why can’t visitors take photos in the library? :: It is bad for the paper.|It is too dark.|It makes too much noise. :: the light damages the old paper.
+8 :: Where can the others wait? :: in the garden|in the library|on the stairs :: The others can wait in the garden.
+--- ldic
+Woman :: In fact, no [[king]] ever slept in this castle.
+Woman :: The [[merchant]] had lost his first house in the water.
+Woman :: A cook fell [[asleep]] in the kitchen, and there was a terrible [[fire]].
+Woman :: Guests used to hear [[strange]] noises at night.
+Woman :: You can [[touch]] it, but please don’t sit on the chairs.
+Woman :: It still works, and our cook makes [[onion]] soup in it every day.
+Woman :: Can you find the [[secret]] door?
+Woman :: The stairs are very [[narrow]].
+
+=== 25
+--- use
+She works as a ___ at the animal hospital. She isn’t paid. :: volunteer|host|resort :: <b>volunteer</b>: tình nguyện viên.
+Our [[host]] cooked dinner for us every evening. (h…) :: <b>host</b>: chủ nhà.
+It is a [[tradition]] in my family to make cakes at New Year. (t…) :: <b>tradition</b>: truyền thống.
+The flower ___ lasts three days, with music and dancing. :: festival|harvest|host :: <b>festival</b>: lễ hội.
+The story of this village is ___. I could listen for hours. :: fascinating|fascinated|fascinate :: Chủ ngữ là vật: <b>fascinating</b>.
+The rice [[harvest]] starts in October. (h…) :: <b>harvest</b>: mùa thu hoạch.
+The room was ___: only a bed and a chair. :: basic|peaceful|unforgettable :: <b>basic</b>: đơn giản.
+Visitors should [[respect]] the traditions of the locals. (r…) :: <b>respect</b>: tôn trọng.
+The [[resort]] has its own beach and two restaurants. (r…) :: <b>resort</b>: khu nghỉ dưỡng.
+It was so [[peaceful]] by the lake that I fell asleep. (peace) :: so + tính từ: <b>peaceful</b>.
+Our first night in the desert was ___. I’ll always remember it. :: unforgettable|forgetful|basic :: <b>unforgettable</b>: không thể quên.
+The price includes food and ___. :: accommodation|an accommodation|accommodations of :: <b>accommodation</b>: chỗ ở, không đếm được.
+--- gram So … that, such … that, too, enough | Words that show how much · 12 questions | The room was so small that my suitcase had to sleep outside!
+R so | **so** + adjective + **that** | It was **so noisy that** nobody slept.
+R so many / so much | **so many** hotels · **so much** noise | There is **so much noise that** I can’t sleep.
+R such | **such a** + adj + noun + **that** | It was **such a noisy night that** nobody slept.
+R too / enough | **too** small **to** … · big **enough to** … | The street is **too narrow to** drive in.
+There were so [[many]] tourists that we couldn’t move. :: tourists đếm được: <b>so many</b>.
+There was so ___ rubbish that the beach was closed. :: much|many|few :: rubbish không đếm được: <b>so much</b>.
+It was ___ beautiful place that we stayed for a week. :: such a|so|so a :: <b>such a</b> + tính từ + danh từ.
+Rents are [[too]] high for young families. (more than they can pay) :: <b>too</b> + tính từ: quá mức.
+Find the mistake: “The hotel was such expensive that we left.” :: such|hotel|left :: Chỉ có tính từ: <b>so</b> expensive.
+Find the mistake: “The room is enough big for two.” :: enough big|for|room :: Tính từ + enough: <b>big enough</b>.
+He isn’t old ___ to travel alone. :: enough|too|so :: old <b>enough</b> to.
+Same meaning: “The soup was so hot that I couldn’t eat it.” :: The soup was too hot to eat.|The soup was hot enough to eat.|The soup was such hot to eat. :: too … to …: quá … không thể.
+It was [[such]] a long queue that we went home. :: <b>such a</b> + tính từ + danh từ.
+There are so many cafés ___ you can try a new one every day. :: that|than|which :: so many … <b>that</b>.
+~The street was so crowded that we lost our guide. :: so + tính từ + that + câu.
+~There was so much noise that nobody could sleep. :: so much + danh từ không đếm được + that.
+--- build Build your writing – Festivals: Body 2 and the conclusion | Step 2: sentences · Step 3: two paragraphs | One side is happy, the other side wants to sleep. Write about both, and then say goodbye!
+Body 2 answers the question about ___. :: effects|reasons|solutions :: Câu hỏi 2: What effects …?
+~Festivals have both positive and negative effects on residents. :: both … and … + effects on.
+On the one [[hand]], local people earn more money. :: <b>On the one hand,</b>
+On the ___ hand, a festival can make life difficult. :: other|another|second :: <b>On the other hand,</b>
+There are [[so]] many cars that buses can’t move. :: <b>so many … that</b>.
+Which sentence is a good example? :: For instance, my neighbour sold 400 cakes in two days.|For instance, festivals are good and bad.|For instance, people should like music. :: Ví dụ phải cụ thể.
+Find the mistake: “There is so many rubbish that the park looks terrible.” :: many|park|terrible :: rubbish không đếm được: <b>much</b>.
+A conclusion should ___. :: answer both questions in short|give a new example|ask a new question :: Kết bài trả lời ngắn cả hai câu hỏi.
+In conclusion, towns organise festivals because [[of]] money and fame. :: <b>because of</b> + danh từ.
+~This brings both work and problems to residents. :: bring … to …: mang lại … cho …
+--- cloze Step 3 | Put Body 2 and the conclusion together · 12 gaps
+Festivals have [[both]] positive and negative effects on residents. On the one hand, they bring work and [[fun]]. For [[instance]], my neighbour sold 400 cakes in two days and bought a new [[oven]]. On the [[other]] hand, there are [[so]] many visitors [[that]] the streets are blocked, and there is so [[much]] rubbish that the park looks terrible. As a [[result]], some families leave the town for the whole weekend.
+In [[conclusion]], towns organise festivals [[because]] of money and fame, and this brings both work and problems to residents. If a festival ends before midnight, even the grandmother next door will [[enjoy]] it.
+--- para Your turn: Body 2 and a conclusion about street food | 70
+T More and more tourists eat street food instead of meals in restaurants. Why do they do this? What effects does it have on the town? Write Body 2 (two effects) and a conclusion of one sentence.
+S Both sides | **This has both positive and negative effects on** … | 10
+S Good effect | **On the one hand,** … | 18
+S Bad effect | **On the other hand,** … **so many / so much** … **that** … | 22
+S Conclusion | **In conclusion,** … | 20
+K You wrote about a good effect and a bad effect
+K You used <b>so many</b> or <b>so much</b> with <b>that</b>
+K The conclusion answers both questions
+M This has both positive and negative effects on the town. On the one hand, families who sell food earn more, and some of them can send their children to university. On the other hand, there are so many food stalls that people can’t walk on the pavement, and there is a lot of plastic on the ground in the morning. In conclusion, tourists choose street food because of its price and its taste, and this brings money but also rubbish to the streets.
+--- lex
+for free | phrase | without paying money | miễn phí | without paying | You can stay there [[for free]] if you work.
+shy | adjective | afraid to talk to people you don’t know | nhút nhát | afraid to talk to new people | He’s too [[shy]] to ask the teacher.
+farm | noun | a place where people grow food and keep animals | nông trại | a place with fields and animals | We worked on a [[farm]] with forty goats.
+pick | verb | to take fruit from a tree | hái | take from a tree | It’s fun to [[pick]] apples in the sun.
+exam | noun | an important test | kỳ thi | an important test | I have three [[exams]] in June.
+tent | noun | a small house of cloth for camping | lều | a house of cloth | We slept in a [[tent]] next to the river.
+spider | noun | a small animal with eight legs | con nhện | an animal with eight legs | There was a [[spider]] in my shoe!
+in the middle of | phrase | far from the sides of something | ở giữa | in the centre of | The house is [[in the middle of]] the forest.
+torch | noun | a small light that you carry | đèn pin | a light in your hand | Take a [[torch]], because it’s dark outside.
+mention | verb | to say something in a few words | nhắc tới | say something about | Don’t [[mention]] the price to my mother!
+--- lmiss
+Question 1 – “What kind of work do they choose?” The speakers will talk about ___ and then choose one. :: all three kinds|one kind for an hour|no kind of work :: Cả ba đáp án đều được nhắc tới.
+Question 2 – “Why does Anna not want to teach?” Be careful: “I love children, ___ …” :: but|so|and :: Lý do thật đứng sau but.
+Question 3 – “When will they go?” Listen for the month that is ___. :: good for the work|first in the talk|the hottest of all :: Tháng đầu tiên được nhắc có thể không hợp.
+Question 4 – “What is Ben worried about?” You may hear “I’m ___ worried about that.” :: not|always|very :: Câu phủ định loại đáp án sai.
+Gap 5 – “pick ___ for five hours a day” :: a plural noun|a singular noun|a number :: Không có a: danh từ số nhiều.
+Gap 7 – “only ___ water” :: an adjective|a verb|a number :: Tính từ đứng trước water.
+Gap 8 – “old clothes, a hat and a ___” :: one thing|a dark colour|many things :: a + danh từ số ít.
+Gap 9 – “day off: every ___” :: a day|a month|a place :: every + thứ trong tuần.
+--- lseg
+0 :: What do volunteers get? :: a bed without paying|a lot of money|a free flight :: work as a volunteer and stay for free.
+4-5 :: Why doesn’t Anna want to clean a beach? :: She has done it before.|She can’t swim.|She hates the sun. :: We did that at school.
+5-6 :: Who has lived on a farm? :: nobody|only Anna|only Ben :: “I’ve never lived on a farm.” “Neither have I.”
+7-8 :: Why can’t they go in July? :: The fruit isn’t ready.|They have exams.|The farm is closed. :: The apples aren’t ready in July.
+9 :: When does university start? :: in October|in September|in July :: We don’t start university until October.
+10 :: What does Ben say about the house? :: It is small and simple.|It is big and modern.|It is cold and dirty. :: a small wooden house … It’s basic.
+13 :: What does Anna think about the spiders? :: They are not dangerous.|They are beautiful.|They are bigger than Ben. :: You’re bigger than they are, Ben.
+18-19 :: What will Anna do tonight? :: write an email|pack her bag|call the host :: I’ll write it tonight.
+--- ldic
+Ben :: You can travel, work as a [[volunteer]] and stay for [[free]].
+Anna :: I’m too [[shy]] to stand in front of a class.
+Ben :: The [[harvest]] is in September.
+Anna :: Where would we sleep? In a [[tent]]?
+Ben :: The [[shower]] only has cold water.
+Ben :: I’m a bit [[worried]] about spiders.
+Ben :: Oh, and a torch, because there are no [[lights]] outside.
+Ben :: There’s a [[lake]] nearby.
+
+=== 26
+--- gram All the tools of Unit 8 | who, which, although, because of, so … that · 14 questions | One last check of your travel bag. Ten small tools, and no heavy mistakes!
+R Long sentences | **who** · **which** · **where** · **whose** | Towns **which** have a castle attract visitors.
+R Two sides | **Although** + S + V · **Despite** + noun | **Although** it is small, it is famous.
+R Reasons | **because** + S + V · **because of** + noun | It is full **because of** the festival.
+R How much | **so many** · **so much** · **such a** + **that** | There was **so much** noise **that** I left.
+The man [[who|that]] sells maps speaks six languages. :: Chỉ người: <b>who</b>.
+This is the beach ___ I lost my shoes. :: where|which|who :: Nơi chốn + câu: <b>where</b>.
+A family ___ house is on the coast rents out two rooms. :: whose|who|which :: whose + danh từ house.
+[[Although]] the path is long, the view is worth it. (A…) :: <b>Although</b> + câu.
+Find the mistake: “Despite the hotel was full, we got a room.” :: Despite|full|got :: Sau đó là câu: <b>Although</b>.
+The road was closed because [[of]] the flood. :: because of + cụm danh từ.
+There were so ___ people that we couldn’t see the picture. :: many|much|such :: people đếm được: <b>so many</b>.
+Find the mistake: “It was so a good trip that we went again.” :: so a|again|went :: <b>such a</b> good trip.
+The effects [[on]] the locals are not always good. :: <b>effects on</b>.
+Tourism ___ jobs for young people. :: creates|creates to|is created :: <b>create jobs</b>: tạo việc làm.
+Find the mistake: “More tourists leads to higher prices.” :: leads|higher|prices :: More tourists số nhiều: <b>lead</b>.
+Which word is correct? “It was a three-day ___ to the mountains.” :: trip|travel|tourism :: a … trip: chuyến đi; travel không đếm được.
+~There are so many hotels that the beach has disappeared. :: so many + danh từ số nhiều + that.
+~People who travel by train see more of the country. :: People who + động từ số nhiều.
+--- build Build your writing – Everybody is filming! | Step 2: sentences · Step 3: two body paragraphs | Look around at any concert: a thousand phones and nobody is dancing. Why?
+The question: “Many tourists film everything with their phones. Why do they do this? What effects does it have on their trip?” How many body paragraphs do you need? :: two|one|four :: Mỗi câu hỏi một đoạn thân bài.
+Which idea goes in Body 1? :: They want to show the videos to friends.|They don’t look at the real view.|They have no time to talk. :: Body 1: lý do.
+~The main reason for this is social media. :: The main reason for this is + danh từ.
+People want to keep moments [[which|that]] they will never have again. :: Chỉ vật: <b>which</b> hoặc <b>that</b>.
+This habit ___ both good and bad effects on a trip. :: has|makes|does :: <b>have an effect on</b>.
+On the one hand, a video helps you ___ a special day. :: to remember|remembering|remembered :: help + tân ngữ + (to) V.
+On the other hand, some people are [[so]] busy with their phones that they see nothing. :: <b>so</b> + tính từ + that.
+Find the mistake: “They look at the screen instead to enjoy the view.” :: to enjoy|screen|look :: instead <b>of enjoying</b>.
+~As a result, they miss the best moment. :: As a result, + câu.
+Which sentence is the best conclusion? :: In conclusion, tourists film to share and remember, but they often miss the real experience.|In conclusion, my phone is broken, so I did not film my trip.|In conclusion, there are many reasons and many effects. :: Kết bài trả lời ngắn cả hai câu hỏi.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+The main reason for this is [[that]] people want to share their trip. Thanks [[to]] social media, a friend in another country can see a sunset five seconds [[after]] it happens. Another important [[factor]] is memory. People want to keep moments [[which]] they will never have again.
+This habit has both positive and negative effects [[on]] a trip. On the one [[hand]], a video helps people to [[remember]] a special day. On the other hand, some tourists are [[so]] busy with their phones that they do not [[enjoy]] the view. For [[instance]], my cousin filmed a whole concert in Seoul. At home, he saw that he had filmed the [[back]] of a tall man.
+--- lex
+trip | noun | a short journey to a place and back | chuyến đi | a short journey | We went on a day [[trip]] to the mountains.
+space | noun | an area that is free to use | chỗ trống | free room | There is no [[space]] for another car.
+pool | noun | a small area of water | vũng nước, hồ bơi | a small area of water | You can swim in the [[pool]] under the waterfall.
+waterfall | noun | a place where water falls from high rocks | thác nước | water that falls from rocks | The [[waterfall]] is sixty metres high.
+adult | noun | a person who is not a child | người lớn | a person over 18 | A ticket costs £32 for an [[adult]].
+repair | verb | to make something work again | sửa chữa | make it work again | Two men are [[repairing]] the old bridge.
+cancel | verb | to decide that something will not happen | hủy | decide not to do | They had to [[cancel]] the boat trip because of the wind.
+weather | noun | sun, rain, wind and so on | thời tiết | sun, rain and wind | We walk in any [[weather]].
+driver | noun | a person who drives a car or a bus | tài xế | a person who drives | Please pay the [[driver]] when you get on.
+cash | noun | money in coins and notes | tiền mặt | coins and paper money | I’m sorry, we only take [[cash]].
+--- lmiss
+Gap 1 – “The bus leaves from the ___”. Be careful: it ___ to leave from another place. :: used|likes|wants :: used to: trước đây từng.
+Gap 2 – “takes ___ minutes”. Listen carefully: fifteen or ___? :: fifty|five|forty :: 15 và 50 nghe gần giống nhau.
+Gap 4 – “strong shoes and a ___” :: a singular noun|a plural noun|a verb :: a + danh từ số ít.
+Gap 5 – “Lunch is at a ___ in the village.” :: a building or a place|a dish|a time :: at a + nơi chốn.
+Gap 6 – “£ ___ for an adult”. You may also hear the price for ___. :: a child|a bus|lunch :: Hai giá: người lớn và trẻ em.
+Gap 7 – “back in town at ___”. There are two times. You need the time when they ___. :: arrive in town|leave the village|have lunch :: back in town: về tới thị trấn.
+Question 8 – “Why is there no trip on Wednesday?” One wrong answer may come with the word ___. :: “isn’t”|“please”|“hello” :: Câu phủ định loại đáp án sai.
+Question 9 – “What does the man say about rain?” “In any weather” means ___. :: also when it rains|only when it is sunny|never in winter :: in any weather: dù thời tiết thế nào.
+--- lseg
+2 :: Why does the bus leave from a new place? :: There is more room for buses.|The station is closed.|The theatre is cheaper. :: there’s more space to park.
+4 :: Why is the bus slow? :: The road is narrow.|The bus is old.|The driver is tired. :: It’s a narrow road, so the bus can’t go fast.
+6 :: How long is the whole walk, there and back? :: six kilometres|three kilometres|nine kilometres :: three kilometres each way: cả đi và về là sáu.
+6 :: Why do visitors need a towel? :: They can go swimming.|It often rains.|The farm has no towels. :: you can swim in the pool.
+8 :: Who makes the lunch? :: the family on the farm|the bus driver|the visitors :: The family cooks everything themselves.
+10 :: How much do one adult and one child pay together? :: £52|£32|£20 :: 32 + 20 = 52.
+14-15 :: When will Lucy go on the trip? :: on Thursday|on Wednesday|on Friday :: Thursday’s fine.
+16 :: When is the waterfall most beautiful? :: after rain|in the morning|in summer :: the waterfall is at its best after rain.
+--- ldic
+Man :: It used to leave from the [[station]], but now it leaves from the theatre.
+Man :: It’s a [[narrow]] road, so the bus can’t go fast, but the [[views]] are spectacular.
+Man :: The path isn’t difficult, but you need [[strong]] shoes.
+Man :: You can [[swim]] in the pool below the waterfall.
+Man :: The family [[cooks]] everything themselves.
+Lucy :: Could I book two [[places]] for Wednesday?
+Man :: They’re repairing the [[bridge]].
+Man :: You pay the [[driver]] on the day.
+--- rlex
+fountain | noun | a place where water goes up into the air | đài phun nước | water that jumps into the air | The children ran around the [[fountain]].
+coin | noun | a round piece of metal money | đồng xu | a piece of metal money | He put a [[coin]] in the machine.
+shoulder | noun | the part of the body between the neck and the arm | vai | the top of your arm | She carried a bag on her [[shoulder]].
+crowd | noun | a large group of people | đám đông | a lot of people together | There was a [[crowd]] in front of the cinema.
+brush | noun | a thing with hairs for cleaning or painting | bàn chải, chổi | a tool for cleaning | He cleaned the stairs with a [[brush]].
+charity | noun | an organisation that helps people | tổ chức từ thiện | an organisation that helps | The [[charity]] gives food to poor families.
+crime | noun | something that is against the law | tội phạm, hành vi phạm pháp | something against the law | Taking money from the fountain is a [[crime]].
+strict | adjective | with rules that you must follow | nghiêm ngặt | with hard rules | The rules in this museum are very [[strict]].
+square | noun | an open place in a town | quảng trường | an open place in a town | We met in the main [[square]].
+edge | noun | the part where something ends | mép, rìa | the side of something | Don’t stand so near the [[edge]]!
+--- rtrans
+According to the story, a visitor who throws one coin into the water will return to Rome one day. :: Theo câu chuyện, ai ném một đồng xu xuống nước thì một ngày nào đó sẽ trở lại Rome.|Theo câu chuyện, ai trở lại Rome thì phải ném một đồng xu xuống nước.|Theo câu chuyện, ai ném một đồng xu thì sẽ ở lại Rome một ngày. :: return to: trở lại · one day: một ngày nào đó.
+Nobody knows how old the tradition is, but it became popular all over the world in 1954. :: Không ai biết truyền thống này có từ bao giờ, nhưng nó nổi tiếng khắp thế giới từ năm 1954.|Không ai biết truyền thống này, cho tới khi nó bắt đầu vào năm 1954.|Ai cũng biết truyền thống này có từ bao giờ, vì nó bắt đầu khắp thế giới vào năm 1954. :: how old the tradition is: truyền thống có từ bao giờ.
+Several mornings a week, before the crowds arrive, the fountain is closed for about an hour. :: Vài buổi sáng mỗi tuần, trước khi đông người, đài phun nước đóng cửa khoảng một tiếng.|Mỗi buổi sáng, sau khi đám đông kéo tới, đài phun nước mới đóng cửa khoảng một tiếng.|Vài buổi sáng mỗi tuần, đài phun nước chỉ mở cửa khoảng một tiếng. :: before the crowds arrive: trước khi đám đông tới.
+City workers push the coins together with long brushes and collect them with a machine. :: Công nhân thành phố dùng chổi dài gom đồng xu lại rồi dùng máy thu lên.|Công nhân thành phố dùng máy đẩy đồng xu ra xa rồi nhặt bằng tay.|Công nhân thành phố dùng chổi dài để lau sạch từng đồng xu. :: push together: gom lại · collect: thu lại.
+The money does not stay with the city. :: Số tiền đó không thuộc về thành phố.|Số tiền đó không được mang vào thành phố.|Thành phố không biết số tiền đó ở đâu. :: does not stay with: không ở lại với, không giữ.
+It goes to a charity that runs a supermarket and kitchens for poor families in Rome. :: Nó được chuyển cho một tổ chức từ thiện mở siêu thị và bếp ăn cho gia đình nghèo ở Rome.|Nó được chuyển cho một siêu thị chuyên bán đồ bếp giá rẻ cho gia đình nghèo ở Rome.|Nó được chia đều cho các gia đình nghèo có bếp ăn ở Rome. :: run (v): điều hành.
+For this reason, taking coins out of the fountain is a crime. :: Vì lý do này, lấy đồng xu khỏi đài phun nước là phạm pháp.|Vì lý do này, ném đồng xu vào đài phun nước là phạm pháp.|Vì lý do này, người phạm pháp hay lấy đồng xu ở đài phun nước. :: taking coins out of: lấy đồng xu ra khỏi.
+The police stopped him many times, but he always came back, until the law became stricter. :: Cảnh sát chặn ông nhiều lần nhưng ông luôn quay lại, cho tới khi luật nghiêm hơn.|Cảnh sát chặn ông một lần và ông không quay lại nữa, vì luật rất nghiêm.|Ông luôn quay lại gặp cảnh sát để hỏi khi nào luật nghiêm hơn. :: until: cho tới khi · stricter: nghiêm hơn.
+Popularity has a price. :: Nổi tiếng thì cũng phải trả giá.|Nổi tiếng thì bán được giá cao.|Giá vé ở đây rất phổ biến. :: has a price: có cái giá của nó.
+People who only want to look can still stand in the square above for free. :: Ai chỉ muốn ngắm thì vẫn được đứng miễn phí ở quảng trường phía trên.|Ai muốn đứng ở quảng trường phía trên thì phải mua vé.|Ai chỉ muốn ngắm thì không được đứng ở quảng trường phía trên. :: for free: miễn phí · above: phía trên.
+So far, the queue has not stopped anybody. :: Tới nay, chưa ai bỏ cuộc vì phải xếp hàng.|Tới nay, chưa ai phải xếp hàng.|Hàng người ở quá xa nên không ai dừng lại. :: so far: tới nay · stop: ngăn cản.
+
+=== 27
+--- lex
+for fun | phrase | because you enjoy it, not for work | cho vui | because you enjoy it | In the past, few people travelled [[for fun]].
+coach | noun | a vehicle that horses pulled (in the past) | xe ngựa | a car with horses | The queen arrived in a golden [[coach]].
+robber | noun | a person who steals with force | tên cướp | a person who steals | The [[robber]] stopped the train and took the money.
+railway | noun | the system of trains and tracks | đường sắt | the system of trains | The first [[railway]] in the country was built in 1881.
+furniture | noun | tables, chairs, beds and so on | đồ nội thất | tables, chairs and beds | My grandfather makes [[furniture]] from old boats.
+carry | verb | to take people or things from place to place | chở, mang | take from place to place | This train can [[carry]] 500 people.
+package holiday | noun | a holiday with travel and hotel in one price | kỳ nghỉ trọn gói | a holiday with everything in one price | The [[package holiday]] includes flights and food.
+traveller | noun | a person who is on a journey | lữ khách | a person on a journey | The [[traveller]] asked for a room and hot soup.
+husband | noun | the man that a woman is married to | chồng | a married man | Her [[husband]] carries all the bags.
+forget | verb | to not remember | quên | not remember | Don’t [[forget]] your passport!
+--- lmiss
+The notes have years: 1800, 1841, 1855. They help you to ___. :: follow the talk|spell all the names|write faster :: Các mốc năm giúp em biết bài nói đang ở đâu.
+Gap 1 – “Only ___ people travelled for pleasure” :: an adjective|a verb|a number with “the” :: Tính từ đứng trước people.
+Gap 2 – “slow and ___” :: an adjective|a noun|an adverb :: slow and + tính từ.
+Gap 3 – “a ___ maker” :: a thing that people make|a person’s name|a country :: … maker: người làm ra món gì.
+Gap 4 – “took about ___ people” :: a number|an adjective|a place :: about + con số.
+Gap 5 – “on a short journey by ___” :: a kind of transport|a time of the day|a famous person :: by + phương tiện.
+Gap 7 – “the first trip to another ___” :: a singular noun|a plural noun|a verb :: another + danh từ số ít.
+Gap 10 – “___ could travel safely without their husbands” :: a group of people|an animal in the zoo|a thing :: Chủ ngữ chỉ người, số nhiều (their).
+--- lseg
+1 :: Why was it dangerous to travel before 1800? :: There were thieves on the roads.|There were too many trains.|There were wild animals. :: there were robbers.
+2 :: What was Cook doing when he had his idea? :: He was going to a meeting.|He was making a chair.|He was sitting on a train. :: he was walking to a meeting.
+3 :: What was special for many of the travellers? :: They had never been on a train.|They had never seen the sea.|They had never walked so far. :: it was their first time on a train.
+4 :: What did people get for one shilling? :: a ticket, a drink and music|a ticket, a room and a book|a cup of tea and a small coin :: the ticket, a cup of tea and some music.
+5 :: Where did the group go in 1855? :: to France|to Italy|to America :: They went to France.
+6 :: What did Cook’s books teach people? :: useful words|how to make furniture|the history of trains :: how to say “thank you”.
+7 :: Why was the hotel ticket a good idea? :: People needed less money in their bags.|People got a bigger room.|People could stay for free. :: they did not have to carry a lot of money.
+8 :: What is often forgotten about Cook’s trips? :: They helped women to travel.|They were too expensive.|They were only for men. :: In Cook’s groups, they felt safe.
+--- ldic
+Man :: A journey by coach took days, and it was dangerous, because the [[roads]] were bad.
+Man :: Then the [[railway]] arrived, and everything [[changed]].
+Man :: He made [[furniture]].
+Man :: What if one train could [[carry]] everybody together, for a low [[price]]?
+Man :: You could say that it was the first [[package]] holiday.
+Man :: He also understood that [[travellers|travelers]] need information.
+Man :: First, because ordinary people could now see the [[world]].
+Man :: Remember the man who had an idea because his [[feet]] were tired.
