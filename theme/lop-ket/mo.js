@@ -22,7 +22,7 @@ window.MO=url=>{let st='',dang=false;const raw=()=>fetch(url).then(r=>{if(!r.ok)
    const n=new DataView(d).getUint32(0),o=JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,n)));
    for(const p in o.f)M[p]=URL.createObjectURL(new Blob([new Uint8Array(d,4+n+o.f[p][0],o.f[p][1])],{type:/mp3$/.test(p)?'audio/mpeg':'image/jpeg'}));
    const t=document.createElement('template');t.innerHTML=o.html.replace(/src="((?:img|au)\/[^"]+)"/g,(x,u)=>'src="'+M[u]+'"');
-   const s=document.getElementById('stp');if(s)s.innerHTML=o.nav;m.replaceChildren(t.content);R.classList.remove('khoa');st='mo';new Function(o.js)()
+   const s=document.getElementById('stp');if(s)s.innerHTML=o.nav;m.replaceChildren(t.content);R.classList.remove('khoa');st='mo';new Function(o.js.replace(/src=\\"((?:img|au)\/[^"\\]+)\\"/g,(x,u)=>'src=\\"'+M[u]+'\\"'))()
   }catch(e){if(st==='mo')throw e;st=e.mk?'login':'loi';const b=h('button',{class:'btn',type:'button'},'Try again');b.onclick=()=>{st='';go()};
    the(e.mk?'🔐':'📡',e.mk?'Tài khoản cần đăng nhập lại':'Chưa mở được bài',h('p',{},e.mk?'Đăng nhập lại tài khoản Peekaboo rồi bấm Try again.':'Kiểm tra mạng rồi bấm Try again.'),b)}
   finally{dang=false}};
