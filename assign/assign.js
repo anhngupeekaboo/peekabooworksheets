@@ -231,6 +231,23 @@
   if (A && A.auto) A.t = autoTitle();
   if (A && !OK_URL.test(A.u || '')) A = null;
 
+  /* tên, nickname chỉ viết hoa chữ đầu (KELVIN → Kelvin), giống tenNk_ trong Apps Script. Máy của bé còn giữ tên kiểu cũ: đổi tên đang lưu,
+     và đổi luôn tên ở các sổ ghi theo tên bé (Boo, ảnh đại diện) để Boo không bị mất. Hai kiểu cùng có thì giữ số lớn hơn */
+  function tenDep(t) { return String(t == null ? '' : t).normalize('NFC').replace(/\s+/g, ' ').trim().replace(/[^\s.\-]+/g, function (w) { return w.charAt(0).toUpperCase() + (w === w.toUpperCase() ? w.slice(1).toLowerCase() : w.slice(1)); }); }
+  function doiTenCu() {
+    ['pka-student', 'pka-hs'].forEach(function (k) { var s = get(LS, k), o = 0; if (s) ['name', 'nick', 'given'].forEach(function (x) { if (typeof s[x] === 'string' && s[x] !== tenDep(s[x])) { s[x] = tenDep(s[x]); o = 1; } }); if (o) put(LS, k, s); });
+    ['pk-mon-boo', 'pk-mon-ten', 'pk-mon-anb', 'pk-mon-dau', 'pk-ws-ngay', 'pk-ava'].forEach(function (k) {
+      var D = get(LS, k), o = 0; if (!D || typeof D !== 'object' || Array.isArray(D)) return;
+      Object.keys(D).forEach(function (cu) {
+        var moi = cu === 'me' ? cu : cu.split('|').map(tenDep).join('|'), a = D[cu], b = D[moi]; if (moi === cu) return; o = 1; delete D[cu];
+        if (b === undefined) D[moi] = a; else if (typeof a === 'number') D[moi] = Math.max(a, +b || 0);
+        else if (k === 'pk-mon-boo') Object.keys(a || {}).forEach(function (x) { b[x] = Math.max(+b[x] || 0, +a[x] || 0); });
+      });
+      if (o) put(LS, k, D);
+    });
+    try { var g = LS.getItem('pk-mon-tend'); if (g && g !== tenDep(g)) LS.setItem('pk-mon-tend', tenDep(g)); } catch (e) {}
+  }
+  try { doiTenCu(); } catch (e) {}
   var student = get(LS, 'pka-student');
   /* bé đã nhập tên ở pop-up vao-web.js và đang tự luyện (không mở từ link cô giao): bài cũng gửi về, ghi theo lớp của bé */
   function hocSinh() {

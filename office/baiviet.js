@@ -65,7 +65,7 @@
   function tinNhom(L) {
     var story = L.every(laStory), T = {}, thu = []; L.slice().reverse().forEach(function (x) { var k = x.ten; if (!T[k]) { T[k] = []; thu.push(k); } T[k].push(x); });
     return '[SỬA BÀI WRITING' + (story ? ' PART 7' : '') + '] - Ms gửi bài của các con đã sửa kèm theo nhận xét và hướng dẫn cách phát triển câu, các con xem lại để các bài viết sau tốt hơn nữa nha. Còn các bạn chưa nộp bài cố gắng hoàn thành sớm nhé.\n\n' + thu.map(function (k) {
-      var a = T[k], n = a[0].nick || a[0].ten.split(' ').pop(); return n.toUpperCase() + '\n' + a.map(function (x) { return (a.length > 1 ? '- ' : '') + 'Bài viết "' + PKViet.tenBai(x.bai) + '" của ' + n + ' đã được chữa. Xem tại đây: ' + linkCua(x); }).join('\n');
+      var a = T[k], n = a[0].nick || a[0].ten.split(' ').pop(); return n + '\n' + a.map(function (x) { return (a.length > 1 ? '- ' : '') + 'Bài viết "' + PKViet.tenBai(x.bai) + '" của ' + n + ' đã được chữa. Xem tại đây: ' + linkCua(x); }).join('\n');
     }).join('\n\n');
   }
   function khungNhom(DS) {
