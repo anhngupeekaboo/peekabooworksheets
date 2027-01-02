@@ -1,0 +1,501 @@
+=== 25
+--- use
+There’s a ___ from our garden to the bakery: through the neighbour’s garden. :: shortcut|motorway|toll :: <b>shortcut</b>: đường tắt.
+We sat on the [[motorway]] for three hours and learned a card game. (m…) :: <b>motorway</b>: đường cao tốc.
+Everybody has to pay a [[toll]] to cross the bridge, even the mayor. (t…) :: <b>pay a toll</b>: trả phí cầu đường.
+Please get into the right ___ before you turn. :: lane|district|bypass :: <b>lane</b>: làn đường.
+Since the ___ was opened, no lorry has driven through the village. :: bypass|lane|toll :: <b>bypass</b>: đường tránh.
+Without good [[infrastructure]], even the fastest train is late. (i…) :: <b>infrastructure</b>: cơ sở hạ tầng.
+She lives in the oldest ___ of the city, above a shop that sells buttons. :: district|lane|shortcut :: <b>district</b>: quận, khu.
+The old barn was [[converted]] into a library. The mice stayed. (CONVERT) :: <b>convert into</b>: chuyển đổi thành.
+Our market is small but [[vibrant]]. You can hear it from two streets away. (v…) :: <b>vibrant</b>: sôi động.
+The museum is easily [[accessible]] by bus. (ACCESS) :: <b>accessible</b>: dễ tiếp cận.
+The company ___ to a smaller town, and the coffee machine got lost. :: relocated|redeveloped|converted :: <b>relocate</b>: chuyển địa điểm.
+There are plans to [[redevelop]] the whole harbour. (r…) :: <b>redevelop</b>: cải tạo, quy hoạch lại.
+--- gram Indirect questions | Turn it around politely · 12 questions | “Where’s my ticket?” shouts the man. “Could you tell me where my ticket is?” whispers the man who gets help!
+R Word order | question word + **subject + verb** | Could you tell me where the station **is**?
+R No do, does, did | Where **does** it **stop**? → Do you know where it **stops**? | I wonder when it **left**.
+R Yes or no | **if / whether** + subject + verb | I’m not sure **if** this seat **is** free.
+R Full stop or question mark? | I wonder … **.** · I’m not sure … **.** · Do you know … **?** · Could you tell me … **?** | I wonder where he is**.**
+Could you tell me where the lost property office ___? :: is|is it|it is :: Chủ ngữ trước, động từ sau.
+Do you know when the last tram [[leaves]]? (leave) :: Không dùng does.
+I wonder ___ anybody has fed the parrot. :: whether|what|that :: Câu có/không: whether.
+Nobody knows why the driver ___ at every tree. :: stops|does stop|stop :: Ngôi thứ ba số ít: stops.
+Could you explain [[how]] this ticket machine works? I’ve been here since breakfast. (h…) :: how this machine works.
+Find the mistake: “Do you know where does he live?” :: does|where|live :: where he <b>lives</b>.
+Find the mistake: “Can you tell me what time is it?” :: is it|time|Can :: what time <b>it is</b>.
+I’m not sure [[if|whether]] my bicycle is still there. :: not sure if / whether.
+“Did the bus stop here?” I’d like to know if the bus [[stopped]] here. (stop) :: Did + stop thành stopped.
+Which one is the most polite? :: I was wondering if you could move your horse.|Move your horse, will you?|Why is your horse here? :: I was wondering if: rất lịch sự.
+~Do you have any idea where my glasses are? :: where + chủ ngữ + are.
+~It’s hard to say whether people will use it. :: whether + chủ ngữ + will.
+--- build Build your writing – The village of Ridley (introduction and overview) | Step 2: sentences · Step 3: introduction and overview | The pond is gone, and nobody asked the ducks. Look at the three maps and tell the story!
+C {"kind":"maps","title":"The village of Ridley in 1990, today and in 2040","maps":[["1990","ridley:1990"],["Today","ridley:2025"],["Plan for 2040","ridley:2040"]]}
+Which two places are on all three maps? :: the school and the houses|the farm and the school|the pond and the houses :: Trường học và các ngôi nhà.
+Between 1990 and today, the village street became a busy main [[road]]. :: village street → busy main road.
+In one sentence: what happened first? :: The village was changed for cars.|The village got more green spaces.|The village became smaller than before. :: Bãi xe, đường lớn, trạm xăng.
+In one sentence: what does the plan want? :: to give space back to people|to build a second petrol station|to close the school :: Đường không có xe, bãi cỏ, vườn chung.
+The maps show [[how]] Ridley has changed since 1990. (h…) :: show how + câu.
+They also show what the village is expected to look [[like]] in 2040. :: what … look like.
+Which one belongs in the overview? :: The plan would reverse several of these changes.|The petrol station is in the south-west.|The supermarket is opposite the car park. :: Ý chung, không chi tiết.
+Find the mistake: “The maps illustrate how has Ridley changed.” :: has Ridley|how|maps :: Câu hỏi gián tiếp: how <b>Ridley has</b> changed.
+~The school is the only public building that remains. :: the only … that.
+~The plan would return this space to pedestrians. :: return something to somebody.
+--- cloze Step 3 | Put the introduction and the overview together · 12 gaps
+The maps illustrate [[how]] the village of Ridley has changed [[since]] 1990, and [[what]] it is expected to look [[like]] in 2040.
+[[Overall]], a quiet farming village [[was]] turned into a place that is dominated [[by]] cars, [[while]] the plan for 2040 [[would]] give much of this space [[back]] to pedestrians. Only the houses in the south-east have [[not]] changed [[at]] all.
+--- para Your turn: the old airport (introduction and overview) | 70
+C {"kind":"maps","title":"The old airport in Tolland in 1975, today and in 2040","maps":[["1975","tolland:1975"],["Today","tolland:2025"],["Plan for 2040","tolland:2040"]]}
+T Look at the three maps of the old airport in Tolland. Write the introduction and the overview.
+S Introduction | **The maps illustrate how** … **since** … **, and what** … | 25
+S Overview: step 1 | **Overall,** … **was turned into** … | 20
+S Overview: step 2 | **, while the plan for 2040** … | 25
+K All three times are in the introduction
+K There are two steps in the overview
+K No runway, no hangar and no numbers yet
+M The maps illustrate how the site of Tolland airport has developed since 1975, and what it is expected to look like in 2040. / Overall, the airport was turned into a place for sport, culture and free time after the planes had gone, / while the plan for 2040 would convert a large part of the area into a new district with homes, a school and public transport. Some of the green space would remain.
+--- rnew The road they turned back into a river | True / False / Not Given, Notes completion · 12 questions · 20 minutes | What would happen if your mayor took away the busiest road in town? In Seoul, a mayor did exactly that. Fish came!
+rub Questions 1–6: TRUE, FALSE or NOT GIVEN. Questions 7–12: complete the notes. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.
+post Is there a stream or a river under your town? Ask somebody, or look at an old map.
+---
+H Questions 1–6
+T The stream was covered because it was dirty and the area around it was poor. :: TRUE :: Nước <b>bẩn</b>, quanh đó là khu <b>nhà ổ chuột</b>.
+T The elevated road was finished before the stream disappeared. :: FALSE :: Che suối trước, đường trên cao <b>1976</b> mới xong.
+T The shopkeepers were given new shops by the river. :: NOT GIVEN :: Bài <b>không nói</b> họ có được cấp tiệm mới không.
+T After the road had been removed, more cars drove into the centre. :: FALSE :: Xe vào trung tâm <b>giảm</b> hơn hai phần trăm.
+T All of the water in the stream comes from the mountains. :: FALSE :: Nước được <b>bơm</b> lên mỗi ngày.
+T Some people lost out because the area became more expensive. :: TRUE :: Giá đất tăng, <b>tiệm nhỏ</b> phải dời đi.
+H Questions 7–12 · The Cheonggyecheon
+P Length of the elevated road: [[5.6]] kilometres :: Dài <b>5.6</b> cây số.
+P Number of vehicles a day: about [[168,000|168000]] :: Khoảng <b>168,000</b> xe mỗi ngày.
+P The work began in [[2003]] and took just over two years. :: Bắt đầu năm <b>2003</b>.
+P On hot days: up to 5.9 degrees [[cooler]] than a street nearby :: <b>cooler</b>: mát hơn.
+P Number of kinds of fish: from 4 to [[25]] :: Từ 4 lên <b>25</b> loài.
+P Number of passengers on the [[buses]]: up by 15 per cent :: Khách đi <b>buses</b> tăng.
+---
+[A] If you’d stood in the middle of Seoul in the year 2000, you could have looked up at a motorway. It ran above the street like a second sky, and it was always full. If you stand in the same place today, you can look down at a fish. Somebody had taken a road away and put a river in its place. How did that happen?
+[B] To be exact, the river had been there first. For centuries, a stream called the Cheonggyecheon flowed through the heart of the city. Women did their washing in it, and children played in it. {{1 But after the war, in the 1950s, thousands of poor families built their huts along its banks. The water was filthy, and it smelled. The city was ashamed of it.}} In 1958, workers began to cover it with concrete. {{2 When the stream had disappeared, a motorway on tall pillars was built above it. It was finished in 1976}}, {{7 and it was 5.6 kilometres long}}. People were proud of it. It looked like the future.
+[C] The future got old very quickly. {{8 By the end of the century, around 168,000 vehicles were using the road every day.}} It was noisy and grey, and the concrete was beginning to crack. Repairing it would have cost a fortune. Then a man who wanted to become mayor made a surprising promise. He wouldn’t repair the road. He’d pull it down.
+[D] Many people thought that he’d lost his mind. Where would all the cars go? The shopkeepers were furious, too. There were thousands of small shops under the road, and they were afraid of losing their customers. Nevertheless, the man was elected. {{9 In July 2003, the machines arrived, and a little more than two years later, the stream was open to the public.}} There were stepping stones, trees and more than twenty bridges.
+[E] And the cars? This is the part that nobody had expected. {{4 The chaos didn’t come. The number of vehicles that entered the centre didn’t rise. It fell, by a little more than two per cent.}} {{12 At the same time, the city had improved its buses, and the number of passengers went up by fifteen per cent.}} It seems that traffic isn’t like water, after all. If you take away its bed, some of it simply stays at home.
+[F] The other results were easier to see. {{10 On hot days, it was between three and six degrees cooler by the stream than in a street nearby, with a difference of up to 5.9 degrees.}} {{11 Scientists counted four kinds of fish at the beginning and 25 a few years later.}} There were more birds, more insects and a great many more people with an ice cream. On average, 64,000 visitors came every day.
+[G] Is it a fairy tale, then? Not quite. {{5 The stream has hardly any water of its own. About 120,000 tons have to be pumped into it every day}}, from a larger river and from the underground stations. “It’s a very long fountain,” say the critics, and they have a point. {{6 The price of land nearby went up by as much as fifty per cent, and a lot of the small shops had to go.}} The people who had sold tools and shoes there for forty years can’t afford the area any more.
+[H] Still, on a summer evening, it’s hard to be angry with a fountain that’s almost six kilometres long. Children take off their shoes. Old men put their feet into the water and talk about the motorway as if it had been a dinosaur. It was huge, they say. It was loud. And then, one day, it was gone.
+--- rlex
+bank | noun | the land along the side of a river | bờ sông | the side of a river | We sat on the [[bank]] and threw bread to a very fat duck.
+filthy | adjective | very dirty | rất bẩn, dơ dáy | extremely dirty | His boots were [[filthy]], but his socks were like snow.
+ashamed | adjective | feeling bad because of something embarrassing | xấu hổ | embarrassed | He was [[ashamed]] of his old slippers, so he hid his feet.
+concrete | noun | a hard grey building material | bê tông | a grey building material | There are three paw prints in the wet [[concrete]].
+pillar | noun | a tall, strong post that holds something up | cột trụ | a strong post | She hid behind a [[pillar]] until the singer had finished.
+crack | verb | to break so that a thin line appears | nứt | break a little | The plate [[cracked]] when Aunt Vera looked at it.
+furious | adjective | extremely angry | giận dữ | very angry | The goose was [[furious]], and the postman was fast.
+elect | verb | to choose somebody by voting | bầu chọn | vote for | They [[elected]] the baker, because everybody liked his rolls.
+fountain | noun | a structure that sends water into the air | đài phun nước | water jumps out of it | Somebody had put soap into the [[fountain]].
+afford | verb | to have enough money for something | đủ tiền cho | have the money for | I can’t [[afford]] a castle, so I rent half a garage.
+--- rtrans
+It ran above the street like a second sky. :: Nó chạy phía trên con phố như bầu trời thứ hai.|Nó chạy qua phố và lên tới tận trời.|Con phố chạy nhanh tới mức thấy hai bầu trời. :: run above: chạy phía trên.
+To be exact, the river had been there first. :: Nói cho đúng thì con sông đã có ở đó trước.|Con sông đầu tiên nằm đúng ở chỗ đó.|Chính xác thì người ta tới con sông đó lần đầu. :: to be exact: nói cho đúng.
+The city was ashamed of it. :: Thành phố xấu hổ vì nó.|Thành phố làm nó xấu đi.|Thành phố tự hào về nó. :: be ashamed of: xấu hổ vì.
+The future got old very quickly. :: Tương lai ấy cũ đi rất nhanh.|Trong tương lai, ai cũng già rất nhanh.|Người già đi tới tương lai rất nhanh. :: get old: cũ đi.
+Repairing it would have cost a fortune. :: Nếu sửa nó thì sẽ tốn cả một gia tài.|Sửa nó là cả một sự may mắn.|Người ta đã tốn cả gia tài để sửa nó. :: would have cost: giả định, chưa xảy ra.
+Many people thought that he’d lost his mind. :: Nhiều người nghĩ ông ấy mất trí rồi.|Nhiều người nghĩ ông ấy quên mang đồ.|Nhiều người không để tâm tới ông ấy. :: lose one’s mind: mất trí.
+This is the part that nobody had expected. :: Đây là phần mà không ai ngờ tới.|Đây là phần mà ai cũng mong đợi.|Không ai chờ tới hết phần này. :: nobody had expected: không ai ngờ.
+It seems that traffic isn’t like water, after all. :: Hóa ra xe cộ không giống như nước.|Có vẻ xe cộ không thích nước.|Sau mọi chuyện, xe cộ chìm trong nước. :: after all: hóa ra.
+The stream has hardly any water of its own. :: Con suối gần như không có nước của riêng nó.|Con suối có nước rất cứng.|Con suối có rất nhiều nước của riêng nó. :: hardly any: hầu như không.
+“It’s a very long fountain,” say the critics, and they have a point. :: Người chê nói: “Đó là một đài phun nước rất dài”, và họ nói cũng có lý.|Người chê nói: “Đó là một đài phun nước rất dài”, và họ được một điểm.|Người chê chỉ tay và nói: “Đài phun nước này dài quá”. :: have a point: nói có lý.
+Still, on a summer evening, it’s hard to be angry with a fountain that’s almost six kilometres long. :: Dù vậy, vào một tối mùa hè, khó mà giận một đài phun nước dài gần sáu cây số.|Vào tối mùa hè yên tĩnh, người ta giận vì đài phun nước dài sáu cây số.|Tối mùa hè vẫn khó đi bộ hết đài phun nước dài gần sáu cây số. :: Still đầu câu: dù vậy.
+Old men talk about the motorway as if it had been a dinosaur. :: Mấy ông cụ kể về con đường cao tốc như thể nó từng là một con khủng long.|Mấy ông cụ kể rằng con khủng long từng chạy trên đường cao tốc.|Mấy ông cụ hỏi con khủng long về đường cao tốc. :: as if: như thể.
+=== 26
+--- use
+The ___ asked for our tickets, and my aunt offered him a sandwich. :: inspector|connection|detour :: <b>ticket inspector</b>: người soát vé.
+Is this seat [[vacant]], or is the hat yours? (v…) :: <b>vacant</b>: còn trống.
+Trams are very [[frequent]] here: one every four minutes. (FREQUENCY) :: <b>frequent</b>: thường xuyên.
+We ran like rabbits, but we still missed our ___. :: connection|season ticket|inspector :: <b>miss a connection</b>: lỡ chuyến nối.
+The road was full of sheep, so we had to make a ___. :: detour|cancel|vacancy :: <b>make a detour</b>: đi đường vòng.
+After a [[hectic]] morning, she drank her coffee in the lift. (h…) :: <b>hectic</b>: bận rộn, hối hả.
+With a ___ ticket, you can travel as often as you like for a whole year. :: season|single|vacant :: <b>season ticket</b>: vé dài hạn.
+All ferries have been [[cancelled|canceled]] because of a whale. (CANCEL) :: <b>cancel</b>: hủy.
+Could you drop me [[off]] at the corner? My hair looks better on foot. :: <b>drop off</b>: cho xuống xe.
+The hotel sign said “No [[vacancies]]”, but the dog smiled at us. (VACANT) :: <b>vacancy</b>: phòng trống.
+How [[frequently]] does this bus run? (FREQUENT) :: <b>frequently</b>: thường xuyên.
+Her flight was delayed, and mine was ___, so we played chess. :: cancelled|vacant|hectic :: <b>be cancelled</b>: bị hủy.
+--- gram Journey, trip, travel or way? | Four words and their neighbours · 12 questions | “We made a nice travel.” No, you didn’t. You went on a nice trip!
+R journey | from A to B · a long / tiring / safe **journey** | The **journey** took all night.
+R trip | there and back · go **on a trip** · a school / business **trip** | We went **on a trip** to the zoo.
+R travel | the general idea · no **a**, no plural · also a verb | Space **travel** is expensive.
+R way | the route · **on the way** · **in the way** · **lose your way** | The sofa was **in the way**.
+The ___ from Oslo to Rome took three days and two flat tyres. :: journey|travel|way :: Chuyến đi từ A tới B.
+She’s on a business ___, and the cat is the boss now. :: trip|travel|way :: <b>business trip</b>: chuyến công tác.
+Air ___ has become much cheaper. :: travel|trip|journey :: Nói chung: air travel.
+Could you move your elephant? It’s in the [[way]]. :: <b>in the way</b>: cản đường.
+On the ___ home, he bought a fish and a violin. :: way|journey|travel :: <b>on the way home</b>.
+We went ___ a day trip to the salt mine. :: on|to|for :: <b>go on a trip</b>.
+Have a safe [[journey]], and call me when you get there! (j…) :: <b>Have a safe journey</b>.
+He lost his [[way]] in his own garden. (w…) :: <b>lose one’s way</b>: lạc đường.
+Find the mistake: “Travels broaden the mind.” :: Travels|broaden|mind :: travel không có số nhiều ở đây.
+Find the mistake: “We made a trip with the school last week to a farm.” :: made|with|last :: <b>went on</b> a trip.
+~Could you tell me the way to the harbour? :: tell somebody the way.
+~The return journey seemed much shorter. :: seem + tính từ.
+--- build Build your writing – The village of Ridley (from 1990 to today) | Step 2: sentences · Step 3: one body paragraph | One corner after the other: first the west, then the east. Mind the traffic!
+C {"kind":"maps","title":"The village of Ridley in 1990, today and in 2040","maps":[["1990","ridley:1990"],["Today","ridley:2025"],["Plan for 2040","ridley:2040"]]}
+The village green in the north-west was ___ by a car park. :: replaced|converted|made way :: be replaced by.
+The pond disappeared, and a petrol station was built in its [[place]]. (p…) :: in its place: ở chỗ đó.
+The farm made [[way]] for a supermarket. :: make way for.
+Where exactly is the school? :: south of the car park|north of the car park|east of the main road :: Trường nằm phía nam bãi xe.
+The narrow street that ran through the village was [[widened]]. (WIDE) :: widen: mở rộng.
+There is now a petrol station ___ the pond used to be. :: where|which|there :: where … used to be.
+[[While]] the western side changed completely, the houses in the south-east stayed the same. (W…) :: While: trong khi.
+Find the mistake: “The supermarket was built in the site of the farm.” :: in|built|farm :: <b>on</b> the site of.
+~The school and the houses have not changed. :: hiện tại hoàn thành.
+~The village street became a busy main road. :: became + danh từ.
+--- cloze Step 3 | Put the body paragraph together · 12 gaps
+The most striking change [[was]] that the quiet village street [[became]] a busy main road. To the west [[of]] it, the village green was [[replaced]] by a large car park, and a petrol station was built [[where]] the pond used to [[be]]. Only the school [[between]] them is still in the [[same]] place.
+On the [[other]] side of the road, the farm made [[way]] for a supermarket, [[while]] the houses [[south]] of it have not changed.
+--- para Your turn: the old airport (from 1975 to today) | 75
+C {"kind":"maps","title":"The old airport in Tolland in 1975, today and in 2040","maps":[["1975","tolland:1975"],["Today","tolland:2025"],["Plan for 2040","tolland:2040"]]}
+T What happened to the airport between 1975 and today? Write one body paragraph.
+S The most striking change | **The most striking change was that** … | 20
+S North of the road | **To the north of the road,** … **was converted into** … **, while** … | 30
+S South of the road | **South of the road,** … **where** … **used to be** | 25
+K Every place has a position
+K Three different verbs for the changes
+K Nothing about 2040
+M The most striking change was that the planes disappeared, and the runway was turned into a cycle track. / To the north of the road, the old hangar was converted into a climbing hall and the terminal into a museum, while the car park in the north-east made way for vegetable gardens. / South of the road, there is now a park with trees where there used to be nothing but grass. The airport road itself still runs from west to east.
+--- rnew The biggest map in the world | Multiple choice, Sentence completion, True / False / Not Given · 12 questions · 20 minutes | Your phone knows the way. But does your brain? In London, some people carry 25,000 streets around in their heads!
+rub Questions 1–4: choose the correct letter, A, B, C or D. Questions 5–8: complete the sentences. Choose ONE WORD ONLY from the passage for each answer. Questions 9–12: TRUE, FALSE or NOT GIVEN.
+post Could you describe the way from your home to the next station without a map? Try it with a partner.
+---
+H Questions 1–4
+C Why was the Knowledge introduced? | Visitors had complained about drivers who got lost. | There were too many taxis in London. | The streets of London had been renamed. | Horses needed shorter ways. :: A :: Khách <b>phàn nàn</b> tài xế không biết đường.
+C What is unusual about the Blue Book? | It has no maps. | Its cover isn’t blue. | It can’t be bought. | It was written by a policeman. :: B :: Cuốn sách <b>màu hồng</b>.
+C What happens if a candidate does well in the oral exams? | They get a better car. | They have to answer in writing. | They’re invited again after a shorter time. | They can choose the examiner. :: C :: Khoảng cách giữa hai lần thi <b>ngắn dần</b>.
+C What did the second study show? | The hippocampus had grown only in those who passed. | Everybody’s hippocampus had grown. | Bus drivers have the largest hippocampus. | Older people can’t learn the streets. :: A :: Chỉ người <b>thi đậu</b> mới thay đổi.
+H Questions 5–8
+P Students have to know around 25,000 streets and about 20,000 [[landmarks]]. :: <b>landmarks</b>: địa danh.
+P Most students learn the streets on a [[scooter]]. :: Học bằng xe <b>scooter</b>.
+P To find the straightest way, some students put a piece of [[cotton|thread]] on the map. :: Căng sợi <b>cotton</b> trên bản đồ.
+P Scientists compared the drivers with birds and [[squirrels]] that hide their food. :: So với chim và <b>squirrels</b>.
+H Questions 9–12
+T Bus drivers showed the same change in the brain as taxi drivers. :: FALSE :: Tài xế xe buýt <b>không có</b> thay đổi này.
+T Taxi drivers were better than other people at every kind of memory test. :: FALSE :: Có loại bài nhớ họ làm <b>kém hơn</b>.
+T After retirement, the change may slowly disappear. :: TRUE :: Nghỉ hưu rồi thì vùng não đó có vẻ <b>nhỏ lại</b>.
+T Fewer young people want to learn the Knowledge because of phones. :: NOT GIVEN :: Bài <b>không nói</b> số người học tăng hay giảm.
+---
+[A] On a wet Sunday morning, a man on a scooter stops at a corner in the north of London. He looks at a pub, a church and a shop that sells keys. He says their names aloud, writes something down and drives on. He isn’t lost. He’s learning. In two or three years, if everything goes well, he’ll be allowed to drive a black taxi.
+[B] To get there, he has to pass an exam that’s simply called “the Knowledge”, and it may be the hardest exam for drivers in the world. {{5 He needs to know around 25,000 streets within six miles of Charing Cross, and about 20,000 landmarks as well: hotels, hospitals, theatres, statues.}} A phone isn’t allowed. Everything has to be in his head.
+[C] The idea is older than the car. {{1 In 1851, visitors from all over the world came to London for the Great Exhibition, and many of them were furious. The men who drove the cabs, with a horse in front, had no idea where anything was.}} The complaints reached the head of the police, and he decided that drivers should be tested. They’ve been tested ever since.
+[D] Students begin with a list of 320 routes, which can be found in the so-called Blue Book. {{2 Don’t look for a blue one, though. It’s pink.}} The very first route leads from Manor House Station to Gibson Square. It’s less than three miles long, and every taxi driver in London can say it like a poem. {{6 Most students ride the routes on a scooter, in all kinds of weather}}, and some of them cover more than ten thousand miles. {{7 At home, they pull a piece of cotton across a big map to find the straightest line between two points.}}
+[E] Then come the exams, which are all oral. You put on your best suit, and you sit down opposite a polite person, who names two places. You describe the way, street by street, turn by turn, without hesitating. {{3 At first, you’re invited every fifty-six days. If you do well, it’s every twenty-eight, and in the end every twenty-one.}} It goes on and on like this. The whole thing usually takes between two and four years, and many people give up.
+[F] What does all this do to a brain? That’s what the scientist Eleanor Maguire wanted to know. {{8 It was known that some birds and squirrels, which have to remember where they’ve hidden their food, have a large hippocampus.}} That’s a part of the brain that deals with memory and with places. In 2000, she showed that in London’s taxi drivers, one end of it was larger than in other people. {{9 In bus drivers, who follow the same route every day, she didn’t find this.}}
+[G] But perhaps people with such a brain simply become taxi drivers? So Maguire’s team went further. They examined seventy-nine students before they’d started to learn and again a few years later. By then, thirty-nine of them had passed. {{4 At the beginning, there had been no difference between them and the others. Now, there was: in those who had passed, and only in them, the hippocampus had grown.}} An adult brain, it seems, can still change its furniture.
+[H] There’s a price, however. {{10 In another kind of memory test, in which they had to copy a complicated drawing from memory, the drivers did worse than other people.}} {{11 And when they retire, the effect seems to shrink again.}} The brain is like a garden, one might say. If you stop working in it, the weeds come back.
+[I] Meanwhile, the man on the scooter has reached Gibson Square. His hands are cold. He could have looked at his phone, which would have told him the way in two seconds. But a phone can’t tell you about the pub with the three-legged dog. He writes it down, turns round and starts again.
+--- rlex
+statue | noun | a stone or metal figure of a person or an animal | bức tượng | a stone figure | The [[statue]] of the poet has a pigeon on its head.
+complaint | noun | words that say that you aren’t satisfied | lời phàn nàn | words of an angry customer | We’ve had only one [[complaint]] about the trumpet.
+route | noun | the way from one place to another | lộ trình | the way | The shortest [[route]] goes through a swamp.
+cover | verb | to travel a certain distance | đi được (quãng đường) | travel | The snail [[covered]] two metres before lunch.
+cotton | noun | thin thread that you use for sewing | chỉ may | thread | He tied the button on with blue [[cotton]].
+suit | noun | a jacket and trousers of the same material | bộ com-lê | formal clothes | His only [[suit]] has a hole, but it’s a small one.
+hesitate | verb | to wait a moment because you aren’t sure | ngập ngừng | wait for a moment | She [[hesitated]] and then jumped into the lake.
+hide | verb | to put something where nobody can find it | giấu | put it in a secret place | The dog [[hides]] my shoes, but only the left ones.
+shrink | verb | to become smaller | co lại, nhỏ lại | become smaller | My jumper [[shrank]], and now it fits the cat.
+weed | noun | a wild plant that you don’t want in your garden | cỏ dại | an unwanted plant | The [[weeds]] are doing better than the tomatoes.
+--- rtrans
+He says their names aloud, writes something down and drives on. :: Anh đọc to tên của chúng, ghi gì đó rồi chạy tiếp.|Anh gọi to tên mọi người, viết thư rồi lái xe lên.|Anh đọc thầm tên của chúng rồi dừng xe lại. :: drive on: chạy tiếp.
+It may be the hardest exam for drivers in the world. :: Đó có lẽ là kỳ thi khó nhất thế giới dành cho tài xế.|Đó là kỳ thi cho những tài xế cứng nhất thế giới.|Tháng Năm là kỳ thi khó nhất cho tài xế. :: may be: có lẽ là.
+Everything has to be in his head. :: Mọi thứ phải nằm trong đầu anh ấy.|Mọi người phải đội cho anh ấy cái gì đó.|Anh ấy phải dẫn đầu mọi thứ. :: in his head: nhớ trong đầu.
+The idea is older than the car. :: Ý tưởng này có trước cả xe hơi.|Ý tưởng này là của chiếc xe cũ.|Xe càng cũ thì ý tưởng càng hay. :: older than: có trước.
+They’ve been tested ever since. :: Từ đó tới nay họ luôn phải thi.|Họ chưa từng phải thi lần nào.|Họ đã thi một lần từ rất lâu. :: ever since: từ đó tới nay.
+Every taxi driver in London can say it like a poem. :: Tài xế taxi nào ở London cũng đọc thuộc nó như một bài thơ.|Tài xế taxi nào ở London cũng thích làm thơ.|Tài xế taxi ở London nói chuyện hay như thơ. :: say it like a poem: đọc thuộc như thơ.
+You describe the way, street by street, turn by turn, without hesitating. :: Bạn tả đường đi, từng con phố, từng chỗ rẽ, không ngập ngừng.|Bạn đi từng con phố và quay lại mà không ngập ngừng.|Bạn tả từng con phố cho tới khi người ta quay đi. :: street by street: từng con phố.
+What does all this do to a brain? :: Tất cả những điều này tác động thế nào lên bộ não?|Bộ não làm tất cả những điều này để làm gì?|Ai làm tất cả những điều này bằng não? :: do to: tác động lên.
+An adult brain, it seems, can still change its furniture. :: Hóa ra bộ não người lớn vẫn có thể tự sắp xếp lại.|Người lớn có vẻ vẫn hay quên đồ đạc.|Người lớn vẫn nghĩ tới việc mua bàn ghế. :: Hình ảnh ẩn dụ: não vẫn thay đổi được.
+There’s a price, however. :: Tuy nhiên, điều đó cũng có cái giá của nó.|Tuy nhiên, giá tiền được ghi ở đó.|Dù sao thì ở đó cũng có giải thưởng. :: a price: cái giá phải trả.
+He could have looked at his phone. :: Anh ấy đã có thể xem điện thoại, nhưng không xem.|Anh ấy đã xem được điện thoại.|Có lẽ anh ấy đang xem điện thoại. :: could have + V3: đã có thể mà không làm.
+But a phone can’t tell you about the pub with the three-legged dog. :: Nhưng điện thoại không kể cho bạn nghe về quán rượu có con chó ba chân.|Nhưng con chó ba chân ở quán rượu không có điện thoại.|Nhưng quán rượu có chó ba chân không cho gọi điện thoại. :: tell you about: kể về.
+=== 27
+--- use
+The path goes up a steep [[slope]], and there’s no handrail. (s…) :: <b>slope</b>: con dốc.
+Two hundred goats live on the ___ above the village. :: hillside|cable|investment :: <b>hillside</b>: sườn đồi.
+The lift hangs on a single steel [[cable]]. Don’t think about it. (c…) :: <b>cable</b>: dây cáp.
+The balloon [[descended]] slowly and landed in our soup. (DESCENT) :: <b>descend</b>: hạ xuống.
+She grew up in one of the most ___ areas of the city and became its mayor. :: deprived|vacant|hectic :: <b>deprived area</b>: khu khó khăn.
+A good mattress is an [[investment]] in your mood. (INVEST) :: <b>an investment in</b>: sự đầu tư vào.
+City ___ often forget how dark a night can be. :: dwellers|drivers of|hillsides :: <b>city dweller</b>: người thành phố.
+After the landslide, the village was ___ off for a week. :: cut|put|set :: <b>be cut off</b>: bị cô lập.
+I’m looking forward to [[meeting]] your famous parrot. (meet) :: <b>look forward to</b> + V-ing.
+The plane began its [[descent]], and everybody put their shoes on. (DESCEND) :: <b>descent</b>: sự hạ xuống.
+The city has ___ millions in new cable cars. :: invested|descended|cut off :: <b>invest in</b>: đầu tư vào.
+He’s looking ___ to the weekend, and it’s only Monday. :: forward|up|after :: <b>look forward to</b>: mong chờ.
+--- gram Plans | due to, set to, will have been · 12 questions | “Is the bridge finished?” “It’s due to open.” “When?” “It’s due to open.” That’s a very careful mayor!
+R will / going to | **will be** + V3 · **is going to be** + V3 | A school **will be built** here.
+R be + to | **is due to** · **is set to** · **is expected to** + verb | The pool **is due to open** in June.
+R by 2040 | **By 2040, … will have** + V3 · passive: **will have been** + V3 | **By 2040**, the road **will have disappeared**.
+R carefully | **would** · the **proposed** … · **under the plan** | The plan **would** create more space.
+The new bridge is ___ to open in spring. :: due|likely that|will :: <b>be due to</b> + V: dự kiến.
+Under the plan, the car park will [[be]] turned into a lake. (be) :: will be + V3.
+By the time you read this, I ___ the cake. :: will have eaten|will eat|ate :: will have + V3: đã xong trước lúc đó.
+By 2040, two hundred trees will have been [[planted]]. (plant) :: will have been + V3.
+The ___ tram line would run past my bedroom. :: proposed|proposing|propose :: <b>proposed</b>: được đề xuất.
+The old pool is [[expected]] to close next year. (EXPECT) :: be expected to: dự kiến.
+Find the mistake: “The library is going to built in 2030.” :: built|going|is :: going to <b>be</b> built.
+Find the mistake: “By 2040, the road will has disappeared.” :: has|By|disappeared :: will <b>have</b>.
+The plans are [[set]] to change again after the election. (s…) :: be set to: sắp.
+Which one is the most careful? :: The plan would create more jobs.|The plan creates more jobs.|The plan created more jobs. :: would: chưa chắc chắn.
+~The station is due to be extended. :: be due to be + V3.
+~By then, the cable car will have opened. :: will have + V3.
+--- build Build your writing – The village of Ridley in 2040 | Step 2: sentences · Step 3: the plan | The village green comes home! And the cars? They’re going to see the village from behind.
+C {"kind":"maps","title":"The village of Ridley in 1990, today and in 2040","maps":[["1990","ridley:1990"],["Today","ridley:2025"],["Plan for 2040","ridley:2040"]]}
+[[Under]] the plan for 2040, the main road will be closed to cars. (U…) :: Under the plan: theo kế hoạch.
+Where will the cars go? :: on a new road in the east|through the village green|past the petrol station :: Con đường mới ở phía đông.
+The car park is going to ___ a village green once again. :: become|becoming|be become :: be going to + V.
+The village green will return, [[as]] it was in 1990. (a…) :: as it was: như trước đây.
+The petrol station is due to be replaced by a [[garden]] that everybody can use. :: garden for all.
+The school will be [[extended]]. (EXTEND) :: larger school.
+Which place will stay exactly as it is? :: the supermarket|the petrol station|the main road :: Siêu thị giữ nguyên.
+Find the mistake: “By 2040, the petrol station will have disappear.” :: disappear|will|station :: will have + V3: <b>disappeared</b>.
+~A new road will be built in the east. :: will be + V3.
+~The supermarket is the only new building that remains. :: the only … that.
+--- cloze Step 3 | Put the plan paragraph together · 12 gaps
+[[Under]] the plan for 2040, the main road is [[going]] to be closed to cars, and a new road [[will]] be built in the east [[instead]]. The car park will [[once]] again become a village green, [[as]] it was in 1990, and the petrol station is [[due]] to be replaced [[by]] a garden for all.
+The school, [[which]] has not changed since 1990, will be [[extended]]. The supermarket and the houses, [[however]], will [[remain]] where they are.
+--- para Your turn: the old airport in 2040 | 75
+C {"kind":"maps","title":"The old airport in Tolland in 1975, today and in 2040","maps":[["1975","tolland:1975"],["Today","tolland:2025"],["Plan for 2040","tolland:2040"]]}
+T What’s planned for the old airport? Write one body paragraph about 2040.
+S The biggest change | **Under the plan for 2040,** … **is going to be built** … | 25
+S What else is new | … **will be replaced by** … **, and** … **is due to** … | 30
+S What stays | … **, however, will remain** … | 20
+K You used three different ways to talk about the future
+K Every place has a position
+K One sentence says what stays
+M Under the plan for 2040, a district with 500 new homes is going to be built in the south-east, where the eastern half of the cycle track is today. / The airport road will be replaced by a tram line, and the vegetable gardens are due to make way for a school. A lake is also planned in the south-west, in a part of the park. / The climbing hall and the museum, however, will remain where they are, and so will the trees in the south.
+--- lex
+shift | noun | a period of work in a factory, a hospital or a bus | ca làm việc | a period of work | After the night [[shift]], the baker sleeps until noon.
+strict | adjective | demanding that rules are followed | nghiêm khắc | not relaxed about rules | My piano teacher was [[strict]], but her cookies were soft.
+divorce | noun | the legal end of a marriage | ly hôn | the end of a marriage | They share the dog after the [[divorce]].
+fall asleep | phrase | to start to sleep | ngủ thiếp đi | go to sleep | He can [[fall asleep]] on a horse.
+complain | verb | to say that you aren’t satisfied | phàn nàn | say that you’re unhappy | The guests [[complained]] about the noise of the sea.
+engine | noun | the part that makes a vehicle move | động cơ | the motor | The [[engine]] coughed twice and died.
+offended | adjective | hurt by what somebody has said or done | phật lòng | hurt | She was [[offended]] because nobody tried her jelly.
+poppy seed | noun | a tiny black seed that’s used on bread | hạt anh túc | a tiny black seed | There’s a [[poppy seed]] between your teeth.
+cemetery | noun | a place where dead people are buried | nghĩa trang | a place with graves | The quietest neighbours live in the [[cemetery]].
+just in case | phrase | because something might happen | phòng khi | because you never know | Take an umbrella, [[just in case]].
+--- lmiss
+Question 1 – “If I’m awake anyway, I might as well drive one.” Ben’s problem was ___. :: sleep|money|traffic :: Ông không ngủ được.
+Question 2 – “That’s nice, of course … But what keeps me going is …” The answer comes ___. :: after “but”|before “but”|at the beginning :: Ý chính nằm sau but.
+Question 3 – “as long as the song has an end” means that singing is ___. :: allowed|forbidden|expected :: as long as: miễn là.
+Question 4 – “ask them before you set off where they live” – what should the driver find out? :: where they get off|what they earn|why they’re tired :: Hỏi họ xuống ở đâu.
+Question 5 – “a colleague of mine once found …” Is this about Ben? :: No, about somebody else.|Yes, about Ben.|Nobody knows. :: Của đồng nghiệp, không phải của Ben.
+Question 6 – “You’ll hear that stop before you see it.” So it’s very ___. :: loud|dark|far :: Nghe thấy trước khi nhìn thấy.
+Question 7 – “give them two more minutes” means: ___ :: wait|drive faster|get out :: Đợi thêm hai phút.
+Question 10 – “not a single person has got on” means ___. :: nobody|one person|only couples :: not a single: không một ai.
+--- lseg
+1 :: What did Ben do before he became a bus driver? :: He counted cars at night.|He sold beds.|He drove a taxi. :: I used to lie in bed and count the cars outside.
+2 :: What happens at three in the morning? :: People talk honestly.|People look at their phones.|The streets get louder. :: At three in the morning, they tell you the truth.
+3 :: How does Ben know about the pizza? :: He has smelled it himself.|He has read about it in the rules.|A passenger complained. :: I know what I’m talking about.
+5 :: Who is Ben still looking for? :: a woman called Rose|a man with no teeth|the owner of a tuba :: I’m still looking for Rose.
+6 :: Why is the theatre so loud? :: The passengers sing after the opera.|The engine is broken there.|There’s a lot of traffic. :: If there’s been an opera, all of them sing.
+7 :: When is the bus supposed to leave the hospital? :: one minute after the shift ends|at midnight|two minutes before the shift ends :: at twelve thirty-one.
+8 :: What does Ben get from Mr Lund? :: something to eat|a letter|a new ticket :: with a paper bag. The ones with poppy seeds are the best.
+10 :: Why does the bus stop at the cemetery? :: because it’s on the plan|because Ben lives there|because many people get off :: It’s on the plan, so we have to stop there.
+--- ldic
+Ben :: My wife says that it’s the best [[idea]] I’ve ever had.
+Ben :: But what keeps me going is the [[talking]].
+Ben :: We’re not as [[strict]] as the day buses.
+Ben :: A [[pizza]] at the back smells for three days.
+Ben :: Then you can [[wake]] them up in time.
+Ben :: If you ever [[meet]] her, please call me.
+Ben :: The late [[shift]] finishes at half past twelve.
+Ben :: I always say good evening, just in [[case]].
+=== 28
+--- use
+Turn left at the next [[junction]], please. The other left. (j…) :: <b>junction</b>: giao lộ.
+He drove around the ___ four times because he liked the flowers. :: roundabout|kerb|hazard :: <b>roundabout</b>: vòng xoay.
+She sat down on the [[kerb]] and ate her sandwich. (k…) :: <b>kerb</b>: lề đường.
+The bus had to ___ hard because of a hedgehog. :: brake|abandon|collide :: <b>brake hard</b>: thắng gấp.
+Two shopping trolleys were involved in a minor [[collision]]. (COLLIDE) :: <b>collision</b>: va chạm.
+Loose carpets are a [[hazard]] for grandmothers and butlers. (h…) :: <b>hazard</b>: mối nguy hiểm.
+Be [[cautious]] with this soup. It bites. (CAUTION) :: <b>cautious</b>: cẩn thận.
+They had to ___ the car and walk to the wedding. :: abandon|brake|slow :: <b>abandon</b>: bỏ lại.
+Slow ___! The ducks are crossing. :: down|off|out :: <b>slow down</b>: chậm lại.
+He opened the box very [[cautiously]]. Nothing jumped out. (CAUTIOUS) :: <b>cautiously</b>: một cách cẩn thận.
+An [[abandoned]] umbrella is the saddest thing in the world. (ABANDON) :: <b>abandoned</b>: bị bỏ rơi.
+A wet banana skin can be extremely [[hazardous]]. (HAZARD) :: <b>hazardous</b>: nguy hiểm.
+--- gram Still, no longer, once again | Three periods of time · 12 questions | My hair was long. It’s no longer long. Next year, it’ll be long once again. That’s what hope looks like!
+R Goes on | **still** before the verb, after **be** · **remain** + adjective | He **still lives** there. It’s **still** raining.
+R Is over | **no longer** + verb · not … **any more** | She **no longer** works here.
+R Comes back | **once again** · **return** · **as it did / as it was** | The stream is **once again** clean.
+R Until when | **until** · **by** · **since** · **so far** | **So far**, nobody has complained.
+Grandpa is 94, and he ___ rides his bicycle. :: still|no longer|any more :: still trước động từ thường.
+We don’t sell candles any [[more]], only lamps. (m…) :: not … any more.
+The cinema is ___ longer a cinema. It’s a gym. :: no|not|any :: no longer: không còn.
+After a year in the garage, the piano is once [[again]] in the living room. (a…) :: once again.
+The shop stays open ___ midnight. :: until|by|since :: until: cho tới.
+I have to give the book back [[by]] Monday. Sunday would be better. (by / until) :: by: chậm nhất là.
+[[So]] far, only the cat has used the new sofa. (S…) :: so far: cho tới nay.
+Everything changed, but the clock [[remained]] in its place. (REMAIN) :: remain: vẫn ở.
+Find the mistake: “He doesn’t no longer eat meat.” :: doesn’t|longer|meat :: no longer đã mang nghĩa phủ định: he <b>no longer eats</b>.
+Find the mistake: “My aunt still is angry about the vase.” :: still is|angry|about :: be đứng trước: <b>is still</b>.
+~The old bridge is no longer safe. :: no longer sau be.
+~Nobody has found the key so far. :: so far cuối câu.
+--- build Build your writing – The village of Ridley (three periods, one sentence) | Step 2: sentences · Step 3: the links of a whole report | One green, one car park, one green. Can you get all of that into one sentence? Breathe in!
+C {"kind":"maps","title":"The village of Ridley in 1990, today and in 2040","maps":[["1990","ridley:1990"],["Today","ridley:2025"],["Plan for 2040","ridley:2040"]]}
+What was [[once]] a pond is now a petrol station. (o…) :: What was once … is now.
+… and it’s ___ to become a garden for all. :: due|will|once :: be due to.
+The village green, which was replaced by a car park, will [[return]] under the plan. (r…) :: return: trở lại.
+Which sentence covers all three periods? :: The quiet street became a main road, but it will be free of cars by 2040.|The farm was replaced by a supermarket.|The school will be larger in 2040. :: Ba thời điểm.
+Many of these changes would be [[reversed]] by the plan. (REVERSE) :: be reversed.
+[[Throughout]] the whole period, the houses in the south-east stay the same. (T…) :: throughout: suốt.
+The plan for 2040, by ___, takes the cars out of the village. :: contrast|opposite|difference :: by contrast.
+Find the mistake: “What was once a farm is now a supermarket and will remained one.” :: remained|once|now :: will <b>remain</b>.
+~The pond, however, will not come back. :: however giữa hai dấu phẩy.
+~Cars will no longer drive through the village. :: will no longer + V.
+--- cloze Step 3 | Put the links of a whole report together · 12 gaps
+[[Overall]], Ridley was rebuilt for cars, [[while]] the plan would give the village [[back]] to the people who live there.
+[[Since]] 1990, the quiet village street [[has]] become a busy main road, and the village green [[has]] made way for a car park.
+Many of these changes [[would]] be reversed [[by]] the plan. What was [[once]] a village green and is [[now]] a car park will become a green again. The pond, [[however]], will [[not]] return.
+--- para Your turn: the old airport, one place at a time | 80
+C {"kind":"maps","title":"The old airport in Tolland in 1975, today and in 2040","maps":[["1975","tolland:1975"],["Today","tolland:2025"],["Plan for 2040","tolland:2040"]]}
+T Choose three places on the maps. Write one sentence for each of them, with all three periods.
+S The runway | **What was once** … **is now** … **, and** … | 30
+S The car park | **The car park, which** … **, is due to** … | 25
+S Your own place | … **still** … · **no longer** … · **throughout** … | 25
+K There are three periods in every sentence
+K The verbs show what’s past, present and planned
+K You used “still”, “no longer” or “throughout”
+M What was once the runway is now a cycle track, and while the western half of it will remain, the eastern half is going to be covered with new homes. / The car park, which was turned into vegetable gardens after the airport had closed, is due to become the site of a school by 2040. / The old terminal no longer serves passengers, as it was converted into a museum, and it will still be a museum when the trams arrive in 2040.
+--- lex
+helmet | noun | a hard hat that protects your head | mũ bảo hộ | it protects your head | He wears a [[helmet]] when he feeds the ostrich.
+dig | verb | to make a hole in the ground | đào | make a hole in the ground | The dog [[dug]] a hole and found our spoons.
+run out | phrasal verb | to be used up so that nothing is left | cạn, hết | be used up | The milk [[ran out]], so we put juice in our tea.
+plumber | noun | a person who repairs water pipes | thợ ống nước | he repairs pipes | The [[plumber]] sang while the kitchen filled with water.
+splash | noun | the sound of something falling into water | tiếng rơi tõm xuống nước | the sound of water | There was a [[splash]], and then there was one wet waiter.
+weigh | verb | to have a certain weight | cân nặng | have a weight of | Her handbag [[weighs]] more than she does.
+bat | noun | a small animal that flies at night | con dơi | it flies at night | A [[bat]] lives in our letter box.
+signal | noun | what your phone needs to work | sóng điện thoại | the phone needs it | You only get a [[signal]] on top of the cow shed.
+smuggler | noun | a person who brings goods into a country secretly | kẻ buôn lậu | he brings in goods secretly | The [[smuggler]] had forty cheeses under his coat.
+crowded | adjective | full of people | đông đúc | full of people | The lift was so [[crowded]] that nobody could sneeze.
+--- lmiss
+Question 1 – “Then the money ran out.” So the tunnel was probably never ___. :: finished|found|opened by the mayor :: Hết tiền nên không xong.
+Question 2 – “nobody knew that it existed” and “he made a hole in the wall”. The plumber found it ___. :: by chance|after a long search|on a map :: Tình cờ: by accident.
+Question 3 – “It’s still doing its job” is the same as: ___ :: It’s in use.|It’s broken.|It’s too old. :: still … job: vẫn được dùng.
+Question 4 – “You can rent it … two weddings.” The place is good for ___. :: parties|money|bats :: Đám cưới, sinh nhật.
+Question 5 – “You may look through the gate” means that you ___ go in. :: can’t|must|should :: Chỉ được nhìn qua cổng.
+Question 6 – “we’ve got proper lamps” tells you that you don’t need ___. :: the light of your phone|a helmet|a ticket :: Loại câu “dùng làm đèn”.
+Question 8 – “It would make a wonderful story … But the truth is …” Is the story true? :: No|Yes|Only in summer :: Sau But the truth is mới là sự thật.
+Question 9 – “one kilometre feels like five” – how long is it really? :: one kilometre|five kilometres|six kilometres :: feels like: cảm giác như.
+--- lseg
+0 :: What does everybody need? :: a helmet|a hat|a ticket with a number :: you do need one.
+1 :: Where did the mayor go? :: to another country|into the tunnel|to London on the train :: the mayor left the country.
+2 :: What did the plumber hear? :: his hammer falling into something wet|a voice behind the wall|a bottle breaking on the floor :: He heard a splash.
+3 :: Why did people cover the stream? :: It smelled.|It was dangerous for children.|They needed a road. :: because of the smell.
+4 :: Who never complains about the parties? :: the neighbours|the bats|the bank :: The neighbours never complain.
+7 :: Why can you smell bread? :: There’s a bakery next to the tunnel.|Lily has brought some rolls.|The visitors get a small breakfast. :: The bakery has its ovens right behind our wall.
+8 :: What did Lily’s grandfather like to tell? :: a story about thieves|a story about vegetables|the truth :: my grandfather told it every Christmas.
+10 :: What had happened to the missing man? :: He was asleep.|He had gone home.|He had drunk all the wine. :: He’d sat down for a moment and fallen asleep.
+--- ldic
+Lily :: They [[dug]] for three years.
+Lily :: Sadly, the wine was no longer [[drinkable]].
+Lily :: Without it, we’d all have wet [[feet]] up there.
+Lily :: The door [[weighs]] four tons.
+Lily :: The bats will [[thank]] you.
+Lily :: It smells of fresh [[bread]]!
+Lily :: You’ll be back in the [[sun]] in an hour.
+Lily :: Mind your [[heads]]!
+=== 29
+--- gram The report grammar of Unit 29 | Indirect questions, plans, three periods · 14 questions | Fourteen stops, one bus. Don’t fall asleep before the cemetery!
+R Indirect questions | question word + **subject + verb** · **if / whether** | Do you know where it **stops**?
+R Changes | **was converted into** · **was replaced by** · **made way for** | The mill **made way for** a school.
+R Plans | **is due to** · **is going to be** + V3 · **By 2040, … will have** + V3 | It **is due to open** in May.
+R Three periods | **What was once … is now …** · **no longer** · **once again** · **throughout** | It’s **no longer** a farm.
+Could you tell me how much a ticket ___? :: costs|does it cost|cost it :: Câu hỏi gián tiếp: chủ ngữ + động từ.
+I wonder [[if|whether]] the trumpet player lives upstairs or downstairs. :: wonder if / whether.
+The bakery was ___ into a bank. The bread was better. :: converted|replaced|made way :: convert into.
+The bridge was replaced [[by]] a ferry with one seat. :: be replaced by.
+The pond had to make way ___ a garage. :: for|to|of :: make way for.
+The gallery is ___ to open in May. :: due|will|being :: be due to.
+The harbour is going to [[be]] redeveloped. (be) :: be going to be + V3.
+By 2040, the last petrol station will have [[closed]]. (close) :: will have + V3.
+___ was once a prison is now a hotel with very small windows. :: What|Which|That :: What was once.
+Dogs are no [[longer]] allowed on the sofa. In theory. :: no longer.
+Find the mistake: “Do you know when does the show start?” :: does|when|show :: when the show <b>starts</b>.
+Find the mistake: “The tower was demolish last year.” :: demolish|was|tower :: was + V3: <b>demolished</b>.
+~The river will once again be clean. :: will once again be.
+~The church stays the same throughout the whole period. :: throughout + khoảng thời gian.
+--- build Build your writing – Denby Park | Step 2: sentences · Step 3: a very short report | A zoo, a skate park, a theatre. And in the middle of it all, a café that gets bigger and bigger!
+C {"kind":"maps","title":"Denby Park in 1985, today and in 2040","maps":[["1985","denby_park:1985"],["Today","denby_park:2025"],["Plan for 2040","denby_park:2040"]]}
+Which place is the same on all three maps? :: the lake|the café|the zoo :: Hồ nước không đổi.
+The small zoo in the north-east was [[replaced]] by a skate park. (REPLACE) :: be replaced by.
+The rose garden had to ___ way for a car park. :: make|take|do :: make way for.
+What was once a rose garden and is now a car park will [[become]] an open-air theatre. (become) :: will + V.
+The café is going to be [[extended]]. (EXTEND) :: larger café.
+Which one belongs in the overview? :: The park would become a place for culture as well as sport.|The café is in the south-west.|The trees are in the middle. :: Nét chung.
+By 2040, the cars will have [[disappeared]] from the park. (DISAPPEAR) :: will have + V3.
+Find the mistake: “The skate park is located on the north-east of the park.” :: on|located|skate :: <b>in</b> the north-east.
+~The lake remains unchanged throughout. :: remain + tính từ.
+~A theatre is due to be built there. :: be due to be + V3.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The maps illustrate [[how]] Denby Park has changed [[since]] 1985, and what is [[planned]] for 2040.
+[[Overall]], a quiet park [[with]] animals and roses has become a place for sport, and the plan would add culture [[to]] it. The lake is the [[only]] part that stays the same [[throughout]].
+The small zoo in the north-east was replaced [[by]] a skate park. The rose garden south of it [[made]] way for a car park, [[which]] is due to become an open-air theatre. The café will [[also]] be extended.
+--- rnew The bus that never comes | Yes / No / Not Given, Matching sentence endings, Short answers · 12 questions · 20 minutes | There’s a bus stop in a German city where no bus has ever stopped. Is it a joke, a mistake or a very good idea?
+rub Questions 1–5: do the statements agree with the claims of the writer? Write YES, NO or NOT GIVEN. Questions 6–9: complete each sentence with the correct ending, A–G. Questions 10–12: answer the questions. Choose ONE WORD ONLY from the passage for each answer.
+post Is it all right to tell somebody something that isn’t true if it helps them? Give an example.
+---
+H Questions 1–5
+Y Locking the doors is a cruel solution. :: YES :: Khóa cửa làm người ta <b>sợ hơn</b>, tác giả chê cách này.
+Y The bus stop cost more than the home had expected. :: NOT GIVEN :: Bài <b>không nói</b> chi phí.
+Y People with dementia wait for the bus for hours. :: NO :: Thường chỉ <b>vài phút</b> là họ quên.
+Y Studies have proved that bus stops of this kind work. :: NO :: <b>Chưa có</b> nghiên cứu nào chứng minh.
+Y People who are strictly against every lie should visit the home first. :: YES :: Tác giả khuyên họ <b>tới ngồi</b> một buổi chiều.
+H Questions 6–9 · Complete each sentence with the correct ending
+N A. &nbsp;because it looked so real.
+N B. &nbsp;because they had been told to.
+N C. &nbsp;because they’re looking for a place from the past.
+N D. &nbsp;because the police had complained.
+N E. &nbsp;because their short-term memory fails.
+N F. &nbsp;because it suits the world that they live in.
+N G. &nbsp;because they’d like to have a coffee.
+M Many of the old people leave the home :: C :: Họ muốn về <b>nhà hoặc chỗ làm ngày xưa</b>.
+M Neighbours waited at the stop :: A :: Trạm giống <b>y như thật</b>.
+M After a while, the old people no longer want to travel :: E :: Trí nhớ ngắn hạn <b>quên mất</b> ý định.
+M Supporters say that the stop isn’t really a lie :: F :: Nó hợp với <b>thế giới của họ</b>.
+H Questions 10–12
+P Besides locked doors, what were some patients given to keep them quiet? [[medicine|medication]] :: Họ bị cho uống <b>medicine</b>.
+P What is missing at the bus stop, although everything else is there? a [[bus]] :: Chỉ thiếu <b>bus</b>.
+P What does the nurse offer the people at the stop? [[coffee]] :: Mời vào uống <b>coffee</b>.
+---
+[A] In front of a home for old people in Düsseldorf, there’s a bus stop. It has a green and yellow sign, a timetable and a bench. Sometimes an old lady sits on the bench, with her handbag on her knees. She’s waiting. {{11 There’s only one thing missing, and that’s the bus. It doesn’t come today, it won’t come tomorrow, and it has never come.}}
+[B] To understand this, you have to know something about the people who live there. Many of them suffer from dementia. They forget what they had for breakfast, but they remember the street where they grew up. {{6 And so, one afternoon, they put on their coats and go. They want to get home to their children, who are sixty by now, or to an office that closed in 1982.}} Once they’re outside, they get lost, and then the police have to look for them.
+[C] What can you do about it? {{1 For a long time, the answer was simple, and it was cruel: the doors were locked.}} {{10 Or people were given medicine that made them sleepy.}} Neither is a nice way to treat somebody who only wants to go home, and a locked door makes a frightened person even more frightened.
+[D] Then somebody from a local association had an idea. They’d noticed that a lot of old people go to the same place first: to the yellow and green sign that they’ve known all their lives. Why not put one up right outside the door? The transport company was asked, and it helped. It provided a stop that looked exactly like all the others. {{7 In fact, it was so perfect that, at the beginning, even some neighbours sat down there and waited.}}
+[E] It works like this. Somebody is upset and wants to go home. “Of course,” says the nurse. “There’s the stop.” They walk there together and sit down. {{3 The sun shines, a dog goes past, and after a few minutes, the feeling changes.}} {{8 The short-term memory has done its work, and the wish to travel has gone.}} {{12 Then the nurse comes back and says that the bus is a little late today, and would they like to come in for a coffee?}} Most of them would.
+[F] Other homes copied the idea, in Germany and abroad. But not everybody likes it. It’s a lie, the critics say, even if it’s a friendly one, and people who are ill have a right to the truth. What’s more, someone might see through the trick, and then they’ll never trust the nurse again. {{4 The critics also point out that, as far as we know, nobody has ever proved in a proper study that it helps.}}
+[G] The people who work with the old lady see it differently. {{9 She lives in another world, they say, in a world with a husband, two small children and a bus at ten past four. It makes no sense to argue with her about it. You have to visit her there, and in her world, a bus stop is the most natural thing.}}
+[H] I must admit that I’ve changed my mind about it more than once. I don’t like lies, and I like them least when they’re told to people who can’t defend themselves. {{5 But to those who think that the truth is always best, I’d recommend an afternoon on that bench.}} Tell the lady that her mother died forty years ago. Watch her face. Ten minutes later, she’ll have forgotten it, and you can tell her again.
+[I] Or you can just sit there next to her. The sun is out, and the bench is warm. “Is it late?” she asks. “A little,” you say. “It’s always late,” she says and smiles, and then she offers you a sweet from her handbag.
+--- rlex
+timetable | noun | a list of the times when buses or trains leave | lịch trình, bảng giờ | a list of times | According to the [[timetable]], we’re already there.
+bench | noun | a long seat for two or more people | ghế dài, băng ghế | a long seat | Three grandpas and one pigeon share the [[bench]].
+get lost | phrase | to be unable to find your way | bị lạc | lose your way | You can’t [[get lost]] here. There’s only one street.
+cruel | adjective | causing pain or making people suffer | tàn nhẫn | very unkind | It was [[cruel]] to eat the cake in front of him.
+frightened | adjective | feeling fear | sợ hãi | scared | The [[frightened]] burglar called the police himself.
+upset | adjective | sad, worried or angry | buồn bực | sad and worried | She was [[upset]] because the snowman had no nose.
+critic | noun | a person who says what’s bad about something | người phê bình | he says what’s wrong | My strongest [[critic]] is four years old.
+trust | verb | to believe that somebody is honest | tin tưởng | believe in somebody | Never [[trust]] a cat near the butter.
+argue | verb | to speak angrily with somebody because you don’t agree | tranh cãi | disagree loudly | They’ve been [[arguing]] about the window since Easter.
+defend | verb | to protect from an attack | bảo vệ, tự vệ | protect | He [[defended]] his chips against four seagulls.
+--- rtrans
+There’s only one thing missing, and that’s the bus. :: Chỉ thiếu đúng một thứ, đó là chiếc xe buýt.|Chỉ có một người lỡ chuyến xe buýt.|Chỉ có một thứ trên xe buýt bị mất. :: missing: còn thiếu.
+They want to get home to their children, who are sixty by now. :: Họ muốn về với các con, mà giờ các con đã sáu mươi tuổi.|Họ muốn về nhà khi họ được sáu mươi tuổi.|Họ muốn có sáu mươi người con ở nhà. :: by now: giờ đã.
+For a long time, the answer was simple, and it was cruel. :: Trong một thời gian dài, câu trả lời thật đơn giản, và cũng thật tàn nhẫn.|Người ta mất nhiều thời gian mới trả lời được câu đơn giản.|Câu trả lời dài thì vừa đơn giản vừa tàn nhẫn. :: for a long time: suốt thời gian dài.
+Neither is a nice way to treat somebody who only wants to go home. :: Cả hai cách đều không tử tế với một người chỉ muốn về nhà.|Một trong hai cách là tử tế với người muốn về nhà.|Ai muốn về nhà thì cũng không được mời ăn. :: Neither: cả hai đều không.
+Why not put one up right outside the door? :: Sao không dựng một cái ngay ngoài cửa?|Sao không được đứng ngoài cửa?|Sao lại phải đẩy cửa bên phải ra ngoài? :: Why not + V: sao không. put up: dựng lên.
+The short-term memory has done its work. :: Trí nhớ ngắn hạn đã làm xong phần việc của nó.|Người ta làm việc ngắn hạn nên nhớ rất rõ.|Trí nhớ làm việc chưa được bao lâu. :: Ý nói: họ đã quên.
+Would they like to come in for a coffee? :: Họ có muốn vào uống một ly cà phê không?|Họ có thích đi mua cà phê không?|Họ có thích cà phê trong nhà này không? :: come in for: vào để dùng.
+It’s a lie, the critics say, even if it’s a friendly one. :: Người phê bình nói đó là lời nói dối, dù là lời nói dối có ý tốt.|Người phê bình nói dối về những người bạn của họ.|Người phê bình nói đó không phải lời nói dối, vì nó thân thiện. :: even if: cho dù.
+Someone might see through the trick. :: Ai đó có thể nhận ra mánh này.|Ai đó có thể nhìn xuyên qua tấm kính.|Ai đó có thể làm trò ảo thuật. :: see through: nhìn thấu, nhận ra.
+It makes no sense to argue with her about it. :: Tranh cãi với bà về chuyện đó chẳng ích gì.|Bà không hiểu vì sao mọi người cãi nhau.|Cãi nhau với bà thì thật nhạy cảm. :: make no sense: vô ích, vô lý.
+I’ve changed my mind about it more than once. :: Tôi đã đổi ý về chuyện này không chỉ một lần.|Tôi chỉ đổi ý về chuyện này một lần.|Tôi đã suy nghĩ về nó nhiều hơn người khác. :: change one’s mind: đổi ý.
+Ten minutes later, she’ll have forgotten it, and you can tell her again. :: Mười phút sau bà sẽ quên mất, và bạn có thể nói lại với bà lần nữa.|Mười phút sau bà sẽ nhớ ra và nói lại với bạn.|Bà quên mất mười phút rồi, nên bạn phải nói nhanh. :: will have + V3: lúc đó đã quên.

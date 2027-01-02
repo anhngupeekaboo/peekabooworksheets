@@ -1,0 +1,236 @@
+# 26 | The ten-minute timetable | listen | Destination B2 pages 14–15 (Travel and transport: phrasal verbs, prepositions, word patterns)
+mins 8 7 20 17 23 15
+path Indirect questions · three maps: introduction and overview | 8 new words · Listening Part 2: map labelling and multiple choice · journey, trip, travel, way · the changes, one area at a time · Speaking Part 2: a journey | Reading Passage 2: a city where the cable car is a bus · plans for the future
+book Destination B2 pages 14–15 · Use one bus or train this week and write down five things that you see
+app Speaking app: Part 2, A journey (1 minute to prepare, 2 minutes to speak)
+@flash on the bus
+season ticket | noun | a ticket that you can use as often as you like for a week, a month or a year | vé tháng, vé dài hạn | My grandfather has a season ticket for the bus and another one for the bakery. | Buying a ticket | 🎫 | - | a monthly season ticket = vé tháng · buy a season ticket = mua vé dài hạn
+inspector | noun | an official who checks tickets or other things | thanh tra, người soát vé | The ticket inspector found a goat under the seat, without a ticket. | Buying a ticket | 🕵️ | inspect v = kiểm tra · inspection n = sự kiểm tra | a ticket inspector = người soát vé · a health inspector = thanh tra y tế
+vacant | adjective | (of a seat, room or place) empty and free to use | trống, còn chỗ | There was one vacant seat, and a cat was looking at it, too. | Buying a ticket | 💺 | vacancy n = chỗ trống | a vacant seat = ghế trống · a vacant building = tòa nhà bỏ trống
+frequent | adjective | happening often | thường xuyên | The buses are so frequent that they wave to each other. | Good and bad days | 🔁 | frequency n = tần suất · frequently adv = thường xuyên | a frequent service = chuyến chạy thường xuyên · a frequent visitor = khách quen
+cancel | verb | to decide that something planned will not happen | hủy | They cancelled the last train, so we learned the names of all the stars. | Good and bad days | 🚫 | cancellation n = sự hủy | cancel a flight = hủy chuyến bay · be cancelled at short notice = bị hủy vào phút chót
+connection | noun | a train, bus or plane that you change to on a journey | chuyến nối | We missed our connection and found a wonderful bakery. | Good and bad days | 🔗 | connect v = kết nối | miss a connection = lỡ chuyến nối · a direct connection = chuyến đi thẳng
+detour | noun | a longer way to a place, for example because the usual road is closed | đường vòng | The postman makes a detour every day because of one small dog. | Good and bad days | ↪️ | - | make a detour = đi đường vòng · a detour of five kilometres = đường vòng năm cây số
+hectic | adjective | very busy and full of quick activity | bận rộn, hối hả | After a hectic morning, she put her phone in the fridge. | Good and bad days | 🌪️ | - | a hectic day = một ngày bận rộn · a hectic schedule = lịch trình dày đặc
+@use drop off | to take somebody to a place by car and leave them there | My father dropped me off at school in his pyjamas. | cho (ai) xuống, thả xuống
+Could you drop me ___ at the station, please? :: off|up|down to|over :: Phrasal verb <b>drop off</b>: cho xuống xe.
+The ticket ___ was very friendly, until he saw our tickets. :: inspector|inspection|inspect|inspecting :: Chỉ người: <b>inspector</b>.
+Is this seat ___, or is that your bag? :: vacant|hectic|frequent|delay :: ghế trống: <b>vacant</b>.
+We ___ our connection by two minutes. :: missed|lost|left|forgot :: <b>miss a connection</b>: lỡ chuyến.
+The flight was [[cancelled|canceled]] because of the fog. (CANCEL) :: be + V3: <b>cancelled</b>.
+The road was closed, so we had to ___ a detour. :: make|do|go|have to :: <b>make a detour</b>: đi đường vòng.
+The night buses run less [[frequently]]. (FREQUENT) :: Bổ nghĩa cho run cần trạng từ: đuôi <b>-ly</b>.
+With a ___ ticket, you can take the bus as often as you like. :: season|frequent|weather|vacant :: <b>a season ticket</b>: vé tháng.
+December is always a ___ month for postmen. :: hectic|vacant|accessible|frequent :: bận rộn: <b>hectic</b>.
+The concert was cancelled ___ short notice. :: at|on|by|with :: <b>at short notice</b>: vào phút chót.
+@listen Listening | Listening – The ten-minute timetable | Map labelling, Multiple choice · 10 questions | Mrs Green has thrown away all the bus timetables of the town. Is she crazy? Listen once, as in the test!
+rub Questions 1–5: look at the plan. Write the correct letter, A–H, next to each place. Three letters are not needed. Questions 6–10: choose the correct letter, A, B or C.
+post How long are you prepared to wait for a bus? What do you do while you’re waiting?
+pre Before a map task begins, find ___. :: the place where you’re standing|the letter H|the smallest room :: Tìm chỗ mình đang đứng.
+pre “At the far end” means ___. :: in the place furthest from you|just behind you|next to the door :: ở đầu xa nhất.
+pre “It’s between the ticket office and the police.” You should look for ___. :: three places in a row|two doors|a police car :: Ba nơi nằm thành hàng.
+---
+S interchange
+M the ticket office :: G :: Tòa nhà <b>đầu tiên bên phải</b>.
+M the café :: F :: Bên phải, <b>giữa</b> phòng vé và trạm cảnh sát.
+M the lost property office :: B :: <b>Đối diện quán cà phê</b>, bên kia tháp đồng hồ.
+M the bicycle station :: C :: Bên trái, <b>cuối đường</b>, cạnh bến xe.
+M the bus simulator :: D :: Ngay <b>phía sau</b> các bến đậu.
+H Questions 6–10
+C Why did so few people use the old buses? | They had to wait too long. | The tickets were too expensive. | The seats were uncomfortable. :: A :: Cứ <b>một tiếng mới có một chuyến</b>.
+C What happened to the old printed timetables? | They were sold to a museum. | Children are drawing on them. | They were used as wallpaper. :: B :: Các trường dùng làm <b>giấy vẽ</b>.
+C When do the night buses run? | every night | only in summer | at weekends :: C :: Chỉ <b>tối thứ Sáu và thứ Bảy</b>.
+C How much does a journey cost now? | It depends on the distance. | It costs the same for everybody and everywhere. | It’s free for people who work in the town. :: B :: <b>Một euro</b>, đi đâu cũng vậy.
+C What has surprised Mrs Green the most? | Strangers talk to each other more. | Many people have sold their cars. | The drivers are happier. :: A :: Mọi người ở trạm xe <b>nói chuyện với nhau</b>.
+---
+Mrs Green: Good morning, everybody, and welcome to the new bus interchange in Holmby. My name’s Martha Green, and I’m responsible for the buses in this town. I’m also the woman who threw away the timetable, and I’ll explain that in a minute.
+Mrs Green: First, let me show you around. At the moment, we’re standing at the main entrance, and the clock tower is straight in front of us. If you need a ticket, you don’t have to go far. The ticket office is the first building on your right. Please be nice to Mr Bell. It’s his first week.
+Mrs Green: If you walk on along the right-hand side, you’ll come to the police station at the far end, next to the platforms. Between the police and the ticket office, there’s our café. The soup’s excellent, and the police officers can confirm that.
+Mrs Green: Now, look across to the other side. Directly opposite the café, on the other side of the clock tower, you’ll find the lost property office. In the first month, people lost forty-one umbrellas, a wedding cake and a trumpet.
+Mrs Green: If you came by bike, stay on the left-hand side and go right to the end. The building next to the platforms is the bicycle station. You can leave your bike there for free, and there’s somebody who’ll repair your brakes while you’re at work.
+Mrs Green: And then there’s my favourite place. Can you see the platforms straight ahead? Right behind them, there’s a room with a bus simulator. Our drivers train there, but on Sundays, children are allowed to try it. So far, nobody under ten has hit the clock tower. I can’t say the same about the mayor.
+Mrs Green: So, what about the timetable? Two years ago, we asked the people of Holmby why they didn’t take the bus. We expected them to say that the fares were too high. But that wasn’t it, and they even liked the old seats. The problem was that there was only one bus an hour. If you missed it, you could walk home, have a shower and come back for the next one.
+Mrs Green: Now, there’s a bus every ten minutes, on every line, from six in the morning until midnight. And when a bus comes every ten minutes, nobody needs a timetable any more. You just go to the stop. We had nine thousand printed timetables left. A museum asked us for one of them. The rest went to the schools, and the backs are perfect for drawing. I’ve never seen so many pictures of buses.
+Mrs Green: People often ask me about the night. We can’t afford to run buses every night, I’m afraid. But on Fridays and Saturdays, there’s one every half hour until four o’clock. Last summer, we tried it during the week as well, and most of the time, the driver was alone with the radio.
+Mrs Green: We’ve also made the fare simple. In the past, you needed a degree in mathematics to work out the price. Now, it’s one euro, whether you go to the next stop or to the last one, and whether you’re eight or eighty-eight.
+Mrs Green: And does it work? Well, we have three times as many passengers as before. Some families have even sold their second car. I’d hoped for that. What I hadn’t expected at all is what happens at the bus stops. When people had to wait for forty minutes, they were angry and stared at their phones. Now they wait for five, and they chat. Last week, two of them got engaged. They’d met on line seven.
+Mrs Green: So, please come with me. The next bus leaves in, well, it doesn’t matter, does it?
+@page 123 | Vocabulary + Grammar | Vocabulary – Journey, trip, travel or way? | four words that love to change places | “My travel was long.” Almost! English has five words for going from A to B, and each of them has its own little job.
++ gram Which word is it? | Look at the words around the gap. They’ll tell you!
+r journey | going from one place to another · a long / tiring **journey** · Have a safe **journey**! | The **journey** took nine hours.
+r trip | going there **and back**, often for fun · a school / business **trip** · go **on a trip** | We went **on a** day **trip** to the lake.
+r travel | the general idea, **no a, no plural** · air **travel** · **travel** broadens the mind | I spend a lot of money on **travel**.
+r way | the route · ask **the way** · **on the way** · get **in the way** · **by the way** | Could you tell me **the way** to the port?
+We’re going on a school ___ to the chocolate factory. :: trip|travel|way :: a school trip: chuyến đi chơi của trường.
+The [[journey]] from London to Edinburgh takes about four and a half hours. (trip / journey) :: Đi từ nơi này tới nơi kia: journey.
+Air ___ has become much cheaper. :: travel|journey|way :: air travel: việc đi lại bằng máy bay.
+Could you tell me the [[way]] to the museum? (w…) :: the way to: đường tới.
+Find the mistake: “I had a long travel yesterday, and I’m tired.” :: travel|long|tired :: travel không đi với a: a long <b>journey</b>.
+I bought some bread ___ the way home. :: on|in|by :: on the way: trên đường.
+Your suitcase is [[in]] the way. I can’t open the door. (in / on) :: in the way: cản đường.
+Have a safe ___! :: journey|travel|way :: Lời chúc lên đường.
+She’s away on a business [[trip]]. (t…) :: a business trip: chuyến công tác.
+The ship reached the island after a ___ of six weeks. :: voyage|flight|ride :: voyage: chuyến đi dài bằng tàu.
+Can I give you a ___ to the station? I’ve got the car. :: lift|trip|travel :: give somebody a lift: cho đi nhờ xe.
+Find the mistake: “We got on the taxi and drove to the hotel.” :: on|drove|hotel :: get <b>into</b> a taxi; get on a bus.
+We got ___ the bus at the wrong stop. :: off|out|down from :: get off: xuống xe buýt, tàu.
+~Could you tell me the way to the harbour? :: the way to.
+~The journey took longer than we had expected. :: take longer than.
+@page idea | Writing Task 1 | Writing Task 1 – One area at a time | What was built, what was pulled down, and where? | A builder doesn’t put up the roof, the cellar and the door at the same time. Neither do you. Finish one corner, then go to the next!
++ text
+<div class="pv"><b>📝 The question for this Unit</b><p>The maps show the centre of the town of Milbury in 1970 and today, and the plans for the year 2040.</p></div>
++ chart chart=milbury
++ drill
+* Where is it? | **in the north-west** (inside the map) · **to the east of** the school (next to it) · **on the site of** the old market · **along** the river · **opposite** | The car park was built **on the site of the** old market square. · **To the east of the** school, there is a shopping centre. | “In the north” is a place on the map. “To the north of” needs a neighbour
+In 1970, the mill stood ___ the north-west of the centre. :: in|on|to :: in the north-west: trong khu vực bản đồ.
+The shopping centre is to the east [[of]] the school. :: to the east of: về phía đông của.
+The car park was built on the ___ of the market square. :: site|side|sight :: on the site of: trên khu đất của.
+In 1970, there were trees and houses. Which word fits? “The houses stood ___ the river.” :: along|among|between :: along: dọc theo.
+The museum is on the opposite [[side]] of the road from the school. (s…) :: on the opposite side of.
+The bus station is located ___ the shopping centre. :: next to|next|near to by :: next to: bên cạnh.
+Find the mistake: “The market was at the north of the town centre.” :: at|market|centre :: <b>in</b> the north.
+In the plan, a footpath runs [[along]] the river. (a…) :: run along: chạy dọc.
+Where are the houses that never change? :: in the north-east|in the south-west|on the site of the river :: Góc trên bên phải.
+~The school lies to the south of the road. :: lie to the south of.
+* What happened to it? | **was demolished** · **was replaced by** · **was converted into** · **was turned into** · **made way for** | The houses in the south **were demolished to make way for** a shopping centre. · The mill **was converted into** a museum. | If the walls are still there, it was “converted”. If they aren’t, it was “replaced”
+The houses were ___ by a shopping centre. :: replaced|converted|turned :: be replaced by: bị thay bằng.
+The mill is still standing, but it was [[converted]] into a museum. (CONVERT) :: be converted into.
+The houses were demolished to ___ way for shops. :: make|do|give a :: make way for.
+The market square was [[turned]] into a car park. (turn) :: be turned into.
+Find the mistake: “The football field was replaced with by a bus station.” :: with|field|station :: replaced <b>by</b>.
+The river wasn’t destroyed. It was ___ by a road. :: covered|replaced into|converted by :: Bị che phủ: be covered by.
+A four-lane road [[was]] built across the town. (be) :: Bị động quá khứ.
+Which one is right for the school? :: It remained unchanged.|It was converted into a school.|It was replaced by itself. :: Không đổi.
+The footbridge had disappeared. It had been [[demolished]]. (DEMOLISH) :: had been + V3.
+~The square was turned into a car park. :: be turned into.
+* One area, one sentence | **While** the north-west … **, the south** … · **In the south,** … **where** … **used to be** · **At the same time,** … | **In the south,** the houses made way for a shopping centre, **while** the football field next to them became a bus station. | Two changes in one sentence, if they’re neighbours
+Which plan is the easiest to follow? :: the north, then the river, then the south|the houses, the bridge, the mill and the field|everything in the order of the alphabet :: Đi theo từng khu vực.
+In the north, the mill became a museum, [[while]] the square next to it became a car park. (w…) :: while nối hai thay đổi.
+There’s a car park where the market ___ to be. :: used|was|use :: where … used to be.
+The houses, [[which]] stood in the south, were demolished. (which / who) :: which cho vật.
+“In the south, the houses were demolished. In the south, the field became a bus station.” What’s the problem? :: Two neighbours could share one sentence.|The field isn’t really in the south.|The houses were not demolished at all. :: Nên gộp hai ý.
+At the ___ time, the football field was replaced by a bus station. :: same|one|equal :: At the same time.
+Find the mistake: “In the centre, the river that it ran through the town was covered.” :: it|centre|covered :: Mệnh đề quan hệ không lặp chủ ngữ.
+The road, ___ has four lanes, divides the town. :: which|what|where :: which + động từ.
+The area [[where]] the houses stood is now a shopping centre. (where / which) :: where + câu.
+~There is a museum where the mill used to be. :: where … used to be.
+* MIX
+Which tense do you use for the changes between 1970 and today? :: mostly past simple, passive|only present simple|mostly future :: Bị động quá khứ.
+The mill is now [[used]] as a museum. (use) :: be used as.
+Find the mistake: “The bridge was demolish when the river was covered.” :: demolish|bridge|river :: was + V3: demolished.
+The town lost its market, but it ___ a museum. :: gained|won|earned :: gain: có thêm.
+“A new car park was ___ on the site of the market.” :: built|grown|made up :: be built.
+The only building in the south-west is the [[school]]. :: Góc tây nam: school.
+Which sentence is better for an examiner? :: The football field gave way to a bus station.|They put a bus station there, you know.|There was football, and now buses. :: Văn phong trang trọng.
+The road runs [[through]] the middle of the town. (t…) :: run through: chạy qua giữa.
+Where does the area order begin? :: wherever you like, if you go step by step|always in the south|always with the smallest building :: Theo thứ tự rõ ràng.
+Find the mistake: “The houses were knocked up to make space for shops.” :: up|make|for :: knock <b>down</b>: đập bỏ.
+~The houses made way for a shopping centre. :: make way for.
+~The river was covered by a four-lane road. :: be covered by.
++ write Step 3 | Write Body 1: from 1970 to today | 80 | chart=milbury
+<p>The maps show the centre of the town of Milbury in 1970 and today, and the plans for the year 2040.</p><p>Write only Body 1: the changes between 1970 and today. Go from area to area.</p>
+STEP The river and the first big change | **The most striking change was that** … **was covered by** … | 25
+STEP The north | **In the north,** … **was converted into** … **, while** … | 25
+STEP The south | **In the south,** … **made way for** … **, and** … | 30
+CHECK One area after the other | Three different verbs for change | “used to be” or “on the site of” | Past simple, mostly passive
+MODEL
+The most striking change was that the River Mil, which used to run through the middle of the town, was covered by a four-lane road. The footbridge disappeared at the same time.
+In the north, the old mill was converted into a museum, while the market square next to it was turned into a car park.
+In the south, the houses made way for a large shopping centre, and a bus station was built on the site of the football field.
+@page speak | Speaking Part 2 | Speaking Part 2 – Are we there yet? | Tell a journey so that the listener sits next to you | “We went by train. It was nice. We arrived.” That wasn’t a journey. That was a timetable!
++ ways
+o “We left early in the morning.”
+Say how early it was :: We set [[off]] while the neighbours’ cat was still out. :: set off: lên đường.
+Say how you felt :: I was so excited that I’d put on two [[different]] shoes. (DIFFER) :: so … that.
+o “The train was late.”
+Say what happened then :: There was a [[delay]] of two hours, so a lady opened her suitcase and shared a whole salami. (d…) :: a delay of.
+Say what you learned :: I found out [[how]] much you can learn about a person in two hours. :: found out how much + câu.
+o “It was a long journey.”
+Use a picture :: It was one of those journeys that never [[seem]] to end. (s…) :: seem to: dường như.
+Use a detail :: We’d eaten all of our sandwiches [[before]] the train had even left the station. :: before + câu.
+o “The landscape was beautiful.”
+Say what you saw :: All of a [[sudden]], the sea appeared, and the whole carriage went quiet. (s…) :: all of a sudden: bỗng nhiên.
+Say what you’d compare it with :: It [[looked]] as if somebody had spilled silver paint. (look) :: look as if: trông như thể.
+o “I’ll never forget it.”
+Explain why :: What [[made]] it special wasn’t the place but the people. (make) :: What made it special.
+Come back to today :: [[Whenever]] I smell salami, I’m back on that train. (W…) :: Whenever: mỗi khi.
++ cue Describe a journey that took longer than you had expected
+P where you were going :: We were on our way| to my cousin’s wedding in the mountains. // I was travelling home for New Year,| with one bag and a very large cheese.
+P how you were travelling :: There were four of us| in a car that was older than me. // I’d taken the night train,| because it’s the cheapest connection.
+P why it took so long :: The road was closed because of snow,| so we had to make a detour of ninety kilometres. // The train stopped in the middle of nowhere,| and the lights went out.
+L explain how you felt about it
+A At first,| I was furious. // To begin with,| everybody was nervous and looked at their watches.
+I But then| people started to talk to each other. // After a while,| it turned into the best part of the whole weekend.
+M What made it special| wasn’t the place but the people. // I realised| how rarely I’ve got nothing to do.
+E We missed the ceremony,| but we arrived just in time for the cake. // Whenever I smell cheese now,| I’m back on that train.
+S **I’d like to talk about** a night train that should have taken nine hours and took nineteen. I was travelling home for New Year, with one bag and a very large cheese for my parents. I’d chosen the train because it’s the cheapest connection.
+At about two in the morning, **all of a sudden,** we stopped in the middle of nowhere, and the lights went out. There was snow on the line. **To begin with,** everybody was nervous and looked at their watches. Six strangers sat in the dark, and nobody said a word.
+**After a while,** an old lady asked whether anybody was hungry. I thought of the cheese. Somebody had bread, somebody else had apples, and a soldier opened a jar of his grandmother’s jam. By four o’clock, we were singing.
+**What made it special** wasn’t the place, which I never even saw, but the people. I arrived ten hours late and without a present. My parents weren’t angry. But **whenever** I smell cheese now, I’m back on that train.
+@hw
+@page spell | Vocabulary | Vocabulary review – The goose on line seven | 8 new words and 4 words from before | A goose gets on the bus every morning at ten past eight. She has never paid. What should the inspector do?
++ cloze Part A | Complete the text
+Nobody knows where she came from. One [[hectic]] Monday in April, when two buses had been [[cancelled]] and everybody was late, a white goose got on the number seven and sat down on the only [[vacant]] seat. She got off at the lake. The next morning, she was there again.
+The passengers loved her. She was quiet, she was punctual, and she didn’t talk on the phone. She soon became the most [[frequent]] visitor to the lake. Only the ticket [[inspector]], Mr Stone, had a problem. “Every passenger needs a ticket,” he said. He looked at the goose. The goose looked at his sandwich.
+In May, one [[lane]] of the lake road was closed, and the bus had to make a [[detour]]. “I can’t stop at the lake today,” the driver explained. She shouted at him so loudly that in the end, he found a [[shortcut]].
+The newspaper wrote about her. The whole [[district]] was proud. Tourists came from far away, and some of them missed their [[connection]] because they wanted to sit next to her. A company even offered to [[convert]] a bus into a swimming pool.
+Mr Stone still checks her every day. But he has found a solution. He has paid for a [[season ticket]], with her photo on it, out of his own pocket. She wears it around her neck. So each morning, he wishes her a good journey, and she gets off at the lake without a word of thanks.
++ set Part B | Choose or write
+A ticket for a whole month is a [[season]] ticket. (s…) :: vé tháng.
+A longer way, because the road is closed, is a ___. :: detour|shortcut|connection :: đường vòng.
+A room that nobody is using is ___. :: vacant|hectic|frequent :: trống.
+She checks tickets. She’s a ticket [[inspector]]. (INSPECT) :: Chỉ người: đuôi <b>-or</b>.
+There’s a bus every five minutes. The service is very [[frequent]]. (f…) :: thường xuyên.
+My mother dropped me ___ at the airport. :: off|over|by :: drop off: cho xuống xe.
+We’re going on a day ___ to the coast. :: trip|travel|way :: a day trip: đi trong ngày.
+The [[journey]] to work takes her fifty minutes. (j…) :: journey: chuyến đi.
+I met the postman ___ the way to school. :: on|in|by :: on the way.
+Which one is correct? :: Travel is getting cheaper.|A travel is getting cheaper.|The travels is getting cheaper. :: travel không đếm được.
+~The last bus was cancelled at short notice. :: at short notice.
+~Could you drop me off at the corner? :: drop somebody off.
+@partc
+The [[frequency]] of the trams has doubled. (FREQUENT) :: Sau The cần danh từ: đuôi <b>-cy</b>.
+We were informed about the [[cancellation]] by text message. (CANCEL) :: Sau the cần danh từ: đuôi <b>-lation</b>.
+The hotel has no [[vacancies]] in August. (VACANT) :: Sau no cần danh từ, số nhiều: đuôi <b>-cies</b>.
+After a careful [[inspection]], the bridge was opened again. (INSPECT) :: Sau a careful cần danh từ: đuôi <b>-ion</b>.
+The new line will [[connect]] the two suburbs. (CONNECTION) :: Sau will cần động từ nguyên mẫu.
+We had to make a ___ of ten kilometres. :: detour|shortcut|travel|way :: <b>make a detour</b>.
+A monthly ___ ticket is cheaper than twenty single tickets. :: season|year|weekly|frequent :: <b>a season ticket</b>.
+There’s a ___ connection between the two cities. :: direct|straight on|correct|right :: <b>a direct connection</b>: chuyến đi thẳng.
+She has a hectic ___ this week. :: schedule|seat|fare|table :: <b>a hectic schedule</b>.
+The boat trip was cancelled at ___ notice. :: short|late|small|quick :: <b>at short notice</b>.
+@page write | Writing | Writing – Larkby station: what happened? | Body 1: from 1985 to today, one area at a time | You know the story already. Now walk around the station with a notebook, and don’t cross the railway without looking!
++ set Step 1 | Choose the right verb and the right place | 🗺️ Compare the first two maps. | chart=larkby
+North of the railway, the fields ___ offices and a car park. :: made way for|were converted by|remained :: make way for: nhường chỗ cho.
+The factory was [[replaced]] by flats. (REPLACE) :: be replaced by.
+The supermarket was built on the site ___ the goods yard. :: of|from|by :: on the site of.
+To the [[west]] of the station, there’s a supermarket. (direction) :: Bên trái nhà ga: phía tây.
+Which building is still in the same place? :: the station|the factory|the goods yard :: Nhà ga giữ nguyên.
+A footbridge was built, ___ now connects the station with the offices. :: which|what|where :: which + động từ.
+South of Station Road, the factory was [[demolished]]. (DEMOLISH) :: be demolished.
+Which two changes can share a sentence? :: the offices and the car park, because they’re neighbours|the flats and the fields, because both begin with “f”|the houses and the station, because nothing happened :: Hai nơi cạnh nhau.
+Find the mistake: “There are flats where the factory used to being.” :: being|where|flats :: used to <b>be</b>.
+Which one is not true? :: The houses in the south-east were demolished.|Fields disappeared in the north.|The factory was replaced. :: Nhà ở phía đông nam không đổi.
+~There are flats where the factory used to be. :: where … used to be.
+~A footbridge was built over the railway. :: be built over.
++ write Step 2 | Write Body 1 | 85 | chart=larkby
+<p>The maps show the area around Larkby station in 1985 and today, and the plans for the year 2040.</p><p>Write Body 1: the changes between 1985 and today.</p>
+STEP North of the railway | **North of the railway,** … **made way for** … | 30
+STEP Around the station | **The station itself** … **, but** … **was replaced by** … **, and** … | 30
+STEP South of Station Road | **In the south-west,** … **where** … **used to be** | 25
+CHECK One area after the other | Three different verbs for change | Places: north of, next to, on the site of | Past simple, mostly passive
+MODEL
+North of the railway, the open fields made way for a row of offices and a large car park. A footbridge was built over the tracks so that people can reach this area from the station.
+The station itself remained the same, but the goods yard to the west of it was replaced by a supermarket.
+In the south-west, there are now flats where the factory used to be, while the houses opposite them have not changed at all.
+@dict A ticket, please
+Woman: Good morning. Tickets, [[please]]. // Man: Here you are.
+Woman: This is a [[library]] card. // Man: Oh. And this?
+Woman: This is a [[photo]] of a dog. // Man: That’s Bruno. Isn’t he lovely?
+Woman: He is. But I need your [[ticket]]. // Man: He ate it.
+Woman: The [[dog]] ate your ticket? // Man: Yes. And half of the map.
+Woman: Where are you [[going]]? // Man: I don’t know. He ate that part.
+Woman: And where’s the dog [[now]]? // Man: In my suitcase.
+Woman: Dogs pay [[half]], sir. // Man: He’s already had his ticket.
+Woman: I’ve been an [[inspector]] for thirty years. // Man: And have you ever heard that one?
+Woman: Only from [[cat]] owners.

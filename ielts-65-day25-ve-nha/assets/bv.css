@@ -1,0 +1,34 @@
+/* bài về nhà theo trình tự mới */
+.sgs[hidden]{display:none}
+.sgn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px;scroll-margin-top:calc(var(--zb,56px) + 10px)}
+.sgn button{font:800 16px/1.2 Nunito,system-ui,sans-serif;color:#22264a;background:#fff;border:2px solid #d9dcec;border-radius:14px;padding:10px 8px;min-height:48px;cursor:pointer}
+.sgn b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e8ebf8;margin-right:7px;font-size:14px}
+.sgn [aria-pressed=true]{background:#33479c;border-color:#33479c;color:#fff}
+.sgn [aria-pressed=true] b{background:#ffd84d;color:#22264a}
+.sgn .ok:not([aria-pressed=true]){border-color:#00a07f}
+.sgn .ok b{background:#00a07f;color:#fff}
+.sgx{text-align:center;margin:18px 0}
+.vtb{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}
+.vtb th,.vtb td{padding:9px 8px;border-bottom:1px solid #e3e6f2;text-align:left;vertical-align:top}
+.vtb thead th{font-size:14px;color:#5a6080}
+.vtb tbody th{font-weight:900;white-space:nowrap}
+.vtb small{display:block;font-weight:600;color:#5a6080;font-size:14px}
+.vtb em{display:block;color:#8a3d10;font-style:normal;font-weight:700}
+.vp{font:800 15px/1 Nunito,system-ui,sans-serif;border:2px solid #cfd5ee;background:#f4f6ff;color:#22264a;border-radius:12px;min-width:44px;min-height:44px;padding:0 9px;cursor:pointer}
+.sgp{display:block;padding:0 14px;margin:0 0 8px}
+.trq .src{font-weight:800}
+.trq .opt{text-align:left}
+.dq .gap{margin:3px 2px}
+@media(max-width:640px){
+ .sgn button{font-size:14px;padding:8px 4px}
+ .sgn b{display:grid;margin:0 auto 4px}
+ .vtb thead{display:none}
+ .vtb tr{display:grid;grid-template-columns:52px minmax(0,1fr);border-bottom:1px solid #e3e6f2;padding:8px 0}
+ .vtb th,.vtb td{border:0;padding:2px 4px}
+ .vtb td:first-child{grid-row:1/4}
+ .vtb td:last-child::before{content:attr(data-l) ": ";color:#5a6080;font-weight:600}
+ .vtb tbody th{white-space:normal}
+}
+
+@media(max-width:480px){.cht .pie ul{grid-template-columns:1fr;columns:1}}
+@media(max-width:430px){.dt3 th,.dt3 td{padding:.55rem .3rem!important;font-size:.9rem}}

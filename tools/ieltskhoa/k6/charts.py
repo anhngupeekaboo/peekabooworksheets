@@ -41,3 +41,7 @@ _c = lambda s: f'/ielts-cambridge/{s}/'
 F = '/ielts-listening-full/'
 EXTRA = {1: [_l(2, 20)], 2: [_l(2, 31)], 3: [_c('c10t2p2')], 4: [_c('c13t1p2')], 5: [_l(6, 4)],
          6: [_l(4, 11)], 7: [_l(2, 9)], 8: [_c('c10t3p2')], 9: [_r(39)], 10: [_l(3, 17)], 11: [_c('c14t3p1')], 12: [_l(2, 21)], 13: [_r(5)], 14: [_l(2, 24)], 15: [_c('c14t4p1')], 16: [_r(31)], 17: [_l(2, 3)], 18: [_c('c11t2p3')], 19: [_l(4, 5)], 20: [_c('c13t1p3')], 21: [_r(47)], 22: [_l(4, 10)], 23: [_c('c12t7p2')], 24: [_l(5, 6)]}
+_m = lambda t, f, a: {'kind': 'maps', 'title': t, 'maps': [(a, getattr(plans, f)(a)), ('Today', getattr(plans, f)(2025)), ('Plan for 2040', getattr(plans, f)(2040))]}
+CHARTS.update(milbury=_m('The centre of Milbury in 1970, today and in 2040', 'milbury', 1970), larkby=_m('The area around Larkby station in 1985, today and in 2040', 'larkby', 1985), sandy=_m('Sandy Bay in 1990, today and in 2040', 'sandy_bay', 1990))
+EXTRA.update({25: [_l(5, 3)], 26: [_c("c14t1p2")], 27: [_c("c17t1p1")], 28: [_l(4, 1)], 29: [_c("c15t1p2")]})
+LABEL[29] = 'Task 1 · Three maps: past, present and plan'

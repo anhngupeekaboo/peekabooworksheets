@@ -335,3 +335,71 @@ def otis(a, b, c, d):   # Day 32 (Reading): thang máy có phanh an toàn, bốn
         + _box(134, 262, 174, 16, '#b98d5a') + _box(166, 208, 52, 54, '#f1dcb6') + _box(226, 224, 46, 38, '#f1dcb6')
         + '<g fill="#222">' + NB(244, 24, a) + T(262, 30, '………', 15) + NB(196, 124, b) + T(214, 130, '…………', 15) + NB(364, 60, c) + T(384, 58, '…………', 15) + T(354, 90, 'on both sides', 14) + T(8, 144, 'hook', 15) + '<path d="M44 140H112" stroke="#222" stroke-width="1.5"/>'
         + NB(190, 302, d) + T(210, 308, '…………', 15) + T(168, 334, 'made of wood', 14) + '</g>')
+
+# ---- Khóa 6.5–7.0: ba bản đồ của cùng một nơi (trước đây, hôm nay, kế hoạch) ----
+_LB = lambda x, y, s, z=15, e='': ''.join(T(x, y + (z + 2) * i, p, z, M + e) for i, p in enumerate(s.split('/')))
+def _B(x, y, w, h, s, fill='#fff', z=16, e=''):
+    n = s.count('/'); return _box(x, y, w, h, fill, e), _LB(x + w / 2, y + h / 2 + 5 - n * (z + 2) / 2, s, z)
+_F = lambda x, y, w, h, s, z=16: _B(x, y, w, h, s, '#eaf5dc', z, ' stroke-dasharray="7 5"')
+def _P(x, y, w, h): return _box(x, y, w, h, '#ececec'), T(x + w / 2, y + h / 2 + 4, 'P', 28, M + ' font-weight="900"') + T(x + w / 2, y + h / 2 + 22, 'car park', 14, M)
+def _TR(x, y, nx, ny, s='', dx=30, dy=32): return ''.join(_tree(x + dx * i, y + dy * j) for i in range(nx) for j in range(ny)), (_LB(x + dx * (nx - 1) / 2, y + dy * ny + 6, s, 14) if s else '')
+def _H(x, y, nx, ny, s='houses'): return ''.join(_hs(x + 38 * i, y + 34 * j) for i in range(nx) for j in range(ny)), (_LB(x + 19 * nx - 4, y + 34 * ny + 10, s, 14) if s else '')
+def _S(x, y, w, h, s, fill='#e2e2e2', z=14, v=False, lx=None):   # đường, sông: dải màu có tên
+    cx, cy = (x + w / 2 if lx is None else lx), y + h / 2
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"/>', (T(x + w / 2, cy, s, z, M + f' transform="rotate(-90 {x + w / 2} {cy})" dy="5"') if v else T(cx, cy + 5, s, z, M + (' font-style="italic"' if fill == '#d9ecfb' else '')))
+_BR = lambda x, y, h=44, w=18: (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" stroke="#444" stroke-width="2"/>', '')
+_D = lambda d, s='', x=0, y=0, c='#7a5a3a': (f'<path d="{d}" fill="none" stroke="{c}" stroke-width="3.5" stroke-dasharray="7 5"/>', _LB(x, y, s, 13) if s else '')
+_RL = lambda y: (f'<path d="M0 {y}H480" stroke="#444" stroke-width="9"/><path d="M0 {y}H480" stroke="#fff" stroke-width="5" stroke-dasharray="12 10"/>', '')
+_N = lambda x, y: ('', _north(x, y))
+def _map(s, *el, h=320): return _svg(s, 480, h, f'<rect x="0" y="0" width="480" height="{h}" fill="#fbf8ee"/>' + ''.join(a for a, _ in el) + '<g fill="#222">' + ''.join(b for _, b in el) + '</g>')
+_W = '#d9ecfb'; _PK = '#fde7ef'; _GR = '#dff3df'
+
+def milbury(y):   # Day 25–28 (trên lớp): trung tâm Milbury năm 1970, hôm nay, kế hoạch 2040
+    c = [_N(456, 276), _B(18, 210, 116, 86, 'school'), _H(346, 24, 3, 2)]
+    if y == 1970: m = [_S(0, 138, 480, 38, 'River Mil', _W, 15, lx=90), _BR(300, 134, 46), ('', T(330, 196, 'footbridge', 13, '')), _B(18, 22, 116, 86, 'old mill', '#e9e3da'), _B(160, 22, 156, 86, 'market square', '#f6eed6'), _H(166, 214, 4, 2), _F(346, 210, 96, 64, 'football/field', 14)]
+    elif y == 2025: m = [_S(0, 128, 480, 56, 'four-lane road', z=16, lx=240), ('<path d="M0 142H480M0 170H480" stroke="#fff" stroke-width="3" stroke-dasharray="16 12"/>', ''), _B(18, 22, 116, 86, 'museum', _PK), _P(160, 22, 156, 86), _B(160, 210, 160, 86, 'shopping centre', _PK), _B(346, 210, 96, 64, 'bus/station', '#fff', 14)]
+    else: m = [_S(0, 144, 480, 34, 'River Mil', _W, 15, lx=74), _BR(196, 140, 42), _BR(390, 140, 42), _D('M0 132H480', 'footpath and cycle path', 250, 124, '#3c7a3c'), _B(18, 22, 116, 82, 'museum', _PK), (_box(160, 22, 156, 82, _GR, ' rx="12"'), ''), _TR(178, 44, 5, 1), ("", _LB(238, 88, "park", 17)), _B(160, 210, 160, 86, 'shopping centre', _PK), _B(346, 210, 96, 64, 'tram/station', '#cfe0ff', 14), _TR(230, 190, 5, 1)]
+    return _map(f'Map of Milbury town centre, {y}', *c, *m)
+
+def larkby(y):   # Day 25–28 (về nhà): khu ga Larkby năm 1985, hôm nay, kế hoạch 2040
+    c = [_RL(96), _H(266, 210, 5, 2), _N(456, 12 if y == 1985 else 276)]
+    if y == 1985: m = [_F(18, 14, 400, 64, 'fields', 18), _B(190, 110, 100, 42, 'station'), _B(18, 110, 140, 42, 'goods yard', '#e9e3da'), _S(0, 164, 480, 24, 'Station Road'), _B(18, 204, 200, 96, 'factory', '#e9e3da', 18)]
+    elif y == 2025: m = [_B(18, 14, 190, 64, 'offices', '#fff', 17), _P(262, 14, 200, 64), _BR(226, 74), _B(190, 116, 100, 38, 'station'), _B(18, 110, 140, 42, 'supermarket', _PK), _S(0, 164, 480, 24, 'Station Road'), _B(18, 204, 200, 96, 'flats', '#fff', 18), ('', T(298, 140, '◂ footbridge', 13))]
+    else: m = [_B(18, 14, 190, 64, 'offices', '#fff', 17), _B(262, 14, 92, 64, 'school', _PK), _B(366, 14, 96, 64, 'playground', _GR, 14), _BR(226, 74), _B(190, 116, 200, 38, 'larger station', '#cfe0ff'), _B(18, 110, 140, 42, 'bicycle park', _GR), _S(0, 164, 480, 24, 'Station Road (no cars)', _GR), _B(18, 204, 200, 96, 'flats', '#fff', 18)]
+    return _map(f'Map of the area around Larkby station, {y}', *c, *m)
+
+def sandy_bay(y):   # Day 29 (bài thi trên lớp): Sandy Bay năm 1990, hôm nay, kế hoạch 2040
+    c = [_S(0, 240, 480, 80, '', _W), _S(0, 216, 480, 24, 'beach', '#f6e3a8', lx=240), ('', T(200, 292, 'sea', 17, M + ' font-style="italic"')), _H(18, 160, 4, 1, 'village'), _N(24, 262)]
+    if y == 1990: m = [_TR(30, 28, 7, 3, ''), _F(262, 14, 200, 100, 'farmland', 18), ('', _LB(120, 122, 'forest')), _D('M0 142H480', 'narrow road', 330, 136), _B(360, 222, 96, 44, 'harbour', '#b98d5a', 15)]
+    elif y == 2025: m = [_TR(30, 28, 3, 3, ''), ('', _LB(60, 122, 'forest')), _B(126, 14, 116, 100, 'campsite', _GR, 17), _B(262, 14, 200, 100, 'holiday flats', _PK, 18), _S(0, 128, 480, 24, 'main road'), _B(200, 160, 120, 50, 'hotel', _PK, 17), _P(346, 158, 116, 54), _B(336, 222, 126, 62, 'marina', '#cfe0ff', 17)]
+    else: m = [_TR(30, 28, 7, 3, ''), ('', _LB(120, 122, 'forest')), _B(262, 14, 200, 100, 'holiday flats', _PK, 18), _S(0, 128, 480, 24, 'tram line and cycle path', _GR), _B(200, 160, 120, 50, 'hotel', _PK, 17), _B(346, 158, 116, 52, 'tram/station', '#cfe0ff', 14), _B(336, 222, 126, 62, 'marina', '#cfe0ff', 17), (''.join(f'<path d="M{70 + 44 * i} 308v-26m0 0l-9 -7m9 7l9 -7m-9 7v-12" fill="none" stroke="#444" stroke-width="2.5" stroke-linecap="round"/>' for i in range(3)), _LB(114, 262, 'wind turbines', 13))]
+    return _map(f'Map of Sandy Bay, {y}', *c, *m)
+
+def ridley(y):   # Day 25–28 (bài về nhà, xây câu): làng Ridley năm 1990, hôm nay, kế hoạch 2040
+    c = [_H(296, 170, 4, 2), _N(24, 276)]
+    if y == 1990: m = [_S(226, 0, 28, 320, 'village street', v=True), (_box(20, 20, 184, 104, _GR, ' rx="12"'), _LB(112, 104, 'village green')), _TR(46, 44, 5, 1), _B(20, 150, 120, 66, 'school'), _B(290, 20, 172, 104, 'farm', '#efe4cf', 18), (f'<ellipse cx="130" cy="272" rx="66" ry="32" fill="{_W}" stroke="#444" stroke-width="2.5"/>', _LB(130, 277, 'pond', 15, ' font-style="italic"'))]
+    elif y == 2025: m = [_S(212, 0, 56, 320, 'busy main road', z=16, v=True), _P(20, 20, 176, 104), _B(20, 150, 120, 66, 'school'), _B(290, 20, 172, 104, 'supermarket', _PK, 18), _B(62, 242, 134, 60, 'petrol station', '#e9e3da', 15)]
+    else: m = [_S(212, 0, 56, 320, 'street without cars', _GR, 16, True), ('<path d="M474 0V320" stroke="#bbb" stroke-width="12"/>', T(458, 262, 'new road', 13, M + ' transform="rotate(-90 458 262)"')), (_box(20, 20, 176, 104, _GR, ' rx="12"'), _LB(108, 104, 'village green')), _TR(46, 44, 5, 1), _B(20, 150, 176, 66, 'larger school', '#cfe0ff'), _B(290, 20, 166, 104, 'supermarket', _PK, 18), _B(62, 242, 134, 60, 'garden for all', _GR, 15)]
+    return _map(f'Map of Ridley, {y}', *c, *m)
+
+def tolland(y):   # Day 25–28 (bài về nhà, xây đoạn): sân bay cũ Tolland năm 1975, hôm nay, kế hoạch 2040
+    c = [_N(456, 276)]
+    if y == 1975: m = [_B(18, 24, 130, 76, 'hangar', '#e9e3da', 17), _B(172, 24, 150, 76, 'terminal', '#fff', 17), _P(346, 24, 116, 76), _S(0, 118, 480, 22, 'airport road'), _B(18, 176, 430, 46, 'runway', '#cfcfcf', 18), _F(18, 244, 410, 56, 'grass', 16)]
+    elif y == 2025: m = [_B(18, 24, 130, 76, 'climbing hall', '#cfe0ff'), _B(172, 24, 150, 76, 'museum', _PK, 17), _B(346, 24, 116, 76, 'vegetable/gardens', _GR, 15), _S(0, 118, 480, 22, 'airport road'), _B(18, 176, 430, 46, 'cycle track', _GR, 18), _TR(40, 256, 13, 1), ('', _LB(222, 306, 'park', 16))]
+    else: m = [_B(18, 24, 130, 76, 'climbing hall', '#cfe0ff'), _B(172, 24, 150, 76, 'museum', _PK, 17), _B(346, 24, 116, 76, 'school', '#fff', 17), _S(0, 118, 480, 22, 'tram line', '#cfe0ff'), _B(18, 176, 190, 46, 'cycle track', _GR, 17), _H(234, 168, 6, 2, '500 new homes'), (f'<ellipse cx="96" cy="272" rx="70" ry="30" fill="{_W}" stroke="#444" stroke-width="2.5"/>', _LB(96, 277, 'lake', 15, ' font-style="italic"')), _TR(200, 272, 7, 1)]
+    return _map(f'Map of Tolland airport, {y}', *c, *m)
+
+def denby_park(y):   # Day 29 (bài về nhà, xây câu): công viên Denby năm 1985, hôm nay, kế hoạch 2040
+    c = [(f'<ellipse cx="104" cy="112" rx="84" ry="74" fill="{_W}" stroke="#444" stroke-width="2.5"/>', _LB(104, 117, 'lake', 17, ' font-style="italic"')), _N(24, 272), _D('M240 320V196', 'entrance', 284, 312), _TR(216, 30, 1, 5)]
+    if y == 1985: m = [_B(250, 18, 210, 120, 'small zoo', '#efe4cf', 19), _B(290, 190, 170, 86, 'rose garden', _PK, 17), _B(70, 218, 100, 56, 'café')]
+    elif y == 2025: m = [_B(250, 18, 210, 120, 'skate park', '#cfe0ff', 19), _P(290, 190, 170, 86), _B(70, 218, 100, 56, 'café')]
+    else: m = [_B(250, 18, 210, 120, 'skate park', '#cfe0ff', 19), _B(290, 190, 170, 86, 'open-air/theatre', _PK, 17), _B(54, 208, 140, 74, 'larger café', '#fff', 17)]
+    return _map(f'Map of Denby Park, {y}', *c, *m)
+
+def interchange():   # Day 26 (Listening): bến xe trung tâm, đứng ở cổng chính phía dưới nhìn lên tháp đồng hồ
+    rooms = ''.join(_box(*r) for r in ((24, 316, 120, 84), (24, 206, 120, 84), (24, 96, 120, 84), (160, 18, 160, 58), (336, 96, 120, 84), (336, 206, 120, 84), (336, 316, 120, 84), (176, 326, 52, 44)))
+    return _svg('Plan of the bus interchange with places A to H', 480, 450,
+        '<rect x="10" y="8" width="460" height="404" rx="20" fill="#fbf6e3" stroke="#444" stroke-width="3"/>' + _box(160, 96, 160, 62, '#e2e2e2') + '<path d="M192 96v62M224 96v62M256 96v62M288 96v62" stroke="#444" stroke-width="1.5"/>'
+        + f'<circle cx="240" cy="244" r="58" fill="{_GR}" stroke="#444" stroke-width="2"/>' + _box(224, 222, 32, 44) + '<rect x="190" y="402" width="100" height="14" fill="#fbf6e3"/>' + rooms
+        + '<g fill="#222">' + T(240, 92, '', 14) + T(240, 133, 'platforms 1–5', 16, M) + T(240, 284, 'clock tower', 13, M) + T(262, 388, 'main entrance', 15, M) + T(240, 438, '★ You are here', 17, M)
+        + ''.join(T(x, y, l, 26, M) for l, x, y in (('A', 84, 367), ('B', 84, 257), ('C', 84, 147), ('D', 240, 56), ('E', 396, 147), ('F', 396, 257), ('G', 396, 367), ('H', 202, 357))) + '</g>')

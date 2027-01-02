@@ -3,7 +3,7 @@ Web IELTS dùng tiếng Anh hoàn toàn, chỉ phần giải thích đáp án gi
 import glob, json, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 VI = re.compile(r'[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]', re.I)
-OK = re.compile(r'\b(?:cafés?|Cafés?|fiancée?)\b')
+OK = re.compile(r'\b(?:cafés?|Cafés?|fiancée?|Medellín|Sofía|Pérez|Cerdá|Dávila)\b')
 
 # file js của khung chung
 JS = [
