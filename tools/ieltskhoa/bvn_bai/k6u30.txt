@@ -1,0 +1,493 @@
+=== 30
+--- use
+Most people who [[commit]] a crime think that nobody will find out. (c…) :: <b>commit a crime</b>: phạm tội.
+Riding a bicycle without a light is a minor ___. :: offence|justice|loophole :: <b>a minor offence</b>: lỗi vi phạm nhỏ.
+After the third [[burglary]], they bought a dog. It slept through the fourth. (BURGLAR) :: <b>burglary</b>: vụ trộm đột nhập.
+He sold the same flat to nine people and went to prison for [[fraud]]. (f…) :: <b>fraud</b>: lừa đảo.
+Somebody had painted a smile on the mayor’s car. The police called it ___. :: vandalism|burglary|legislation :: <b>vandalism</b>: phá hoại tài sản.
+The main [[suspect]] is two years old and has jam on his hands. (s…) :: <b>the main suspect</b>: nghi phạm chính.
+The government has introduced new [[legislation]] on electric scooters. (l…) :: <b>introduce legislation</b>: ban hành luật.
+A law is useless if nobody ___ it. :: enforces|commits|suspects :: <b>enforce a law</b>: thực thi luật.
+The sign “Beware of the goose” is a surprisingly good [[deterrent]]. (DETER) :: <b>a deterrent</b>: thứ răn đe.
+She had to do fifty hours of community [[service]] and planted two hundred trees. :: <b>community service</b>: lao động công ích.
+He paid no tax for years because his lawyer had found a ___. :: loophole|deterrent|suspect :: <b>find a loophole</b>: tìm ra kẽ hở.
+~Somebody broke into the bakery last night. :: break into: đột nhập.
+--- gram Inversion | Not only, rarely, never, under no circumstances · 12 questions | Never have I seen a question word without a question! Well, now you will. Put the strong word first, and the verb can’t wait for the subject!
+R Negative word first | **Never / Rarely / Seldom / Under no circumstances / Not only** + auxiliary + subject + verb | **Never have I seen** so much cheese.
+R No auxiliary? | Use **do / does / did** + subject + infinitive | He rarely smiles. Rarely **does he smile**.
+R With be | **be** + subject | **Not only is it** cheap, **but** it’s **also** delicious.
+R Only … | **Only then / Only when … / Only by …** + auxiliary + subject | Only when he’d left **did we laugh**.
+Never ___ such a tidy burglar. :: have I met|I have met|I met :: Never <b>have I</b> + V3.
+Rarely [[does]] the train arrive on time. (do / does) :: Rarely <b>does</b> + chủ ngữ số ít + V.
+Not only did he steal the cake, but he [[also]] ate the candles. :: not only … but <b>also</b>.
+Under no circumstances ___ you feed the judge’s dog. :: should|do you|must to :: Under no circumstances <b>should</b> you.
+Seldom did my grandfather [[raise]] his voice. (raise) :: did + chủ ngữ + <b>V nguyên mẫu</b>.
+Not only ___ the soup cold, but it was also moving. :: was|did|has :: Not only <b>was</b> + chủ ngữ + tính từ.
+Only when the lights went on did we [[see]] the cow. (see) :: did + chủ ngữ + <b>V nguyên mẫu</b>.
+___ have so many people voted for a goat. :: Never before|Not only|Only when :: <b>Never before</b> have.
+Find the mistake: “Rarely she forgets a face.” :: she forgets|Rarely|face :: Rarely <b>does she forget</b>.
+Find the mistake: “Not only did he lost his keys, but he also lost his car.” :: lost his keys|Not only|also lost :: did + <b>lose</b>.
+~Never have I heard such a poor excuse. :: Never have I + V3.
+~Not only is it unfair, but it is also expensive. :: Not only is it.
+--- build Build your writing – Too fast (both sides) | Step 2: sentences · Step 3: both views in words | 📝 “Some people think that drivers who go too fast should lose their licence immediately. Others believe that a fine is enough. Discuss both these views and give your own opinion.”
+How many jobs are there? :: three: view A, view B and my opinion|one: my opinion|two: both views :: Hai quan điểm và ý kiến của mình.
+Which reason is for taking the licence away? :: A fine means nothing to a rich driver.|Nurses need a car to get to work at night.|Everybody makes a mistake once. :: Người giàu không sợ tiền phạt.
+Which reason is for a fine? :: Many people would lose their job without a car.|Fast drivers kill people.|Roads are safer without them. :: Mất xe là mất việc.
+Losing your licence is a strong [[deterrent]]. (DETER) :: <b>deterrent</b>: thứ răn đe.
+Not only ___ speeding dangerous, but it is also selfish. :: is|does|it is :: Not only <b>is</b> + chủ ngữ + tính từ.
+Supporters of a fine [[argue]] that everybody makes mistakes. (ARGUMENT) :: <b>argue that</b>.
+Which pair is the same idea twice? :: “It deters people.” + “It makes people think twice.”|“It deters people.” + “It protects children.”|“It’s cheap.” + “It’s fast.” :: Trùng ý.
+Find the mistake: “Drivers which go too fast are dangerous.” :: which|go|are :: Chỉ người: <b>who</b>.
+~Rarely does a small fine change a habit. :: Rarely does + chủ ngữ + V.
+~Some drivers depend on their car for work. :: depend on.
+--- cloze Step 3 | Put both views into words · 12 gaps
+On the one [[hand]], people who want to take the licence away [[argue]] that speeding is not a minor [[offence]]. A car that goes too fast can kill a child, and a fine does not [[deter]] a driver who has plenty of money. Rarely [[does]] somebody forget the month in which he had to take the bus.
+On the [[other]] hand, a licence is more than a piece of paper. Many people, [[such]] as nurses on the night shift, cannot get to [[work]] without a car. [[If]] they lost their licence after one mistake, they might lose their job, [[too]].
+In my [[view]], a fine is enough the first time. Under no circumstances, however, [[should]] a driver get a third chance.
+--- para Your turn: whose fault is it? (your plan) | 90
+T “Some people think that parents should be held responsible when their children break the law. Others believe that only the young offender is to blame. Discuss both these views and give your own opinion.” Write your plan in full sentences.
+S View A | **Supporters of** … **argue that** … **, because** … | 35
+S View B | **Others point out that** … · **For example,** … | 35
+S My decision | **In my view,** … | 20
+K One reason for each view
+K One sentence with inversion
+K A clear decision
+M Supporters of the first view argue that children learn right and wrong at home, because nobody spends more time with them than their parents. Not only should parents set rules, but they should also know where their children are at night. / Others point out that a teenager makes his own decisions. For example, two brothers can grow up in the same house, and one becomes a policeman and the other one a burglar. / In my view, parents should help to repair the damage, but the punishment should be for the person who committed the offence.
+--- rnew The thief who wore lemon juice | Yes / No / Not Given, Multiple choice, Summary completion · 12 questions · 20 minutes | He robbed two banks without a mask, and he was very surprised when somebody recognised him!
+rub Questions 1–4: do the statements agree with the claims of the writer? Write YES, NO or NOT GIVEN. Questions 5–8: choose the correct letter, A, B, C or D. Questions 9–12: complete the summary. Write ONE WORD ONLY from the passage for each answer.
+post What do you think that you’re good at? How do you know?
+---
+H Questions 1–4
+Y Wheeler had at least made an attempt to test his idea. :: YES :: Ông ta đã <b>chụp ảnh thử</b>.
+Y The judge gave Wheeler the punishment that he deserved. :: NOT GIVEN :: Bài <b>không đánh giá</b> bản án.
+Y Doctor Dunning laughed at Wheeler and forgot him. :: NO :: Dunning <b>đặt ra một câu hỏi</b> từ câu chuyện này.
+Y The Dunning–Kruger effect is often used in the wrong way. :: YES :: Người ta hay dùng nó để <b>chê người khác ngốc</b>.
+H Questions 5–8
+C Why did Wheeler put lemon juice on his face? | He wanted to change the colour of his skin. | He thought that cameras wouldn’t see him. | It was supposed to hide his smell. | A friend had done it with success. :: B :: Ông ta tin máy quay <b>không thấy</b> mình.
+C How did the police find Wheeler? | His picture was shown on TV. | He went back to the bank. | He told a neighbour about it. | They followed the smell of lemons. :: A :: Hình được <b>chiếu trên bản tin</b>.
+C What did the students with the weakest results believe? | that the test had been unfair | that they had failed | that they were better than the average | that the others had cheated :: C :: Họ nghĩ mình <b>trên trung bình</b>.
+C What do critics of the study say? | The students weren’t honest. | Part of the effect comes from the way the numbers work. | There were too few jokes in the test. | Nobody has ever repeated it. :: B :: Một phần do <b>cách tính con số</b>.
+H Questions 9–12 · Summary: why we can’t see our own mistakes
+N In order to notice that a sentence is wrong, you need to know some [[grammar]]. :: Cần biết <b>grammar</b>, ngữ pháp.
+N So people who lack a skill don’t only make more [[mistakes]], they also don’t notice them. :: Mắc nhiều <b>mistakes</b>, lỗi, hơn.
+N The best students had a different problem: they thought that the test was [[easy]] for everybody. :: Họ tưởng bài <b>easy</b>, dễ, với mọi người.
+N The cure is simple. After a short [[lesson]], the weakest students judged themselves much better. :: Chỉ cần một <b>lesson</b>, buổi học ngắn.
+---
+[A] On 6 January 1995, a man called McArthur Wheeler walked into a bank in Pittsburgh, in the United States, and pointed a gun at the lady behind the counter. He wasn’t wearing a mask. He looked up at the cameras, and he wasn’t worried at all. On the same day, he and a friend robbed a second bank. Then he went home, a little richer and very pleased with himself.
+[B] {{5 Wheeler had heard that you can write a secret letter with lemon juice. The words are invisible until you hold the paper over something hot. So if you put lemon juice on your face, he thought, a camera won’t be able to see you.}} It must have burned terribly in his eyes. {{1 But he wasn’t a man who simply believed things. He had done an experiment. He’d rubbed his face with the juice and taken a photo of himself with an instant camera, and indeed, there was no face in the picture.}} Nobody knows why. Perhaps the film was bad. Perhaps, with all that juice in his eyes, he’d been pointing the camera at the ceiling.
+[C] {{6 In April, the pictures from the bank were shown on the late news on TV.}} Somebody recognised him at once, and shortly after midnight, the police were standing at his door. They showed him the film. Wheeler stared at it. He couldn’t believe it. “But I wore the lemon juice,” he said. He was sent to prison for more than twenty-four years.
+[D] The story ended up in a book of strange facts, and there it was discovered by David Dunning, a psychologist at Cornell University. Most readers laughed and turned the page. {{3 Dunning laughed, too, but then he asked himself a question. If Wheeler was too foolish to rob a bank, was he perhaps also too foolish to know that he was too foolish to rob a bank?}} And if so, was he the only one?
+[E] Together with a younger colleague, Justin Kruger, he gave students tests on logic, on grammar and even on humour: they had to say how funny certain jokes were. Afterwards, each of them had to guess how well they’d done in comparison with the others. {{7 The results, which were published in 1999, are famous. Those at the very bottom thought that they were above the average.}}
+[F] The explanation is as simple as it is uncomfortable. {{9 How do you notice that a sentence is wrong? You need to know some grammar.}} The skill that helps you to do something well is the same one that helps you to see whether it’s been done well. {{10 Without it, you make more mistakes, and you don’t even notice them.}} {{11 The best students, by the way, were wrong as well, but in the other direction. They had found the test easy, so they thought that it must have been easy for everybody.}}
+[G] Not everybody is convinced. {{8 Some researchers point out that part of the effect is hidden in the numbers themselves: if you’re at the very bottom, you can hardly guess too low.}} {{4 What worries me more is how the “Dunning–Kruger effect” is used today. It’s become a polite way of calling other people stupid. That’s exactly the wrong way round.}} The point isn’t that there are fools out there. The point is that each of us is a fool in some room or other, and that we won’t notice when we walk in.
+[H] There’s good news, however. {{12 In one of the experiments, the weakest students were given a short lesson in logic. Suddenly, they were able to see how badly they’d done before.}} So here’s my advice. Before you do something that you’re absolutely sure about, ask somebody who’s good at it. And if he asks you why you smell of lemons, sit down and listen.
+--- rlex
+counter | noun | the long table in a shop or a bank where people are served | quầy | a long table in a bank | There was nobody behind the [[counter]], only a cat with a tie.
+invisible | adjective | impossible to see | vô hình | you can’t see it | He thinks that he’s [[invisible]] when he closes his eyes.
+rub | verb | to move your hand over something while pressing | xoa, chà | move your hand over something | She [[rubbed]] the lamp, but nobody came out.
+indeed | adverb | used to say that something is really true | quả thật | it really was like that | He said that he’d be late, and [[indeed]], he came on Friday.
+recognise | verb | to know who somebody is because you’ve seen them before | nhận ra | know who it is | I didn’t [[recognise]] my dentist without his mask.
+foolish | adjective | silly, not sensible | dại dột, ngốc nghếch | not clever | It was [[foolish]] to race against the train.
+comparison | noun | the act of looking at how things are different or the same | sự so sánh | looking at two things side by side | In [[comparison]] with my brother, I’m quiet.
+skill | noun | the ability to do something well | kỹ năng | you need it to do something well | Peeling an orange in one piece is his only [[skill]].
+ceiling | noun | the top of a room from the inside | trần nhà | look up, and you’ll see it | There’s a pancake on the [[ceiling]], and nobody is talking about it.
+end up in | phrasal verb | to be in a place at last, without planning it | rốt cuộc nằm ở | finally be somewhere | My left shoe [[ended up in]] the fridge.
+--- rtrans
+He looked up at the cameras, and he wasn’t worried at all. :: Ông ta ngước nhìn máy quay và chẳng lo lắng chút nào.|Ông ta ngước nhìn máy quay và bắt đầu thấy lo.|Ông ta không nhìn máy quay vì không biết là có chúng. :: not at all: không chút nào.
+The words are invisible until you hold the paper over something hot. :: Chữ không hiện ra cho tới khi bạn hơ tờ giấy trên vật nóng.|Chữ biến mất khi bạn hơ tờ giấy trên vật nóng.|Chữ vẫn vô hình dù bạn có hơ tờ giấy trên vật nóng. :: until: cho tới khi.
+Perhaps, with all that juice in his eyes, he’d been pointing the camera at the ceiling. :: Có lẽ vì nước chanh đầy mắt, ông ta đã chĩa máy ảnh lên trần nhà.|Có lẽ vì nước chanh đầy máy ảnh, ông ta đã nhìn lên trần nhà.|Có lẽ máy ảnh trên trần nhà đã quay được nước chanh trong mắt ông ta. :: perhaps: có lẽ; point at: chĩa vào.
+Somebody recognised him at once. :: Có người nhận ra ông ta ngay.|Có người từng gặp ông ta một lần.|Không ai nhận ra ông ta cả. :: at once: ngay lập tức.
+Most readers laughed and turned the page. :: Phần lớn độc giả cười rồi lật sang trang.|Phần lớn độc giả xé trang đó đi vì tức giận.|Chỉ vài độc giả cười và đọc tiếp trang đó. :: turn the page: lật trang.
+If Wheeler was too foolish to rob a bank, was he perhaps also too foolish to know that he was too foolish to rob a bank? :: Nếu Wheeler quá ngốc để cướp ngân hàng, có khi nào ông ta cũng quá ngốc để biết điều đó?|Nếu Wheeler biết rõ mình quá ngốc, vì sao ông ta vẫn đi cướp ngân hàng?|Nếu Wheeler không ngốc, có khi nào ông ta đã cướp được ngân hàng? :: too … to: quá … nên không thể.
+Each of them had to guess how well they’d done in comparison with the others. :: Mỗi người phải đoán mình làm tốt tới đâu so với những người khác.|Mỗi người phải đoán xem những người khác đã so sánh mình với ai.|Mỗi người phải giúp người khác làm bài tốt hơn. :: in comparison with: so với.
+The explanation is as simple as it is uncomfortable. :: Lời giải thích vừa đơn giản vừa khó chịu.|Lời giải thích đơn giản nên rất dễ chịu.|Lời giải thích không đơn giản mà cũng chẳng dễ chịu. :: as … as: vừa … vừa.
+Without it, you make more mistakes, and you don’t even notice them. :: Thiếu nó, bạn mắc nhiều lỗi hơn mà thậm chí không nhận ra.|Không có nó, bạn vẫn ít mắc lỗi vì bạn để ý kỹ.|Nếu không mắc lỗi, bạn sẽ không nhận ra nó. :: not even: thậm chí không.
+If you’re at the very bottom, you can hardly guess too low. :: Nếu đang ở tận đáy, bạn khó mà đoán thấp hơn được nữa.|Nếu đang ở tận đáy, bạn sẽ luôn đoán mình quá thấp.|Nếu đang ở tận đáy, bạn phải cố đoán thật thấp. :: hardly: hầu như không.
+That’s exactly the wrong way round. :: Như vậy là hiểu ngược hoàn toàn.|Như vậy là đi đúng đường vòng.|Như vậy là hoàn toàn chính xác. :: the wrong way round: ngược.
+Before you do something that you’re absolutely sure about, ask somebody who’s good at it. :: Trước khi làm điều mà bạn hoàn toàn chắc chắn, hãy hỏi một người giỏi việc đó.|Khi đã hoàn toàn chắc chắn rồi thì bạn không cần hỏi ai giỏi việc đó nữa.|Trước khi hỏi người giỏi, hãy làm điều mà bạn chắc chắn. :: be good at: giỏi về.
+
+=== 31
+--- use
+The [[jury]] couldn’t decide, so they ordered a pizza. (j…) :: <b>jury</b>: bồi thẩm đoàn.
+The [[defendant]] was wearing the stolen hat in court. (DEFEND) :: <b>defendant</b>: bị cáo.
+The lawyer for the ___ showed the judge a photo of the footprint. :: prosecution|verdict|offence :: <b>the prosecution</b>: bên công tố.
+I can’t be [[impartial]]. The baby in the competition is mine. (PARTIAL) :: <b>impartial</b>: vô tư, không thiên vị.
+After two hours, they came back with their [[verdict]]. (v…) :: <b>verdict</b>: lời phán quyết.
+The decision was ___: all nine members wanted chocolate. :: unanimous|impartial|lenient of :: <b>unanimous</b>: nhất trí hoàn toàn.
+He was ___ of stealing a boat and went to prison. :: convicted|charged|acquitted :: <b>be convicted of</b>: bị kết án về tội.
+There was no evidence, so the jury had to [[acquit]] her. (a…) :: <b>acquit</b>: tuyên trắng án.
+The teacher let us ___ because it was the last day of school. :: off|out of|down :: <b>let somebody off</b>: tha cho.
+She was charged [[with]] dancing on a police car. :: be charged <b>with</b>.
+His third [[conviction]] was for the same offence: too many sheep in a lift. (CONVICT) :: <b>conviction</b>: lần bị kết án.
+~The jury reached a unanimous verdict. :: reach a verdict.
+--- gram Verbs of crime and their little words | accused of, charged with, suspected of … · 12 questions | The little words of crime are small, but they’re guilty of many mistakes. Let’s catch them all!
+R of | **accuse** somebody **of** · **convict** somebody **of** · **suspect** somebody **of** · **be guilty of** | She was **accused of lying**.
+R with / for | **charge** somebody **with** · **arrest / fine / punish** somebody **for** | He was **fined for parking** on a cow path.
+R from / to | **prevent / deter** somebody **from** · **sentence** somebody **to** | He was **sentenced to** two years in prison.
+R After the little word | noun or **-ing** | They were **arrested for singing**.
+My brother was accused [[of]] eating the whole cake. :: accuse somebody <b>of</b>.
+The driver was fined ___ sleeping at a green light. :: for|of|with :: fine somebody <b>for</b>.
+Two men have been charged ___ burglary. :: with|of|for :: charge somebody <b>with</b>.
+She was suspected of [[hiding]] the letter. (hide) :: of + <b>V-ing</b>.
+The judge sentenced him [[to]] a month without a phone. :: sentence somebody <b>to</b>.
+He was found guilty ___ fraud. :: of|for|with :: guilty <b>of</b>.
+The fence didn’t deter the goats from [[visiting]] us. (visit) :: deter somebody from + <b>V-ing</b>.
+They were arrested for ___ into a library. :: breaking|break|broke :: for + <b>V-ing</b>.
+Find the mistake: “She was accused to copy the test.” :: to copy|accused|test :: accused <b>of copying</b>.
+Find the mistake: “He was punished of being late.” :: of|punished|late :: punish somebody <b>for</b>.
+~The man was convicted of two robberies. :: be convicted of.
+~Nobody was charged with the crime. :: be charged with.
+--- build Build your writing – Too fast (the view that I don’t share) | Step 2: sentences · Step 3: introduction and Body 1 | 📝 “Some people think that drivers who go too fast should lose their licence immediately. Others believe that a fine is enough. Discuss both these views and give your own opinion.”
+“lose their licence immediately” = “have their licence taken away ___” :: on the spot|now and then|little by little :: <b>on the spot</b>: ngay tại chỗ.
+My opinion: a fine is enough the first time. Which view goes into Body 1? :: taking the licence away at once|a fine is enough|neither of them :: Quan điểm mình không theo đặt trước.
+While I [[understand]] this argument, I do not share it. (UNDERSTANDING) :: While I <b>understand</b>.
+Those who are in favour ___ this idea often have children. :: of|for|with :: in favour <b>of</b>.
+It is often [[claimed]] that fines have no effect on the rich. (CLAIM) :: <b>It is claimed that</b>.
+Which sentence is fair to the other side? :: It is easy to see why many parents want stricter rules.|Only silly people want stricter rules.|They are wrong, as usual. :: Giọng tôn trọng.
+Body 1 should not contain ___. :: my own opinion in detail|a reason|an example :: Ý của mình để Body 2.
+Find the mistake: “They argue that speeding cost lives.” :: cost|argue|lives :: speeding <b>costs</b>.
+~It is easy to see why people are angry. :: It is easy to see why.
+~They feel that a fine is not enough. :: feel that.
+--- cloze Step 3 | Put the introduction and Body 1 together · 12 gaps
+Every week, drivers are [[caught]] because they were in too much of a hurry. Some people would like to take their licence away [[at]] once, while [[others]] feel that they should only have to [[pay]] a fine. [[In]] my opinion, a fine is enough for a first [[offence]].
+Those who are in [[favour]] of a stricter law point out [[that]] a fast car is as dangerous as a weapon. They also claim that fines do not [[deter]] people with plenty of money. A man who earns a million a year can park, race and pay, [[without]] feeling anything. It is easy to see [[why]] parents who live next to a busy road [[support]] this view.
+--- para Your turn: whose fault is it? (introduction and Body 1) | 120
+T “Some people think that parents should be held responsible when their children break the law. Others believe that only the young offender is to blame. Discuss both these views and give your own opinion.” Write the introduction and the paragraph about the view that you do NOT share.
+S Introduction | **While some people** … **, others** … · **In my opinion,** … | 45
+S Body 1, the reason | **Those who are in favour of** … **argue that** … | 35
+S Body 1, explanation or example | **It is easy to see why** … · **For instance,** … | 40
+K The statement in new words
+K A fair tone: no “silly”, no “stupid”
+K My opinion in the introduction
+M While some people would like to punish the parents of a young thief, others feel that the boy himself has to answer for what he has done. In my opinion, only the person who broke the law should be punished. / Those who are in favour of holding parents responsible argue that children copy what they see at home. They also hope that a fine would make fathers and mothers pay more attention. / It is easy to see why victims support this idea. For instance, when a group of fourteen-year-olds broke all the windows of our sports hall, it was the town that had to pay, because teenagers have no money of their own.
+--- rnew The pig in the dock | Matching sentence endings, True / False / Not Given, Summary completion · 12 questions · 20 minutes | “Order in the court! Would the defendant please stop eating the witness’s hat?” For centuries, animals had to stand trial. Or so we’re told.
+rub Questions 1–4: complete each sentence with the correct ending, A–F. Questions 5–8: write TRUE, FALSE or NOT GIVEN. Questions 9–12: complete the summary. Write ONE WORD ONLY from the passage for each answer.
+post Your dog has eaten the neighbour’s wedding cake. Who’s responsible, you or the dog?
+---
+H Questions 1–4
+P Complete each sentence with the correct ending, A–F.
+N A. &nbsp;were let off because nothing could be proved.
+N B. &nbsp;was accused of laying an egg.
+N C. &nbsp;received as much money for food as a human one.
+N D. &nbsp;was bought by the judge.
+N E. &nbsp;could not come to court because of the cats.
+N F. &nbsp;was allowed to speak for itself.
+M A pig in prison :: C :: Tiền ăn <b>bằng của người</b>. {1}
+M The six piglets of Savigny :: A :: Được tha vì <b>không có bằng chứng</b>. {2}
+M A cockerel in Basel :: B :: Bị buộc tội <b>đẻ trứng</b>. {3}
+M The rats of Autun :: E :: Dọc đường có <b>mèo</b>. {4}
+H Questions 5–8
+T In a proper trial, the animal had a lawyer. :: TRUE :: Con vật có <b>luật sư</b>.
+T Most of the animals in the old lists were horses. :: FALSE :: Nhiều nhất là <b>heo</b>.
+T The lawyer of the rats became a rich man. :: NOT GIVEN :: Bài chỉ nói ông <b>nổi tiếng</b>, không nói giàu.
+T Historians believe every word of these stories. :: FALSE :: Họ <b>nghi ngờ</b> một số chuyện.
+H Questions 9–12 · Summary: why did people do it?
+N Some experts think that the trials were meant as a [[warning]] to the owners of animals. :: Là lời <b>warning</b>, cảnh báo, cho chủ vật nuôi.
+N Others believe that people needed a feeling of [[order]] after a terrible accident. :: Cần cảm giác về <b>order</b>, trật tự.
+N According to one researcher, we should simply [[admit]] that we don’t know. :: Nên <b>admit</b>, thừa nhận, là không biết.
+N Today, it’s the [[owner]] who has to pay if an animal causes damage. :: Ngày nay <b>owner</b>, người chủ, phải trả tiền.
+---
+[A] In the year 1457, in the French village of Savigny, a family was brought before the judge. There were seven of them, a mother and her six children, and they were accused of a terrible crime. A little boy was dead. There were witnesses, and there were two lawyers. The mother was convicted and sentenced to death. {{2 The children were acquitted. They had been found at the scene, it was true, but nobody could prove that they had taken part in it.}} It sounds like a careful and fair trial. The only strange thing about it is that the defendants were pigs.
+[B] It wasn’t the only case of this kind. In 1906, the writer Edward Evans published a list of almost two hundred animal trials from many countries of Europe. There are dogs in it, and bulls, and even insects. {{6 Most often, however, it was a pig.}} That isn’t surprising. In the towns of that time, pigs walked around freely in the streets, looking for something to eat, and they’re large, strong animals.
+[C] What amazes modern readers is how seriously it was all done. {{5 In a proper trial, the animal was given a lawyer.}} It was kept in the same prison as the other inmates. {{1 Old bills show that the cost of feeding a pig was exactly the same as for a human prisoner.}} Under no circumstances could it simply be killed. First, the judge had to reach a verdict.
+[D] {{3 Some cases are stranger than others. In 1474, in the Swiss city of Basel, a cockerel was charged with laying an egg.}} This was no joke: people believed that a monster would come out of such an egg. The cockerel was found guilty, and so, in a way, was the egg.
+[E] My favourite story is about the rats of Autun. They had eaten the harvest, and they were ordered to appear in court. On the day of the trial, not a single rat was there. Their lawyer, a young man called Chasseneuz, defended them brilliantly. The rats lived in many different villages, he explained, so they couldn’t all have heard about the trial. {{4 And even if they had, how were they supposed to get there? There were cats along the whole road.}} {{7 The speech is said to have made him famous.}}
+[F] {{8 Should we believe all this? Historians have become careful. Some of the best stories, including the one about the rats, were written down long after they had happened, and each writer added a little.}} The trials of pigs, on the other hand, are described in official papers, with dates, names and bills. There’s no doubt that they took place.
+[G] But why? People in the fifteenth century knew perfectly well that a pig can’t understand a law. {{9 Some experts think that the trials were a warning to the owners: look after your animals, or you’ll lose them.}} {{10 Others believe that after such a terrible accident, a village needed to feel that there was order in the world, and that nothing happened without a reason.}} {{11 One researcher, who spent years with the old papers, came to a more honest conclusion. We should admit that we don’t know, he said, and perhaps the people who did it didn’t know, either.}}
+[H] Today, an animal can’t commit a crime. {{12 If my dog eats your wedding cake, nobody will put him on trial. I’m his owner, so I’ll have to pay.}} That’s more sensible, no doubt. And yet, last week, I saw my neighbour standing in her kitchen, in front of an empty plate and a very quiet dog. “Was that you?” she asked. She was waiting for an answer.
+--- rlex
+scene | noun | the place where something happened | hiện trường | the place where it happened | The police arrived at the [[scene]] and ate the evidence.
+prove | verb | to show that something is definitely true | chứng minh | show that it’s true | Can you [[prove]] that you were asleep during the concert?
+insect | noun | a small animal with six legs | côn trùng | a bee or an ant, for example | There’s an [[insect]] in my soup, and it’s swimming well.
+freely | adverb | without being stopped by anybody | tự do | without any limits | The chickens walk around [[freely]] in the classroom.
+bill | noun | a piece of paper that shows how much you have to pay | hóa đơn | it tells you what to pay | The waiter brought the [[bill]], and it got very quiet.
+lay | verb | to produce an egg | đẻ (trứng) | what a hen does with an egg | Our hen only [[lays]] eggs on my bed.
+harvest | noun | the crops that are picked or cut in a year | mùa màng, vụ thu hoạch | all the corn or fruit of one year | The [[harvest]] was so good that we ate pumpkin until May.
+brilliantly | adverb | extremely well | xuất sắc | very, very well | She sang [[brilliantly]], but in the wrong theatre.
+look after | phrasal verb | to take care of somebody or something | chăm sóc, trông nom | take care of | Who’ll [[look after]] the llama when we’re away?
+sensible | adjective | showing good judgement | hợp lý, khôn ngoan | not silly at all | It’s [[sensible]] to wear shoes on a farm.
+--- rtrans
+They had been found at the scene, it was true. :: Đúng là chúng đã được tìm thấy ở hiện trường.|Chúng thật sự đã bị bắt trước khi tới hiện trường.|Không có thật là chúng đã ở hiện trường. :: it was true: đúng là.
+The only strange thing about it is that the defendants were pigs. :: Điều kỳ lạ duy nhất là bị cáo lại là heo.|Điều kỳ lạ nhất là bị cáo nuôi rất nhiều heo ở nhà.|Chỉ có những bị cáo kỳ lạ mới nuôi heo. :: the only … thing: điều … duy nhất.
+Most often, however, it was a pig. :: Tuy nhiên, thường gặp nhất là heo.|Tuy nhiên, hiếm khi là heo.|Vì vậy, lúc nào cũng là heo. :: most often: thường nhất.
+What amazes modern readers is how seriously it was all done. :: Điều khiến độc giả ngày nay kinh ngạc là mọi việc được làm nghiêm túc tới vậy.|Điều khiến độc giả ngày nay khó chịu là mọi việc được làm quá cẩu thả.|Độc giả ngày nay làm mọi việc nghiêm túc một cách kinh ngạc. :: what amazes … is: điều làm kinh ngạc là.
+Under no circumstances could it simply be killed. :: Dù thế nào cũng không được giết nó một cách tùy tiện.|Trong vài trường hợp, người ta có thể giết nó luôn.|Nó không thể chết trong bất kỳ hoàn cảnh nào. :: under no circumstances: dù thế nào cũng không.
+This was no joke. :: Đây không phải chuyện đùa.|Đây là một câu đùa dở.|Chẳng ai biết đùa cả. :: no joke: không đùa.
+On the day of the trial, not a single rat was there. :: Vào ngày xử, không có lấy một con chuột nào ở đó.|Vào ngày xử, chỉ có đúng một con chuột tới tham dự.|Vào ngày xử, lũ chuột không đi riêng lẻ. :: not a single: không lấy một.
+How were they supposed to get there? :: Chúng làm sao mà tới đó được?|Chúng đã tới đó bằng cách nào?|Ai cho phép chúng tới đó? :: be supposed to: câu hỏi ý không thể được.
+Each writer added a little. :: Mỗi người viết lại thêm thắt một chút.|Mỗi người viết chỉ đọc một chút.|Ít người viết thêm gì vào. :: add a little: thêm một chút.
+People in the fifteenth century knew perfectly well that a pig can’t understand a law. :: Người ở thế kỷ mười lăm biết rất rõ rằng heo không hiểu được luật.|Người ở thế kỷ mười lăm tin chắc rằng heo cũng hiểu luật.|Người ở thế kỷ mười lăm không hiểu rõ luật về heo. :: know perfectly well: biết rất rõ.
+There’s no doubt that they took place. :: Không còn nghi ngờ gì là chúng đã diễn ra.|Vẫn còn nghi ngờ không biết chúng có diễn ra không.|Không ai nghi ngờ rằng chúng đã bị dời chỗ. :: take place: diễn ra; no doubt: không nghi ngờ.
+She was waiting for an answer. :: Cô ấy đang chờ câu trả lời.|Cô ấy đang tự trả lời.|Cô ấy không chờ nữa mà trả lời. :: wait for: chờ.
+
+=== 32
+--- use
+The [[inmates]] grow their own tomatoes and name them after the guards. (i…) :: <b>inmate</b>: tù nhân.
+He’s serving a three-year ___ for fraud. :: sentence|curfew|release :: <b>serve a sentence</b>: chấp hành án.
+On the day of his [[release]], his whole family was waiting at the gate. (r…) :: <b>release</b>: sự phóng thích.
+Patients with this illness have to be ___ from the others for five days. :: isolated|released|reoffended :: <b>isolate from</b>: cách ly khỏi.
+People who find a job after prison are less likely to [[reoffend]]. (OFFEND) :: <b>reoffend</b>: tái phạm.
+You ate his birthday cake, and he only said “Hm”? That’s very ___. :: lenient|petty|unanimous :: <b>lenient</b>: khoan dung, nhẹ tay.
+Stealing a spoon is a [[petty]] crime, but he has four hundred of them. (p…) :: <b>petty crime</b>: tội vặt.
+There’s a [[curfew]] in our house: no trumpet after eight. (c…) :: <b>curfew</b>: giờ giới nghiêm.
+The city is cracking ___ on people who feed the seagulls. :: down|up|off :: <b>crack down on</b>: trấn áp mạnh tay.
+Long winters can lead to [[isolation]] in remote villages. (ISOLATE) :: <b>isolation</b>: sự cô lập.
+~He was released two months early. :: be released.
+--- gram Conditional inversion and friends | Had I known, Should you need, So do I · 12 questions | Had I known that you can leave out “if”, I would have saved so much ink!
+R Past | **Had** + subject + V3 = If … had | **Had I seen** the sign, I’d have stopped.
+R Future | **Should** + subject + verb = If … should | **Should you need** help, call me.
+R Unreal | **Were** + subject + to … = If … were to | **Were he to leave**, we’d miss him.
+R Me too | **So** / **Neither** + auxiliary + subject | “I’m tired.” “**So am I.**” · “I can’t sing.” “**Neither can I.**”
+___ I known about the goat, I’d have closed the door. :: Had|If|Should :: <b>Had</b> I known.
+[[Should]] you see my hat, please don’t sit on it. (If you should) :: <b>Should</b> you see.
+“I’ve never been to court.” “Neither [[have]] I.” :: Neither <b>have</b> I.
+“My brother snores.” “So ___ mine.” :: does|is|has :: So <b>does</b> + chủ ngữ số ít.
+Were the prison to close, the village ___ its biggest employer. :: would lose|loses|lost :: Were … to, … <b>would</b>.
+Had she [[locked]] the door, the cows would have stayed outside. (lock) :: Had + chủ ngữ + <b>V3</b>.
+No sooner had we sat down ___ the music started. :: than|when than|that :: No sooner … <b>than</b>.
+Not until midnight [[did]] the jury reach a verdict. (do) :: Not until … <b>did</b> + chủ ngữ + V.
+Find the mistake: “Had I knew the answer, I would have told you.” :: knew|would|told :: Had I <b>known</b>.
+Find the mistake: “I don’t like onions.” “So do I.” :: So do I|don’t like|onions :: Câu phủ định: <b>Neither do I</b>.
+~Should you have any questions, please ask me. :: Should you have.
+~Had we left earlier, we would have caught the train. :: Had we left … would have + V3.
+--- build Build your writing – Too fast (the view that I share) | Step 2: sentences · Step 3: Body 2 | 📝 “Some people think that drivers who go too fast should lose their licence immediately. Others believe that a fine is enough. Discuss both these views and give your own opinion.”
+Which sentence opens Body 2? :: Nevertheless, I agree with those who prefer a fine.|In conclusion, I agree.|Some people think so. :: Chuyển sang quan điểm của mình.
+Admit first: “There is some [[truth]] in this argument.” (TRUE) :: <b>There is some truth in</b>.
+While this may be ___, it ignores the fact that people make mistakes. :: true|truth|truly :: may be + <b>tính từ</b>.
+Were everybody to lose their licence at once, hospitals ___ half of their staff. :: would lose|lose|lost :: Were … to, … <b>would</b>.
+Which answer to “Rich people don’t care about fines” is good? :: Then the fine should depend on their income.|Rich people are nice.|Nobody is rich. :: Phản hồi đúng ý.
+A punishment should be [[proportionate]] to the offence. (PROPORTION) :: <b>proportionate to</b>: tương xứng với.
+Which example fits Body 2? :: A nurse in my street drove ten kilometres too fast once, and never again after the fine.|A car has four wheels.|Racing drivers earn a lot. :: Ví dụ ủng hộ tiền phạt.
+Find the mistake: “A second chance make people more careful.” :: make|second|careful :: A second chance <b>makes</b>.
+~A first mistake should not ruin a career. :: ruin a career.
+~There is some truth in this argument. :: There is some truth in.
+--- cloze Step 3 | Put Body 2 together · 12 gaps
+There is some [[truth]] in this argument. [[Nevertheless]], I agree with those who think that a fine is enough the first [[time]]. Most drivers who are [[caught]] are not criminals. They are tired, late or simply not paying attention, and a letter from the [[police]] is a shock that they remember for years.
+A nurse in my street, for [[example]], once drove ten kilometres too fast on her way to the hospital. [[Had]] she lost her licence on the spot, she would [[have]] lost her job as well. She paid the fine, and she has been careful ever [[since]].
+It is true that a rich driver may not feel a small fine. [[However]], this problem is easy to solve: the fine could [[depend]] on his income, as it does in Finland. Only if somebody is caught again and again [[should]] the licence be taken away.
+--- para Your turn: whose fault is it? (Body 2) | 110
+T “Some people think that parents should be held responsible when their children break the law. Others believe that only the young offender is to blame. Discuss both these views and give your own opinion.” Write the paragraph about the view that you share.
+S Admit a point, then turn | **There is some truth in** … · **Nevertheless,** … | 35
+S Your main reason | **The main reason is that** … · **Had** … / **Were** … **to** … | 40
+S An example | **For instance,** … | 35
+K One thing that you admit
+K Your main reason with an explanation
+K One sentence with Had, Should or Were
+M There is some truth in the idea that a good home prevents many problems. Nevertheless, I agree with those who feel that only the young offender should be punished. / The main reason is that a punishment should teach something. Were my father to pay for the window that I had broken, I would learn that somebody else always cleans up after me. Besides, many parents have to work at night and cannot watch their children every minute. / For instance, a mother in our building did everything for her son, and he was still caught with a stolen bicycle. What helped him was not a fine for her, but three months of repairing bicycles himself.
+--- lex
+honest | adjective | always telling the truth | thật thà | telling the truth | To be [[honest]], your soup tastes of soap.
+volunteer | noun | a person who does something without being paid | tình nguyện viên | somebody who works for free | We need a [[volunteer]] to wake the bear.
+coin | noun | a piece of money made of metal | đồng xu | a round piece of money | He threw a [[coin]] to decide, and it landed in the soup.
+academy | noun | a special school for one job or subject | học viện | a special kind of school | The police [[academy]] has a very fast canteen.
+fault | noun | responsibility for something bad | lỗi | the reason why you’re to blame | It’s not my [[fault]] that the chair has three legs.
+curtain | noun | a piece of cloth that hangs in front of a window | tấm rèm | cloth in front of a window | We can see your feet under the [[curtain]], Grandpa.
+cheek | noun | one of the two sides of your face under your eyes | má | part of your face | There was lipstick on his [[cheek]] and mustard on his chin.
+wave around | phrasal verb | to move something through the air again and again | vung vẩy | move your arms in the air | Stop [[waving around]] that fork, please.
+invent | verb | to make up something that isn’t true | bịa ra | make up a story | He [[invented]] a sick aunt in order to leave early.
+nervous | adjective | worried and a little afraid | hồi hộp, lo lắng | not calm at all | She’s always [[nervous]] before she has to speak.
+--- lmiss
+Question 1 – “What did Ella and Oliver ask their volunteers to do?” Which word matters most? :: do|ask|volunteers :: Hỏi về <b>việc phải làm</b>.
+Question 2 – “How often did the listeners find the lie?” You should expect ___. :: a number or a percentage|a name|a colour :: Một con số hay tỉ lệ.
+Question 3 – Option C is “nobody in particular”. What does it mean? :: No group was better than the others.|Everybody was perfect.|Only one person was good. :: Không nhóm nào giỏi hơn.
+Question 4 – “What did Oliver do wrong?” Which words could tell you that the answer is coming? :: “It was my fault.”|“Well done!”|“See you on Monday.” :: Câu nhận lỗi.
+Question 5 – “What do they agree to change?” One of them says, “Twenty’s enough.” Is the number of volunteers the answer? :: No, they want to keep it.|Yes, because it’s mentioned.|We can’t know. :: Nhắc tới nhưng không đổi.
+Question 6 – “Good liars do the opposite.” Which sentence means the same? :: They look straight at you.|They look away, too.|They close their eyes. :: Trái với nhìn đi chỗ khác.
+Question 9 – “It depends on the culture.” What might the professor ask? :: Where was he from?|How old was he?|What did he eat? :: Hỏi quê quán.
+Questions 6–10 – How many letters won’t you need? :: two|none|five :: 7 lựa chọn, 5 câu.
+--- lseg
+3 :: Why didn’t they ask about a real crime? :: Nobody had committed one, or nobody said so.|It was too expensive.|The professor didn’t let them. :: nobody had committed one. Or nobody told us.
+6 :: What was the surprise? :: The listeners were sure, but often wrong.|The listeners weren’t sure, but always right.|Nobody wanted to listen. :: They were all very sure of themselves, but they were right in about fifty per cent of the cases.
+9 :: Why did they expect parents of small children to be good at it? :: They hear lies every day.|They have a lot of free time.|They never lie. :: because they practise every day.
+13 :: What did the listeners look at in the end? :: Oliver’s face|the speaker’s hands|their watches :: the listeners were looking at Oliver and not at the speaker.
+17 :: What was wrong with the stories? :: They were too short.|They were too sad.|They were all about fish. :: the stories were too short.
+24 :: When does the professor go red? :: when they speak to a group|when they tell a lie|when they eat chilli :: I go red whenever I speak to more than three people.
+26 :: What does a long break mean? :: The brain is working hard.|The person is always lying.|The person is tired. :: A break like that means that the brain is working hard.
+32 :: What does somebody who was really there tell you about? :: small, strange things|only the main facts|the price of the ticket :: tells you about the wet socks and the strange waiter.
+--- ldic
+Oliver :: One was true, and the other one [[wasn’t|wasn't]].
+Ella :: So they could have thrown a [[coin]] instead.
+Ella :: And every time somebody told a lie, he had a little [[smile]] on his face.
+Oliver :: With me behind a [[curtain]], yes.
+Oliver :: You can’t hear anything in fifteen [[seconds]].
+Professor :: It shows you that a person is [[nervous]], and nothing else.
+Ella :: So is there anything that really [[helps]]?
+Professor :: If I had to choose one thing, it would be the [[details]].
+
+=== 33
+--- use
+In her [[testimony]], she said that the thief had been singing. (t…) :: <b>testimony</b>: lời khai trước tòa.
+His ___ was simple: at nine o’clock, he was being born. :: alibi|motive|appeal :: <b>alibi</b>: bằng chứng ngoại phạm.
+He signed a [[confession]] and then asked for his pen back. (CONFESS) :: <b>sign a confession</b>: ký vào bản thú tội.
+What was her [[motive]]? She hated that garden gnome. (m…) :: <b>motive</b>: động cơ.
+The witness picked him out of a [[line-up|line up|lineup]]. (l…) :: <b>line-up</b>: hàng người để nhận diện.
+Three ___ saw the accident and filmed it. Nobody called for help. :: bystanders|alibis|appeals :: <b>bystander</b>: người đứng ngoài.
+She has decided to [[appeal]] against the verdict. (a…) :: <b>appeal against</b>: kháng cáo.
+Ten years in prison for something that you haven’t done is a terrible ___. :: injustice|testimony|offence of :: <b>injustice</b>: sự bất công.
+He finally owned up ___ breaking the vase. :: to|for|of :: <b>own up to</b>: thú nhận.
+It would be [[unjust]] to blame the cat. The cat was with me. (JUST) :: <b>unjust</b>: bất công.
+~Nobody has owned up to the mistake. :: own up to.
+--- gram Inversion in real sentences | One strong sentence per essay · 12 questions | One inversion makes your essay stronger. Ten inversions make it sound like a wizard!
+R Only … | **Only by + -ing / Only if … / Only then** + auxiliary + subject | **Only by reading** can you get faster.
+R Time | **No sooner had … than** · **Hardly had … when** · **Not until …** | **Hardly had I** sat down **when** the bell rang.
+R Place | **In the corner sat** a cat. (no auxiliary) | **On the wall hung** an old clock.
+R Which part changes? | After **Only when / Only if / Not until**, only the **main part** is inverted. | Only when he **had left** **did we laugh**.
+Only by [[saving]] a little every month can you buy a horse. (save) :: Only by + <b>V-ing</b>.
+Only if everybody helps ___ finish in time. :: can we|we can|we could :: Only if …, <b>can we</b>.
+Hardly had the play begun ___ somebody’s phone rang. :: when|than|that :: Hardly … <b>when</b>.
+No sooner had he confessed [[than]] the real thief walked in. :: No sooner … <b>than</b>.
+On the roof ___ a goat with a hat. :: stood|did stand|was stand :: Nơi chốn + <b>động từ</b> + chủ ngữ.
+Not until the next day did they [[find]] the key. (find) :: did + chủ ngữ + <b>V nguyên mẫu</b>.
+Only when it’s dark ___ the stars come out. :: do|does|are :: the stars: số nhiều, <b>do</b>.
+Only later did I [[realise|realize]] that it was my own coat. (realise) :: did I + <b>V nguyên mẫu</b>.
+Find the mistake: “Only when did he arrive we started.” :: did he arrive we started|Only|when :: Only when he arrived <b>did we start</b>.
+Find the mistake: “Not until she spoke I recognised her.” :: I recognised|Not until|spoke :: <b>did I recognise</b>.
+~Only then did I understand the joke. :: Only then did I.
+~In the middle of the room stood a piano. :: Nơi chốn + stood + chủ ngữ.
+--- build Build your writing – Too fast (the verdict) | Step 2: sentences · Step 3: last argument and conclusion | 📝 “Some people think that drivers who go too fast should lose their licence immediately. Others believe that a fine is enough. Discuss both these views and give your own opinion.”
+What is ___, a fine brings in money that can be used for safer roads. :: more|moreover|most of :: <b>What is more</b>: hơn nữa.
+Only by [[repairing]] dangerous roads can we save lives. (repair) :: Only by + <b>V-ing</b>.
+Which conclusion mentions both views and a verdict? :: While I understand the call for stricter rules, I am convinced that a fine is enough at first.|In conclusion, cars are fast.|In conclusion, there are two views. :: Hai quan điểm và phán quyết.
+Both views have their [[merits]]. (m…) :: <b>have their merits</b>.
+What should not be in the conclusion? :: a new idea about bicycles|my verdict|both views :: Không thêm ý mới.
+I am convinced that people ___ a second chance. :: deserve|deserves|are deserving :: people: số nhiều, <b>deserve</b>.
+Which one looks ahead? :: If the fine hurts a little, most people will slow down.|Cars were invented long ago.|I have a red car. :: Nhìn về tương lai.
+Find the mistake: “In conclusion, both view are understandable.” :: view are|In|understandable :: both <b>views</b>.
+~A punishment should teach and not destroy. :: should + V.
+~In conclusion, a fine is enough for a first offence. :: In conclusion.
+--- cloze Step 3 | Put the last argument and the conclusion together · 12 gaps
+What is [[more]], a fine does something useful. The money can be [[spent]] on better lights, wider pavements and zebra crossings. [[Only]] by making our roads safer [[can]] we protect people from drivers who are not paying [[attention]]. In a village near my town, a small bump in the road, which was paid for with fines, has [[prevented]] more accidents than any judge.
+In [[conclusion]], both views have their [[merits]]. Nobody wants dangerous drivers on the road, and those who never learn should have to take the [[bus]]. For a first mistake, however, I am [[convinced]] that a fine is the better [[answer]]. A punishment should make people slow down, and not take [[away]] their whole life.
+--- para Your turn: whose fault is it? (the verdict) | 110
+T “Some people think that parents should be held responsible when their children break the law. Others believe that only the young offender is to blame. Discuss both these views and give your own opinion.” Write one more argument for your view and the conclusion.
+S One more argument | **What is more,** … · **Only by** … **can** … | 40
+S An example | **For example,** … | 30
+S Conclusion | **In conclusion, while** … **, I am convinced that** … | 40
+K One inversion, not more
+K No new idea in the conclusion
+K The same verdict as in your introduction
+M What is more, a teenager who has to repair the damage himself understands what he has done. Only by standing in front of the broken window with a hammer in his hand can he see how much work it is. / For example, the boys who painted our school gate had to clean it on five Saturdays. Nobody has painted it since. / In conclusion, while I can see why people blame the parents, I am convinced that only the person who broke the law should be punished. Parents need support, not a fine, and teenagers need a chance to put things right.
+--- lex
+jealous | adjective | unhappy because you want what somebody else has | ghen tị | wanting what others have | My dog is [[jealous]] of the vacuum cleaner.
+disaster | noun | something that goes completely wrong | thảm họa | a complete failure | The cake was a [[disaster]], but the smoke was beautiful.
+give up | phrasal verb | to stop trying | bỏ cuộc | stop trying | I [[gave up]] after the first hill.
+exhibition | noun | a show of pictures or objects in a museum | cuộc triển lãm | you can see it in a museum | The [[exhibition]] about silence was very loud.
+file | noun | a metal tool that makes things smooth or cuts them | cái giũa | a metal tool | There’s a [[file]] in this cake, and my tooth has found it.
+jeweller | noun | a person who sells rings and watches | thợ kim hoàn, người bán trang sức | somebody who sells rings | The [[jeweller]] sold him a ring for his goat.
+neatly | adverb | in a tidy way | gọn gàng | in good order | He folded his socks [[neatly]] and lost one of them.
+cellar | noun | a room under a house | tầng hầm | the room under the house | There’s a piano in the [[cellar]], and sometimes it plays.
+rob | verb | to steal money from a place or a person | cướp | take money from a bank by force | They [[robbed]] a bakery and only took the bread.
+signature | noun | your name in your own handwriting | chữ ký | your name on a contract | His [[signature]] looks like a spider after a party.
+--- lmiss
+Question 1 – “Why did Lena apply for a job at the museum?” Listen for ___. :: a reason|a date|a price :: why: lý do.
+Question 2 – “What did Ben do most of the time?” Which words have the same meaning? :: for the most part|only once|at last :: for the most part: phần lớn thời gian.
+Question 2 – Ben says that he cleaned a window “only once”. Is that the answer? :: No, because it happened one time only.|Yes, because he mentions it.|Yes, because it was his fault. :: Chỉ một lần, không phải phần lớn thời gian.
+Question 3 – “There wasn’t a single mistake in it, but …” Which option is out? :: full of mistakes|too long|too funny :: Không có lỗi nào.
+Question 4 – “both of them” means that you need ___. :: Lena’s and Ben’s opinion|only the professor’s opinion|the price :: Cả hai người.
+Question 6 – “The first thing they ask is …” Which letter does this fit? :: the most popular object|too heavy to move|stolen from the museum :: Thứ khách hỏi đầu tiên.
+Question 8 – You hear “two tons”. Which option fits a thing like that? :: It’s too heavy to move.|Children are afraid of it.|Nobody knows who it belonged to. :: Hai tấn: rất nặng.
+Question 10 – “an empty table” could mean that the object ___. :: has disappeared|is very small|is too expensive :: Bàn trống: đồ đã mất.
+--- lseg
+1 :: How did the museum answer Lena? :: with a very short postcard|with a long letter|by phone :: I got a postcard from this place, and all it said was, “Yes. Bring a sandwich.”
+3 :: Who leads the groups through the museum? :: the director|Ben|Lena :: the director does that himself.
+5 :: What did the visitors do with Ben’s first text? :: They stopped reading after two lines.|They laughed in the right places.|They took photos of it. :: all of them gave up after the second line.
+9 :: What can you buy in the shop? :: a cake with something hidden in it|a real safe|old shoes :: a cake with a metal file in it.
+12 :: What was the robber’s mistake? :: His name was on the paper.|He couldn’t write.|He went to the wrong bank. :: he’d written it on the back of a letter with his own name and address on it.
+13 :: Why had the thief taken off his shoes? :: because he didn’t want to be heard|because they were too small|because it was raining :: so that nobody would hear him.
+17 :: Why did the museum buy the building? :: The safe couldn’t be taken out.|It was very cheap.|It used to be a prison. :: because nobody could get the safe out of it.
+20 :: What did the three men notice too late? :: None of them could drive.|The car had no wheels.|The post office was closed. :: they noticed that none of them could drive.
+--- ldic
+Lena :: I’d written to eleven museums, big ones, with [[dinosaurs]].
+Ben :: I’d checked every fact, and there wasn’t a single [[mistake]] in it.
+Ben :: Now they’ve all got thirty words, and people laugh in the right [[places]].
+Lena :: The police have never found out [[whose]] they are.
+Ben :: It weighs nearly two [[tons|tonnes]].
+Lena :: The director built this one from old [[photos]].
+Lena :: Somebody had walked [[out]] with it.
+Professor :: What do the visitors still [[remember]] when they go home?
+
+=== 34
+--- gram The essay grammar of Unit 30 | Inversion, conditionals without “if”, little words · 14 questions | Fourteen questions, and not a single “if” in sight. Well, maybe one!
+R Negative word first | **Not only / Rarely / Never / Under no circumstances** + auxiliary + subject | **Rarely do** we listen.
+R Without if | **Had** I known · **Should** you need · **Were** he to leave | **Had I known**, I’d have come.
+R Time | **No sooner had … than** · **Hardly had … when** · **Not until … did** | **No sooner had** it stopped **than** it started again.
+R Little words | accused **of** · charged **with** · convicted **of** · sentenced **to** · fined **for** | He was **sentenced to** a year in prison.
+Not only ___ expensive, but it’s also ugly. :: is it|it is|does it :: Not only <b>is it</b>.
+Never in my life [[have]] I eaten such a strange soup. (have / has) :: Never … <b>have I</b>.
+Under no circumstances ___ you open this box. :: should|do you|have to :: Under no circumstances <b>should</b>.
+Had they [[asked]] us, we would have helped. (ask) :: Had + chủ ngữ + <b>V3</b>.
+___ anybody call, tell them that I’m asleep. :: Should|Had|Were :: <b>Should</b> anybody call.
+The cook was accused [[of]] stealing a spoon. :: accused <b>of</b>.
+She was sentenced ___ forty hours of community service. :: to|for|with :: sentence somebody <b>to</b>.
+No sooner had I closed the window [[than]] the bird came in through the door. :: No sooner … <b>than</b>.
+Only by ___ questions can you find out the truth. :: asking|ask|asked :: Only by + <b>V-ing</b>.
+“I didn’t see the sign.” “[[Neither]] did I.” (So / Neither) :: Câu phủ định: <b>Neither</b>.
+Find the mistake: “Rarely does a judge sings in court.” :: sings|does|court :: does + chủ ngữ + <b>sing</b>.
+Find the mistake: “He was fined of parking on the beach.” :: of|fined|beach :: fine somebody <b>for</b>.
+~Only then did they believe my story. :: Only then did they.
+~Were the law to change, nobody would notice. :: Were … to, … would.
+--- build Build your writing – Phones in the exam | Step 2: sentences · Step 3: a very short essay | 📝 “Some people think that students who cheat in an exam should have to leave the school. Others believe that they should get a second chance. Discuss both these views and give your own opinion.”
+“cheat in an exam” = “break the rules in a ___” :: test|break|corridor :: exam = test.
+Which one is view A? :: They should have to leave.|They should try again.|Exams should be easier. :: Quan điểm thứ nhất.
+Supporters of the strict view [[point]] out that it is unfair to honest students. :: <b>point out that</b>.
+Which opinion is clear? :: In my view, one mistake should not end a career.|Cheating exists.|There are two views. :: Có lập trường.
+Rarely ___ somebody cheat without a reason. :: does|do|is :: Rarely <b>does</b> + chủ ngữ số ít.
+Which example is concrete? :: A friend of mine cheated at thirteen, had to repeat the test, and is now a teacher.|Some students cheat.|Cheating is bad. :: Có người, có kết quả.
+Students who cheat should be [[punished]], but not for ever. (PUNISHMENT) :: Bị động: <b>punished</b>.
+Which one answers the other side? :: However, a school is a place where people learn from mistakes.|Moreover, they are right.|For example, a pen. :: However + lý do.
+Find the mistake: “Everybody deserve a second chance.” :: deserve|second|chance :: Everybody <b>deserves</b>.
+~Honest students should not suffer. :: should not + V.
+~Only by talking to them can we find the reason. :: Only by + V-ing + can we.
+--- cloze Step 3 | Put the short essay together · 12 gaps
+Nobody likes a cheat, but what should a school do [[with]] one? While some people [[would]] send such students home for good, [[others]] feel that they should be allowed to try again. In my [[view]], a second chance is the better answer.
+Those who are in favour of strict rules [[point]] out that cheating is unfair to honest students. There is some [[truth]] in this.
+Nevertheless, [[rarely]] does somebody cheat just for fun. Most of them are afraid of their [[parents]] or of a bad mark. A friend of mine cheated at thirteen, had to repeat the test, and is now a very [[honest]] teacher.
+In conclusion, [[both]] views have their merits. However, I am [[convinced]] that a school should teach people to learn [[from]] their mistakes.
+--- rnew Somebody is watching your coffee | True / False / Not Given, Multiple choice, Table completion · 12 questions · 20 minutes | Two eyes on a piece of paper. Can they turn a coffee thief into an honest person?
+rub Questions 1–4: write TRUE, FALSE or NOT GIVEN. Questions 5–8: choose the correct letter, A, B, C or D. Questions 9–12: complete the table. Write ONE WORD AND/OR A NUMBER from the passage for each answer.
+post Would two eyes on a poster change what you do? Be honest!
+---
+H Questions 1–4
+T The honesty box had been in the coffee room before the experiment began. :: TRUE :: Hộp tiền đã có <b>từ nhiều năm</b>.
+T The staff were told that they were taking part in an experiment. :: FALSE :: <b>Không ai được cho biết</b>.
+T Women paid more often than men. :: NOT GIVEN :: Bài <b>không so sánh</b> nam và nữ.
+T The eyes had the same effect on every kind of behaviour. :: FALSE :: Chúng giảm việc xấu, nhưng <b>không làm người ta rộng lượng hơn</b>.
+H Questions 5–8
+C How did the researchers measure honesty? | They counted the cups. | They compared the money with the milk. | They filmed the box. | They asked the staff. :: B :: So tiền với <b>lượng sữa đã dùng</b>.
+C What was the problem with the signs for bicycles? | They were stolen. | Nobody looked at them. | The thieves went somewhere else. | They were too expensive. :: C :: Kẻ trộm <b>chuyển sang chỗ khác</b>.
+C What did the large study of 2017 look at? | whether eyes make people more generous | how many bicycles are stolen | the price of coffee | the best colour for a poster :: A :: Xem mắt nhìn có làm người ta <b>rộng lượng hơn</b> không.
+C Why does the writer mention the empty street at night? | to warn readers of thieves | to show that nobody respects the law | to show that we follow rules even when nobody is there | to explain how cameras work :: C :: Ta vẫn <b>chờ đèn đỏ</b> dù không có ai.
+H Questions 9–12 · What the eyes did
+R <table class="qt2"><thead><tr><th>Place</th><th>What was on the wall</th><th>Result</th></tr></thead><tbody><tr><th>Coffee room</th><td>in some weeks eyes, in other weeks [[flowers]]</td><td>People paid almost [[three|3]] times as much in the weeks with the eyes.</td></tr><tr><th>University bicycle racks</th><td>eyes and a few [[words]]</td><td>There were 62 per cent fewer thefts in these places.</td></tr><tr><th>15 experiments together</th><td>different kinds of eyes</td><td>There was [[35|thirty-five]] per cent less bad behaviour.</td></tr></tbody></table> :: Tuần khác treo hình <b>flowers</b>, hoa. ;; Gần gấp <b>three</b>, ba lần. ;; Kèm vài <b>words</b>, từ. ;; Giảm <b>35</b> phần trăm.
+---
+[A] There’s a small kitchen in every office, and in every small kitchen, there’s a small war. Who drank the last of the milk? {{1 At the University of Newcastle, in the north of England, the psychologists had solved the problem with an honesty box. For years, there had been a sign with the prices: so many pence for tea, a little more for coffee. You took your cup and put the money into the box.}} Nobody checked. And, as you may have guessed, there was never quite enough money in it.
+[B] In 2006, three researchers decided to do something about it, or rather, to do something with it. They put a new picture above the price list every week, for ten weeks. {{9 In some weeks, it was a photo of flowers. In the others, it was a pair of human eyes, looking straight at you.}} {{2 Nobody was told about it. There were forty-eight people who used the kitchen, and not one of them knew that they were part of an experiment.}}
+[C] How do you measure honesty without a camera? {{5 The researchers had a clever idea. At the end of each week, they looked at how much milk had been used, and then they counted the money.}} {{10 The result surprised even them. In the weeks with the eyes, people paid almost three times as much as in the weeks with the flowers.}} Yet when they were asked about it later, hardly anybody had paid any attention to the pictures.
+[D] The police were interested at once. So was the university, because it had a problem with bicycles. {{11 In three places where many of them had been stolen, signs were put up. They showed a pair of eyes and a few words, which told thieves that they were being watched.}} In those three places, there were 62 per cent fewer thefts than in the year before. What a success! {{6 Unfortunately, there was a second number. In all the other places on the campus, where there were no eyes, bicycle thefts had gone up by 65 per cent.}} Apparently, the eyes hadn’t made anybody honest. They had just sent the thieves round the corner.
+[E] Other scientists repeated the idea, with cups, with sweets and with money. Some of them found the same effect, and some of them found nothing at all. {{7 In 2017, a large study put many of these experiments together and asked a simple question: do people give more when there are eyes on the wall? They don’t.}} {{4 There was no sign that eyes make us more generous.}} That seemed to be the end of a nice story.
+[F] It wasn’t. {{12 Another group looked at fifteen experiments with more than two thousand people, but they were interested in bad behaviour only, such as stealing or leaving rubbish. Here, the eyes made a difference: there was about 35 per cent less of it.}} So perhaps a pair of eyes can’t make us kinder. But it may remind us, for a moment, that we have neighbours.
+[G] I find that quite comforting, and for a strange reason. Most of the time, there are no eyes on the wall, and nobody’s watching. {{8 Yet I’ve seen a man at a red light at three o’clock in the morning. The street was empty from one end to the other. He waited until it was green, and then he crossed.}} The law doesn’t work because there’s a policeman behind every tree. It works because most of us carry a small one around in our heads.
+[H] In our office kitchen, by the way, somebody has now put up a picture of two enormous eyes. I’m told that it’s helped. The milk is still disappearing, but now, there’s a note in the fridge. “I’m sorry,” it says. “I was very tired, and you weren’t looking.”
+--- rlex
+honesty | noun | the quality of always telling the truth | sự thật thà | the quality of telling the truth | Thank you for your [[honesty]]. I’ll never wear this hat again.
+pence | noun | the small coins of British money | đồng xu Anh (số nhiều của penny) | small British money | It costs ten [[pence]], and he wants to pay by card.
+pair | noun | two things of the same kind that belong together | cặp, đôi | two of a kind | She found a [[pair]] of glasses in the lasagne.
+measure | verb | to find out how big or how much something is | đo | find out the size of it | We [[measured]] the sofa, but not the door.
+theft | noun | the crime of stealing something | vụ trộm cắp | the act of stealing | He reported the [[theft]] of his own sandwich.
+apparently | adverb | as it seems | hình như, có vẻ như | it looks as if | [[Apparently]], the meeting was yesterday.
+generous | adjective | happy to give more than people expect | rộng lượng, hào phóng | liking to give | She’s so [[generous]] that she shares her toothache with everybody.
+comforting | adjective | making you feel less worried | an ủi, làm yên lòng | making you feel better | It’s [[comforting]] to know that the bear has already eaten.
+remind | verb | to make somebody remember something | nhắc nhở, gợi nhớ | help somebody to remember | Please [[remind]] me to turn off the oven. Oh.
+put up | phrasal verb | to fix something to a wall where it can be seen | treo lên, dán lên | fix to a wall | Who’s [[put up]] a photo of my feet?
+--- rtrans
+And, as you may have guessed, there was never quite enough money in it. :: Và chắc bạn đã đoán ra, trong hộp chẳng bao giờ đủ tiền.|Và chắc bạn đã đoán ra, trong hộp lúc nào cũng thừa tiền.|Và bạn không thể đoán trong hộp có bao nhiêu tiền. :: never quite enough: không bao giờ đủ hẳn.
+Not one of them knew that they were part of an experiment. :: Không một ai trong số họ biết mình là một phần của thí nghiệm.|Chỉ một người trong số họ biết mình là một phần của thí nghiệm.|Không phải ai cũng muốn là một phần của thí nghiệm. :: not one of them: không một ai.
+The result surprised even them. :: Kết quả khiến chính họ cũng bất ngờ.|Kết quả chẳng khiến ai bất ngờ.|Kết quả bất ngờ vì hai bên bằng nhau. :: even: thậm chí, cả.
+Hardly anybody had paid any attention to the pictures. :: Hầu như không ai để ý tới mấy tấm hình.|Ai cũng chăm chú nhìn mấy tấm hình.|Hầu như không ai trả tiền cho mấy tấm hình. :: hardly anybody: hầu như không ai.
+There were 62 per cent fewer thefts than in the year before. :: Số vụ trộm ít hơn năm trước 62 phần trăm.|Số vụ trộm chỉ còn nhiều hơn năm trước 62 phần trăm.|62 phần trăm số vụ trộm xảy ra vào năm trước. :: fewer than: ít hơn.
+They had just sent the thieves round the corner. :: Chúng chỉ đẩy kẻ trộm sang chỗ gần đó thôi.|Chúng vừa bắt được kẻ trộm ở góc đường.|Chúng khiến kẻ trộm phải quay về nhà. :: round the corner: ngay chỗ gần đó.
+Some of them found nothing at all. :: Một số người chẳng tìm thấy gì cả.|Một số người tìm thấy tất cả.|Chẳng ai trong số họ tìm thấy gì. :: nothing at all: không gì cả.
+There was no sign that eyes make us more generous. :: Không có dấu hiệu nào cho thấy đôi mắt khiến ta rộng lượng hơn.|Trên bảng hiệu không có vẽ đôi mắt nào khiến ta rộng lượng hơn.|Rõ ràng đôi mắt khiến ta rộng lượng hơn. :: no sign that: không có dấu hiệu rằng.
+It may remind us, for a moment, that we have neighbours. :: Nó có thể nhắc ta trong thoáng chốc rằng ta còn có hàng xóm.|Nó khiến ta quên trong chốc lát rằng ta có hàng xóm.|Nó nhắc hàng xóm rằng họ nên ghé thăm ta một lát. :: remind somebody that: nhắc ai rằng.
+I find that quite comforting, and for a strange reason. :: Tôi thấy điều đó khá an ủi, vì một lý do lạ lùng.|Tôi thấy điều đó khá khó chịu, chẳng hiểu vì sao.|Tôi tìm thấy một chỗ khá thoải mái vì một lý do lạ lùng. :: comforting: an ủi, yên lòng.
+It works because most of us carry a small one around in our heads. :: Nó có tác dụng vì phần lớn chúng ta mang sẵn một người như thế trong đầu.|Nó có tác dụng vì phần lớn chúng ta đều sợ bị đánh vào đầu.|Nó có tác dụng vì phần lớn chúng ta quen một cảnh sát nhỏ con. :: carry around: mang theo bên mình.
+The milk is still disappearing. :: Sữa vẫn cứ biến mất.|Sữa không còn biến mất nữa.|Sữa vẫn còn đầy. :: still + đang: vẫn cứ.

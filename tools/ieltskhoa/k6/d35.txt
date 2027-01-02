@@ -1,0 +1,317 @@
+# 35 | Mock test 15, part 1 | quiz | Mock test 15: Listening (4 parts, 30 minutes) and Reading (3 passages, 60 minutes)
+mins 7 7 8 8 20 20 20
+path Unit 30 Challenge · all formulas of Units 29 and 30 | A complete Listening test and a complete Reading test | Mock test 15, part 2: Writing and Speaking · your band after level 6.5–7.0
+book Write your Listening and Reading scores next to the ones from Mock tests 13 and 14 · Read Unit 25 to Unit 30 in your Formula bank
+app Speaking app: Part 1, Journeys, Rules (all questions)
+@listen Listening 1 | Test – Listening Part 1 | Form completion · 10 questions | The last mock test of this course begins at the police station. Somebody has stolen half a couple’s transport. Read the form first!
+rub Complete the form. Write ONE WORD AND/OR A NUMBER for each answer.
+post Has anybody ever taken something that belonged to you? Did you get it back?
+pre “Quarter past … no, it must have been twenty past.” You write the time that the speaker says ___. :: last|first|twice :: Lấy thông tin đã sửa.
+pre A “tandem” is a bicycle for ___. :: two people|one person|children only :: xe đạp đôi.
+pre “M for mother, A, double C” is ___. :: MACC|MAC|MAAC :: double C: hai chữ C.
+---
+H Holmby Police – Report of a theft
+H The owner
+N name: Mr Colin [[Maccabee]] :: Đánh vần: <b>M-A-double C-A-B-double E</b>.
+N address: 27 [[Orchard]] Lane :: O-R-C-H-A-R-D: <b>Orchard</b>.
+N job: [[baker]] :: Ông là <b>baker</b>, thợ làm bánh.
+H The theft
+N what was stolen: a tandem, colour: dark [[green]], with a yellow bell :: Xe màu <b>green</b>, chuông mới màu vàng.
+N place: in front of the [[cinema]] :: Không phải trước thư viện mà trước <b>cinema</b>.
+N time: between 7.30 and [[10.20|10:20]] p.m. :: Sửa lại thành <b>10.20</b>.
+H More details
+N value: about € [[850]] :: Mua 1.200, nay còn <b>850</b>.
+N how to recognise it: there’s a name on the back [[seat|saddle]] :: Tên vợ khắc trên <b>seat</b> phía sau.
+N in the basket: a [[cake]] for his mother-in-law :: Trong giỏ có <b>cake</b>.
+N possible witness: a man who was selling [[balloons|balloon]] :: Nhân chứng là người bán <b>balloons</b>.
+---
+Woman: Holmby Police. Sergeant Wood speaking. How can I help you?
+Man: Good morning. I’d like to report a theft. Somebody’s stolen our tandem.
+Woman: Your tandem. I see. That’s new. Well, I’ll need a few details. What’s your name, please?
+Man: Colin Maccabee. That’s M for mother, A, double C, A, B, double E.
+Woman: M, A, double C, A, B, double E. Thank you. And your address, Mr Maccabee?
+Man: 27 Orchard Lane. Like the place where apples grow. O, R, C, H, A, R, D.
+Woman: Lovely. And what do you do for a living?
+Man: I’m a baker. That’s why I’m calling so early. I’ve been up since three.
+Woman: So have I. Right, let’s talk about the tandem. What does it look like?
+Man: It was red when we bought it, but my wife painted it last summer. It’s dark green now, and it’s got a bright yellow bell. You can hear it in the next village.
+Woman: Dark green, yellow bell. And where did you leave it?
+Man: We usually put it in front of the library, because there’s a camera there. But last night, there was no space, so we left it in front of the cinema, next to the bins.
+Woman: And when was that?
+Man: The film began at a quarter to eight, so it must have been half past seven. And when we came out, it was gone. That was at ten past ten. No, wait. My wife had to go back for her glove. Twenty past ten.
+Woman: Twenty past ten. And how much is it worth?
+Man: We paid one thousand two hundred euros for it, but that was five years ago. I’d say eight hundred and fifty today.
+Woman: Eight hundred and fifty. Is there anything special about it? Anything that would help us to recognise it?
+Man: Yes! There’s a name on the back seat. I cut it into the leather on our wedding day. It says “Rosemary”. She wasn’t as happy about it as I’d hoped.
+Woman: I can imagine. Was there anything in the basket?
+Man: I’m afraid so. A cake. It was for my mother-in-law’s birthday. Three layers, with cherries.
+Woman: So we’re looking for two thieves who aren’t hungry. Why do I say two? Well, it’s a tandem. Did anybody see anything?
+Man: The lady at the ticket desk didn’t. But there was a man outside who was selling balloons. He was there when we went in, and he was still there when we came out. He must have seen something.
+Woman: That’s very helpful. We’ll talk to him. Could you come and sign the report today?
+Man: Of course. But it’ll take a while. I’ll have to walk.
+@listen Listening 2 | Test – Listening Part 2 | Multiple choice, Matching · 10 questions | You can pay to sleep behind bars, and breakfast is included. Welcome to the hotel with the thickest walls in town!
+rub Questions 1–5: choose A, B or C. Questions 6–10: what does the speaker say about each part of the hotel? Choose from the list A–G. Two letters are not needed.
+post Would you spend a night in an old prison? Why, or why not?
+pre “We’d have loved to …, but we weren’t allowed to.” Did they do it? :: no|yes|only once :: would have loved to: không làm được.
+pre “I’d expected business people, but it turned out to be …” The true answer comes ___. :: after “but”|before “but”|never :: Sau but.
+pre In a tour, a new place often begins with words like ___. :: “If you go through this door, …”|“In my opinion, …”|“By the way, I’m tired.” :: Từ chỉ hướng báo hiệu nơi mới.
+---
+H Questions 1–5
+C When did the last inmates leave the building? | forty years ago | twelve years ago | two years ago :: B :: Tù nhân cuối cùng rời đi <b>mười hai năm</b> trước.
+C What was the biggest problem for the builders? | the thick walls | the old pipes | the missing plans :: A :: Khổ nhất là <b>tường quá dày</b>.
+C Why are there still bars at the windows? | The guests like them. | It would be too expensive to take them out. | The law protects them. :: C :: <b>Luật bảo vệ</b> công trình cổ không cho tháo.
+C Who stays at the hotel most often? | business people | couples who want to get away from their phones | former guards :: B :: Nhiều nhất là <b>các cặp đôi muốn tránh điện thoại</b>.
+C What do guests have to do on the first evening? | put on striped pyjamas | choose a number | hand in their keys :: B :: Ai cũng phải <b>chọn một con số</b>.
+H Questions 6–10 · A walk through the hotel
+P What does the speaker say about each place? Choose the correct letter, A–G.
+N A. &nbsp;It is used for concerts.
+N B. &nbsp;It costs extra.
+N C. &nbsp;Nobody has ever slept well in it.
+N D. &nbsp;Children are not allowed there.
+N E. &nbsp;It still looks exactly as it did in the past.
+N F. &nbsp;The food comes from there.
+N G. &nbsp;It is closed in winter.
+M the yard :: F :: Sân tù nay là <b>vườn rau</b> của bếp.
+M the governor’s office :: E :: Giữ <b>nguyên như xưa</b>, kể cả cái tách.
+M the laundry :: A :: Phòng giặt vang tốt nên dùng để <b>hòa nhạc</b>.
+M the tower :: D :: Cầu thang hẹp, <b>trẻ em không được lên</b>.
+M cell thirteen :: C :: <b>Chưa ai ngủ ngon</b> ở đó, vì cái đồng hồ.
+---
+Presenter: Good afternoon, and welcome to the Old Prison Hotel. My name’s Martin, and don’t worry, all the doors open from the inside now. I’ll tell you a little about the house first, and then we’ll have a look around.
+Presenter: The prison was built in 1840, and it was full for more than a century and a half. Forty years ago, the town wanted to close it, but then somebody noticed that there was no other place for the prisoners. So it took a little longer. The last inmates walked out through that gate twelve years ago, and for ten years after that, only pigeons lived here. We opened two years ago.
+Presenter: People always ask about the building work. We thought that the pipes would be a nightmare, and they were certainly old. We even found the original plans in the cellar. But nobody had prepared us for the walls. They’re one metre twenty thick. In order to put in a normal bathroom, you have to go through them, and for each one, the builders needed nine days. They broke so many drills that we made a sculpture out of them.
+Presenter: You’ll also notice the bars at the windows. Some guests think that it’s a joke, and others take photos of themselves with a sad face. To be honest, we’d have loved to take them out. But this is a protected building, and the law says that the front must stay as it is. So we’ve put flowers on them.
+Presenter: Who stays with us? I’d expected business people, because we’re so close to the station. A former guard came once, and he left after an hour. He said that the beds were too soft. But most of our guests turned out to be couples who want some peace. You see, no phone works behind these walls. We didn’t plan that, but now it’s the first thing in our advert.
+Presenter: There’s one little tradition. When you arrive, you get a real key, and it’s as heavy as a hammer. We don’t make you wear striped pyjamas, don’t worry. But on your first evening, each of you has to choose a number, and until you leave, we’ll call you by that number. The mayor was 007, of course.
+Presenter: Right, let’s walk. If you go through this door, you come into the yard. This is where the prisoners used to walk in a circle for one hour a day. You can still see the line in the stone. Now it’s full of carrots, beans and herbs, and everything you’ll eat tonight was picked there this morning.
+Presenter: At the end of the corridor is the office of the governor. We’ve changed every room in this house except this one. The desk, the lamp, the calendar from the last week, it’s all still there. Even his cup is. We don’t wash it.
+Presenter: Down these steps, there’s the old laundry. Sixty men used to wash sheets in here. One of our builders sang while he was working, and we all stopped to listen. The sound is fantastic. So we took out the machines, and now there’s a string quartet on the first Friday of every month.
+Presenter: If you’d like a good view, climb up the tower. It’s included in the price, and it’s open all year round. But the staircase is narrow, and there’s only a rope to hold on to, so you have to be sixteen or older. I’m sorry, young man. We’ve got a rabbit in the yard.
+Presenter: And finally, cell thirteen. It isn’t more expensive than the others, although some people think it should be. We’ve changed the bed, the curtains and the carpet, and still, not a single guest has slept well in there. Some say that it’s a ghost. I think it’s the church clock next door. Now, who’d like cell thirteen?
+@listen Listening 3 | Test – Listening Part 3 | Multiple choice, Flow-chart completion · 10 questions | Why do students always sit in the same seat? Two of them want to find out, and they need your chair!
+rub Questions 1–5: choose A, B or C. Questions 6–10: complete the flow-chart. Write ONE WORD ONLY for each answer.
+post Do you always sit in the same place? What would happen if somebody else sat there?
+pre “That’s what I thought at first, too.” What does the speaker think now? :: something different|the same as before|nothing :: at first: lúc đầu, giờ đã khác.
+pre “Couldn’t you have asked them first?” This is ___. :: polite criticism|praise|an invitation :: Trách khéo.
+pre In a flow-chart, “a small ___” needs ___. :: a noun|a verb|an adverb :: Sau a small: danh từ.
+---
+H Questions 1–5
+C How did Lucy get the idea for the project? | from a film | from a lecture about animals | from a quarrel over a seat :: C :: Có người <b>cãi nhau vì chỗ ngồi</b>.
+C What surprised the students most when they read about the subject? | how old the research is | how quickly people choose “their” seat | how few studies there are :: B :: Chỉ tới <b>buổi thứ hai</b> là ai cũng có chỗ riêng.
+C Why does Daniel always sit at the back? | He can leave early. | It’s warmer there. | He doesn’t like people behind him. :: C :: Daniel không thích <b>có người ngồi sau lưng</b>.
+C What does the professor criticise? | They forgot to ask for permission. | They watched too many students. | They only watched one class. :: A :: Họ <b>chưa xin phép</b>.
+C What do Lucy and Daniel disagree about? | the length of the report | who should take the seats | the title of the project :: B :: Hai bạn bất đồng về <b>ai sẽ ngồi vào chỗ</b> người khác.
+H Questions 6–10 · The experiment
+N Draw a [[map]] of the lecture hall and write down who sits where. :: Vẽ <b>map</b>, sơ đồ.
+N ⬇ In week three, an [[actor]] takes a seat that “belongs” to another student. :: Nhờ một <b>actor</b>.
+N ⬇ Write down the student’s first [[reaction]]. :: Ghi lại <b>reaction</b> đầu tiên.
+N ⬇ Interview the students and give them a small [[reward]]. :: Tặng <b>reward</b>, phần thưởng nhỏ.
+N ⬇ Present the results in the form of a [[poster]]. :: Trình bày bằng <b>poster</b>.
+---
+Professor: Good morning, Lucy. Good morning, Daniel. Please take a seat. Any seat you like! That’s your topic, isn’t it?
+Lucy: Very good, Professor. Yes, we’d like to find out why students always sit in the same place, although nobody tells them to.
+Professor: It’s a charming question. How did you come across it? I seem to remember that we talked about birds and their trees last term.
+Lucy: We did, and that’s useful now. But it really started in the canteen. Two girls nearly threw soup at each other, because one of them had taken “the other one’s” chair. It didn’t have a name on it. It was just a chair!
+Professor: I hope that nobody was hurt. And have you found anything to read?
+Daniel: Plenty. I’d expected that we’d be the first to ask, but people have been studying this since the seventies.
+Lucy: That’s what I’d thought, too. But what really amazed me was the speed. Most people have got a favourite seat by the second lesson. Not by the end of the term. By the second lesson!
+Professor: And you yourselves? Daniel, I always see you in the last row. I assumed that you wanted to get to lunch first.
+Daniel: That’s what everybody says. No, I simply can’t concentrate when there’s somebody behind me. I keep wondering whether there’s something on my back.
+Lucy: There often is.
+Professor: Now, I see here that you’ve already made a start. You watched a class for two weeks. Seventy students, that’s a good number. But do they know about it?
+Daniel: Well, no. If we’d told them, they’d have changed their behaviour.
+Professor: I understand that. But you’ve written down names. Couldn’t you have asked the lecturer first, at least? You need permission for this kind of thing. Please do that before you go on.
+Lucy: We will. Sorry, Professor.
+Professor: Good. Then tell me about the experiment itself.
+Daniel: First, we draw a map of the lecture hall, with every seat on it, and for two weeks, we note down who sits where.
+Lucy: And then comes the exciting part. In week three, somebody sits down on a seat that “belongs” to another student. I’d like to do that myself.
+Daniel: I still think that’s a bad idea. Everybody knows Lucy. They’d just laugh.
+Lucy: I can be very serious!
+Professor: I’m with Daniel on this one, I’m afraid. Is there anybody from outside?
+Daniel: My cousin’s an actor. He’s between two jobs at the moment, and he can look really stubborn.
+Professor: An actor. Perfect. And what will you be looking at?
+Lucy: At the first reaction. What does the other student do in the first ten seconds? Does he say something, or does he just stand there and stare?
+Daniel: I bet that most of them will walk away and say nothing. But they’ll be angry for the rest of the day.
+Professor: Then you’ll have to talk to them afterwards. You can’t see anger from the last row.
+Lucy: We’ll interview each of them on the same day, and of course, we’ll tell them that it was an experiment. And they’ll get a little reward, because we’ve stolen their seat.
+Professor: What do you have in mind?
+Daniel: A cushion.
+Professor: Very thoughtful. And finally, how would you like to present it? Another long report?
+Lucy: We’d prefer a poster, if that’s all right. You can show a lecture hall much better in a picture.
+Professor: A poster’s fine. Well, I’m looking forward to it. And Lucy?
+Lucy: Yes, Professor?
+Professor: You’re sitting on my chair.
+@listen Listening 4 | Test – Listening Part 4 | Note completion · 10 questions | London, 1851. Two locks that nobody can open, and a visitor from America with a small bag of tools. The last part, and the best one!
+rub Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post What is your total out of 40? Which part was your best one?
+pre To “pick” a lock means to open it ___. :: without the key|with the key|with a hammer :: mở khóa không cần chìa.
+pre “Fifty-one hours, spread over sixteen days.” If the notes say “___ hours”, you write ___. :: 51|16|67 :: Đọc kỹ đơn vị.
+pre The notes say “banks bought ___ locks”. The gap could be ___. :: an adjective|a verb in the past|a date :: Trước danh từ: tính từ.
+---
+H The man who opened everything
+H Two perfect locks
+N The Bramah lock hung in a shop [[window]] in London from 1790 on. :: Treo ở <b>window</b>, tủ kính.
+N Anyone who could open it would get 200 [[guineas|guinea]]. :: Phần thưởng 200 <b>guineas</b>.
+N The Chubb lock could show its owner that a [[thief|stranger]] had tried to open it. :: Khóa báo cho chủ biết có <b>thief</b>.
+N Even a [[prisoner]] who knew a lot about locks had failed. :: Một <b>prisoner</b>, tù nhân, cũng bó tay.
+H Alfred Hobbs
+N He sold locks by picking those of his customers, mostly the managers of [[banks|bank]]. :: Khách chủ yếu là giám đốc <b>banks</b>.
+N He opened the Chubb lock in only [[25|twenty-five]] minutes. :: Chỉ <b>25</b> phút.
+N For the Bramah lock, he needed 51 hours in a room above the [[shop]]. :: Phòng phía trên <b>shop</b>.
+H What happened next
+N The newspapers said that no real burglar would have so much [[time]]. :: Trộm thật không có nhiều <b>time</b>.
+N The Bank of England bought [[American]] locks. :: Ngân hàng Anh mua khóa <b>American</b>.
+N Hobbs wrote a book, because [[secrets|secret]] only help the criminals. :: Giữ <b>secrets</b> chỉ có lợi cho kẻ xấu.
+---
+Lecturer: Good afternoon. Before you left your home this morning, you probably locked the door, and then you forgot about it. Today, I’d like to tell you why people in Victorian London stopped sleeping quite so well. It was the fault of one man.
+Lecturer: In those days, the British were extremely proud of their locks, and of two in particular. The first one had been invented by Joseph Bramah. From 1790 on, it hung in the window of his shop in Piccadilly, and next to it, there was a sign. Whoever can open this lock without the key, it said, will receive two hundred guineas. That was a fortune. People looked at it, scratched their heads and walked on. For more than sixty years, nobody won the money.
+Lecturer: The second lock was even cleverer. It was made by the Chubb family. If a thief tried to open it with a piece of wire, the lock simply blocked itself. So when the owner came home and couldn’t use his own key, he knew that somebody had been there. It’s said that the government once gave one of these locks to a prisoner who had been a locksmith himself. He worked on it for weeks, and then he gave up. He said that it was the best lock he’d ever seen.
+Lecturer: And then, in 1851, London opened the Great Exhibition, and the whole world came to show its best machines. Among the visitors was an American of thirty-eight, Alfred Charles Hobbs. Hobbs had an unusual way of selling locks. He visited the managers of banks, asked politely if he might look at the safe, and opened it in front of their eyes. After that, they usually bought a new one. From him.
+Lecturer: In London, Hobbs announced that he could open a Chubb. A group of gentlemen was invited to watch. They’d probably expected a long day. It took him twenty-five minutes. Then they asked him to do it again, and this time, he only needed seven.
+Lecturer: The Bramah lock was harder. The company gave him a room above the shop and thirty days. Hobbs brought his own tools, and he worked slowly and with great patience: fifty-one hours, spread over sixteen days. Then the lock opened, and after that, he locked it again, as if nothing had happened. He got his two hundred guineas.
+Lecturer: You can imagine the shock. Some newspapers tried to calm their readers. What burglar, they asked, has so much time, a quiet room and a chair? They had a point. Still, the Bank of England wasn’t taking any chances. It had its old locks taken out and replaced them with American ones. And the British companies went back to work and built better locks than ever before.
+Lecturer: Hobbs stayed in England for some years, and he even wrote a book about the weak points of famous locks. Many people were furious. You can’t tell everybody that, they said, you’ll be helping the criminals! His answer is still quoted today by people who protect computers. Thieves, he said, are very keen in their profession, and they already know much more than we can teach them. If you keep a weak point secret, the only person who doesn’t know about it is the honest owner.
+Lecturer: I find that quite wise. And now, if you’ll excuse me, I’m going to go home and check my door. Thank you.
+@read 20 | Reading 1 | Test – Reading Passage 1 | True / False / Not Given, Note completion · 13 questions · 20 minutes | Now the Reading test: three passages, 60 minutes, no dictionary. The first one is about something that you drive over every day and never see.
+qtitle Questions 1–6
+ptitle The line in the middle
+rub Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.
+post Which simple invention makes your town safer? Who do you think had the idea?
+pre How should you use the hour? :: 20 minutes for each passage|50 minutes for the first one|as you feel :: Chia đều.
+pre The order of TRUE / FALSE / NOT GIVEN statements is usually ___. :: the same as in the passage|the opposite|by chance :: Theo thứ tự bài.
+---
+T Before the First World War, drivers in Michigan usually kept to one side of the road. :: FALSE :: Ai cũng chạy <b>giữa đường</b>.
+T The story about the milk wagon has been proved to be true. :: FALSE :: Người ta chỉ <b>kể lại</b> như vậy.
+T June McCarroll was the only doctor in a large area. :: TRUE :: Bà là <b>bác sĩ duy nhất</b> trong vùng sa mạc.
+T The truck driver who met McCarroll stopped and apologised. :: NOT GIVEN :: Bài <b>không nói</b> tài xế có dừng lại không.
+T The local politicians paid for McCarroll’s first line. :: FALSE :: Họ không làm gì, nên bà <b>tự sơn</b>.
+T It took California about seven years to accept McCarroll’s idea. :: TRUE :: Từ <b>1917 tới 1924</b>.
+H Questions 7–13
+P Complete the notes. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.
+H Percy Shaw and the cat’s eye
+N He earned his money by repairing [[roads|road]]. :: Ông làm nghề sửa <b>roads</b>.
+N Where the idea came from: a cat on a [[fence]], a road sign or the tram rails in the fog :: Con mèo trên <b>fence</b>.
+N The glass sits in a block of [[rubber]]. :: Thủy tinh nằm trong khối <b>rubber</b>.
+N It is washed with [[rainwater|rain]] whenever a car drives over it. :: Rửa bằng <b>rainwater</b>.
+N What made it successful: during the [[war]], the streets were dark. :: Nhờ <b>war</b>, đường phố tắt đèn.
+H The inventor at home
+N He had thrown out his curtains and most of his [[carpets|carpet]]. :: Bỏ rèm và gần hết <b>carpets</b>.
+N He watched four televisions at the same time, without any [[sound]]. :: Mở bốn tivi, tắt <b>sound</b>.
+---
+There are millions of inventions that we admire, and a few that we don’t even notice. One of them is a stripe of paint. It costs almost nothing, it has no moving parts, and it has probably saved more lives than most machines. Yet hardly anybody can say who had the idea of painting a line in the middle of the road.
+Perhaps that’s because several people had it. {{1 At the beginning of the twentieth century, there were only a few cars on the roads of Michigan, and as there was plenty of space, everybody drove in the middle.}} That works perfectly until somebody comes from the other direction. Edward Hines was responsible for the roads around Detroit, and he worried about the sharp bends. {{2 One day, or so the story goes, he was driving behind an old wagon that was carrying milk. One of the cans had a hole, and the milk was dripping onto the road and leaving a long white line. Nobody can say today whether it really happened like that.}} What we do know is that in 1911, a white line was painted on River Road, near the town of Trenton.
+On the other side of the country, in the Californian desert, June McCarroll had never heard of Mr Hines. {{3 She was a doctor, and for years, the only one in the area between Palm Springs and a large salt lake, so she spent half of her life on the road.}} {{4 In the autumn of 1917, she was on her way to work when a truck came towards her. It was driving in the middle. She had to choose, as she put it later, between the truck and the sand, and she chose the sand.}}
+As she sat there, she had an idea. She went to the local politicians and explained it to them. They listened politely. {{5 Nothing happened. So she took a brush and a bucket of white paint and did it herself.}} But one line on one road doesn’t change much. McCarroll was a member of a women’s club, and there were women’s clubs all over California. Together, they wrote letters, hundreds of them, until the authorities had had enough. {{6 In 1924, the state agreed to put her line on all its main roads.}} There were more than five thousand kilometres of them. Since 2002, a part of the motorway near her home has had her name.
+A line is useful, but at night and in the fog, you can’t see it. This problem was solved in the north of England. {{7 Percy Shaw repaired roads for a living}}, and his own way home was steep, dark and full of bends. {{8 According to the most popular version of the story, he was driving home one night when his lights were reflected by the eyes of a cat that was sitting on a fence.}} Without the cat, he would have gone over the edge. On other occasions, Shaw said that it had been a road sign, or the shiny rails of the tram. He seems to have enjoyed telling stories.
+His invention, for which he received a patent in 1934, was brilliant in its simplicity. {{9 Two pairs of glass eyes sit in a block of rubber, which is fixed to the road.}} When a car drives over it, the block is pushed down. {{10 A later version collects a little rainwater inside, so that the eyes are washed each time}}, just as your own eyes are when you blink.
+At first, hardly anybody wanted to buy it. {{11 Then the war came, and with it, the order to turn off all the lights in the streets, so that enemy planes couldn’t find the towns.}} Suddenly, the whole country needed eyes. Shaw’s factory was soon making more than a million of them a year.
+The inventor could have lived in a castle. He preferred to stay in the house in which he’d grown up. {{12 He had taken out the curtains and most of the carpets}}, because he thought that they only collected dust. {{13 In the living room stood four television sets, all of them switched on, one for each programme, with the sound turned down.}} On Fridays, his friends came round for beer and crisps. There was only one luxury in his life, and it was standing in front of the door: a Rolls-Royce. He must have known exactly where he was on the road.
+@read 20 | Reading 2 | Test – Reading Passage 2 | Matching headings, Sentence completion, Multiple choice · 13 questions · 20 minutes | Passage 2: the most famous face in the world leaves the house under a workman’s coat. And nobody notices!
+qtitle Questions 14–18
+ptitle The empty space on the wall
+rub The passage has six paragraphs, A–F. Choose the correct heading for paragraphs B–F from the list. There are two headings that you do not need.
+post Have you ever wanted something more because you couldn’t have it?
+pre First, read the headings and ___. :: mark the key words|learn them by heart|choose the shortest one :: Gạch từ khóa.
+pre A heading has to fit ___. :: the whole paragraph|only the first word|the title of the passage :: Khớp ý chính cả đoạn.
+---
+N i. &nbsp;A queue for nothing
+N ii. &nbsp;The day when nobody missed her
+N iii. &nbsp;How to clean an old painting
+N iv. &nbsp;A poet and a painter in trouble
+N v. &nbsp;Stolen twice by the same man
+N vi. &nbsp;An offer that was too good
+N vii. &nbsp;What a thief can do for a picture
+M Paragraph B :: ii :: Hơn một ngày <b>không ai để ý</b> bức tranh biến mất.
+M Paragraph C :: i :: Người ta <b>xếp hàng xem chỗ trống</b>.
+M Paragraph D :: iv :: <b>Nhà thơ</b> Apollinaire và <b>họa sĩ</b> Picasso bị nghi.
+M Paragraph E :: vi :: Kẻ trộm <b>đề nghị bán</b> bức tranh ở Florence.
+M Paragraph F :: vii :: Vụ trộm <b>làm bức tranh nổi tiếng hơn</b>.
+H Questions 19–23
+P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+P Peruggia had once helped to build a case out of [[glass]] for the painting. :: Ông từng đóng hộp <b>glass</b>, kính. {6}
+P A friendly [[plumber]] opened the door for the thief. :: Một <b>plumber</b>, thợ ống nước, mở giúp cửa. {7}
+P Visitors left [[flowers|flower]] in front of the empty wall. :: Họ để lại <b>flowers</b>. {8}
+P For more than two years, the picture was hidden in a [[trunk]]. :: Giấu trong <b>trunk</b>, cái rương. {9}
+P Peruggia said that he had done it for his [[country]]. :: Ông nói mình làm vì <b>country</b>, đất nước. {10}
+H Questions 24–26
+C Why did the guards not worry about the empty space? | They thought that it was a joke. | They believed that the painting was being photographed. | They had not been told its name. | They were afraid of the director. :: B :: Họ tưởng tranh đang được <b>chụp ảnh</b>. {11}
+C Why did the police not arrest Peruggia in 1911? | They accepted his excuse. | They could not find him. | He had already left France. | He had an important friend. :: A :: Họ <b>tin lời</b> ông nói ngủ quên. {12}
+C What does the writer think about the fame of the painting? | It is only due to its quality. | It will soon disappear. | It has a lot to do with the theft. | It is bad for the museum. :: C :: Nổi tiếng <b>phần lớn nhờ vụ trộm</b>. {13}
+---
+[A] On a Monday in August 1911, a small man with a moustache walked through the Louvre in Paris. It was early in the morning, the museum was closed to visitors, and he was wearing a white coat, like everybody who worked there. He wasn’t a stranger. Vincenzo Peruggia was an Italian workman, and {{6 he’d been employed by the museum some time before, when some of the most valuable pictures were put behind glass. One of the cases that he’d helped to make was hers.}} He took the Mona Lisa off the wall, carried her to a staircase and freed her from her frame. Then he found that the door at the bottom was locked. {{7 At that moment, a plumber came down the stairs, saw a colleague with a problem, and kindly opened it for him.}}
+[B] {{1 What is amazing about this crime isn’t how it was done. It’s how long it took until anybody noticed.}} All through Monday, people walked past four empty hooks. {{11 The guards saw them, too. But it was quite normal for a picture to be taken upstairs to the photographer, so they thought no more about it.}} There were fewer than 150 of them, after all, for about a quarter of a million works of art. On Tuesday, a painter arrived who wanted to draw the room. He was annoyed, and he asked a guard when she’d be back. Only then did somebody go upstairs and ask. More than a day had passed.
+[C] The next morning, the whole world knew. The museum was closed for a week, and when it opened again, something extraordinary happened. {{2 Thousands of people came and stood in line for hours in order to look at a wall on which there was nothing to see but four hooks and a lighter patch.}} Many of them had never been to the Louvre before. Franz Kafka, who was still an unknown writer at that time, was one of them. {{8 Some visitors brought flowers and put them on the floor.}} There were songs about her in the theatres, and her face was printed on postcards and chocolate boxes.
+[D] The police were under enormous pressure. {{3 First, they arrested the poet Guillaume Apollinaire, who had once said that museums should be burned down. His secretary really had stolen some small statues from the Louvre, and the person who had bought them was a friend of the poet’s, a young painter from Spain. His name was Pablo Picasso.}} He was questioned for hours and is said to have cried. Both were innocent of this crime, and they were let off. {{12 The police did talk to Peruggia as well. They asked him why he’d been late for work on that Monday. He’d overslept, he said. They thanked him and left.}}
+[E] At that time, she was only a few metres away from them. {{9 Peruggia kept her in a wooden trunk with a false bottom, under his old shoes and his tools, for more than two years.}} {{4 In the winter of 1913, an art dealer in Florence got a letter. Somebody called “Leonard” wanted to sell him the Mona Lisa. The dealer thought that it was a joke, but he agreed to a meeting in a small hotel. There, a man lifted his shoes out of a trunk, and there she was, smiling.}} Soon after that, the police knocked at the door. {{10 In court, Peruggia declared that he wasn’t a thief at all. He’d only wanted to bring her back to his country.}} Many Italians loved him for it, and he was released after about seven months. He’d forgotten that Leonardo himself had taken the picture to France, and that the French king had paid for it.
+[F] {{5 Before the theft, she was admired by people who knew something about art. She wasn’t even the most famous picture in the building.}} After it, everybody knew her. When she returned to Paris, more than a hundred thousand people came to see her in the first two days. {{13 Of course she’s beautiful, and of course nobody has ever painted a smile like that. But there are other masterpieces in the same museum, and you can stand in front of them on your own for as long as you like. Fame needs a story, and it was a workman with a white coat who gave her one.}}
+@read 20 | Reading 3 | Test – Reading Passage 3 | Multiple choice, Yes / No / Not Given, Matching sentence endings · 14 questions · 20 minutes | The last passage of the course. You’re standing in the wrong queue, and somebody has written an essay about it. Keep going to the last line!
+qtitle Questions 27–30
+ptitle The other queue is always faster
+rub Choose the correct letter, A, B, C or D.
+post What do you do when you have to wait? Does it work?
+pre In an essay, the writer’s own view often comes after words such as ___. :: “I suspect that …”|“In 1912 …”|“Table 1” :: Từ báo ý kiến.
+pre With five minutes left, you should ___. :: fill every gap and check the spelling|start a new passage|go home :: Điền hết, soát chính tả.
+---
+C Why does the writer begin with the story about the airport? | to show that baggage is often lost | to show that feelings matter more than minutes | to criticise American airports | to explain how to build a shorter corridor :: B :: <b>Cảm giác</b> quan trọng hơn số phút. {1}
+C What does the writer admit about the airport story? | It is out of date. | The writer invented it. | Nobody has been able to find proof of it. | It happened in another country. :: C :: <b>Chưa ai tìm ra bằng chứng</b>. {2}
+C What is special about the single queue? | It makes everybody’s wait shorter. | Nobody can be overtaken by a person who came later. | It needs more staff. | It was invented in Britain. :: B :: Người đến sau <b>không vượt được</b> người đến trước. {3}
+C What did the two Danish economists find out on paper? | Queues would be shorter if the last person were served first. | People like to talk to strangers in a queue. | Queues are shorter in Denmark. | First come, first served is the fastest system. :: A :: Phục vụ <b>người đến cuối trước</b> thì hàng ngắn hơn. {4}
+H Questions 31–35
+P Do the statements agree with the views of the writer? Choose YES, NO or NOT GIVEN.
+Y Mirrors next to a lift make the lift arrive sooner. :: NO :: Thang không nhanh hơn, chỉ là ta <b>bận soi gương</b>. {5}
+Y Amusement parks are honest about waiting times. :: NO :: Họ <b>báo giờ dài hơn</b> thực tế. {6}
+Y People should be paid for the time that they spend in queues. :: NOT GIVEN :: Bài <b>không bàn</b> chuyện trả tiền.
+Y A queue shows that people can be fair without a judge or a policeman. :: YES :: Không có luật mà ai cũng <b>giữ trật tự</b>. {7}
+Y Telephones have made waiting more valuable. :: NO :: Điện thoại đã <b>lấy mất</b> những phút trống. {8}
+H Questions 36–40
+P Complete each sentence with the correct ending, A–H.
+N A. &nbsp;feels longer than it really is.
+N B. &nbsp;makes people angry, even if it costs them only a minute.
+N C. &nbsp;was paid by an airline.
+N D. &nbsp;wanted to know how many telephone lines a town needs.
+N E. &nbsp;was only tested in a mathematical model.
+N F. &nbsp;is usually accepted if there is a reason.
+N G. &nbsp;should be forbidden in hospitals.
+N H. &nbsp;always choose the longest line.
+M The Danish engineer Erlang :: D :: Ông tính <b>số đường dây điện thoại</b>. {9}
+M Waiting with nothing to do :: A :: Chờ không làm gì thì <b>thấy lâu hơn</b>. {10}
+M Being overtaken by somebody who came later :: B :: Bị vượt mặt khiến người ta <b>tức giận</b>. {11}
+M Asking politely to go first :: F :: Thường được <b>chấp nhận nếu có lý do</b>. {12}
+M The idea of serving the last person first :: E :: Chỉ thử trong <b>mô hình toán</b>. {13}
+---
+[A] Here’s a story that people who study queues love to tell. At an airport in Houston, passengers complained that they had to wait too long for their baggage. The airport employed more staff, and the average wait went down to eight minutes. The complaints went on. Then somebody had a better idea. The planes were sent to gates that were much further away, so that the passengers had to walk for six minutes and only waited for two. {{1 They got their suitcases no sooner than before, and yet nobody complained any more. A wait, it seems, isn’t measured in minutes. It’s measured in moods.}}
+[B] {{2 I should add that no one has ever found a document that proves this story.}} I like it all the same, because the idea behind it is right. {{10 When we have nothing to do, we believe that we’ve waited for much longer than we really have.}} That’s why there are mirrors next to the lifts in tall buildings. {{5 They don’t make the lift any faster. But as long as we’re busy with our hair, we don’t look at our watch.}} {{6 Amusement parks go one step further. The sign says forty-five minutes, and after thirty-five, you’re at the front. The people who run the park knew that all along. You feel like a winner, and you haven’t won anything.}}
+[C] The science of queues is more than a hundred years old. {{9 It began with a Danish engineer, Agner Erlang, who wanted to find out how many telephone lines a town needs so that nobody has to wait for too long.}} Since then, thousands of articles have been written on the subject, and most of them are about speed. But speed, I’ve come to believe, isn’t what we’re really fighting about. It’s justice.
+[D] Imagine that you’re standing in a supermarket. There are four tills and four queues. You choose the shortest one, and of course, the lady in front of you wants to pay with small coins. To your left, a man who came in after you is already packing his bags. {{11 You’ve lost one minute, perhaps, but you’re furious.}} {{3 That’s why banks and airports prefer one long queue for all the counters. It isn’t necessarily faster. What matters is that whoever comes first is served first, and nobody who arrives later can overtake you.}}
+[E] {{4 In 2012, two economists from Denmark turned this idea on its head. If the person who comes last were served first, they calculated, nobody would have a reason to come early, and the queues would become shorter.}} It’s perfectly logical, and it would end in a riot. {{13 The two of them know that, too. Their idea lives in a mathematical model, and they’ve never suggested that your baker should try it.}} {{12 We’re not completely heartless, though. In a well-known experiment, people who wanted to jump the queue at a copy machine were usually let through as long as they gave a reason, and it hardly mattered whether it was a good one.}}
+[F] {{7 I find that touching. There’s no law about queues, no judge and no police. Strangers who’ve never met and will never meet again arrange themselves in a line, and each of them protects the rights of all the others. If you ever lose your faith in humanity, go to a bus stop in the rain.}} There’s only one thing that worries me. {{8 A queue used to be one of the last places where we were allowed to do nothing, to look at a stranger’s strange hat and make up a story about it. Now, every free second is filled with a screen, and I suspect that we’ve given away something precious.}} So next time, leave your phone in your pocket. Look up. The other queue will be faster, of course. But yours may have the better hats.
+@hw
+@page tick | Review | After the test – Learn from mistakes | 16 common mistakes from Units 29 and 30 | You’ve worked for 90 minutes. Now spend 15 on the things that cost you points!
++ set Practice | Common mistakes · 16 questions
+“The old market <u>was replaced with by</u> a car park.” Take out one word: “[[with]]”. :: replaced by.
+“A new bridge <u>has built</u> since 2010.” Correct: A new bridge [[has been]] built. :: Bị động hiện tại hoàn thành.
+“The plan <u>show</u> the town in 2035.” Correct: The plan [[shows]] the town. :: Số ít: -s.
+“In the north of the town, there <u>is</u> two new schools.” Correct: there [[are]] two new schools. :: Số nhiều: are.
+“The station is <u>in</u> the left of the map.” Correct: [[on]] the left of the map :: on the left.
+Which sentence is about the future? :: The square will have been turned into a park by 2035.|The square was turned into a park.|The square used to be a park. :: will have been + V3.
+“The factory <u>use to be</u> here.” Correct: The factory [[used]] to be here. :: used to + V.
+“I’d rather <u>to walk</u>.” Correct: I’d rather ___. :: walk|walking|walked :: would rather + V nguyên mẫu.
+“Not only <u>he stole</u> the cake, but he also ate it.” Correct: Not only ___ the cake :: did he steal|he did steal|did he stole :: Đảo ngữ: did + chủ ngữ + V.
+“He was accused <u>for</u> fraud.” Correct: accused [[of]] fraud :: accuse of.
+“Rarely <u>we see</u> such courage.” Correct: Rarely [[do]] we see such courage. :: Rarely do we.
+“Had I <u>know</u> that, I would have come.” Correct: Had I [[known]] that :: Had + chủ ngữ + V3.
+“While some people want cameras, <u>but</u> others don’t.” What’s wrong? :: Take out “but”.|Take out “others”.|Nothing. :: While … không đi với but.
+“Discuss both these views.” Your essay explains only one. ___ :: You can’t get a high band for this.|That’s fine if it’s long.|Add a picture. :: Thiếu một quan điểm.
+~Both views have their merits. :: have their merits.
+~The jury found him guilty of theft. :: guilty of.
+@dict The queue
+Man: Excuse me, are you in the [[queue]]? // Woman: I am the queue.
+Man: I only see one [[person]]. // Woman: It’s a short one.
+Man: What are you [[waiting]] for? // Woman: I don’t know. I was here first.
+Man: The shop is [[closed]], madam. // Woman: Then I’ll be first tomorrow.
+Man: It’s been closed since [[March]]. // Woman: That explains the silence.
+Man: May I stand [[behind]] you? // Woman: Of course. One person at a time.
+Man: How long have you been [[here]]? // Woman: Three sandwiches.
+Man: Shall we go for a [[coffee]]? // Woman: And lose our place?
+Man: I’ll leave my [[umbrella]] here. // Woman: And I’ll leave my hat.
+Man: There’s a [[man]] behind us now. // Woman: Good morning, sir. Are you in the queue?

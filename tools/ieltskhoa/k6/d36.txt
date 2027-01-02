@@ -1,0 +1,161 @@
+# 36 | Mock test 15, part 2 | trophy | Mock test 15: Writing (2 tasks, 60 minutes) and Speaking (3 parts) · the end of IELTS 6.5–7.0
+mins 20 40 30
+path Mock test 15, part 1: Listening and Reading | A complete Writing test and a complete Speaking test | Your four scores · what to do before IELTS 7.0–7.5
+book Write down your four scores and one goal for each skill · Keep your Formula bank: you will need it again
+app Speaking app: Part 2, all the stories of this course (choose your three best ones)
+@page report | Writing Task 1 | Test – Writing Task 1 | 20 minutes · at least 150 words | First there were prisoners, then there were pillows. What comes next? Three maps, 20 minutes. Go!
++ timer 20
++ write Test | Your report | 150 | chart=holmby
+<p>The maps below show the area around the old prison in Holmby in 1980, today and in a plan for 2040.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction and overview | | 60
+STEP From 1980 to today | | 50
+STEP The plan for 2040 | | 40
+CHECK What has stayed the same on all three maps? | converted into, replaced by, made way for | will be, is going to be for the plan | One area after the other | At least 150 words
+MODEL
+The three maps illustrate how the area around the old prison in Holmby has developed since 1980 and how it is expected to look in 2040.
+Overall, a place of punishment and industry has become an area for visitors and shoppers, and the plan will add homes, culture and more green space. Station Road and the houses in the south-west remain unchanged throughout the period.
+In 1980, the prison stood in the centre, with a yard on its southern side. It was surrounded by a prison farm to the west and a factory to the east. Since then, the building has been converted into a hotel, while the yard has been turned into a car park. The farm has made way for a small wood, and the factory has been demolished, leaving an empty piece of land. South of the road, a supermarket now occupies the former field.
+Under the plan for 2040, the hotel, the wood and the supermarket will all be kept. The car park, however, is going to be replaced by a hotel garden. The most striking change will take place in the east, where a library and six houses will have been built on the site of the old factory.
+@page write | Writing Task 2 | Test – Writing Task 2 | 40 minutes · at least 250 words | Your last essay on this level. Five minutes to think, thirty to write, five to check. You know how!
++ timer 40
++ write Test | Your essay | 250
+<p>Some people believe that universities should choose their students only by their exam results.</p><p>Others think that personality and experience are just as important.</p><p>Discuss both these views and give your own opinion.</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p><p>Write at least 250 words.</p>
+STEP Introduction | | 45
+STEP Body 1: only exam results | | 80
+STEP Body 2: personality and experience, too | | 90
+STEP Conclusion | | 35
+CHECK Both views, and your own opinion in the introduction | A fair tone | One example that the reader can picture | One or two inversions, not more | At least 250 words
+MODEL
+Every summer, thousands of young people open a letter that decides about their future. In many countries, this decision depends on a few numbers alone. While some people consider this the fairest method, others would like universities to look at the whole person. I support the second view, although exams should still play a part.
+Those who trust in exam results argue that they are the same for everybody. A mark does not know whether a candidate is rich or poor, charming or shy. If personality counted, they fear, professors might simply choose people who resemble themselves, and wealthy parents would pay for impressive experiences abroad. There is some truth in this, and no university should give up exams completely.
+Nevertheless, an exam only shows what somebody can do in three hours on one particular morning. Rarely does it tell us whether that person is patient, curious or able to work with others, and these are the qualities that students need in order to finish a degree. Had my cousin been judged by her marks alone, she would never have become a nurse. She failed chemistry twice, but she had looked after her grandfather for years. One college invited her to an interview, and today, she trains other nurses. The risk of unfair decisions can be reduced if several people ask every candidate the same questions.
+In conclusion, both views have their merits. Exams are a useful first step, but I am convinced that they should open the door rather than close it. Only by listening to candidates as well as counting their points can universities find the people who will really make use of their place.
+@page speak | Speaking | Test – Speaking | Parts 1, 2 and 3 · about 14 minutes for each student | Your teacher is the examiner. Your partner listens and fills in the check list. Then change. You’ve come a long way, so enjoy it!
++ text
+<h3>Part 1 · 4 minutes</h3><p><b>Journeys</b></p><ol class="cues"><li>How do you usually get to school or to work?</li><li>What do you do when you’re stuck in traffic?</li><li>Do you prefer to travel alone or with other people?</li></ol><p><b>Rules</b></p><ol class="cues"><li>Were your parents strict when you were a child?</li><li>Is there a rule that you find difficult to follow?</li><li>Are you usually on time?</li></ol>
++ text
+<h3>Part 2 · 3 minutes</h3><p>You have <b>one minute</b> to prepare and <b>one to two minutes</b> to speak.</p><p><b>Describe a time when you had to wait for something for a long time.</b></p><ul class="cues"><li>what you were waiting for</li><li>where you were and who you were with</li><li>what you did while you were waiting</li><li>and explain how you felt when the waiting was over</li></ul>
++ timer
++ text
+<h3>Part 3 · 5 minutes</h3><ol class="cues"><li>Why do some people find it so hard to wait?</li><li>Has technology made us more impatient?</li><li>Should people who break the rules in public be punished more strictly?</li><li>How can a city make life easier for people who walk or cycle?</li><li>Is it better for a society to have strict rules or a lot of freedom?</li></ol><h3>Check list for your partner</h3><ul class="cues"><li>Did he or she make notes with key words only?</li><li>Did he or she speak for nearly two minutes in Part 2?</li><li>Did you hear one sentence with “If I’d …” or “I wish …”?</li><li>Did you hear a phrase such as “Having said that, …” or “What surprised me most was …”?</li><li>Which answer did you like best? Tell your partner why!</li></ul>
+@hw
+@page tick | Review | The whole level in 40 sentences | Units 25 to 30 · 20 questions on words and grammar, 20 on formulas | From the first lecture to the last line-up: show what has stayed!
++ set Words | Words and grammar of all six Units
+She ___ from university in 2007. :: graduated|has graduated|had graduated :: Unit 25: in 2007, quá khứ đơn.
+By the time we arrived, they [[had]] eaten all the biscuits. (have) :: Unit 25: had + V3.
+He’s capable ___ learning a poem in five minutes. :: of|for|to :: Unit 25: capable of.
+My grandfather [[used]] to walk ten kilometres to school. (u…) :: Unit 25: used to.
+We’ve run out ___ yellow paint. :: of|off|from :: Unit 26: run out of.
+I came [[across]] an old photo in a cookbook. (a…) :: Unit 26: come across.
+___, it isn’t cheap, but it’ll last for ever. :: Admittedly|Nevertheless|Although :: Unit 26: admittedly, thừa nhận.
+The soup wasn’t bad. [[Nevertheless]], nobody asked for more. (n…) :: Unit 26: tuy vậy.
+He was ___ with a broken toe. :: diagnosed|prescribed|recovered :: Unit 27: be diagnosed with.
+Walking is [[far]] healthier than sitting. (f…) :: Unit 27: far + so sánh hơn.
+It took her months to get ___ the operation. :: over|off|by :: Unit 27: get over.
+The song [[evokes]] memories of my childhood. (e…) :: Unit 28: evoke.
+It was ___ a boring film that the popcorn fell asleep. :: such|so|too :: Unit 28: such a … that.
+The fence prevents the cows [[from]] visiting us. :: Unit 28: prevent from.
+Could you tell me where ___? :: the station is|is the station|the station :: Unit 29: câu hỏi gián tiếp.
+The bus is ___ to leave in two minutes. :: due|set up|about for :: Unit 29: be due to.
+By 2040, the road will have [[been]] closed. (be) :: Unit 29: will have been + V3.
+The jury reached a unanimous ___. :: verdict|offence|suspect :: Unit 30: reach a verdict.
+~He was accused of stealing a goose. :: Unit 30: accused of.
+~Had I known, I would have stayed at home. :: Unit 30: Had I known.
++ set Formulas | Formulas of all six Units
+By 2005, the figure ___ risen to 30%. :: had|has|have :: Unit 25: By + quá khứ, had V3.
+The Islands had by [[far]] the lowest percentage. (f…) :: Unit 25: by far the.
+The figure rose sharply. = There was a sharp rise ___ the figure. :: in|of|by :: Unit 25: a rise in.
+I believe that this is true to some [[extent]]. (e…) :: Unit 26: to some extent.
+However, this does not ___ that a colour can cure a headache. :: mean|say|believe :: Unit 26: this does not mean that.
+Some people argue that colours are important. While this may be [[so|true]], light matters more. :: Unit 26: While this may be so.
+The opposite was true ___ the oldest group. :: of|for that|by :: Unit 27: the opposite was true of.
+The figure rose [[by]] 18 points to 36%. :: Unit 27: by + phần chênh lệch.
+This trend is also [[reflected]] in the table. (REFLECT) :: Unit 27: be reflected in.
+The main reason why I disagree is ___ art creates jobs. :: that|because|for :: Unit 28: The reason is that.
+Critics may say that art is a luxury. However, this ___ the fact that it creates work. :: ignores|forgets to|misses out :: Unit 28: ignore the fact that.
+In conclusion, while hospitals must come first, I am [[convinced]] that art matters, too. (CONVINCE) :: Unit 28: I am convinced that.
+The mill was ___ into a museum. :: converted|replaced|demolished :: Unit 29: be converted into.
+The houses were demolished to make [[way]] for a shopping centre. (w…) :: Unit 29: make way for.
+The river will ___ again run through the centre, as it did in 1970. :: once|one|still :: Unit 29: once again.
+The car park was built on the [[site]] of the old market. (s…) :: Unit 29: on the site of.
+Those who are in ___ of stricter laws have a point. :: favour|support|agree :: Unit 30: in favour of.
+There is some [[truth]] in this argument. (TRUE) :: Unit 30: There is some truth in.
+~Only by talking to people can we solve this problem. :: Unit 30: Only by + V-ing + can we.
+~Both views have their merits. :: Unit 30: have their merits.
+@page write | Writing | Writing – Your second version | Your teacher’s feedback on Mock test 15 | Two hundred and fifty words, one last time. Make them shine!
++ set Step 1 | Read the feedback | ✅ What would you do?
+Your teacher wrote “Task 1: you mixed up the second and the third map.” ___ :: First 1980 to today, then the plan.|Draw a fourth map.|Leave out the plan. :: Theo thứ tự thời gian.
+“Will or was?” In the plan for 2040, the garden ___ added. :: will be|was|has been :: Kế hoạch: will be.
+“What has stayed the same?” The houses in the south-west [[remain]] unchanged. (r…) :: remain unchanged: giữ nguyên.
+“The prison <u>was converted to be</u> a hotel.” Correct: was converted [[into]] a hotel :: convert into.
+“Where is your own opinion?” ___ :: Give it in the introduction, in Body 2 and in the conclusion.|Write it at the top of the page.|Hide it in an example. :: Nêu ý kiến rõ.
+“You are not fair to the other side.” Which sentence is fair? :: There is some truth in this argument.|Only lazy people think so.|This is nonsense. :: Trình bày công bằng.
+“Your example is too general.” ___ :: Describe one person and what happened.|Write “for example” twice.|Add a number that you’ve invented. :: Ví dụ cụ thể.
+“Only by <u>listen</u> to them can we decide.” Correct: Only by [[listening]] to them :: Only by + V-ing.
+“an exam <u>show</u> what somebody can do” Correct: an exam [[shows]] what somebody can do :: Số ít: -s.
+“<u>Despite</u> exams are fair, they are not enough.” Correct: ___ exams are fair, … :: Although|In spite of|However :: Trước câu: although.
+~An exam only shows what you can do on one morning. :: Mệnh đề what.
+~Exams should open the door rather than close it. :: rather than.
++ write Step 2 | Write the Task 2 essay again | 250
+<p>Some people believe that universities should choose their students only by their exam results. Others think that personality and experience are just as important. Discuss both these views and give your own opinion.</p><p>Write a better version of your own essay. Do not copy the sample answer.</p>
+STEP Introduction | **While some people** … **, others** … · **In my view,** … | 45
+STEP Body 1: the view that you don’t share | **Those who** … **argue that** … **, because** … · **There is some truth in this** … | 80
+STEP Body 2: your own view | **Nevertheless,** … · **Rarely** … / **Had** … · **For instance,** … | 90
+STEP Conclusion | **In conclusion, both views** … · **However, I am convinced that** … | 35
+CHECK Every correction from your teacher | Fair to both sides | A new example | At least 250 words
+MODEL
+While some people would like universities to interview every candidate and read about his or her hobbies, others feel that marks are the only thing that should count. In my view, exam results are the better basis, provided that there are exceptions.
+Those who want to look at personality point out that a good doctor or teacher needs more than knowledge. A student with brilliant marks may be unable to talk to a frightened patient. They also believe that experience makes young people more mature. There is some truth in this, and for certain professions, a short interview is certainly useful.
+Nevertheless, personality is very hard to measure. Not only do two professors often have completely different impressions of the same person, but some candidates are also simply better at selling themselves. A friend of mine, for instance, was so nervous in his interview that he forgot his own address. Fortunately, the university also looked at his marks, and he is now one of the best engineers in his company. An exam gives the same questions, the same time and the same chance to everybody, including those whose parents have no money for a year abroad. What is more, it rewards something that every student needs, namely the ability to sit down and learn.
+In conclusion, both views are understandable. However, I am convinced that universities should mainly rely on exams and use interviews only when a job demands special qualities. A system that everybody can check is better than one that depends on a smile.
+@dict The last day
+Student: Is this the last [[lesson]]? // Teacher: It is. Thirty-six Days, six Units and three mock tests.
+Student: And one stolen [[swan]]. // Teacher: Its head, to be precise.
+Student: I’ve still got your red [[pen]]. // Teacher: I’ve noticed. I had to mark with a carrot.
+Student: Do you know what I’ve [[learned|learnt]]? // Teacher: Inversion?
+Student: Never have I [[used]] it at home. // Teacher: You just did.
+Student: My mother says that I [[argue]] better now. // Teacher: Is she pleased?
+Student: To some [[extent]]. // Teacher: I can imagine.
+Student: Is there one more [[course]]? // Teacher: There is. It goes up to 7.5.
+Student: Is it [[difficult]]? // Teacher: Yes. But so are you.
+Student: Then I’ll need a longer [[break]]. // Teacher: Ten days, and bring my pen.
+@listen Extra practice | Extra listening – The office of lost things | Sentence completion · 10 questions | Eleven false teeth, one drum and a bag full of snow: some people lose very strange things. Listen once, as in the test.
+rub Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.
+post What’s the strangest thing that you’ve ever lost? And where was it in the end?
+pre “We keep things for three months, and after that, …” After these words, you’ll hear ___. :: what happens next|what happened before|a price :: after that: việc xảy ra sau.
+pre The sentence in your book says “most often”. In the recording, you might hear ___. :: “number one on our list”|“hardly ever”|“only once” :: Cách nói khác.
+pre The gap is after “a pair of”. You need ___. :: a plural noun|a verb|a name :: a pair of + danh từ số nhiều.
+---
+P Oliver has worked in the lost property office for [[19|nineteen]] years. :: Ông làm ở đó <b>19</b> năm.
+P Before that, he was a train [[driver]]. :: Trước đó ông là <b>driver</b>, lái tàu.
+P The thing that people lose most often is no longer the umbrella but the [[headphones|headphone]]. :: Ngày nay mất nhiều nhất là <b>headphones</b>.
+P Things are kept for [[three|3]] months. :: Giữ đồ trong <b>three</b> tháng.
+P After that, most of them are given to a [[charity]]. :: Sau đó tặng cho <b>charity</b>, tổ chức từ thiện.
+P He found the owner of a drum because there was a [[ticket]] inside it. :: Trong trống có <b>ticket</b>, tấm vé.
+P The owner of the false teeth tried on [[four|4]] pairs. :: Ông cụ thử <b>four</b> bộ.
+P A boy had left a bag full of snow and came back with a [[bucket]]. :: Cậu bé quay lại với cái <b>bucket</b>.
+P To get something back, you have to describe one [[detail]] that nobody else knows. :: Phải tả một <b>detail</b>, chi tiết.
+P Oliver himself once lost his wedding [[ring]]. :: Chính ông từng mất <b>ring</b>, nhẫn cưới.
+---
+Ella: Every day, hundreds of people leave a train, and something of theirs doesn’t. Where does it go? My guest this morning knows. Oliver, you run the lost property office at the central station. How long have you been doing that?
+Oliver: Nineteen years in May. I used to drive the trains, but then my eyes got worse. So first I carried people to the wrong station, and now I look after everything that they forgot on the way.
+Ella: What do people lose most often? I’d bet on umbrellas.
+Oliver: You’d have been right ten years ago. But these days, number one on our list is headphones. They’re so small that nobody hears them fall. Well, that’s the joke, isn’t it?
+Ella: And how long do you keep everything?
+Oliver: Three months. Each thing gets a label with the date and the train. After that, we have to make room. Broken things are thrown away, and nearly everything else goes to a charity. They’ve got the best-dressed volunteers in town.
+Ella: Do you ever try to find the owners yourself?
+Oliver: It’s the best part of the job! Last year, somebody handed in a drum. A huge one. No name on it, nothing. I shook it, and something moved. I took off the skin, and inside, there was a concert ticket with a seat number. I called the theatre, and two hours later, a very pale young man was standing at my desk.
+Ella: That’s real police work.
+Oliver: I’ve missed my profession.
+Ella: I’ve heard that you even get false teeth.
+Oliver: We’ve got eleven at the moment. An old gentleman came in and said, “I think mine are here.” How do you check that? So he tried them on, one pair after the other. The first one was too big, the second one whistled, the third one wasn’t his colour. And then he put in number four and smiled. It was beautiful.
+Ella: Oh, please tell me that you wash them!
+Oliver: Every single one. Twice.
+Ella: And what was the strangest thing?
+Oliver: A plastic bag full of snow. It was in January, on the train from the mountains. I put it in the freezer, next to my lunch. In the evening, a little boy came in with his father and an empty bucket. He didn’t say a word. He just looked at me. You should have seen his face when I opened that freezer.
+Ella: That’s lovely. But how do you know that somebody’s telling the truth? Anybody could ask for a phone.
+Oliver: I always ask for one detail that only the owner can know. What’s the crack on the screen like? What’s in the left pocket? If somebody says, “It’s black, and it’s a phone,” I get suspicious.
+Ella: And you? Have you ever lost anything yourself?
+Oliver: I have, I’m afraid. My wedding ring. I looked for it for two days, and I didn’t dare to go home. Then a colleague brought me a sandwich that he’d found on a shelf. It had a label on it, with the date and the train. I’d taken the ring off to make my lunch.
+Ella: So you came to your own office.
+Oliver: And I had to describe one detail.

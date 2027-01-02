@@ -1,0 +1,293 @@
+# 33 | What the witness didn’t see | shocked | Complete 6.5–7.5 Reading Section 3 and Writing Task 2 practice (Discuss both views)
+mins 6 6 20 36 22
+path Reading Passage 3: the prison with no keys · Had I known … · admit a point, then answer it | 8 new words · Reading in 20 minutes: Yes/No/Not Given, multiple choice, matching sentence endings · one strong inversion in your essay · the conclusion · a full Speaking test | Unit 30 Challenge: a full “Discuss both views” essay
+book Workbook: the writing pages of this Unit · Read your four paragraphs aloud: is it clear which view is yours?
+app Speaking app: a full test with Part 1, Rules · Part 2, a full card · Part 3, Truth and lies (4 questions)
+@flash the witness stand
+testimony | noun | what somebody says in court about something they saw or know | lời khai (trước tòa) | Her testimony was short: “It was dark, and I was asleep.” | What people say | 🗣️ | testify v = làm chứng, khai trước tòa | give testimony = khai trước tòa · false testimony = lời khai gian
+confession | noun | a statement in which you say that you’ve done something wrong | lời thú tội | His confession was covered in chocolate. | What people say | 🍫 | confess v = thú nhận | make a confession = thú tội · sign a confession = ký vào bản thú tội
+alibi | noun | proof that somebody was in another place when a crime happened | bằng chứng ngoại phạm | The cook has the perfect alibi: he was in prison. | What people say | 🕰️ | - | have an alibi = có bằng chứng ngoại phạm · a perfect alibi = bằng chứng ngoại phạm hoàn hảo
+motive | noun | the reason why somebody does something, especially something bad | động cơ | Everybody had a motive. Nobody liked his trumpet. | What the police look for | 🎺 | motivate v = thúc đẩy · motivation n = động lực | a motive for the crime = động cơ gây án
+line-up | noun | a row of people from which a witness has to pick out the suspect | buổi nhận diện nghi phạm | There were six men in the line-up, and all of them had the same beard. | What the police look for | 🧔 | line up v = xếp hàng | pick somebody out of a line-up = nhận ra ai trong hàng
+bystander | noun | a person who is there when something happens but isn’t part of it | người đứng ngoài, người qua đường | An innocent bystander was hit by a flying pancake. | What the police look for | 🚶 | stand by v = đứng nhìn | an innocent bystander = người qua đường vô tội
+appeal | noun | a request to a higher court to change a decision | đơn kháng cáo | She won her appeal, and the goose was allowed to come home. | After the verdict | 📨 | appeal v = kháng cáo, kêu gọi | win an appeal = thắng kháng cáo · appeal against a verdict = kháng cáo một phán quyết
+injustice | noun | a situation in which somebody is treated in an unfair way | sự bất công | Two sausages for him and one for me: what an injustice! | After the verdict | 🌭 | unjust adj = bất công | fight against injustice = chống lại bất công · a sense of injustice = cảm giác bị đối xử bất công
+@use own up to | to admit that you have done something wrong | Nobody has owned up to the hole in the wall. | thú nhận
+Who’s going to own ___ to this mess? :: up|off|out|down :: Phrasal verb <b>own up to</b>: thú nhận.
+She appealed ___ the verdict and won. :: against|for|to|of :: <b>appeal against</b>: kháng cáo.
+The butler has no ___. He was alone in the library all evening. :: alibi|motive|appeal|line-up :: <b>alibi</b>: bằng chứng ngoại phạm.
+Money is the most common ___ for a crime. :: motive|alibi|testimony|bystander :: <b>motive</b>: động cơ.
+The old lady picked him ___ of a line-up. :: out|up|off|away :: <b>pick somebody out of a line-up</b>.
+After six hours, he ___ a full confession. :: made|did|took|said :: <b>make a confession</b>.
+Three innocent ___ were splashed when the fish tank exploded. :: bystanders|defendants|inmates|judges :: <b>innocent bystander</b>.
+Two neighbours are going to [[testify]] tomorrow. (TESTIMONY) :: Sau be going to cần động từ: đuôi <b>-ify</b>.
+The poem was so bad that he had to [[confess]] it was his own. (CONFESSION) :: Sau had to cần động từ: <b>confess</b>.
+It would be [[unjust]] to punish the whole class. (JUSTICE) :: Sau be cần tính từ nghĩa là bất công: tiền tố <b>un-</b>.
+@read 20 | Reading | Reading – What the witness didn’t see | Yes/No/Not Given, Multiple choice, Matching sentence endings · 14 questions · 20 minutes | A policeman runs past a fight and sees nothing. Is he lying? Or would you have missed it, too?
+qtitle Questions 1–5
+ptitle What the witness didn’t see
+rub Questions 1–5: do the statements agree with the claims of the writer? Write YES, NO or NOT GIVEN. Questions 6–9: choose the correct letter, A, B, C or D. Questions 10–14: complete each sentence with the correct ending, A–H.
+post Close your eyes. What is the person next to you wearing? Now open them. How good a witness are you?
+---
+Y It is easy to understand why nobody believed Conley. :: YES :: Tác giả hỏi: <b>ai mà tin được</b>?
+Y The students who ran fastest saw the least. :: NOT GIVEN :: Bài <b>không nói</b> gì về tốc độ của từng người.
+Y Memory works in the same way as a camera. :: NO :: Trí nhớ giống <b>người đầu bếp</b>, không giống máy quay.
+Y A witness can be completely sure and still be wrong. :: YES :: <b>Chắc chắn</b> và <b>đúng</b> là hai chuyện khác nhau.
+Y Experiments with students and films are useless. :: NO :: Tác giả nói <b>cần cả hai</b> loại nghiên cứu.
+H Questions 6–9
+C What did the experiment with the runners suggest? | Conley probably couldn’t see in the dark. | Conley may have told the truth. | Policemen notice more than students. | People don’t want to talk about fights. :: B :: Có thể Conley <b>đã nói thật</b>.
+C What did the film of the car accident show? | One word in a question can change a memory. | Students are bad drivers. | Broken glass is easy to remember. | Short films are forgotten after a week. :: A :: Chỉ <b>một từ</b> trong câu hỏi đã đổi trí nhớ.
+C What makes the mistake in the Cotton case so remarkable? | There had been no line-up. | The witness had seen him only from behind. | The witness had tried very hard to remember the face. | The police had told her the name. :: C :: Cô đã <b>cố ghi nhớ từng chi tiết</b> khuôn mặt.
+C What was special about the thirteen people in Canada? | They had been trained. | They had seen a real crime. | They were asked on the same day. | They were all shop owners. :: B :: Họ chứng kiến <b>vụ cướp thật</b>.
+H Questions 10–14
+P Complete each sentence with the correct ending, A–H.
+N A. &nbsp;noticed the fight.
+N B. &nbsp;believed that the cars had been going faster.
+N C. &nbsp;should not know who the suspect is.
+N D. &nbsp;wrote a book together.
+N E. &nbsp;was sent back to prison.
+N F. &nbsp;cannot remember the colour of a door.
+N G. &nbsp;refused to answer the questions.
+N H. &nbsp;should be written down at once.
+M Only about a third of the students who ran at night :: A :: Chỉ 7 trong 20 người <b>thấy vụ đánh nhau</b>. {10}
+M Students who heard the word “smashed” :: B :: Ước tính xe chạy <b>nhanh hơn</b>. {11}
+M Ronald Cotton and the woman who had picked him out :: D :: Hai người <b>viết chung một cuốn sách</b>. {12}
+M The officer who is in charge of a line-up :: C :: <b>Không nên biết</b> ai là nghi phạm. {13}
+M The writer of this article :: F :: Tác giả <b>không nhớ màu cửa</b> nhà hàng xóm. {14}
+---
+[A] It was two o’clock in the morning in Boston, in January 1995, and a young policeman called Kenny Conley was running after a man who was suspected of a shooting. He climbed over a fence and caught him. Later, he was asked about something else. On the way to the fence, he must have run past several of his colleagues, who were beating a man on the ground. By mistake, it was another policeman, in ordinary clothes. What had Conley seen? Nothing, he said. {{1 Nobody believed him, and who can blame them? How can you run past a fight and not see it?}} He was sentenced to thirty-four months in prison for lying. It took years until he won his appeal.
+[B] Some psychologists weren’t so sure that he had lied. They asked students to run behind a man at night and to count how often he touched his hat. Next to the path, three people were staging a noisy fight. {{10 Of the twenty students, only seven noticed it.}} In daylight, it was a little more than half. {{6 Rarely do we see what’s in front of us. We see what we’re looking for, and Conley was looking for a man on the run.}}
+[C] So we miss a great deal. But what we have seen, we know, don’t we? In 1974, the American psychologists Elizabeth Loftus and John Palmer showed students a film of a car accident and asked how fast the cars had been going when they hit each other. For some of the students, however, they changed a single word: how fast were the cars going when they smashed into each other? {{11 The “smashed” group thought that the cars had been almost seven miles an hour faster.}} {{7 A week later, they were asked about broken glass. There hadn’t been any. Yet about a third of those who had heard the word “smashed” remembered it clearly.}}
+[D] {{3 People often compare memory to a camera. It’s much more like a cook. Every time the dish is served, he makes it again, and each time, he adds a little salt.}} After a year, nobody knows what the original tasted like, least of all the cook.
+[E] Sometimes, this ruins a life. In 1984, a man broke into the flat of a young student in North Carolina and attacked her. {{8 Not only was she brave, she was also clever: all the time, she studied his face, so that she would recognise him later.}} She picked out a photo of a man called Ronald Cotton. Then she picked him out of a line-up. {{4 In court, she was absolutely certain. He spent more than ten years behind bars, until a DNA test in 1995 showed that it had been somebody else. She hadn’t lied. Being sure and being right are simply two different things.}} {{12 The two of them met, he forgave her, and in 2009, they published a book about it together.}}
+[F] Should we stop listening to witnesses, then? That would be a mistake. {{9 In the 1980s, two Canadian researchers talked to thirteen people who had seen a real robbery in the street, in which shots had been fired.}} Four or five months after it, their memories were still remarkably accurate, and misleading questions didn’t confuse them. Perhaps we remember better when our hearts are beating fast. {{5 A student who watches a film in a warm room hasn’t been frightened. That doesn’t make such experiments worthless, but we need both: the laboratory and the street.}}
+[G] What can be done? The answers are surprisingly cheap. {{13 The officer who leads a line-up shouldn’t know which of the men is the suspect, because a smile or a nod is enough to help a witness.}} The witness should be told that the right man may not be there at all. And the questions have to be open: “What did you see?” is better than “Did you see the knife?”
+[H] Before you laugh at Kenny Conley, try a small experiment yourself. {{14 My neighbour asked me yesterday how I liked his new front door. I’ve walked past it twice a day for a month. I told him that I loved it. I’d be grateful if somebody could tell me what colour it is.}}
+@page write | Writing Task 2 | Writing Task 2 – One strong sentence, and then the verdict | Inversion for emphasis, and the conclusion | You’ve heard both sides. The room is quiet. Now stand up, pick up your hammer, and say it once, loudly and clearly!
++ drill
+* One inversion per essay | **Not only** … **, but** … **also** … · **Only by** + -ing … **can we** … · **Rarely does** … · **Under no circumstances should** … | **Only by repairing** the damage **can** an offender understand it. · **Rarely does** a short sentence **change** a person. | Inversion is chilli. One is exciting. Five, and nobody can taste the soup!
+Only by helping people ___ prevent new crimes. :: can we|we can|we could :: Only by … can we.
+Rarely [[does]] prison solve the problem behind a crime. (do / does) :: Rarely does + chủ ngữ số ít.
+Under no circumstances [[should]] a child be locked up with adults. (s…) :: Under no circumstances should.
+How many inversions are good for one essay? :: one or two|one in every sentence|at least ten :: Một, hai câu.
+Where does an inversion work best? :: in your strongest argument|in the introduction, when you explain the topic|in an example about your uncle :: Ở ý mạnh nhất.
+Find the mistake: “Only by talk to them can we understand them.” :: talk|can we|them :: Only by + V-ing: <b>talking</b>.
+Not only [[is]] it cheaper, but it is also more effective. (be) :: Not only is it.
+Which sentence is the strongest? :: Never before has a society spent so much money on locking people up.|We spend money on prisons.|Prisons are quite expensive. :: Never before has.
+Turn it round: “We can only change this if we work together.” Only [[if]] we work together can we change this. (i…) :: Only if … can we.
+~Only then will people trust the law again. :: Only then will + chủ ngữ.
+* The conclusion for two views | **In conclusion, both views have their merits.** · **While** + view A **, I am convinced that** + my view · + what should happen | **In conclusion, while** prison is the right place for dangerous people, **I am convinced that** minor offences should be punished in other ways. **What we need is** fewer cells and more second chances. | Both views, your verdict, one look ahead. No new ideas, the doors are closed!
+How many views should appear in the conclusion? :: both, and then my verdict|only mine|none :: Nhắc cả hai rồi chốt.
+In [[conclusion]], both views have their merits. (CONCLUDE) :: In conclusion.
+What does “have their merits” mean? :: have good sides|are old|are wrong :: có điểm đáng giá.
+While prison is necessary for some, I am ___ that it is wrong for most. :: convinced|convincing|convince :: be convinced that.
+Which one is a new idea and has to go? :: “Besides, prison food is unhealthy.”|“I am convinced that …”|“both views” :: Không thêm ý mới.
+What we need ___ more patience with young offenders. :: is|are|have :: What we need is.
+Find the mistake: “In conclusion, I am thinking that both are right.” :: am thinking|conclusion|both :: I <b>think</b>.
+Your verdict has to be the same as in the [[introduction]]. (INTRODUCE) :: Cùng lập trường.
+How long is a good conclusion? :: two or three sentences|ten sentences|four words :: Hai, ba câu.
+~Both views have their merits. :: have their merits.
+* The last check | three jobs done? · both views fair? · my view in the introduction, in Body 2 and in the conclusion? · 250 words? | **✓** view A · **✓** view B · **✓** my opinion, three times, in different words | Read it like a judge: who wants what, and who wins?
+Your essay explains view A twice and view B never. What’s wrong? :: One of the three jobs is missing.|It’s too polite.|Nothing at all. :: Thiếu quan điểm B.
+Your opinion is only in the last line. What should you do? :: add it to the introduction and to Body 2|delete it|write it in capital letters :: Nêu sớm hơn.
+Which word can replace “people who break the law”? :: offenders|jurors|victims :: offenders.
+Which word can replace “punishment”? :: sentence|verdict|appeal :: sentence: bản án.
+“Some people think” appears four times. Replace one with “It is often [[argued]] that”. (ARGUE) :: It is argued that.
+You have 231 words. What can you add? :: an example in Body 2|a second conclusion|your name :: Thêm ví dụ.
+Find the mistake: “Each views has its merits.” :: views|has|its :: each + danh từ số ít: <b>view</b>.
+How long should you check? :: about five minutes|half an hour|not at all :: Khoảng năm phút.
+Is it a problem if the examiner has another opinion? :: No, only the reasons and the language count.|Yes, you’ll lose points.|Yes, so write both. :: Chỉ chấm lý lẽ và ngôn ngữ.
+~My opinion is the same in every paragraph. :: the same in.
+* MIX
+Only by [[listening]] to both sides can a judge be fair. (listen) :: Only by + V-ing.
+Which one fits a conclusion? :: I am convinced that …|First of all, …|For instance, … :: Chốt ý.
+Find the mistake: “Not only it protects the public, but it also deters others.” :: it protects|also|others :: Not only <b>does it protect</b>.
+Both views have their [[merits]]. (m…) :: have their merits.
+What should you never do in the conclusion? :: change sides|repeat your verdict|look ahead :: Đổi lập trường.
+Under no circumstances ___ we forget the victims. :: should|we should|must to :: Under no circumstances should we.
+“Chilli” in an essay is ___. :: one strong inversion|a long example|a joke :: Một câu đảo ngữ mạnh.
+What we need is a law that is both strict [[and]] fair. (a…) :: both … and.
+Which one is the verdict? :: On balance, a second chance does more good than a cell.|Some people prefer cells.|Cells are small. :: Chốt ý.
+Find the mistake: “While I agree with the first view, but the second one is better.” :: but|agree|better :: While … không đi với but.
+~Only in this way can we prevent new crimes. :: Only in this way can we.
+~Rarely has a question divided people so deeply. :: Rarely has + chủ ngữ + V3.
++ write Step 4 | Finish Body 2 and write the conclusion | 130
+<p>Some people think that everybody who breaks the law should be sent to prison. Others believe that there are better ways to deal with people who have committed minor offences. Discuss both these views and give your own opinion.</p><p>Write one more argument for your own view, with one inversion, and then the conclusion. Put the four parts of your essay together and read it from beginning to end.</p>
+STEP One more argument for your view | **What is more,** … · **Only by** … **can** … | 45
+STEP An example | **A good example of this is** … | 40
+STEP Conclusion | **In conclusion, while** … **, I am convinced that** … | 45
+CHECK Exactly one or two inversions | Both views in the conclusion | The same verdict as in the introduction | At least 250 words in the whole essay
+MODEL
+What is more, prison keeps offenders away from the people they have hurt, so they never have to face them. Only by looking a victim in the eye can somebody truly understand what he has done.
+A good example of this is a programme in my region in which burglars meet the families whose homes they broke into. Many of them say that this hour was harder than any sentence, and very few of them have been back in court since then.
+In conclusion, while prison is the right place for people who are a danger to others, I am convinced that minor offences should be punished in other ways. What we need is not a softer law, but a smarter one, which repairs the damage and gives people a reason not to reoffend.
+@page speak | Speaking test | Speaking test – Parts 1, 2 and 3 | A full test about rules, strange sights and the truth | You’re the witness now. Tell the truth, the whole truth, and please, for two minutes!
++ pron One thought, one tune | In a long answer, your voice stays up as long as the thought goes on, and falls when it’s finished. If you fall too early, the listener thinks that you’ve finished. | Draw a line over the sentence: up, up, up, and down at the full stop.
+I was **wait**ing for my **bus**, as I do **ev**ery **morn**ing, when a **man** with a **lad**der sat **down** next to me.
+He didn’t say **an**ything, which was **strange**, because the **lad**der was **made** of **choc**olate.
+If I hadn’t **seen** it my**self**, I wouldn’t be**lieve** it.
+Not **on**ly did he **smile**, but he also **of**fered me a **piece**.
+I **still** don’t know **why**, and I’ll **prob**ably **nev**er find **out**.
++ aime Part 1: Rules
+Q Were there many rules at your school?
+A Quite a few,| and most of them were about shoes. // Not too many,| but we knew all of them by heart.
+I We weren’t allowed to run in the corridors,| which is exactly what everybody did. // We had to stand up| whenever a teacher came into the room.
+M Looking back, I think that most of them made sense. // To be honest,| I never understood the one about hats.
+E Once, my whole class was punished because of a frog,| and nobody has owned up to it to this day. // My friend was sent home for wearing one red sock and one blue one.
+S **Quite a few,** and most of them were about shoes. We weren’t allowed to run in the corridors, **which is exactly what** everybody did. **Looking back, I think that** most of them made sense. Once, my whole class was punished because of a frog, and nobody has owned up to it to this day.
+Q Is there a rule in your home that everybody has to follow?
+A There’s only one, really:| no phones at the table. // Yes, and it was my mother who introduced it.
+I It gives us half an hour a day| in which we actually look at each other. // Whoever breaks it has to do the washing-up.
+M I complained about it at first,| but now I’d miss it. // It’s strict, I suppose,| but it works.
+E My father broke it three times in one week,| so we had a very clean kitchen. // Even my grandmother sticks to it,| and she’s addicted to her chess app.
+S **There’s only one, really:** no phones at the table. It gives us half an hour a day in which we actually look at each other. **Whoever** breaks it has to do the washing-up. My father broke it three times in one week, so we had a very clean kitchen. **I complained about it at first, but** now I’d miss it.
++ cue Describe something strange that you saw in a public place
+P what you saw :: The strangest thing I’ve ever seen in public| was a man who was ironing a shirt on a train. // I once saw a penguin in a shopping centre,| and it was a real one.
+P where and when it happened :: It must have been about four years ago,| on a crowded train to the coast. // It was a Tuesday morning,| and I was on my way to the dentist.
+P what other people did :: Hardly anybody looked up from their phone. // Some people took pictures,| and one old lady asked him if he did trousers, too.
+L explain why it stayed in your memory
+A I think I remember it so well| because it was strange and completely normal at the same time.
+I He wasn’t trying to be funny. // He had an interview,| and he’d only just noticed that his shirt was creased.
+M What surprised me most| was how few people had noticed him at all. // It made me wonder| what else I miss when I’m staring at a screen.
+E When I asked my brother about it, he said that there had been no man and no shirt. // He’d been sitting right next to me| for the whole journey.
+S **The strangest thing I’ve ever seen in public was** a man who was ironing a shirt on a train. It must have been about four years ago, on a crowded train to the coast. He’d brought a small board and an iron with a battery, and he was working very carefully, sleeve by sleeve.
+**Hardly anybody** looked up from their phone. One old lady asked him if he did trousers, too, and he said, “Not today, madam.” When he’d finished, he put the shirt on, bowed to us and got off at the next station. I suppose he had an interview.
+**I think I remember it so well because** it was strange and completely normal at the same time. He wasn’t trying to be funny. He simply needed a smooth shirt, and he had forty minutes.
+**What surprised me most was** how few people had noticed him at all. When I asked my brother about it, he said that there had been no man and no shirt. He’d been sitting right next to me for the whole journey. **It made me wonder** what else I miss when I’m staring at a screen.
++ aime Part 3: Truth and lies
+Q Is it ever acceptable to tell a lie?
+A I’d say that it is,| as long as nobody gets hurt. // In small doses, yes,| and I think that everybody does it.
+I If a friend has just had a terrible haircut,| the truth won’t make the hair grow faster. // A polite lie is often just a way of saying| “I like you.”
+M But the line is thin. // As soon as you lie to help yourself and not the other person,| it’s a different matter.
+E My grandfather praised my mother’s first soup,| and then he had to eat it every Sunday for thirty years. // I once told my boss that I loved his poems,| and now I get one every Friday.
+S **I’d say that it is, as long as** nobody gets hurt. If a friend has just had a terrible haircut, the truth won’t make the hair grow faster. **But the line is thin. As soon as** you lie to help yourself, it’s a different matter. My grandfather praised my mother’s first soup, and then he had to eat it every Sunday for thirty years.
+Q Why do two people often remember the same event differently?
+A Because we don’t all look at the same thing,| even if we’re standing in the same place. // I think it’s| because memory isn’t a film. It’s more like a story.
+I One person notices the clothes,| and another one only hears the music. // Every time we tell the story,| we change it a little without noticing.
+M The worrying part| is that both of them are usually sure that they’re right. // That’s why I’m careful| when somebody says, “I remember it exactly.”
+E My parents still argue about their first meeting. He says it was raining,| and she says he was simply crying. // My sister is convinced that she was bitten by our dog,| but it was me. I’ve got the scar.
+S **Because we don’t all look at the same thing,** even if we’re standing in the same place. One person notices the clothes, and another one only hears the music. **The worrying part is that** both of them are usually sure that they’re right. My parents still argue about their first meeting. He says it was raining, and she says he was simply crying.
+@hw
+@page spell | Vocabulary | Vocabulary review – Who ate the swan? | 8 new words and 4 words from before | Somebody has eaten the head of a swan. Don’t worry, it was made of ice cream. But who had a reason to do it?
++ cloze Part A | Complete the text
+It was the wedding of the year, and the swan was the star of the buffet. It was one metre tall, and it was made of vanilla ice cream. At half past eight, a waiter screamed. The swan had lost its head.
+Aunt Mathilda, who had read every detective story in the library, took over. “Nobody leaves the room!” she cried. She looked for a [[motive]] first. That didn’t help, because everybody likes ice cream. Then she asked each of the [[suspects]] for an [[alibi]]. Uncle Bert said that he’d been dancing with the bride. The bride’s [[testimony]] was different. “I was dancing with a chair,” she said.
+Mathilda organised a [[line-up]] in front of the piano: six men in black suits. The waiter, her only [[witness]], walked up and down. “That one,” he said at last. It was the pianist. He had been playing all evening with both hands.
+“What an [[injustice]]!” shouted the pianist. “I want to make an [[appeal]]!” Even the [[bystanders]] at the bar thought that the [[evidence]] was rather thin.
+Then a small voice came from under the table. It was the groom’s dog trainer, or rather, it was her dog, and it wasn’t a voice, it was a burp. There was vanilla on its nose. It didn’t need a [[confession]].
+“[[Guilty]],” said Mathilda, and she gave him the rest of the neck.
++ set Part B | Choose or write
+What a person says in court is their [[testimony]]. (t…) :: lời khai.
+“I was at the cinema, and here’s my ticket.” That’s an ___. :: alibi|appeal|injustice :: bằng chứng ngoại phạm.
+The reason for a crime is called a [[motive]]. (m…) :: động cơ.
+Somebody who happens to be there is a ___. :: bystander|defendant|juror :: người đứng ngoài.
+He finally owned up [[to]] eating the swan. (t…) :: own up to + V-ing.
+She appealed [[against]] the decision. (a…) :: appeal against.
+Only when he saw the dog ___ the truth. :: did he understand|he understood|understood he :: Only when … did he.
+Not only had the dog eaten the head, but it had ___ licked the plate. :: also|too|as well :: not only … but also.
+Both views have their [[merits]]. (m…) :: có điểm đáng giá.
+“The ___ officer shouldn’t know who the suspect is.” Which word fits before “officer”? :: police|policing|policed :: police officer.
+~She picked the wrong man out of a line-up. :: pick out of a line-up.
+~Never before had a wedding ended like this. :: Never before had + chủ ngữ + V3.
+@partc
+The boy [[confessed]] everything to his grandmother. (CONFESSION) :: Cần động từ quá khứ: đuôi <b>-ed</b>.
+She was asked to [[testify]] against her own brother. (TESTIMONY) :: Sau to cần động từ: đuôi <b>-ify</b>.
+He complained about the [[unjust]] decision. (INJUSTICE) :: Trước danh từ cần tính từ: <b>unjust</b>.
+What [[motivates]] a person to steal a traffic sign? (MOTIVE) :: Cần động từ ngôi ba số ít: đuôi <b>-ates</b>.
+The lawyers are [[appealing]] against the sentence. (APPEAL) :: Sau are cần dạng <b>-ing</b>.
+The perfect ___ doesn’t exist, but he was on TV at the time. :: alibi|motive|testimony|line-up :: <b>a perfect alibi</b>.
+She won her ___ and was released. :: appeal|motive|line-up|confession of :: <b>win an appeal</b>.
+They forced him to ___ a confession. :: sign|write up to|tell|say :: <b>sign a confession</b>.
+An innocent ___ called the police. :: bystander|suspect of|inmate|alibi :: <b>an innocent bystander</b>.
+He has always fought ___ injustice. :: against|with to|off|from :: <b>fight against injustice</b>.
+@page write | Writing | Writing – Cameras on every corner? The verdict | One more argument and the conclusion | Three paragraphs are waiting for their last friend. Close the essay, and close the door quietly behind you!
++ set Step 1 | One inversion, one verdict | 📝 “Some people think that there should be more security cameras in public places. Others believe that these cameras take away our privacy. Discuss both these views and give your own opinion.”
+Only by [[asking]] people can a city find out what they want. (ask) :: Only by + V-ing.
+Rarely ___ anybody read the small sign under a camera. :: does|do|is :: anybody số ít: does.
+Under no circumstances ___ schools film children in the changing room. :: should|must to|ought :: Under no circumstances should.
+Which conclusion is complete? :: While cameras help in some places, I am convinced that privacy matters more in our streets.|In conclusion, cameras are small.|In conclusion, some like them, and some don’t. :: Hai quan điểm và phán quyết.
+What does not belong in the conclusion? :: a new example about a bank|your opinion|both views :: Không thêm ví dụ mới.
+Find the mistake: “While cameras are useful, but they have a price.” :: but|useful|price :: While … không đi với but.
+I am [[convinced]] that better lamps are the better answer. (CONVINCE) :: be convinced that: đuôi <b>-ed</b>.
+What we need ___ clear rules about who can see the pictures. :: is|are|does :: What we need is.
+How many inversions have you used? Three in one paragraph is ___. :: too many|perfect|not enough :: Một, hai câu là đủ.
+Both views have their merits. “Merits” are ___. :: good points|mistakes|prices :: điểm tốt.
+~Only then will people feel both safe and free. :: Only then will.
+~Cameras should never replace good neighbours. :: should never + V.
++ write Step 2 | Finish the essay | 120
+<p>Some people think that there should be more security cameras in public places. Others believe that these cameras take away our privacy. Discuss both these views and give your own opinion.</p><p>Write one more argument for your own view, with one inversion, and the conclusion.</p>
+STEP One more argument for your view | **What is more,** … · **Rarely** … · **Only by** … | 45
+STEP An example | **A good example of this is** … | 35
+STEP Conclusion | **In conclusion, while** … **, I am convinced that** … | 40
+CHECK One or two inversions | No new idea in the conclusion | The same verdict as in the introduction | At least 250 words in the whole essay
+MODEL
+What is more, people behave differently when they know that they are being watched. Rarely does a child climb a tree, dance or ask a stranger a silly question in front of a camera, and a city without such moments is a poor place.
+A good example of this is the small square near my flat. Since the cameras were put up, the old men who used to play cards there have disappeared, although they had never broken any law.
+In conclusion, while cameras can be useful in stations and banks, I am convinced that our streets and parks should stay free of them. What keeps a neighbourhood safe is not a lens on a pole, but people who know each other.
+@dict The perfect witness
+Man: Did you see the [[thief]], madam? // Woman: Very clearly.
+Man: Was he [[tall]]? // Woman: Yes. Or perhaps he was on a horse.
+Man: On a [[horse]]? // Woman: Or near one.
+Man: What was he [[wearing]]? // Woman: A green hat. It was red.
+Man: And his [[face]]? // Woman: He had one.
+Man: Any [[beard]]? // Woman: Yes, but he took it off.
+Man: Which way did he [[run]]? // Woman: That way. He went by bus.
+Man: Did he [[say]] anything? // Woman: “Good morning, Auntie.”
+Man: You [[know]] him? // Woman: I’ve never seen him before in my life.
+Man: Madam, is he your [[nephew]]? // Woman: Only at Christmas.
+@listen Extra practice | Extra listening – The museum of stupid crimes | Listening Part 3 · Multiple choice, Matching · 10 questions | Lena and Ben have worked in a very unusual museum for three weeks. What did they learn there? Listen once, as in the test!
+rub Questions 1–5: choose the correct letter, A, B or C. Questions 6–10: what do the speakers say about each object in the museum? Choose from the list A–G.
+post Which object from the museum would you like to see first? Why?
+pre “I’d expected to sell tickets, but …” The answer to “What did she do?” comes ___. :: after “but”|before “but”|in the title :: Sau but là việc thật.
+pre “You’d think that children would love it.” This often means that they ___. :: don’t|do|must :: You’d think: thực tế ngược lại.
+pre Three people are talking. In the matching part, you should follow ___. :: the objects, one after the other|the name of each speaker|the letters A–G :: Theo thứ tự đồ vật.
+---
+H Questions 1–5
+C Why did Lena apply for a job at the museum? | She’s writing a book. | It was the only place that answered. | Her uncle is the director. :: B :: Chỉ có <b>bảo tàng này trả lời</b> cô.
+C What did Ben do most of the time? | write signs for the objects | clean the windows | lead groups through the rooms :: A :: Chủ yếu <b>viết bảng giới thiệu</b>.
+C What was Ben’s first text like? | too long | too funny | full of mistakes :: A :: Bài đầu tiên <b>quá dài</b>, không ai đọc hết.
+C What do both of them think about the museum shop? | It’s too expensive. | It should be closed. | It’s the best part. :: C :: Cả hai đồng ý cửa hàng là <b>phần hay nhất</b>.
+C What does the professor want them to write about? | the history of the building | what visitors remember | the lives of the thieves :: B :: Khách <b>nhớ điều gì</b> khi ra về.
+H Questions 6–10 · The objects
+P What do the speakers say about each object? Choose the correct letter, A–G.
+N A. &nbsp;It was stolen from the museum itself.
+N B. &nbsp;It isn’t the original.
+N C. &nbsp;Children are afraid of it.
+N D. &nbsp;It’s the most popular object.
+N E. &nbsp;It has been repaired twice.
+N F. &nbsp;Nobody knows who it belonged to.
+N G. &nbsp;It’s too heavy to move.
+M the note :: D :: Ai cũng <b>muốn xem</b> nhất.
+M the shoes :: F :: <b>Không ai biết</b> của người nào.
+M the safe :: G :: <b>Nặng quá</b>, không dời đi được.
+M the getaway car :: B :: Chiếc trưng bày là <b>bản làm lại</b>.
+M the visitors’ book :: A :: Bị <b>lấy cắp</b> ngay trong bảo tàng.
+---
+Professor: Welcome back, you two. So, how was your work experience? The Museum of Stupid Crimes! I must say that I was a little jealous.
+Lena: It was wonderful. And it was pure luck. I’d written to eleven museums, big ones, with dinosaurs. Nobody answered. Then I got a postcard from this place, and all it said was, “Yes. Bring a sandwich.”
+Professor: And what did you do there? Did you lead groups?
+Ben: I’d hoped so, but the director does that himself, and nobody can stop him. No, for the most part, I wrote the little signs next to the objects. Only once did I have to clean a window, and that was my own fault.
+Professor: Writing signs is a good exercise. How did it go?
+Ben: My first one was a disaster. I’d checked every fact, and there wasn’t a single mistake in it. But it had two hundred and forty words. I watched the visitors, and all of them gave up after the second line.
+Lena: I stopped after the first.
+Ben: Thank you, Lena. Now they’ve all got thirty words, and people laugh in the right places.
+Professor: Very good. And is there anything that you’d change about the museum? I’ve heard that the shop is rather expensive.
+Lena: Oh, no, the shop is brilliant! You can buy a cake with a metal file in it, for your friends in prison.
+Ben: It’s made of chocolate. I agree, it’s the best room in the whole house. People stay there for longer than in the exhibition.
+Professor: Interesting. Now, tell me about the objects. You’ll need them for your report. What’s this on your photo? A piece of paper?
+Ben: That’s the note. A man gave it to a lady in a bank. It says, “This is a robbery.” But he’d written it on the back of a letter with his own name and address on it. When people come in, the first thing they ask is, “Where’s the note?”
+Lena: Then there are the shoes. They were found in front of a jeweller’s window, very neatly, side by side. The thief had taken them off so that nobody would hear him, and then he had to run. That was in 1956. The police have never found out whose they are.
+Professor: Size?
+Lena: Forty-seven.
+Professor: Then it wasn’t me.
+Ben: In the cellar, there’s a safe. Two brothers wanted to steal it, and they got it as far as the front door of the bank. It weighs nearly two tons. The museum bought the building because nobody could get the safe out of it.
+Professor: So the museum is where the safe is, and not the other way round?
+Ben: Exactly.
+Lena: And there’s the getaway car. Three men had robbed a post office, and then they noticed that none of them could drive. It looks great. But I have to be honest, the real one was sold in the seventies. The director built this one from old photos.
+Professor: Does it say so on the sign?
+Ben: It does now.
+Professor: Good. And the last one? That’s an empty table.
+Lena: That’s my favourite. There used to be a visitors’ book on it, full of signatures. One day, it was gone. Somebody had walked out with it. We’ve put up a sign: “Here you can see our latest crime.”
+Ben: And it’s the only crime in the museum where the thief must have signed his name first.
+Professor: Wonderful. Well, for your report, please don’t give me the history of the building, and I can read about the thieves myself. What I’d like to know is this: what do the visitors still remember when they go home? Ask them at the door.
+Lena: We’ve already started. Most of them remember the chocolate cake.

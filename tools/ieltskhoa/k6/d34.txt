@@ -1,0 +1,183 @@
+# 34 | Unit 30 Challenge: Law and order | fighting | Writing Task 2 (full essay) · Use of English, Unit 30
+nomatch 1
+mins 5 5 15 50 15
+path Everything from Day 30 to Day 33 | Formula challenge · a full “Discuss both these views” essay · Speaking Part 3 for five minutes · better words, higher band | Mock test 15
+book Check Workbook Unit 6 (pages 36–41) · Copy your three best sentences of today into your notebook
+app Speaking app: Part 3, The law and the young (5 questions)
+@flash key words of Unit 30
+old commit, offence, suspect, legislation, deter, loophole, impartial, verdict, convict, acquit, sentence, reoffend, lenient, testimony, alibi, injustice
+@use stand up for | to support somebody or something when others are against them | Nobody stood up for the goose, so I did. | bênh vực, đứng lên bảo vệ
+She’s always stood up ___ people who can’t defend themselves. :: for|to do|with|at :: Phrasal verb <b>stand up for</b>: bênh vực.
+He was accused ___ stealing a traffic light. :: of|with|for|from :: <b>accuse somebody of</b> + V-ing.
+The two men were charged ___ fraud. :: with|of|for|by :: <b>be charged with</b>: bị buộc tội.
+The jury reached a unanimous ___ after ten minutes. :: verdict|testimony|motive|curfew :: <b>reach a verdict</b>.
+High fines may ___ people from parking on the beach. :: deter|acquit|convict|commit :: <b>deter somebody from</b> + V-ing.
+Her lawyer found a ___ in the contract, and she kept the boat. :: loophole|line-up|bystander|burglary :: <b>loophole</b>: kẽ hở.
+It’s time to crack ___ on people who steal umbrellas. :: down|off|up|in :: <b>crack down on</b>: trấn áp mạnh tay.
+After his [[release]], he opened a small bakery. (RELEASED) :: Sau his cần danh từ: <b>release</b>.
+The artist was fined for [[vandalism]], although everybody loved the picture. (VANDAL) :: Sau for cần danh từ: đuôi <b>-ism</b>.
+It’s the duty of a judge to be completely [[impartial]]. (PARTIAL) :: Trái nghĩa của partial: tiền tố <b>im-</b>.
+@page 123 | Writing Task 2 | Formula challenge – Court is in session | 15 questions against the clock | Two teams, one judge, no mercy. The first hand on the table may answer!
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula.
+Not only [[does]] a fine hurt, but it also teaches a lesson. (do / does) :: Not only does + chủ ngữ số ít.
+Rarely ___ a judge laugh in court. :: does|is|has :: Rarely does + chủ ngữ + V.
+Under no circumstances should you ___ the jury. :: call|to call|calling :: should + chủ ngữ + V nguyên mẫu.
+Had I [[known]] about the camera, I wouldn’t have danced. (know) :: Had + chủ ngữ + V3.
+___ you need a lawyer, call my aunt. :: Should|Had|Would :: Should you need: nếu cần.
+Only by [[working]] can he pay for the damage. (work) :: Only by + V-ing.
+Only after the verdict ___ that he was still wearing slippers. :: did he notice|he noticed|he did notice :: Only after … did + chủ ngữ + V.
+It is often [[argued]] that prisons are too comfortable. (ARGUE) :: It is argued that.
+Find the mistake: “While this may be true, but it is not the whole story.” :: but|may|whole :: While … không đi với but.
+There is some [[truth]] in this view. (TRUE) :: There is some truth in.
+Find the mistake: “He was convicted from burglary.” :: from|was|burglary :: be convicted <b>of</b>.
+The man ___ of the robbery was asleep at the time. :: suspected|suspecting|suspects :: suspected of: bị tình nghi.
+Both views have their [[merits]]. (m…) :: have their merits.
+~No sooner had he left prison than he lost his keys. :: No sooner had … than.
+~What we need is a fair second chance. :: What we need is.
+@page write | Writing test | Writing test – A full Task 2 essay | 40 minutes to write, then work with a partner | Three jobs: view A, view B, and your verdict. You’re the judge today, so be fair, and then be clear!
++ timer 40
++ write Test | Your essay | 250
+<p>Some people believe that teenagers who commit crimes should be punished in the same way as adults. Others think that young offenders should be treated differently.</p><p>Discuss both these views and give your own opinion.</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p><p>Write at least 250 words.</p>
+STEP Introduction | | 45
+STEP Body 1: the view that I do not share | | 80
+STEP Body 2: the view that I share | | 90
+STEP Conclusion | | 35
+CHECK Both views, each with a reason and an explanation | My opinion in the introduction, in Body 2 and in the conclusion | One fair sentence about the other side, and an answer | One or two inversions | At least 250 words
+MODEL
+When a fifteen-year-old breaks into a house, the owner feels just as frightened as if the thief had been forty. It is therefore not surprising that some people want teenagers to receive the same sentences as adults. Others argue that young offenders need a different kind of justice, and this is the view that I share.
+Those who are in favour of equal punishment point out that a crime is a crime. The victim has lost the same money and the same sleep, whatever the age of the person who is responsible. They also believe that a teenager who knows that he will only receive a warning has little reason to stop. There is some truth in this, especially when the offence is violent and has been planned carefully.
+Nevertheless, a teenager is not simply a small adult. Young people act before they think, they follow their friends, and they change quickly. Rarely does somebody of fifteen understand what ten years behind bars would mean. If we lock him up with experienced criminals, he will learn from them. If, on the other hand, he has to apologise to the family, repair the broken door and finish school, he can still become a good neighbour. A boy in my street who once stole a motorbike was sent to work in a garage, for example. He is now the man who repairs mine.
+In conclusion, while I understand the anger of the victims, I am convinced that young offenders should be treated differently. Only by giving them a real chance to change can we make sure that they do not appear in court again at the age of thirty.
+@page speak | Speaking Part 3 | Speaking – Five minutes in Part 3 | Better words, and then five big questions | Five questions, five minutes. Nobody is going to arrest you for a long answer!
++ upgrade From band 6.5 to band 7
+The judge wasn’t strict enough. => The sentence was **far too lenient**, if you ask me.
+People do it because they know they won’t be caught. => There’s **nothing to deter** people from doing it.
+He did it again when he came out. => He **reoffended** soon after his **release**.
+Everybody in the jury thought the same. => The verdict was **unanimous**.
+It isn’t fair that he’s in prison. => It’s a terrible **injustice** that he’s **behind bars**.
+The police should be stricter with these drivers. => The police should **crack down on** these drivers.
++ timer
++ aime Part 3: The law and the young
+Q Why do some teenagers break the law?
+A I think it’s mostly| because they don’t think about tomorrow. // In many cases, it’s boredom,| combined with the wrong friends.
+I At fifteen, you’d do almost anything| to impress three people on a wall. // If there’s nothing to do in a town,| somebody will invent something.
+M That doesn’t excuse it,| but it does explain it. // So a youth club with a good coach| may prevent more crimes than a police car.
+E My cousin once stole a garden gnome because his friends had told him to,| and he cried all night. // In our village, the trouble stopped| when somebody put up a basketball hoop.
+S **I think it’s mostly because** they don’t think about tomorrow. At fifteen, you’d do almost anything to impress three people on a wall. My cousin once stole a garden gnome because his friends had told him to, and he cried all night. **That doesn’t excuse it, but it does explain it.** So a youth club with a good coach may prevent more crimes than a police car.
+Q Should parents be punished if their children break the law?
+A Only in extreme cases, I’d say. // I can see why people ask for that,| but I don’t think that it would help.
+I Parents can’t follow a sixteen-year-old everywhere,| even if they’d like to. // A fine hits a poor family| much harder than a rich one.
+M What makes sense, though,| is that they should have to come to the meetings with the police. // Having said that,| parents who simply don’t care shouldn’t be let off.
+E My parents didn’t know about my worst idea| until they saw it on the roof. // A friend’s mother was so embarrassed that she paid for the window| before anybody had asked her.
+S **Only in extreme cases, I’d say.** Parents can’t follow a sixteen-year-old everywhere, even if they’d like to. My own parents didn’t know about my worst idea until they saw it on the roof. **What makes sense, though, is that** they should have to come to the meetings with the police. **Having said that,** parents who simply don’t care shouldn’t be let off.
+Q Should schools teach children about the law?
+A Definitely,| and not only with a boring list of rules. // I’d welcome it,| as long as there’s no exam at the end.
+I Most people have no idea what they’re allowed to do| until they’ve done the opposite. // Children have a strong sense of injustice,| so they’d find it fascinating.
+M Not only would they know their rights,| but they’d also learn to listen to both sides. // It might even help them| to stand up for somebody who’s treated unfairly.
+E In our class, we once put a teacher on trial for too much homework. The verdict was unanimous. // My sister’s school plays “court” once a month,| and everybody wants to be the defendant.
+S **Definitely, and not only with** a boring list of rules. Most people have no idea what they’re allowed to do until they’ve done the opposite. **Not only would** they know their rights, **but they’d also** learn to listen to both sides. In our class, we once put a teacher on trial for too much homework. The verdict was unanimous.
+Q Do you think that there’ll be less crime in the future?
+A There’ll probably be less of the old kind| and more of the new kind. // I’d love to say yes,| but I’m not too optimistic.
+I It’s getting harder to rob a bank,| because there’s hardly any cash in it. // As soon as we lock one door,| somebody finds another one.
+M Fraud on the phone and online, on the other hand,| is becoming a huge problem. // So it won’t disappear.| It’ll just stay at home and use a keyboard.
+E My grandmother got a message from a “prince” last week.| She asked him to fix her roof first. // Nobody steals car radios any more,| but my neighbour’s password has been stolen twice.
+S **There’ll probably be less of the old kind and more of the new kind.** It’s getting harder to rob a bank, because there’s hardly any cash in it. Fraud on the phone and online, **on the other hand,** is becoming a huge problem. My grandmother got a message from a “prince” last week. She asked him to fix her roof first. **So it won’t disappear.** It’ll just stay at home and use a keyboard.
+Q Is it possible to live without any laws at all?
+A I’d like to believe it,| but I’ve seen people at a buffet. // On a small island with ten friends, perhaps.| In a city, never.
+I Laws aren’t only there to punish us. They also tell us| what we can expect from strangers. // Without them,| the strongest person would always get the last chair.
+M What we need, in my opinion, is| a few good laws that everybody understands. // The fewer rules there are,| the more we have to trust each other.
+E On our class trip, there were no rules on the first day.| By the evening, we’d written eleven. // My flatmates and I tried it with the kitchen,| and it lasted for three days.
+S **I’d like to believe it, but** I’ve seen people at a buffet. Laws aren’t only there to punish us. They also tell us what we can expect from strangers. On our class trip, there were no rules on the first day. By the evening, we’d written eleven. **What we need, in my opinion, is** a few good laws that everybody understands.
+@hw
+@page quiz | Vocabulary | Unit 30 Test | Words, grammar and essay sentences · 20 questions | You have the right to remain silent. But then you won’t get any points!
++ set Test | Unit 30
+Breaking into a house and stealing something is called [[burglary]]. (b…) :: tội trộm đột nhập.
+To ___ a crime is to do it. :: commit|convict|enforce :: commit a crime: phạm tội.
+Work that an offender does for the town without pay is community ___. :: service|offence|justice :: community service: lao động công ích.
+A person who is accused in court is the [[defendant]]. (d…) :: bị cáo.
+The twelve people who decide together are the ___. :: jury|inmates|bystanders :: bồi thẩm đoàn.
+To say officially that somebody is not guilty is to ___ them. :: acquit|convict|deter :: tuyên trắng án.
+A punishment that isn’t very strict is [[lenient]]. (l…) :: khoan dung, nhẹ tay.
+A person who lives in a prison is an ___. :: inmate|offence|alibi :: tù nhân.
+To commit a crime again is to [[reoffend]]. (r…) :: tái phạm.
+Nobody may be outside after nine o’clock. There’s a ___. :: curfew|verdict|loophole :: lệnh giới nghiêm.
+Proof that you were in another place is an [[alibi]]. (a…) :: bằng chứng ngoại phạm.
+The reason for a crime is the ___. :: motive|testimony|appeal :: động cơ.
+He was charged [[with]] fraud. (w…) :: be charged with.
+She was accused ___ lying to the police. :: of|with|for :: be accused of.
+Never before [[have]] I seen such a tidy thief. (have / has) :: Never before have I.
+Not until the lights went on ___ that the safe was open. :: did we see|we saw|we did see :: Not until … did + chủ ngữ.
+Had she told the truth, she would have been [[let]] off. (let) :: be let off: được tha.
+In conclusion, both views have their ___. :: merits|motives|verdicts :: have their merits.
+~Only by listening can a judge be fair. :: Only by + V-ing + can.
+~I am convinced that everybody deserves a second chance. :: be convinced that.
+@page spell | Vocabulary | Use of English – Unit 30 | Collocations and word families from Day 30 to Day 33 · 20 questions | A burglar who did the dishes, and a judge who can’t find her glasses. Look at the words around each gap!
++ mcz The tidy burglar
+When the Hansens came home from their holiday, they knew at once that somebody had broken {1} their house. The kitchen was clean. So were the windows. The plants had been watered, and the old clock, which hadn’t worked for years, was ticking.
+The police were called. “What’s been stolen?” asked the officer. “A cheese,” said Mr Hansen, “and two tins of beans.” It was hard to say what sort of crime had been {2}. There were several {3}, but all of them had an {4}. One of them had even been in prison at the time.
+Then the same thing happened to the neighbours. This time, he had left a bill. The newspaper was delighted, but the mayor wasn’t. She promised to crack down {5} tidy strangers.
+He was caught a week later because he’d stayed to do the ironing. In court, he was accused {6} burglary. He owned {7} to everything, including the windows. He had lost his flat, he said, and he didn’t like to be a guest without helping. The judge was supposed to be {8}, but everybody could see that she was thinking about her own kitchen.
+In the end, he was given a very {9} sentence: fifty hours of community {10}. He’s been cleaning the town hall ever since, and under the sofa in the mayor’s office, he has found four pens, a sandwich and the missing law of 1974.
+- into|out|up|off :: <b>break into</b>: đột nhập.
+- committed|convicted|enforced|done up :: <b>commit a crime</b>.
+- suspects|inmates|juries|verdicts :: <b>suspect</b>: nghi phạm.
+- alibi|appeal|offence|motive of :: <b>have an alibi</b>: có bằng chứng ngoại phạm.
+- on|off|with|up :: <b>crack down on</b>: trấn áp.
+- of|with|for|by :: <b>be accused of</b>.
+- up|off|down|in :: <b>own up to</b>: thú nhận.
+- impartial|unanimous|petty|guilty of :: <b>impartial</b>: vô tư, không thiên vị.
+- lenient|strictly|harsh|severe :: Chỉ 50 giờ công ích: bản án <b>nhẹ</b>.
+- service|justice|legislation|work of :: <b>community service</b>.
++ wform The judge who lost her glasses
+Judge Olsen is known for her [[FAIR>fairness]]. She’s also known for losing things. Last Monday, it was her glasses, and without them, she couldn’t read a single page of the [[PROSECUTE>prosecution]]’s file.
+The case looked simple. Two brothers were accused of [[VANDAL>vandalism]], because somebody had painted a moustache on the statue of the founder of the town. One of them had already signed a [[CONFESS>confession]]. The other one said that he was [[INNOCENCE>innocent]].
+“Well, I can’t read,” said the judge, “so you’ll have to talk.” It was the best thing that could have happened. As she couldn’t see their faces [[CLEAR>clearly]], either, she listened carefully to the voices. The first brother sounded proud. The second one was [[TERRIBLE>terribly]] frightened, but not for himself.
+“Young man,” she said to the first one, “you didn’t do it, did you? You’re protecting somebody.” There was silence. Then a woman of eighty stood up in the last row. It was their grandmother. She’d always found the statue rather [[BORE>boring]].
+The judge thanked her for her [[HONEST>honesty]] and sentenced her to one afternoon with a bucket. “A great [[JUST>injustice]] has been prevented,” wrote the newspaper. The glasses were found in the evening. The statue was wearing them.
+- Sau her cần danh từ: đuôi <b>-ness</b>.
+- Sau the cần danh từ, bên công tố: đuôi <b>-ion</b>.
+- Sau accused of cần danh từ: đuôi <b>-ism</b>.
+- Sau a cần danh từ: đuôi <b>-ion</b>.
+- Sau was cần tính từ: <b>innocent</b>.
+- Bổ nghĩa cho see cần trạng từ: đuôi <b>-ly</b>.
+- Bổ nghĩa cho frightened cần trạng từ: đuôi <b>-bly</b>.
+- find + tân ngữ + tính từ, tả vật: đuôi <b>-ing</b>.
+- Sau her cần danh từ: đuôi <b>-y</b>.
+- Điều đã ngăn được là sự <b>bất</b> công: tiền tố <b>in-</b> và đuôi <b>-ice</b>.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write the essay again | Every verdict can be appealed. So can every essay. Here’s your second chance!
++ set Step 1 | Check your essay | ✅ What would you do?
+Your essay begins: “Some people believe that teenagers who commit crimes should be …” ___ :: Say it in new words. It’s copied.|Perfect. Keep it.|Write it twice. :: Câu chép đề không được tính.
+You explained one view in 120 words and the other one in 15. ___ :: Write more about the second view.|Good, the first one is right.|Delete both. :: Hai quan điểm phải cân đối.
+Your opinion is only in the last line. ___ :: Add it to the introduction and to Body 2.|That’s the best place.|Nobody will notice. :: Nêu ý kiến từ mở bài.
+You wrote “Not only it is unfair.” Change “it is” to “[[is it]]”. :: Not only is it.
+You wrote “young criminals” six times. Which word is NOT a good replacement? :: young jurors|young offenders|teenagers who break the law :: jurors: bồi thẩm.
+You wrote “He was sent to the prison.” Take out the word “[[the]]”. :: be sent to prison: không có the.
+Your example says “Some teenagers steal things.” ___ :: Say who, what and what happened next.|Good. It’s true.|Add “very”. :: Ví dụ phải cụ thể.
+There are five inversions in your essay. ___ :: Keep the best one or two.|Add two more.|Put all of them in the conclusion. :: Một, hai câu là đủ.
+Your conclusion brings in a new idea about school uniforms. ___ :: Take it out.|Explain it in detail.|Put it in the title. :: Không thêm ý mới ở kết bài.
+You wrote “The police was called.” Change “was” to “[[were]]”. :: the police + số nhiều.
+~A teenager is not simply a small adult. :: not simply.
+~There is some truth in this argument. :: There is some truth in.
++ write Step 2 | Write the essay again | 250
+<p>Some people believe that teenagers who commit crimes should be punished in the same way as adults. Others think that young offenders should be treated differently. Discuss both these views and give your own opinion.</p><p>Write a better version of your own essay. Do not copy the sample answer.</p>
+STEP Introduction | **While some people** … **, others** … · **In my view,** … | 45
+STEP Body 1 | **Those who** … **argue that** … **because** … · **There is some truth in this, especially** … | 80
+STEP Body 2 | **Nevertheless,** … · **Rarely** … / **Only by** … · **For example,** … | 90
+STEP Conclusion | **In conclusion, both views** … · **However, I am convinced that** … | 35
+CHECK Every correction from your teacher | Both views are fair and about the same length | My verdict, three times, in different words | At least 250 words
+MODEL
+While some people would like the courts to ignore the age of an offender, others feel that a teenager deserves more patience than an adult. In my view, the age should matter, but so should the seriousness of the crime.
+Those who support a separate system for the young argue that their character is not finished yet. A fourteen-year-old who paints on a train is often bored, angry or afraid of losing his friends. A year behind bars would take him out of school and give him a label that he could never remove. For minor offences, it is therefore far more sensible to let him clean the train, talk to the driver and carry on with his education. I fully agree with this.
+Others point out that some crimes cannot be explained by youth. Somebody of seventeen who plans a robbery for weeks and carries a weapon knows exactly what he is doing, and his victims suffer no less because he is not an adult yet. There is some truth in this argument, too. Not only does a serious crime need a serious answer, but other teenagers should also see that there is a limit. In such cases, a prison sentence may be necessary, although it should be served in a place with teachers rather than among adult criminals.
+In conclusion, both views have their merits. I am convinced that most young offenders should be treated more gently than adults, but that violent crimes call for a strict response at any age. A fair law looks at the crime and at the person.
+@dict The parking ticket
+Man: Is this your [[horse]], madam? // Woman: It depends. Why?
+Man: It’s been [[standing]] here for two hours. // Woman: He’s very patient.
+Man: This is a parking space for [[cars]]. // Woman: He does have a saddle.
+Man: I’ll have to give you a [[fine]]. // Woman: Is there a loophole?
+Man: Not for [[horses]]. // Woman: He’s actually a bicycle.
+Man: Madam, he’s eating my [[notebook]]. // Woman: Then there’s no evidence.
+Man: I’ve got [[another]] one. // Woman: He’s still hungry.
+Man: What’s his [[name]]? // Woman: Justice.
+Man: And who’s the [[owner]]? // Woman: Justice belongs to all of us.
+Man: You should be a [[lawyer]]. // Woman: I am. Get on, we’re late.

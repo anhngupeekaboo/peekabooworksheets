@@ -45,3 +45,7 @@ _m = lambda t, f, a: {'kind': 'maps', 'title': t, 'maps': [(a, getattr(plans, f)
 CHARTS.update(milbury=_m('The centre of Milbury in 1970, today and in 2040', 'milbury', 1970), larkby=_m('The area around Larkby station in 1985, today and in 2040', 'larkby', 1985), sandy=_m('Sandy Bay in 1990, today and in 2040', 'sandy_bay', 1990))
 EXTRA.update({25: [_l(5, 3)], 26: [_c("c14t1p2")], 27: [_c("c17t1p1")], 28: [_l(4, 1)], 29: [_c("c15t1p2")]})
 LABEL[29] = 'Task 1 · Three maps: past, present and plan'
+EXTRA.update({30: [_c('c17t2p3')], 31: [_l(3, 5)], 32: [_c('c17t4p3')], 33: [_l(2, 32)], 34: [_c('c13t2p2')]})
+LABEL[30] = 'Task 2 · Discuss both views and give your opinion'
+CHARTS['holmby'] = _m('The area around the old prison in Holmby in 1980, today and in 2040', 'holmby', 1980)
+EXTRA.update({35: [_c('c14t2p2')], 36: [_l(3, 1)]})

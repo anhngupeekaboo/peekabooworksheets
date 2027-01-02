@@ -396,6 +396,13 @@ def denby_park(y):   # Day 29 (bài về nhà, xây câu): công viên Denby nă
     else: m = [_B(250, 18, 210, 120, 'skate park', '#cfe0ff', 19), _B(290, 190, 170, 86, 'open-air/theatre', _PK, 17), _B(54, 208, 140, 74, 'larger café', '#fff', 17)]
     return _map(f'Map of Denby Park, {y}', *c, *m)
 
+def holmby(y):   # Day 36 (Mock test 15, Task 1): khu nhà tù Holmby năm 1980, hôm nay, kế hoạch 2040
+    c = [_S(0, 196, 480, 28, 'Station Road'), _N(24, 282), _H(36, 236, 4, 2)]
+    if y == 1980: m = [_B(150, 18, 180, 110, 'prison', '#e9e3da', 20), _B(150, 128, 180, 52, 'prison yard', '#d9d9d9', 16), _F(18, 18, 116, 162, 'prison/farm', 17), _B(346, 18, 116, 162, 'factory', '#cfcfcf', 18), _F(226, 240, 236, 64, 'field', 17)]
+    elif y == 2025: m = [_B(150, 18, 180, 110, 'hotel', _PK, 20), _P(150, 128, 180, 52), _TR(40, 40, 3, 4), ('', _LB(76, 180, 'wood')), _B(346, 18, 116, 162, 'empty/land', '#f4efe2', 18), _B(226, 240, 236, 64, 'supermarket', _PK, 18)]
+    else: m = [_B(150, 18, 180, 110, 'hotel', _PK, 20), _B(150, 128, 180, 52, 'hotel garden', _GR, 16), _TR(40, 40, 3, 4), ('', _LB(76, 180, 'wood')), _B(346, 18, 116, 74, 'library', '#cfe0ff', 18), (_hs(356, 112) + _hs(392, 112) + _hs(428, 112) + _hs(356, 146) + _hs(392, 146) + _hs(428, 146), ''), _B(226, 240, 236, 64, 'supermarket', _PK, 18)]
+    return _map(f'Map of the prison area in Holmby, {y}', *c, *m)
+
 def interchange():   # Day 26 (Listening): bến xe trung tâm, đứng ở cổng chính phía dưới nhìn lên tháp đồng hồ
     rooms = ''.join(_box(*r) for r in ((24, 316, 120, 84), (24, 206, 120, 84), (24, 96, 120, 84), (160, 18, 160, 58), (336, 96, 120, 84), (336, 206, 120, 84), (336, 316, 120, 84), (176, 326, 52, 44)))
     return _svg('Plan of the bus interchange with places A to H', 480, 450,

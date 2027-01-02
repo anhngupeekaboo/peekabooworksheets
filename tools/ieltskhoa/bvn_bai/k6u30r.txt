@@ -1,0 +1,156 @@
+=== 35
+--- gram The examiner’s last traps | Units 25 to 30 in one page · 12 questions | Six Units, thirty-five Days, and a goose or two. Here are the traps that catch everybody. Don’t let them catch you today!
+R Time | in 2007 + **past simple** · by 2005 + **had V3** · by 2040 + **will have been V3** | **By 2005**, it **had risen** to 30%.
+R Little words | rise **in** / **by** / **to** · interested **in** · capable **of** · accused **of** | The figure rose **by** 5 points **to** 20%.
+R Cause | because + sentence · **due to** + noun · prevent … **from** + -ing | It closed **due to** a flood.
+R Order | I know where **it is** · rarely **does he** smile · had I **known** | **Rarely does** he smile.
+By the time the police came, the burglar ___ the dishes. :: had washed|has washed|washes :: By the time + quá khứ: <b>had + V3</b>.
+The proportion of cyclists rose ___ 12 points, from 8% to 20%. :: by|to|in :: Phần chênh lệch: <b>by</b>.
+By 2040, the old factory will have [[been]] replaced by a library. (be) :: will have <b>been</b> + V3.
+Nobody knows where [[she is]]. (is / she) :: Câu hỏi gián tiếp: <b>she is</b>.
+The flood prevented us from [[opening]] the door. (open) :: prevent from + <b>V-ing</b>.
+Trains are ___ faster than buses. :: considerably|very|more :: <b>considerably</b> + so sánh hơn.
+Rarely ___ such a quiet drummer. :: have I heard|I have heard|I heard :: Rarely <b>have I</b> + V3.
+The mill was [[converted]] into a hotel. (c…) :: be <b>converted into</b>.
+Find the mistake: “The concert was cancelled because the storm.” :: because|was|cancelled :: Trước danh từ: <b>because of</b>.
+Find the mistake: “The reason is because nobody asked.” :: because|nobody|reason :: The reason is <b>that</b>.
+~The river will once again run through the town. :: once again.
+~He was let off because it was his first offence. :: be let off.
+--- build Build your writing – How Holmby gets to work | Step 2: sentences · Step 3: a short report | You’ve done Listening and Reading. Writing is next! Warm up your hand with one small graph, one table and a lot of wet cyclists.
+C {"kind":"multi","charts":[{"kind":"line","title":"How people in Holmby get to work, 2005–2025 (%)","x":[2005,2010,2015,2020,2025],"series":[["Car",[62,60,52,45,38]],["Bicycle",[8,10,17,26,34]]],"unit":"%"},{"kind":"table","title":"Average journey to work in Holmby (minutes)","cols":["2005","2025"],"rows":[["Car","18","31"],["Bicycle","22","19"]]}]}
+Which introduction covers both pictures? :: The graph shows how many people in Holmby drove or cycled to work, while the table compares the length of their journeys.|The graph shows people who go to work, and they are often late.|There are two pictures about Holmby. :: Giới thiệu cả hai hình.
+In 2005, driving was by [[far]] the more popular choice. (f…) :: <b>by far</b> the more popular.
+The figure for cyclists more than quadrupled, ___ from 8% to 34%. :: rising|risen|rise up :: , <b>V-ing</b>.
+By 2025, the gap between the two had [[narrowed]] to only four points. (NARROW) :: had + <b>V3</b>.
+Drivers needed 13 minutes ___ in 2025 than in 2005. :: more|longer of|most :: 13 minutes <b>more</b> … than.
+The opposite was true [[of]] cyclists, whose journeys became slightly shorter. :: the opposite was true <b>of</b>.
+Which is the best overview? :: Overall, cycling became far more popular, and it also became the faster way to get to work.|Overall, 62% drove in 2005, 60% in 2010 and 52% in 2015.|Overall, cars are bad for the town. :: Xu hướng chính, không số liệu, không ý kiến.
+Find the mistake: “The percentage of drivers have fallen steadily.” :: have|drivers|steadily :: The percentage … <b>has</b>.
+~More than a third of the workers went by bicycle. :: 34%: more than a third.
+~This trend is also reflected in the table. :: be reflected in.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The line graph shows what [[percentage]] of people in Holmby drove or cycled to work between 2005 and 2025, [[while]] the table compares the average [[length]] of their journeys.
+[[Overall]], cycling became far more popular during this period, [[whereas]] the car lost ground. In addition, cyclists now arrive sooner [[than]] drivers.
+In 2005, 62% of the workers went by car, and [[only]] 8% by bicycle. Over the next twenty years, the figure for cars fell [[to]] 38%. The figure for bicycles, by [[contrast]], more than quadrupled and reached 34%.
+This change is also [[reflected]] in the table. The average journey by car became 13 minutes [[longer]], while cyclists needed three minutes [[less]] than in 2005.
+--- rnew The night when a whole country changed sides | True / False / Not Given, Table completion, Multiple choice · 12 questions · 20 minutes | One Sunday morning, at ten to five, every car in Sweden stopped. Ten minutes later, nothing was the same!
+rub Questions 1–4: write TRUE, FALSE or NOT GIVEN. Questions 5–9: complete the table. Write ONE WORD AND/OR A NUMBER from the passage for each answer. Questions 10–12: choose the correct letter, A, B, C or D.
+post Which rule in your country would you change overnight? What would happen the next morning?
+---
+H Questions 1–4
+T Most Swedish cars were built for driving on the right. :: TRUE :: Hơn 90% xe có <b>tay lái bên trái</b>, hợp với đường bên phải.
+T In 1955, most people voted for the change. :: FALSE :: 83% <b>phản đối</b>.
+T The change was more expensive than the government had expected. :: NOT GIVEN :: Bài <b>không nói</b> gì về chi phí dự tính.
+T Trains in Sweden changed sides on the same day as cars. :: FALSE :: Xe lửa <b>tới nay vẫn chạy bên trái</b>.
+H Questions 5–9 · How Sweden got ready
+R <table class="qt2"><thead><tr><th>What</th><th>Details</th></tr></thead><tbody><tr><th>Advertising</th><td>The letter H was printed on milk cartons and even on [[underwear]].</td></tr><tr><th>Music</th><td>A TV station organised a competition for the best [[song]].</td></tr><tr><th>Road signs</th><td>About [[350,000|350000]] of them had to be changed.</td></tr><tr><th>Buses</th><td>Thousands got new [[doors|door]] on the other side. Some old ones were sold to Pakistan and [[Kenya]].</td></tr></tbody></table> :: In cả lên <b>underwear</b>, đồ lót. ;; Cuộc thi tìm <b>song</b>, bài hát. ;; <b>350.000</b> biển báo. ;; Thêm <b>doors</b>, cửa, ở bên kia. ;; Bán sang Pakistan và <b>Kenya</b>.
+H Questions 10–12
+C What happened at ten to five on 3 September 1967? | All the cars had to stop. | The signs were changed. | People were allowed to drive again. | The television programme began. :: A :: Xe phải <b>dừng lại</b> lúc 4 giờ 50.
+C What was surprising about the following Monday? | Nobody went to work. | There were not more accidents than usual. | The buses stayed at home. | Many people forgot the new rule. :: B :: Số tai nạn <b>không cao hơn bình thường</b>.
+C How does the writer explain the good results? | The new side is safer. | The police were everywhere. | People were more careful because they did not feel safe. | There were fewer cars on the road. :: C :: Vì thấy lo nên ai cũng <b>cẩn thận hơn</b>.
+---
+[A] Until 1967, the Swedes drove on the left. Their neighbours in Norway and Finland drove on the right, and millions of cars crossed those borders every year. That was dangerous enough. {{1 What made it worse was that more than ninety per cent of the cars in Sweden had the steering wheel on the left, just like the cars of their neighbours.}} So the driver was sitting at the edge of the road. If he wanted to overtake a lorry, he had to ask his wife whether there was anything coming.
+[B] The solution was obvious, and nobody wanted it. {{2 In 1955, the government asked the people, and eighty-three per cent of them voted against the change.}} The politicians waited for a few years, while the number of cars went up and up. In 1963, they decided to do it anyway. The day was going to be called Dagen H, or H-Day. The H stands for “höger”, which is Swedish for “right”.
+[C] How do you teach eight million people to do the opposite of what they’ve always done? The psychologists said that it would take four years. {{5 The big H appeared on posters, on milk cartons and even on underwear.}} There were special gloves for drivers, in two colours, so that they could see which hand was the right one. {{6 A TV station organised a competition for the best song about the new rule.}} The winner was called “Keep to the right, Svensson”, and the whole country sang it.
+[D] There was a lot of work behind the scenes, too. {{7 About 350,000 road signs had to be changed or moved.}} {{8 Buses were a special problem, because passengers would suddenly have got off in the middle of the road. More than a thousand new ones were bought, and around eight thousand old ones got extra doors on the other side.}} {{9 Others were sold to Pakistan and Kenya, where people drive on the left.}}
+[E] Then the night came. It was a Sunday, 3 September. From one o’clock on, only a few people, such as doctors and taxi drivers, were allowed on the roads. {{10 At ten minutes to five, every vehicle had to stop. Slowly and carefully, each of them moved over to the other side of the road and stopped again.}} At five o’clock, a voice on the radio gave the signal, and Sweden drove on the right. In the towns, thousands of people had come out in the middle of the night in order to watch. Some of them had brought coffee.
+[F] Everybody expected chaos. {{11 On that day, there were 157 small accidents in the whole country. On the Monday after it, when everybody had to go to work, there were 125, which was not more than on a normal Monday, and nobody was killed.}} For several weeks, the insurance companies received forty per cent fewer letters than before.
+[G] So had Sweden found the secret of safe roads? Unfortunately not. Within two years, the number of accidents was back to where it had been. {{12 The right-hand side isn’t safer than the left. What had made people safer was the feeling of danger. As long as nobody trusted his own habits, everybody drove slowly, looked twice and waved at the others politely.}} As soon as it felt normal, they stopped.
+[H] One group in Sweden never took part in the change at all. {{4 The trains still run on the left today.}} Nobody seems to mind, and as far as I know, nobody has ever written a song about it.
+--- rlex
+border | noun | the line between two countries | biên giới | the line between two countries | We crossed the [[border]] with three cheeses and a goat.
+steering wheel | noun | the wheel that a driver turns | vô lăng | the driver holds it | There’s honey on the [[steering wheel]] again.
+edge | noun | the part of something that is furthest from the middle | rìa, mép | the outer side of something | Don’t put the cake on the [[edge]] of the table. We’ve got a dog.
+obvious | adjective | easy to see or understand | hiển nhiên, rõ ràng | very easy to see | It was [[obvious]] that he hadn’t read the book. He thought it was a film.
+anyway | adverb | in spite of everything | dù vậy, dù sao | in spite of that | It was raining, but we had our picnic [[anyway]].
+glove | noun | a piece of clothing for your hand | găng tay | you wear it on your hand | I’ve lost one [[glove]], so I keep one hand in my pocket.
+extra | adjective | more than usual | thêm | additional | Take an [[extra]] sandwich for the llama.
+vehicle | noun | a car, bus, lorry and so on | xe cộ, phương tiện | a car or a bus, for example | The strangest [[vehicle]] in the race was a bathtub.
+chaos | noun | a situation without any order | sự hỗn loạn | complete disorder | There was [[chaos]] in the kitchen after the flour exploded.
+insurance | noun | you pay a company, and it pays you if something bad happens | bảo hiểm | it pays when something goes wrong | Does our [[insurance]] pay for a hole made by a cow?
+--- rtrans
+That was dangerous enough. :: Chừng đó đã đủ nguy hiểm rồi.|Chừng đó vẫn chưa đủ nguy hiểm.|Chừng đó chẳng có gì nguy hiểm. :: dangerous enough: đủ nguy hiểm.
+He had to ask his wife whether there was anything coming. :: Ông phải hỏi vợ xem có xe nào đang tới không.|Ông phải hỏi vợ xem bà có muốn tới cùng không.|Vợ ông phải hỏi ông xem sắp có chuyện gì. :: whether: liệu có … không.
+The solution was obvious, and nobody wanted it. :: Cách giải quyết thì rõ ràng, nhưng chẳng ai muốn.|Cách giải quyết không rõ ràng nên chẳng ai muốn.|Ai cũng muốn một cách giải quyết rõ ràng. :: obvious: rõ ràng.
+In 1963, they decided to do it anyway. :: Năm 1963, họ vẫn quyết định làm.|Năm 1963, họ quyết định không làm nữa.|Năm 1963, họ quyết định làm theo cách khác. :: anyway: dù vậy vẫn.
+How do you teach eight million people to do the opposite of what they’ve always done? :: Làm sao dạy tám triệu người làm ngược lại điều họ vẫn luôn làm?|Làm sao dạy tám triệu người tiếp tục điều họ vẫn luôn làm?|Làm sao tám triệu người dạy được cho người đối diện? :: the opposite: điều ngược lại.
+There was a lot of work behind the scenes, too. :: Phía sau hậu trường cũng có rất nhiều việc.|Phía sau sân khấu có rất nhiều cảnh đẹp.|Công việc ở hậu trường thì không nhiều. :: behind the scenes: phía sau hậu trường.
+Passengers would suddenly have got off in the middle of the road. :: Hành khách sẽ bỗng dưng bước xuống ngay giữa đường.|Hành khách bỗng dưng bị đuổi xuống giữa đường.|Hành khách sẽ không xuống xe giữa đường nữa. :: get off: xuống xe.
+Only a few people, such as doctors and taxi drivers, were allowed on the roads. :: Chỉ vài người, như bác sĩ và tài xế taxi, được phép ra đường.|Chỉ vài người, như bác sĩ và tài xế taxi, không được phép ra đường.|Nhiều bác sĩ và tài xế taxi đã ra đường mà không xin phép. :: be allowed: được phép.
+Everybody expected chaos. :: Ai cũng nghĩ sẽ hỗn loạn.|Ai cũng gây ra hỗn loạn.|Không ai ngờ là sẽ hỗn loạn. :: expect: nghĩ rằng sẽ xảy ra.
+Within two years, the number of accidents was back to where it had been. :: Trong vòng hai năm, số tai nạn trở lại như trước.|Sau hai năm, số tai nạn vẫn tiếp tục giảm.|Hai năm trước đó, số tai nạn đã tăng gấp đôi. :: be back to where it had been: trở lại mức cũ.
+As soon as it felt normal, they stopped. :: Ngay khi thấy quen rồi, họ không làm vậy nữa.|Họ dừng xe ngay khi thấy bình thường.|Chỉ cần họ dừng lại, mọi thứ sẽ bình thường. :: as soon as: ngay khi.
+Nobody seems to mind. :: Hình như chẳng ai thấy phiền.|Hình như chẳng ai nhớ ra.|Hình như ai cũng khó chịu. :: mind: thấy phiền.
+
+=== 36
+--- gram The last twelve questions | Essay grammar, one more time · 12 questions | This is the last grammar page of the course. Dry your eyes, sharpen your pencil, and show us what you’ve got!
+R Open | **While some people** … **, others** … · I agree **to some extent** | **While some people** love it, **others** run away.
+R Argue | The main reason is **that** · **This is because** … · **ignore the fact that** | The main reason is **that** it’s cheap.
+R Emphasise | **Not only does** … · **Rarely do** … · **Only by** + -ing **can** … | **Only by asking** can you find out.
+R Finish | **both views have their merits** · I am convinced **that** | I am **convinced that** it works.
+The main reason is ___ nobody has enough time. :: that|because|for :: The reason is <b>that</b>.
+This view ignores the fact [[that]] many people work at night. :: the fact <b>that</b>.
+Not only [[does]] the plan cost money, but it also takes time. (do) :: Not only <b>does</b> + chủ ngữ số ít.
+Only by ___ together can neighbours solve this problem. :: working|work|worked :: Only by + <b>V-ing</b>.
+I agree with this idea to some [[extent]]. (e…) :: <b>to some extent</b>.
+A good school enables every child ___ something well. :: to do|doing|do :: enable somebody <b>to do</b>.
+Had the town [[listened]] to its children, the playground would still be there. (listen) :: Had + chủ ngữ + <b>V3</b>.
+Those who are against the plan point ___ that it is noisy. :: out|off|up :: <b>point out that</b>.
+Find the mistake: “Although the idea is good, but it is expensive.” :: but|Although|is :: Có Although thì bỏ <b>but</b>.
+Find the mistake: “Both view have their merits.” :: view|have|merits :: Both <b>views</b>.
+~There is some truth in this argument. :: There is some truth in.
+~What we need is more patience. :: What we need is.
+--- build Build your writing – A town without cars? | Step 2: sentences · Step 3: a very short essay | Essay question: “Some people think that cars should be banned from all town centres. Others believe that this would harm shops and residents. Discuss both these views and give your own opinion.” Get off your bicycle, and write!
+Which introduction does all three jobs? :: While some people would like to keep cars out of our town centres, others fear for the shops. I support a ban with a few exceptions.|Cars are vehicles with four wheels, and there are many of them in town centres.|Some people want a ban. Some people don’t. :: Hai quan điểm và ý kiến.
+Shop owners worry ___ losing their customers. :: about|of|for :: worry <b>about</b>.
+There is some truth in this, [[especially]] in small towns. (ESPECIAL) :: Trạng từ: <b>especially</b>.
+Rarely ___ people spend much time in a noisy street. :: do|does|are :: people số nhiều: <b>do</b>.
+Streets without cars [[encourage]] people to stop, sit down and talk. (COURAGE) :: <b>encourage</b> somebody to do.
+Which example is concrete? :: In my town, the café on the market square has had twice as many guests since the cars left.|Some cafés are full.|Cars make noise. :: Nơi chốn và kết quả cụ thể.
+Ambulances and people who cannot walk far should, of [[course]], still be allowed in. (c…) :: <b>of course</b>.
+Find the mistake: “A ban would result of cleaner air.” :: of|ban|cleaner :: result <b>in</b>.
+~A street without cars belongs to everybody. :: belong to.
+~Only by trying it can a town find out. :: Only by + V-ing + can.
+--- cloze Step 3 | Put the very short essay together · 12 gaps
+While some people would like to keep cars out of our town centres, [[others]] fear for the shops. I support a ban, as [[long]] as there are a few exceptions.
+Those who are [[against]] it argue that customers will drive to a shopping centre [[instead]]. There is some [[truth]] in this, especially in small towns without good buses.
+[[Nevertheless]], people only spend money where they like to spend [[time]]. Rarely [[do]] they enjoy a noisy street. In my town, the café on the market square has had [[twice]] as many guests since the cars left.
+In conclusion, both views have their [[merits]]. However, I am convinced [[that]] a centre full of people is better for the shops [[than]] a centre full of cars.
+--- lex
+property | noun | things that belong to somebody | tài sản, đồ sở hữu | the things that you own | The sign says “Private [[property]]”, but the cows can’t read.
+label | noun | a small piece of paper with information on it | nhãn dán | a small piece of paper on a jar | There’s no [[label]] on this jar, so it could be jam or glue.
+hand in | phrasal verb | to give something to a person who is responsible | nộp, giao lại | give to somebody in charge | She [[handed in]] her homework and a small frog.
+shake | verb | to move something quickly from side to side | lắc | move quickly up and down | Don’t [[shake]] the bottle. Oh. Too late.
+pale | adjective | having less colour in the face than usual | tái, nhợt nhạt | white in the face | He went [[pale]] when he saw the bill.
+whistle | verb | to make a high sound through your lips or teeth | huýt sáo, kêu rít | make a high sound with your lips | The old kettle can [[whistle]] half of our national anthem.
+freezer | noun | a very cold cupboard for food | tủ đông | it’s colder than a fridge | There’s a snowman in our [[freezer]], and his name is Otto.
+crack | noun | a thin line where something is broken | vết nứt | a thin broken line | The vase has got a [[crack]], so we only use it for dry flowers.
+suspicious | adjective | feeling that something is wrong | nghi ngờ | not ready to believe somebody | I get [[suspicious]] when the children are quiet.
+pocket | noun | a small bag in your trousers or coat | túi (áo, quần) | a place for your keys | There’s a sausage in your coat [[pocket]], and the dog knows it.
+--- lmiss
+Gap 1 – “has worked in the office for ___ years” :: a number|a place|a job :: for + số + years.
+Gap 2 – “Before that, he was a train ___.” Listen for ___. :: what he used to do|what he bought|when he was born :: used to: công việc trước đây.
+Gap 3 – “no longer the umbrella but the ___”. You’ll hear the umbrella ___. :: first, but it’s the wrong answer|last, and it’s right|never :: no longer: không còn đúng.
+Gap 4 – “kept for ___ months” :: a number|an adjective|a name :: for + số + months.
+Gap 6 – “there was a ___ inside it”. What could be inside a drum? :: something small|something very big|an animal, of course :: Vật nhỏ, số ít.
+Gap 7 – “tried on ___ pairs”. He counts: the first, the second, the third, and then … :: one more, and that one was right|nothing|all of them again :: Đếm tới bộ vừa miệng.
+Gap 8 – “came back with a ___” :: something that you can carry|a feeling|a colour :: Vật có thể mang theo.
+Gap 9 – “describe one ___ that nobody else knows” :: a singular noun|a plural noun|a verb :: one + danh từ số ít.
+--- lseg
+1 :: Why did Oliver stop driving trains? :: because of his eyes|because he was often late|because he lost his ring :: my eyes got worse.
+3 :: What has changed in the last ten years? :: the thing that people lose most often|the number of trains|the opening hours :: You’d have been right ten years ago. But these days, number one is headphones.
+5 :: What happens to broken things? :: They’re thrown away.|They’re repaired.|They’re given to volunteers. :: Broken things are thrown away.
+7 :: How did Oliver find the owner of the drum? :: with the help of a seat number|with the help of a name|with an advert :: a concert ticket with a seat number.
+11 :: What was wrong with the second pair of teeth? :: It made a noise.|It was too big.|It had the wrong colour. :: the second one whistled.
+15 :: Where did Oliver put the snow? :: in the freezer|in front of the door|in a bucket :: I put it in the freezer, next to my lunch.
+17 :: When does Oliver get suspicious? :: when the description is too general|when somebody is nervous|when it’s an old phone :: If somebody says, “It’s black, and it’s a phone,” I get suspicious.
+19 :: Where was the ring? :: with his own lunch|in a train|at home :: I’d taken the ring off to make my lunch.
+--- ldic
+Oliver :: So first I carried people to the [[wrong]] station, and now I look after everything that they forgot on the way.
+Oliver :: They’re so small that nobody hears them [[fall]].
+Oliver :: They’ve got the best-dressed [[volunteers]] in town.
+Oliver :: No [[name]] on it, nothing.
+Oliver :: I’ve missed my [[profession]].
+Oliver :: He didn’t say a [[word]].
+Oliver :: You should have seen his [[face]] when I opened that freezer.
+Oliver :: And I had to describe one [[detail]].
