@@ -29,5 +29,11 @@
     if (!document.getElementById('pkvp-an')) { var c = document.createElement('style'); c.id = 'pkvp-an'; c.textContent = '.pkvp-an,label:has(>.pkvp-an),div:has(>label:only-child>.pkvp-an){display:none!important}'; document.head.append(c); }
     return s;
   }
+  /* tên bé khi hiện chữ: chỉ viết hoa chữ đầu. File DS HS ghi "NGUYỄN GIA BẢO (KELVIN)": ho → "Nguyễn Gia Bảo", nk → "Kelvin", du → "Nguyễn Gia Bảo (Kelvin)".
+     Chỉ dùng để hiện; gửi về máy chủ vẫn là tên gốc (h.ten) vì học phí dò theo đúng chữ trong file. nkDep giống tenNk_ trong Apps Script */
+  function nkDep(t) { return String(t == null ? '' : t).normalize('NFC').replace(/\s+/g, ' ').trim().replace(/[^\s.\-]+/g, function (w) { return w.charAt(0).toUpperCase() + (w === w.toUpperCase() ? w.slice(1).toLowerCase() : w.slice(1)); }); }
+  function ho(t) { return String(t || '').normalize('NFC').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase().replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+  function nk(t) { var m = String(t || '').match(/\(\s*([^)]+?)\s*\)/); return m ? nkDep(m[1]) : ''; }
+  window.PKTen = { ho: ho, nk: nk, dep: nkDep, du: function (t) { var k = nk(t); return ho(t) + (k ? ' (' + k + ')' : ''); } };
   window.PKVP = { full: full, short: short, el: el, toi: null, cung: cung, khoa: khoa, tong: function (u) { return u === 'Tổng' || !!PKVP.toi && PKVP.toi.nhom === 'ad'; }, ta: function () { return !!PKVP.toi && PKVP.toi.nhom === 'ta'; } };
 })();

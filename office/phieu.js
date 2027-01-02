@@ -112,7 +112,7 @@
     function thuTu(m) { var k = m.lv + ' ' + m.a, i = tang(k); return i < 0 ? -1 : i * 10 + PKVe.LV[i][2].indexOf(k); }
 
     /* "BÙI LÊ BẢO QUYÊN (KELLY)" → "Bùi Lê Bảo Quyên (Kelly)": tên tiếng Việt kèm nickname, dùng trên ảnh và tin nhắn riêng */
-    function tenDu(t) { var k = X.nick(t); return X.bare(t).toLowerCase().replace(/(^|\s)\S/g, function (x) { return x.toUpperCase(); }) + (k ? ' (' + k + ')' : ''); }
+    function tenDu(t) { var k = X.nick(t); return X.bare(t) + (k ? ' (' + k + ')' : ''); }
     /* bé đang theo giá nào: xem khoá vừa rồi; khoá đó đóng số lẻ (vào giữa khoá…) thì xem các khoá trước, mới nhất trước */
     var NY = { 3600000: 1, 3840000: 1, 4080000: 1, 4800000: 1, 5100000: 1, 5400000: 1, 5700000: 1, 6000000: 1 }, UD = { 3000000: 1, 3300000: 1, 3750000: 1, 4000000: 1, 4125000: 1, 4400000: 1 };
     function mucGia(h, gc) {
@@ -238,7 +238,7 @@
       }
       function dong(P, k) { var g = daGui(P, k); return g ? el('p', { class: 'pkq-r' }, ['✓ Đã gửi · ' + [g.ng === 'Tổng' ? '' : g.ng, g.luc].filter(Boolean).join(' · ')]) : null; }
       function nhom(P) {
-        var khac = P.ds.map(function (h) { var Q = cua(P, h); return Q.khac ? (h.ten.match(/\(([^)]+)\)/) || [0, h.ten])[1] + ' (' + Q.khoa + ')' : ''; }).filter(Boolean);
+        var khac = P.ds.map(function (h) { var Q = cua(P, h); return Q.khac ? (X.nick(h.ten) || X.bare(h.ten)) + ' (' + Q.khoa + ')' : ''; }).filter(Boolean);
         var t = tinBox(tinNhom(P), '', ve), h = hop(function () { return anhNhom(tinh(L)); }, function () { return 'Nhom lop ' + L.lich + '.png'; }, function () { return t.ta.value; });
         T.append(dong(P, '') || '', el('div', { class: 'pkq-g' }, [el('div', {}, [el('section', { class: 'pkq-b' }, [el('h4', {}, ['Khoá mới']), khoaMoi(P, ve), khac.length ? el('p', { class: 'pkq-w' }, [khac.length + ' bé có khoá mới khác cả lớp: ' + khac.join(', ') + '. Xem lại câu “lên khóa mới” trong tin trước khi gửi nhóm nhé.']) : '']), t.box]),
           el('section', { class: 'pkq-b' }, [el('h4', {}, ['Ảnh gửi nhóm lớp']), h.img, el('div', { class: 'pkq-a' }, h.nut.concat([nutGui(P, '', '✓ Đã gửi nhóm lớp', function () { tab = 'rieng'; })])), h.msg])])); h.lai();

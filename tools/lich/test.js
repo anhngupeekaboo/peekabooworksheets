@@ -411,12 +411,18 @@ ok('phiếu trên Drive: nhận ra tab của tháng theo mọi kiểu tên các 
   assert.equal(C(a46, '2026-11'), 'C46 thang 11'); assert.equal(C(a46, '2026-12'), '');   /* thang 12 là của năm trước */
   assert.equal(C(['SMARTKIDS B51 + Tháng 122025', '8.2026', 'SEPTEMBER', 'DECEMBER', '1.2027'], '2026-12'), 'DECEMBER');
 });
+ok('tên bé chỉ viết hoa chữ đầu; nickname kiểu cũ trên máy bé vẫn khớp', function () {
+  var g = file('2026-12-24T10:00:00+07:00').g;
+  assert.deepEqual(['KELVIN', 'kelvin', 'Anna-MAI', 'P.ANH', 'McQueen', ''].map(g.tenNk_), ['Kelvin', 'Kelvin', 'Anna-Mai', 'P.Anh', 'McQueen', '']);
+  assert.equal(g.tenDu_('ĐINH HẢI YẾN ( SARAH)'), 'Đinh Hải Yến (Sarah)');
+  var o = { ds: [['Nguyễn Gia Bảo', 'Gia Bảo', 'Kelvin']] }; assert.ok(g.vwBe_(o, { n: 'Gia Bảo', k: 'KELVIN' })); assert.ok(!g.vwBe_(o, { n: 'Gia Bảo', k: 'Ken' }));
+});
 ok('phiếu trên Drive: tên tab ghi theo buổi thì lấy tab cuối, bé chỉ có nickname vẫn nhận', function () {
   var y = bcFile('2026-12-25T09:00:00+07:00', bcC), C = y.g.tabCuoi_;
   assert.equal(C(['STATERS C31 - D1-8 -MY BED ROOM', 'GRF STATERS B D9-16', 'GRF STATERS B D17-24', 'MẪU']), 'GRF STATERS B D17-24'); assert.equal(C(['DAY 1-8', '11.2026']), ''); assert.equal(C([]), '');
   var H = ["STUDENT'S NAME", 'NICK NAME', 'PRESENTATION', 'FEEDBACK'], S = ['', '', '', 'BEHAVIOUR'];
   var p = y.g.parsePnxGrid_([H, S, ['', 'VÍ DỤ BÉ HỌC TỐT', 'a', 'b'], ['Trần An', 'Bi', 'a', 'b'], ['', 'ICY', 'a', ''], ['', 'KEN', '', '']]);
-  assert.deepEqual(Array.from(p.students).map(function (s) { return s.name + '|' + s.nickname; }), ['Trần An|Bi', 'ICY|ICY']);
+  assert.deepEqual(Array.from(p.students).map(function (s) { return s.name + '|' + s.nickname; }), ['Trần An|Bi', 'Icy|Icy']);
 });
 ok('phiếu trên Drive: link folder lưu nhầm từ bản cũ không chặn việc tự tìm file', function () {
   var y = bcFile('2026-12-25T09:00:00+07:00', bcC), mo = []; y.g.PropertiesService.getScriptProperties().setProperty('pnxurl-STARTERB47', 'https://drive.google.com/drive/folders/16QfSHh9j4V7hR_bZcn2Y7kCw4RMXwxxO');

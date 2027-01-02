@@ -12,8 +12,8 @@
   function css() { if (!document.getElementById('bt-css')) { var s = el('style', { id: 'bt-css' }); s.textContent = CSS; document.head.append(s); } }
   function vnd(n) { return (+n || 0).toLocaleString('vi-VN') + ' đ'; }
   function la(s) { return /BỔ TRỢ/i.test(String(s || '').normalize('NFC')); }
-  function nick(t) { var m = String(t || '').match(/\(\s*([^)]+?)\s*\)/); return m ? m[1] : ''; }
-  function bare(t) { return String(t || '').replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); }
+  function nick(t) { var m = String(t || '').match(/\(\s*([^)]+?)\s*\)/); return m ? PKTen.dep(m[1]) : ''; }
+  function bare(t) { return PKTen.ho(t); }
   function so(v, max) { v = String(v == null ? '' : v).replace(/\D/g, ''); return v === '' ? null : Math.min(max, +v); }
   function mo(L) { return /^not$/i.test(String(L.tt).trim()); }
   /* cấp độ của một lớp, kèm khoá A, B, C: 'MOVERS B' (lesson plan của lớp bổ trợ mở theo chữ này) */
