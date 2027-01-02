@@ -22,6 +22,11 @@
      Hình: theme/boo/lon/1.svg … 8.svg, theo đúng thứ tự này (6 đến 8 khung cao hơn, chừa chỗ cho nón); 1n.svg … 5n.svg là lúc ngủ, 1d.svg … 5d.svg là lúc đói, đều không có phụ kiện. [từ bao nhiêu gr, tên, cỡ khung khi chỉ hiện Boo] */
   var MUC = [[0, 'Tiny Boo', 74], [100, 'Baby Boo', 88], [300, 'Little Boo', 102], [600, 'Chubby Boo', 126], [1000, 'Round Boo', 154], [1500, 'Boo nón lá', 198], [1800, 'Boo đeo kính', 198], [2200, 'Boo cầm cờ', 198]], DAY = 2500;
   function muc(n) { var m = 0; MUC.forEach(function (x, i) { if (n >= x[0]) m = i; }); return m; }
+  /* trong một mức Boo to dần theo từng gr, tới mức kế thì vừa bằng hình kế tiếp; từ 1000gr giữ cỡ (bé 51gr cũng thấy Boo lớn hơn lúc mới nuôi, không phải đợi đủ 100gr) */
+  var NO = [1.17, 1.12, 1.12, 1.04];   /* to nhất trong từng mức, đo theo hình của mức kế */
+  function no(g) { var m = muc(g); return m > 3 ? 1 : 1 + (NO[m] - 1) * (g - MUC[m][0]) / (MUC[m + 1][0] - MUC[m][0]); }
+  /* Boo chạy quanh trang (boo-chay.js): 1 lúc mới nuôi, lớn nhanh lúc đầu, 1.4 từ 1000gr */
+  function lon(g) { return 1 + .4 * Math.sqrt(Math.min(1, Math.max(0, g) / 1000)); }
   /* số Boo bé đang nuôi, không giới hạn; các Boo trước đều đã đủ DAY gr */
   function so(n) { return Math.floor(n / DAY) + 1; }
   /* cân nặng các Boo, tối đa toi (mặc định 2) Boo mới nhất */
@@ -38,7 +43,7 @@
     var i = document.createElement('i'), c = chia(n), g1 = c[c.length - 1], k = MUC[mat && ngu ? Math.min(muc(g1), 4) : muc(g1)][2], cao = c.some(function (g) { return muc(g) > 4; }), truoc = so(n) - 1; i.className = 'mb-b' + (!mat && c.length > 1 ? ' hai' : ''); i.setAttribute('role', 'img'); i.setAttribute('aria-label', ke(n));
     i.innerHTML = mat ? '<svg viewBox="' + (100 - k / 2) + ' ' + (166 - k) + ' ' + k + ' ' + k + '">' + anh(g1, ngu) + '</svg>' :
       '<svg viewBox="' + (cao ? '1 5 ' + (c.length * 158 + 40) + ' 191' : '24 44 ' + (c.length * 158 - 6) + ' 152') + '">' + c.map(function (g, x) {
-        return '<g transform="translate(' + x * 158 + ' 0)"><path d="M46 162H154l7 24q1 6-5 6H44q-6 0-5-6z" fill="#32469D" stroke="#fff" stroke-width="3"/><rect x="38" y="158" width="124" height="7" rx="3.5" fill="#8FA3E8"/>' + anh(g) +
+        return '<g transform="translate(' + x * 158 + ' 0)"><path d="M46 162H154l7 24q1 6-5 6H44q-6 0-5-6z" fill="#32469D" stroke="#fff" stroke-width="3"/><rect x="38" y="158" width="124" height="7" rx="3.5" fill="#8FA3E8"/><g transform="translate(100 158) scale(' + no(g).toFixed(3) + ') translate(-100 -158)">' + anh(g) + '</g>' +
           '<rect x="58" y="168" width="84" height="21" rx="6" fill="#fff"/><text x="100" y="185" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="19" fill="#C2410C">' + g + 'gr</text>' +
           (x || truoc < 2 ? '' : '<rect x="26" y="46" width="' + (truoc > 9 ? 54 : 42) + '" height="28" rx="14" fill="#C2410C" stroke="#fff" stroke-width="2.5"/><text x="' + (truoc > 9 ? 53 : 47) + '" y="67" text-anchor="middle" font-family="\'Baloo 2\',Nunito,sans-serif" font-weight="800" font-size="20" fill="#fff">×' + truoc + '</text>') + '</g>';
       }).join('') + '</svg>'; return i;
@@ -58,6 +63,8 @@
     var g = n % DAY, k = MUC[muc(g) + 1];
     return 'Thêm ' + ((k ? k[0] : DAY) - g) + 'gr nữa là ' + (k ? tenBoo(so(n) - 1) + (muc(g) < 4 ? ' thành ' + k[1] : [' được tặng nón lá', ' được tặng mắt kính', ' được tặng cờ'][muc(g) - 4]) : 'được nuôi thêm Boo ' + (so(n) + 1));
   }
+  /* câu dưới món vừa nhận ở bài tập: còn bao nhiêu gr nữa; bài đã đủ gr thì nói rõ để bé làm bài mới. r: kết quả của cong() */
+  function nhac(r) { return (r.them || r.cao ? '' : r.thap === 2 ? '' : r.du ? 'Bài này Boo đã ăn đủ gr rồi, con làm bài mới nhé. ' : 'Làm đúng nhiều hơn lần trước thì Boo nặng thêm. ') + len(r.co) + '.'; }
   function doc() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
   function diem(s, t) { return Math.max(1, Math.min(10, Math.round(s / t * 10))); }
   /* 100 món các nước (mon-100.js): mã món là chữ (pho, banhmi…), mười món gốc mã là số 1 đến 10. Mỗi mức gr có nhiều món; món của một bài luôn cố định theo địa chỉ bài. Chưa nạp xong thì dùng món gốc */
@@ -94,13 +101,13 @@
     return c < l - 1 ? 0 : GR_DUOI;
   }
   function vithap(n) { return n === 1 ? 'Bài thấp hơn lớp con 1 cấp nên được 30% gr.' : 'Bài thấp hơn lớp con từ 2 cấp nên không thêm gr.'; }
-  /* P: [[mã bài, đúng, tổng]] → { them, cao: gr thưởng bài cấp cao hơn (không tính trong them), thap: 1 | 2 = bài thấp hơn cấp lớp được 1 phần gr | 0gr, co } */
+  /* P: [[mã bài, đúng, tổng]] → { them, du: bài đã đủ gr, làm lại không cộng nữa, cao: gr thưởng bài cấp cao hơn (không tính trong them), thap: 1 | 2 = bài thấp hơn cấp lớp được 1 phần gr | 0gr, co } */
   function cong(be, P) {
-    var D = doc(), B = D[be] || (D[be] = {}), them = 0, cuoi = 1, cao = 0, duoi = 0; P.forEach(function (p) { var t = thuong(p), kc = p[0] + '/cao'; if (t > (B[kc] || 0)) { cao += t - (B[kc] || 0); B[kc] = t; } var d = diem(p[1], p[2]); cuoi = Math.max(cuoi, d); var tp = mucBai(be, p[0]); if (tp < 1) { duoi = tp ? 1 : 2; d = tp && Math.max(1, Math.round(d * tp)); } var cu = B[p[0]] || 0; if (d > cu) { them += d - cu; B[p[0]] = d; } });
+    var D = doc(), B = D[be] || (D[be] = {}), them = 0, cuoi = 1, cao = 0, duoi = 0, du = 1; P.forEach(function (p) { var t = thuong(p), kc = p[0] + '/cao'; if (t > (B[kc] || 0)) { cao += t - (B[kc] || 0); B[kc] = t; } var d = diem(p[1], p[2]); cuoi = Math.max(cuoi, d); var tp = mucBai(be, p[0]); if (tp < 1) { duoi = tp ? 1 : 2; d = tp && Math.max(1, Math.round(d * tp)); } var cu = B[p[0]] || 0; if (d > cu) { them += d - cu; B[p[0]] = d; } if (Math.max(d, cu) < (tp < 1 ? Math.round(10 * tp) : 10)) du = 0; });
     try { localStorage.setItem(K, JSON.stringify(D)); localStorage.setItem(C, JSON.stringify([be, cuoi])); } catch (e) {}
     try { localStorage.setItem('pk-mon-an', Date.now()); var N = JSON.parse(localStorage.getItem('pk-mon-anb')) || {}; N[be] = Date.now(); localStorage.setItem('pk-mon-anb', JSON.stringify(N)); } catch (e) {}
     if (P.some(function (p) { return laWs(p[0]); })) { try { var W = JSON.parse(localStorage.getItem(WS)) || {}; W[be] = homNay(); localStorage.setItem(WS, JSON.stringify(W)); } catch (e) {} setTimeout(function () { if (wsXong()) goiV('tt', { ws: 1 }).catch(function () {}); }, 4000); }
-    var co = tong(be); if (them || cao) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them || cao) gui(be); return { them: them, cao: cao, co: co, thap: duoi };
+    var co = tong(be); if (them || cao) document.dispatchEvent(new CustomEvent('pk:mon', { detail: { be: be, co: co } })); if (them || cao) gui(be); return { them: them, cao: cao, co: co, thap: duoi, du: du };
   }
   /* lưu cân nặng: gửi các bài đã làm của bé lên, nhận về bản đã gộp (mỗi bài giữ lần cao nhất). Gửi khi vừa được thêm đồ ăn, và mỗi 30 phút khi mở trang.
      Chưa gửi được (mất mạng) thì lần mở trang sau gửi lại. Khách, giáo viên: không gửi */
@@ -304,7 +311,7 @@
     '.lst .mb-gr{position:absolute;right:-9px;bottom:-5px;padding:0 5px;border:2px solid #fff;border-radius:12px;background:#C2410C;color:#fff;font-size:12.5px;line-height:18px}.lst .mb-gr.da{background:#17633F}' +
     '.plist .mb-mo{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}.plist .mb-to .mb-i{width:28px;height:28px}' +
     'mb-tem{display:grid;justify-items:center;align-content:center;flex:none;min-width:50px;font:800 13px/1.2 Nunito,sans-serif;color:#C2410C;white-space:nowrap;text-align:center}mb-tem.da{color:#17633F}mb-tem .mb-i{width:32px;height:32px;margin:0;padding:0;opacity:1;background:none;border-radius:0}mb-nho{font-size:12px;color:#4A4F75}.tile mb-tem{grid-auto-flow:column;justify-content:start;align-items:center;gap:4px;margin-top:5px;font-size:14px}.tile mb-nho{font-size:14px}a.it.mb-bai{grid-template-columns:64px minmax(0,1fr) auto auto}a.mb-bai:not(.it,.ls){display:flow-root}a.mb-bai:not(.it,.ls)>mb-tem{float:right;margin-left:8px}a.ws-row.mb-bai{grid-template-columns:34px 48px minmax(0,1fr) auto 16px}@media(max-width:360px){a.it.mb-bai{grid-template-columns:48px minmax(0,1fr) auto;gap:10px;padding:12px}a.it.mb-bai>i,a.ws-row.mb-bai>i{display:none}a.it.mb-bai>img{width:48px}a.ws-row.mb-bai{grid-template-columns:30px 40px minmax(0,1fr) auto;gap:8px}a.ws-row.mb-bai>img{width:40px}a.ws-row.mb-bai>b{width:30px;height:30px}}a.ls.mb-bai:not(.ws-row)>mb-tem{grid-auto-flow:column;align-items:center;justify-content:center;gap:4px;width:max-content;margin:8px auto 0;padding:1px 10px 1px 6px;border-radius:99px;background:#fff;font-size:14px}a.ls.mb-bai:not(.ws-row)>mb-tem .mb-i{width:28px;height:28px}@media print{mb-tem,.mb-to,.mb-gr{display:none!important}}'; document.head.append(st);
-  window.PKMon = { vithap: vithap, MON: MON, diem: diem, ten: tenMon, chon: chon, dong: dong, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, dangLam: dangLam, khac: khac, roi: roi, MUC: MUC, muc: muc, boo: boo, len: len, ke: ke, chia: chia, so: so, DAY: DAY, tenBoo: tenBoo, docTen: docTen, datTen: datTen, mua: mua, ranh: function () { return !hang.length && (!au || au.paused || au.muted); }, be: be, ai: ai, cap: cap, doi: doi, wsXong: wsXong, vuon: { api: VAPI, goi: goiV, trangThai: trangThai, nhanVien: nhanVien, nuoi: nuoi, gvLam: gvLam } };
+  window.PKMon = { vithap: vithap, MON: MON, diem: diem, ten: tenMon, chon: chon, dong: dong, hinh: hinh, chu: chu, tong: tong, cuoi: cuoi, cong: cong, noi: noi, im: im, dangLam: dangLam, khac: khac, roi: roi, MUC: MUC, muc: muc, boo: boo, lon: lon, len: len, nhac: nhac, ke: ke, chia: chia, so: so, DAY: DAY, tenBoo: tenBoo, docTen: docTen, datTen: datTen, mua: mua, ranh: function () { return !hang.length && (!au || au.paused || au.muted); }, be: be, ai: ai, cap: cap, doi: doi, wsXong: wsXong, vuon: { api: VAPI, goi: goiV, trangThai: trangThai, nhanVien: nhanVien, nuoi: nuoi, gvLam: gvLam } };
   document.addEventListener('pk:parts', goc); document.addEventListener('pk:vao', moGui); goc(); moGui();
   /* bấm vào hình món (bảng vinh danh, phiếu khen…) thì nghe đọc tên món; hình nằm trong nút hoặc liên kết thì để yên cho nút chạy */
   document.addEventListener('click', function (e) { var i = e.target.closest && e.target.closest('.mb-i[data-mon]'); if (i && !i.closest('a,button,label')) { e.stopPropagation(); noi(['mon-' + i.dataset.mon]); } }, true);
