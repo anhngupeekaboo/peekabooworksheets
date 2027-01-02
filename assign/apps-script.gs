@@ -1430,6 +1430,16 @@ function hsLop_(d) {
   return { ok: true, lop: o.lop, ten: mot(1).sort(function (a, b) { return a.localeCompare(b); }), nick: nick, trong: o.ds.some(function (x) { return !x[2]; }) };
 }
 function vwBe_(o, d) { var n = vnKey_(clean_(d.n, 60)), k = vnKey_(clean_(d.k, 30)); return o && o.ds.filter(function (x) { return vnKey_(x[1]) === n && vnKey_(clean_(x[2], 30)) === k; })[0]; }
+/* bé tự gõ tên trên trang bài (không chọn trong danh sách): gõ đủ họ tên, viết liền, không dấu, sai nickname, hoặc đảo tên với nickname. Chỉ nhận khi trong lớp có đúng một bé khớp.
+   Chỉ dùng để ghi điểm, tính lượt quay và nuôi Boo; đăng nhập (hs_vao) vẫn phải khớp đúng bằng vwBe_ */
+function beGo_(ds, ten, nick) {
+  var n = vnKey_(clean_(ten, 60)), k = vnKey_(clean_(nick, 30)), lien = function (t) { return t.replace(/ /g, ''); }, nl = lien(n); if (!n || !ds || !ds.length) return null;
+  var mot = function (f) { var L = ds.filter(f); return L.length === 1 ? L[0] : null; }, nk = function (x) { return vnKey_(clean_(x[2], 30)); };
+  var dung = ds.filter(function (x) { return vnKey_(x[1]) === n && nk(x) === k; })[0]; if (dung) return dung;
+  var hop = function (x) { var f = vnKey_(x[0]), g = vnKey_(x[1]); return f === n || g === n || lien(f) === nl || lien(g) === nl || n.indexOf(' ') > 0 && (' ' + f).slice(-n.length - 1) === ' ' + n; };
+  return mot(function (x) { return hop(x) && k && nk(x) === k; }) || k && mot(function (x) { return nk(x) === n && vnKey_(x[1]) === k; }) ||
+    (nl.length >= 7 && !ds.some(function (x) { return k && nk(x) === k; }) ? mot(hop) : null);
+}
 function hsVao_(d) {
   var o = vwLop_(d.lop), b = vwBe_(o, d);
   return b ? { ok: true, lop: o.lop, n: b[1], k: b[2] } : { ok: false };
@@ -1459,7 +1469,7 @@ function booMuc_(k, lop, giao) {
   if (giao[k] || /^(thach|video)\//.test(k)) return 10; var l = booCap_(lop), c = booCap_(k.replace(/#.*$/, '')); return l === 99 || c >= l ? 10 : c < l - 1 ? 0 : BOO_DUOI;
 }
 function booNuoi_(d) {
-  var o = vwLop_(d.lop), b = vwBe_(o, d); if (!b) return { ok: false };
+  var o = vwLop_(d.lop), b = o && beGo_(o.ds, d.n, d.k); if (!b) return { ok: false };
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(BOO_TAB);
@@ -1773,7 +1783,7 @@ function quaKho_() {
 function quaLuot_() { return ddRows_(gyTab_(QL_TAB), QL_HEAD); }
 function quaCua_(r, be) { return vnKey_(r[QL.ten]) + '|' + vnKey_(r[QL.nick]) === be.k; }
 /* bé trên trang học sinh: đúng tên và nickname trong lớp. Không trả họ tên đầy đủ về trang */
-function quaBe_(d) { var o = vwLop_(d.lop), b = vwBe_(o, d); return b ? { lop: o.lop, ten: b[0], goi: b[1], nick: b[2], k: vnKey_(b[0]) + '|' + vnKey_(b[2]), ds: o.ds } : null; }
+function quaBe_(d) { var o = vwLop_(d.lop), b = o && beGo_(o.ds, d.n, d.k); return b ? { lop: o.lop, ten: b[0], goi: b[1], nick: b[2], k: vnKey_(b[0]) + '|' + vnKey_(b[2]), ds: o.ds } : null; }
 /* các dòng kết quả của một bài → { xong, f: lần đầu thấp nhất, b: lần cao nhất thấp nhất (0 đến 1, theo từng bài con), tu, den: ngày làm } */
 function quaCham_(rows, lam) {
   var by = {}, o = { xong: false, f: 1, b: 1, tu: '9', den: '' };
@@ -1792,7 +1802,7 @@ function quaDong_(ss, be) {   /* các dòng kết quả gần đây của bé */
   var out = [], now = +new Date(); if (!ss) return out;
   for (var w = QUA_TUANS - 1; w >= 0; w--) {
     var sh = ss.getSheetByName(weekTitle_(moiThu2_(new Date(now - w * 7 * 864e5)))); if (!sh) continue;
-    dataRows_(sh).forEach(function (r) { var n = vnKey_(r[C.name]); if (n === vnKey_(be.ten) || n === vnKey_(be.goi) && vnKey_(r[C.nick]) === vnKey_(be.nick) && sameClass_(r[C.cls], be.lop)) out.push(r); });
+    dataRows_(sh).forEach(function (r) { var n = vnKey_(r[C.name]), x; if (n === vnKey_(be.ten) || sameClass_(r[C.cls], be.lop) && (x = beGo_(be.ds, r[C.name], r[C.nick])) && x[0] === be.ten && x[2] === be.nick) out.push(r); });
   }
   return out;
 }
@@ -1828,11 +1838,15 @@ function quaXem_(d) {
   var sach = function (p) { p = String(p || ''); return /^\/peekabooworksheets\/[\w\-\/.%]{1,200}$/.test(p) && !isExam_(SITE_URL.replace(/\/peekabooworksheets\/$/, '') + p) ? quaDuong_(p) : ''; };
   var B = (Array.isArray(d.bai) ? d.bai : []).slice(0, 12).map(function (x) { return { r: sach(x && x.r), t: clean_(x && x.t, 90), l: (Array.isArray(x && x.l) ? x.l : []).slice(0, 40).map(sach) }; }).filter(function (x) { return x.r && x.l.length && x.l.every(Boolean); });
   if (B.length) {
-    var D = B.every(function (x) { return co['bai|' + x.r]; }) ? [] : quaDong_(SpreadsheetApp.getActiveSpreadsheet(), be).filter(function (r) { return !isExam_(r[C.url]) && String(r[C.gv]).trim(); });
+    /* D: dòng làm từ link có tên giáo viên; D0: mọi dòng của bé. Bé làm đúng Day được giao nhưng mở từ Góc tự học, hoặc link thiếu tên giáo viên, thì vẫn tính */
+    var D0 = B.every(function (x) { return co['bai|' + x.r]; }) ? [] : quaDong_(SpreadsheetApp.getActiveSpreadsheet(), be).filter(function (r) { return !isExam_(r[C.url]); }), D = D0.filter(function (r) { return String(r[C.gv]).trim(); });
+    var cham = function (R, x, truoc) { return x.l.map(function (p) { return quaCham_(R.filter(function (r) { return quaDuong_(r[C.url]) === p && (!truoc || r[C.date] instanceof Date && ymd_(r[C.date]) < QUA_TU); }), R.length ? lay() : {}); }); };
+    var gioi = function (o) { return o.xong && o.b >= 0.9 - 1e-9; }, dat = function (o) { return gioi(o) && o.f >= 0.5 - 1e-9; };
     B.forEach(function (x) {
       /* Day đã đạt từ 90% trước khi có trò này, nay bé làm lại (trang Bài của khoá): không thêm lượt */
-      if (!co['bai|' + x.r] && x.l.every(function (p) { var o = quaCham_(D.filter(function (r) { return quaDuong_(r[C.url]) === p && r[C.date] instanceof Date && ymd_(r[C.date]) < QUA_TU; }), D.length ? lay() : {}); return o.xong && o.b >= 0.9 - 1e-9; })) { bai.push({ r: x.r, t: x.t, n: x.l.length, chua: [], con: [], hong: [], co: 2 }); return; }
-      xet('bai|' + x.r, x.t, x.l.map(function (p) { return quaCham_(D.filter(function (r) { return quaDuong_(r[C.url]) === p; }), D.length ? lay() : {}); }), x.r); });
+      if (!co['bai|' + x.r] && cham(D, x, 1).every(gioi)) { bai.push({ r: x.r, t: x.t, n: x.l.length, chua: [], con: [], hong: [], co: 2 }); return; }
+      var P = cham(D, x); if (!P.every(dat) && D0.length > D.length && !cham(D0, x, 1).every(gioi)) { var P0 = cham(D0, x); P = P.map(function (o, i) { return dat(o) || !dat(P0[i]) && o.xong ? o : P0[i]; }); }
+      xet('bai|' + x.r, x.t, P, x.r); });
   }
   /* bài Cambridge, IELTS cô giao: chỉ cộng gr cho Boo, không có lượt quay (cô chốt 29/12/2026). Lượt đã có từ trước (khoá giao|…) vẫn giữ */
   /* đã có lượt quà nhóm 1 mà chưa quay, nay cô ghi nhận thêm video: đổi thành lượt nhóm 1 và 2 */
@@ -2990,7 +3004,7 @@ function traLoi_(e) {
   if (d.type === 'ph_dk') return json_(phDangKy_(d));
   var name = clean_(d.name, 60), nick = clean_(d.nick, 30);
   /* học sinh chọn tên từ danh sách lớp: đổi sang họ tên đầy đủ trong DS HS */
-  try { rosterOf_(d.cls || '').some(function (x) { if (vnKey_(x[1]) === vnKey_(name) && vnKey_(x[2]) === vnKey_(nick)) { name = clean_(x[0], 60); nick = clean_(x[2], 30); return true; } }); } catch (err) {}
+  try { var bg = name && beGo_(rosterOf_(d.cls || ''), name, nick); if (bg) { name = clean_(bg[0], 60); nick = clean_(bg[2], 30); } } catch (err) {}
   if (!name) return json_({ ok: false, error: 'missing name' });
   /* máy bé gửi lại đúng bài đã ghi (bé qua trang khác khi máy chủ chưa kịp trả lời): báo đã nhận, không xếp hàng ghi nữa */
   var CC = CacheService.getScriptCache(), nk = d.id ? 'nop_' + clean_(d.id, 80) : '', vet = nk && nopVet_(d); if (nk && CC.get(nk) === vet) return json_({ ok: true });
