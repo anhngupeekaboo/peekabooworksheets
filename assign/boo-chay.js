@@ -21,8 +21,9 @@
   function xoa() { clearTimeout(cho); chay.forEach(function (a) { a.onfinish = null; a.cancel(); }); chay = []; if (hop) hop.remove(); hop = null; }
   function rong() { return document.documentElement.clientWidth; }
   function dung(toi, ngu) {
+    var C = PKMon.chia(PKMon.tong(PKMon.be()), toi).reverse(); CO = Math.round(58 * (PKMon.lon ? PKMon.lon(C[0]) : 1));   /* Boo mới nhất nặng thêm thì chạy ra cũng to hơn */
     hop = document.createElement('div'); hop.className = 'bc' + (ngu ? ' nghi ngu' : ''); hop.setAttribute('aria-hidden', 'true');
-    PKMon.chia(PKMon.tong(PKMon.be()), toi).reverse().forEach(function (n) { var x = document.createElement('div'), y = document.createElement('div'); x.className = 'bc-c'; y.append(PKMon.boo(Math.min(n, PKMon.DAY - 1), 1, ngu || PKMon.doi() && 'd')); x.append(y); hop.append(x); }); document.body.append(hop);
+    C.forEach(function (n) { var x = document.createElement('div'), y = document.createElement('div'); x.className = 'bc-c'; x.style.width = x.style.height = CO + 'px'; y.append(PKMon.boo(Math.min(n, PKMon.DAY - 1), 1, ngu || PKMon.doi() && 'd')); x.append(y); hop.append(x); }); document.body.append(hop);
   }
   /* xếp hàng ở góc dưới phải, phía trên các nút */
   function xep() { [].forEach.call(hop.children, function (x, j) { x.style.transform = 'translate(' + (rong() - CO - 4 - j * (CO + 2)) + 'px,' + (innerHeight - CO - 72) + 'px)'; }); }

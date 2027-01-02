@@ -11,7 +11,7 @@
   function gon(s) { return String(s || '').split('·')[0].toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function tb(anh, t, nut) { app.innerHTML = '<div class="tb"><img src="../theme/boo/' + anh + '.png" alt=""><p>' + t + '</p>' + (nut ? '<button type="button" id="nt">' + nut[0] + '</button>' : '') + '</div>'; if (nut) $('nt').onclick = nut[1]; }
-  function cho() { return new Promise(function (ok) { var n = 0, t = setInterval(function () { if (window.PKMon && window.PKC || ++n > 80) { clearInterval(t); ok(); } }, 100); if (!window.PKMon) { var s = document.createElement('script'); s.src = '../assign/mon-boo.js?v=14'; document.head.append(s); } }); }
+  function cho() { return new Promise(function (ok) { var n = 0, t = setInterval(function () { if (window.PKMon && window.PKC || ++n > 80) { clearInterval(t); ok(); } }, 100); if (!window.PKMon) { var s = document.createElement('script'); s.src = '../assign/mon-boo.js?v=15'; document.head.append(s); } }); }
   /* cấp độ của lớp → tên lộ trình trong days.json */
   function lo(c) { var s = String(c.lop).toUpperCase().replace(/^\s*BỔ TRỢ\s+/, '').replace(/(\b[A-D])\d+\b.*$/, '$1').trim().toLowerCase().replace(/\s+/g, '-'), r = window.PKC ? PKC.road(c) : ''; return D[s + r] ? s + r : D[s] ? s : D['grf-' + s] ? 'grf-' + s : ''; }
   function lopCua(cls) {
