@@ -158,7 +158,8 @@ def block(b, i, ctx):
     if k == 'ways':      # viết lại câu công thức theo hai cách khác (kiểu Key word transformation): mỗi câu mẫu hai câu mới, từ khóa in hoa
         Q = [{'g': f'<span class="src">{e(o)}</span>' + PC.gap_html(e(t)) + f' <b class="kw">{key}</b>', 'ex': x} for o, *two in b['rows'] for key, t, x in two]
         assert 10 <= len(Q) <= 20, title
-        return card(tag, title, rub('🔁 Read the grey sentence. Complete the new sentence so that it means the same. Use the word in CAPITALS and do not change it. Write 1–5 words.')
+        KW = all(key == key.upper() for r in b['rows'] for key, _, _ in r[1:])   # từ khóa in hoa hay lời gợi ý
+        return card(tag, title, rub('🔁 Read the grey sentence. Complete the new sentence so that it means the same. Use the word in CAPITALS and do not change it. Write 1–5 words.' if KW else '💬 Read the grey sentence and the yellow tip. Then complete the better answer. Write ONE word in each gap.')
                     + f'<div class="qs wy" id="{i}"></div><div id="{i}f"></div>'), f'I45.set("{i}",{J(Q)});\n'
     if k in ('vt', 'mt', 'trans', 'seg', 'dic'):   # khối của bvn.py
         h, js = bvn.vt(b, ctx, voice) if k == 'vt' else bvn.mt(b, i) if k == 'mt' else bvn.trans(b, i) if k == 'trans' else bvn.segb(b, i) if k == 'seg' else bvn.dic(b, i, PC.gap_html)

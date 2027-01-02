@@ -32,20 +32,20 @@ post What would you put on a list for somebody who is new in your town and doesn
 pre You have three kinds of questions and 20 minutes. A good plan is ___. :: about six minutes for each, and two to check|nineteen minutes for the first one|no plan at all :: Chia đều thời gian.
 pre In “Which paragraph contains …?”, the answers are ___. :: not in the order of the passage|always in order|always in paragraph A :: Không theo thứ tự bài đọc.
 ---
-M a comparison between two areas in the same part of the country :: F :: So sánh <b>thị trấn</b> với <b>cả vùng Somerset</b>. {1}
-M an example of a person who passes on information while doing their job :: E :: <b>Người lái taxi</b>, thợ làm tóc vừa làm vừa chỉ dẫn. {2}
-M a list that somebody had to make before the work could begin :: D :: Jenny Hartnoll lập <b>danh sách khoảng 400 nhóm</b>. {3}
-M evidence from a large number of older studies :: C :: Gom <b>148 nghiên cứu</b>, hơn 300.000 người. {4}
-M a reason why doctors often can’t help lonely patients :: B :: Mỗi lượt khám chỉ có <b>mười phút</b>, và không có thuốc cho nỗi cô đơn. {5}
-Y Loneliness should be taken as seriously as other dangers to our health. :: YES :: Tác giả thấy lạ là ta cảnh báo về thuốc lá mà <b>im lặng</b> về cô đơn. {6}
-Y Taxi drivers in Frome are paid for their help as community connectors. :: NOT GIVEN :: Bài <b>không nói</b> họ có được trả tiền hay không. {7}
-Y The figures from Frome prove that friendship keeps people out of hospital. :: NO :: Tác giả nói số liệu này <b>không chứng minh</b> được nguyên nhân. {8}
-Y Other towns can simply copy the list from Frome. :: NO :: Mỗi nơi phải <b>tự làm danh sách</b> của mình. {9}
+M a comparison between two areas in the same part of the country :: F :: So sánh <b>thị trấn</b> với <b>cả vùng Somerset</b>.
+M an example of a person who passes on information while doing their job :: E :: <b>Người lái taxi</b>, thợ làm tóc vừa làm vừa chỉ dẫn.
+M a list that somebody had to make before the work could begin :: D :: Jenny Hartnoll lập <b>danh sách khoảng 400 nhóm</b>.
+M evidence from a large number of older studies :: C :: Gom <b>148 nghiên cứu</b>, hơn 300.000 người.
+M a reason why doctors often can’t help lonely patients :: B :: Mỗi lượt khám chỉ có <b>mười phút</b>, và không có thuốc cho nỗi cô đơn.
+Y Loneliness should be taken as seriously as other dangers to our health. :: YES :: Tác giả thấy lạ là ta cảnh báo về thuốc lá mà <b>im lặng</b> về cô đơn.
+Y Taxi drivers in Frome are paid for their help as community connectors. :: NOT GIVEN :: Bài <b>không nói</b> họ có được trả tiền hay không.
+Y The figures from Frome prove that friendship keeps people out of hospital. :: NO :: Tác giả nói số liệu này <b>không chứng minh</b> được nguyên nhân.
+Y Other towns can simply copy the list from Frome. :: NO :: Mỗi nơi phải <b>tự làm danh sách</b> của mình.
 H Questions 10–13
-C What did Helen Kingston notice about many of her patients? | They took too many pills. | They came too late. | Their real problem wasn’t a medical one. | They didn’t follow her advice. :: C :: Nhiều người bị coi là <b>một mớ triệu chứng</b>, còn vấn đề thật nằm ở chỗ khác. {10}
-C What does a health connector do? | sits down with a patient and makes a plan | checks the medicine of a patient | drives patients to hospital | writes bills for the doctor :: A :: Ngồi với bệnh nhân và hỏi <b>điều gì quan trọng với họ</b>, rồi cùng lên kế hoạch. {11}
-C Why does the writer mention the men who repair chairs? | to show that they earn a lot | to complain about old furniture | to explain how the town saves money | to show that friendship can grow while people are busy :: D :: Họ nói chuyện <b>trong lúc tay đang làm việc</b>. {12}
-C How does the writer feel about the initiative? | angry about the costs | hopeful, but careful | bored | completely convinced :: B :: Tác giả <b>thận trọng</b> với số liệu nhưng vẫn thấy đáng làm. {13}
+C What did Helen Kingston notice about many of her patients? | They took too many pills. | They came too late. | Their real problem wasn’t a medical one. | They didn’t follow her advice. :: C :: Nhiều người bị coi là <b>một mớ triệu chứng</b>, còn vấn đề thật nằm ở chỗ khác.
+C What does a health connector do? | sits down with a patient and makes a plan | checks the medicine of a patient | drives patients to hospital | writes bills for the doctor :: A :: Ngồi với bệnh nhân và hỏi <b>điều gì quan trọng với họ</b>, rồi cùng lên kế hoạch.
+C Why does the writer mention the men who repair chairs? | to show that they earn a lot | to complain about old furniture | to explain how the town saves money | to show that friendship can grow while people are busy :: D :: Họ nói chuyện <b>trong lúc tay đang làm việc</b>.
+C How does the writer feel about the initiative? | angry about the costs | hopeful, but careful | bored | completely convinced :: B :: Tác giả <b>thận trọng</b> với số liệu nhưng vẫn thấy đáng làm.
 ---
 [A] If you go to the doctor in Frome, a small town in the south-west of England, you may come home with a prescription for antibiotics. But you may also come home with the address of a choir. Or a walking stick, a pot of paint and the phone number of somebody called Derek. In Frome, people are a kind of medicine.
 [B] The story began in 2013, with a doctor who was running out of patience with her own job. {{10 Helen Kingston saw the same people again and again, and she had the impression that medicine had turned them into a bundle of symptoms. What was really wrong, in many cases, was something else: a husband who had died, a daughter who had moved away, a telephone that never rang.}} {{5 But what can you do about a silent telephone in ten minutes? That’s how long an ordinary visit to the doctor lasts, and there is no pill for an empty chair.}}

@@ -33,17 +33,17 @@ pre You have twenty minutes for thirteen questions. What do you do first? :: Ski
 pre The table has place names in the first column. How do they help you? :: I can find the right paragraph.|They’re the answers.|They don’t. :: Tên địa điểm giúp tìm đoạn.
 pre “It is sold for more than a ___ pounds” could be a trap if ___. :: there are two prices in the passage|pounds are heavy|you don’t like art :: Có thể có hai mức giá khác nhau.
 ---
-T Banksy started to use stencils because he could work faster with them. :: TRUE :: Khuôn tô giúp vẽ xong trong <b>vài phút</b>. {1}
-T The police found him under a lorry and took his paint away. :: FALSE :: Anh trốn dưới xe và <b>không bị phát hiện</b>. {2}
-T Banksy has been offered a job by a large museum. :: NOT GIVEN :: Bài <b>không nhắc</b> tới lời mời làm việc nào. {3}
-T His office tells people whether a picture is really one of his. :: TRUE :: Văn phòng Pest Control <b>xác nhận tranh thật</b>. {4}
+T Banksy started to use stencils because he could work faster with them. :: TRUE :: Khuôn tô giúp vẽ xong trong <b>vài phút</b>.
+T The police found him under a lorry and took his paint away. :: FALSE :: Anh trốn dưới xe và <b>không bị phát hiện</b>.
+T Banksy has been offered a job by a large museum. :: NOT GIVEN :: Bài <b>không nhắc</b> tới lời mời làm việc nào.
+T His office tells people whether a picture is really one of his. :: TRUE :: Văn phòng Pest Control <b>xác nhận tranh thật</b>.
 H Questions 5–9 · Four jokes and what became of them
-R <table class="qt2"><thead><tr><th>Where</th><th>What</th><th>What happened</th></tr></thead><tbody><tr><th>London, 2005</th><td>a stone that shows a hunter with a shopping [[trolley]]</td><td>It hung in a museum for [[three|3]] days.</td></tr><tr><th>New York, 2013</th><td>real canvases on a stall for [[60|sixty]] dollars each</td><td>It took hours to sell the first one.</td></tr><tr><th>Clacton, 2014</th><td>a mural of five grey [[pigeons|pigeon]]</td><td>The council had it removed.</td></tr><tr><th>Bristol, 2014</th><td>a couple with their phones</td><td>It was sold and saved a [[youth]] club.</td></tr></tbody></table> :: Người tiền sử đẩy <b>trolley</b>, xe đẩy siêu thị. {5} ;; Treo <b>three</b> ngày mới có người để ý. {6} ;; Mỗi bức chỉ <b>60</b> đô la. {7} ;; Năm con <b>pigeons</b>, bồ câu. {8} ;; Cứu câu lạc bộ <b>youth</b>, thanh thiếu niên. {9}
+R <table class="qt2"><thead><tr><th>Where</th><th>What</th><th>What happened</th></tr></thead><tbody><tr><th>London, 2005</th><td>a stone that shows a hunter with a shopping [[trolley]]</td><td>It hung in a museum for [[three|3]] days.</td></tr><tr><th>New York, 2013</th><td>real canvases on a stall for [[60|sixty]] dollars each</td><td>It took hours to sell the first one.</td></tr><tr><th>Clacton, 2014</th><td>a mural of five grey [[pigeons|pigeon]]</td><td>The council had it removed.</td></tr><tr><th>Bristol, 2014</th><td>a couple with their phones</td><td>It was sold and saved a [[youth]] club.</td></tr></tbody></table> :: Người tiền sử đẩy <b>trolley</b>, xe đẩy siêu thị. {5} ;; Treo <b>three</b> ngày mới có người để ý. {6} ;; Mỗi bức chỉ <b>60</b> đô la. {7} ;; Năm con <b>pigeons</b>, bồ câu. {8} ;; Cứu câu lạc bộ <b>youth</b>, thanh thiếu niên.
 H Questions 10–13 · One evening in October 2018
-N A picture of a girl with a [[balloon]] is sold for over a million pounds. :: Tranh cô bé và quả <b>balloon</b>. {10}
-N ⬇ An alarm goes off inside the [[frame]]. :: Chuông reo trong <b>frame</b>, khung tranh. {11}
-N ⬇ A hidden machine cuts the picture into long [[strips|strip]]. :: Cắt thành những <b>strips</b>, dải dài. {12}
-N ⬇ The machine stops too early, and the [[buyer]] decides to keep what is left. :: <b>Buyer</b>, người mua, vẫn giữ tranh. {13}
+N A picture of a girl with a [[balloon]] is sold for over a million pounds. :: Tranh cô bé và quả <b>balloon</b>.
+N ⬇ An alarm goes off inside the [[frame]]. :: Chuông reo trong <b>frame</b>, khung tranh.
+N ⬇ A hidden machine cuts the picture into long [[strips|strip]]. :: Cắt thành những <b>strips</b>, dải dài.
+N ⬇ The machine stops too early, and the [[buyer]] decides to keep what is left. :: <b>Buyer</b>, người mua, vẫn giữ tranh.
 ---
 [A] He’s one of the most renowned artists in the world, and he could be standing behind you in the queue for bread. His pictures have appeared on walls from Bristol to Bethlehem. He has made a film, opened a theme park in which nobody was supposed to have fun, and sent whole cities hunting for rats. What he has never done is show his face in public. He calls himself Banksy, and newspapers have been trying for years to find out more.
 [B] The reason for the secrecy was simple at first. Painting on other people’s walls is against the law. As a young man, he says, he was terribly slow, and he was nearly caught again and again. {{2 One night, the police arrived, his friends ran, and he crawled under a lorry and stayed there for over an hour, covered in oil, until the officers had gone.}} {{1 While he was lying there, he stared at some numbers that had been sprayed on the metal with the help of a stencil, a sheet with holes in the shape of letters. That was it, he thought. He could cut his pictures out at home and be finished in the street within minutes.}}

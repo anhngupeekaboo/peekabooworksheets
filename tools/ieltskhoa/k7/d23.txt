@@ -229,12 +229,12 @@ rub Do the statements agree with the information in the passage? Choose TRUE, FA
 post Did you finish Passage 1 in 20 minutes? Which question took too long?
 pre If you can’t find anything about a statement in the passage, the answer is ___. :: NOT GIVEN|FALSE|TRUE :: Bài không nhắc tới: NOT GIVEN.
 ---
-T After the war, people moved into areas in which beavers were already living. :: TRUE :: Người dân chuyển tới nơi <b>hải ly sống từ nhiều đời</b>. {1}
-T The department wanted to get rid of the beavers because they were useless. :: FALSE :: Họ coi hải ly là <b>rất có ích</b>. {2}
-T The journey with horses and mules took several days. :: TRUE :: Đi bằng ngựa và la <b>mất nhiều ngày</b>. {3}
-T Heter had been a pilot during the war. :: NOT GIVEN :: Bài <b>không nói</b> trong chiến tranh ông làm gì. {4}
-T Geronimo was the youngest beaver in the experiment. :: FALSE :: Nó là một con hải ly đực <b>già</b>. {5}
-T One of the beavers died because its parachute failed to open. :: FALSE :: Nó <b>chui ra khỏi thùng</b> rồi rơi, không phải do dù. {6}
+T After the war, people moved into areas in which beavers were already living. :: TRUE :: Người dân chuyển tới nơi <b>hải ly sống từ nhiều đời</b>.
+T The department wanted to get rid of the beavers because they were useless. :: FALSE :: Họ coi hải ly là <b>rất có ích</b>.
+T The journey with horses and mules took several days. :: TRUE :: Đi bằng ngựa và la <b>mất nhiều ngày</b>.
+T Heter had been a pilot during the war. :: NOT GIVEN :: Bài <b>không nói</b> trong chiến tranh ông làm gì.
+T Geronimo was the youngest beaver in the experiment. :: FALSE :: Nó là một con hải ly đực <b>già</b>.
+T One of the beavers died because its parachute failed to open. :: FALSE :: Nó <b>chui ra khỏi thùng</b> rồi rơi, không phải do dù.
 H Questions 7–13
 P Complete the notes. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.
 H Transport by horse and mule
@@ -313,10 +313,10 @@ rub Choose the correct letter, A, B, C or D.
 post Should anybody be allowed to earn money with the Moon? Why, or why not?
 pre A “treaty” is ___. :: an agreement between countries|a kind of spacecraft|a piece of land :: Hiệp ước giữa các quốc gia.
 ---
-C Why does the writer mention the birthday present? | to show that the Moon is getting more expensive | to introduce the question of ownership | to recommend an unusual gift | to complain about an aunt :: B :: Món quà dẫn vào câu hỏi <b>mặt trăng thuộc về ai</b>. {1}
-C What does Dennis Hope believe? | The treaty is not valid any more. | The Moon was a gift to his family. | The treaty says nothing about private persons. | Governments should buy land from him. :: C :: Ông cho rằng hiệp ước <b>chỉ nói tới quốc gia</b>. {2}
-C What did the astronauts’ flag mean, according to the writer? | It was a sign that they had been there. | It gave their country the right to return. | It was against the treaty. | It was a present to all mankind. :: A :: Lá cờ <b>chỉ cho biết họ đã tới</b>. {3}
-C What does the comparison with fish show? | The sea is easier to control than space. | One can own a thing without owning the place that it comes from. | Fishermen need stricter laws. | Water on the Moon is as valuable as food. :: B :: Bắt được cá là của mình, nhưng <b>biển thì không</b>. {4}
+C Why does the writer mention the birthday present? | to show that the Moon is getting more expensive | to introduce the question of ownership | to recommend an unusual gift | to complain about an aunt :: B :: Món quà dẫn vào câu hỏi <b>mặt trăng thuộc về ai</b>.
+C What does Dennis Hope believe? | The treaty is not valid any more. | The Moon was a gift to his family. | The treaty says nothing about private persons. | Governments should buy land from him. :: C :: Ông cho rằng hiệp ước <b>chỉ nói tới quốc gia</b>.
+C What did the astronauts’ flag mean, according to the writer? | It was a sign that they had been there. | It gave their country the right to return. | It was against the treaty. | It was a present to all mankind. :: A :: Lá cờ <b>chỉ cho biết họ đã tới</b>.
+C What does the comparison with fish show? | The sea is easier to control than space. | One can own a thing without owning the place that it comes from. | Fishermen need stricter laws. | Water on the Moon is as valuable as food. :: B :: Bắt được cá là của mình, nhưng <b>biển thì không</b>.
 H Questions 5–9
 P Complete the summary using the list of words, A–I. Write the correct letter in each gap.
 N A. &nbsp;metal &nbsp; B. &nbsp;ice &nbsp; C. &nbsp;weapons
@@ -324,11 +324,11 @@ N D. &nbsp;tourists &nbsp; E. &nbsp;south &nbsp; F. &nbsp;fuel
 N G. &nbsp;signatures &nbsp; H. &nbsp;oceans &nbsp; I. &nbsp;north
 P <b>Why the question has become urgent</b> The treaty of 1967 was written to keep [[C]] out of space, and it says little about business. A second agreement from 1979 tried to fill the gap, but it collected very few [[G]]. Meanwhile, scientists have found [[B]] in dark craters near the Moon’s [[E]] pole. It could be used for drinking, and it could be turned into [[F]] for journeys to other planets. :: Hiệp ước 1967 ra đời để chặn <b>vũ khí</b>. ;; Thỏa thuận 1979 có rất ít <b>chữ ký</b>. ;; Trong hố tối có <b>băng</b>. ;; Gần cực <b>Nam</b>. ;; Có thể làm <b>nhiên liệu</b>.
 H Questions 10–14 · YES, NO or NOT GIVEN
-Y Lunar Embassy has had very few customers. :: NO :: Họ khoe đã bán <b>hàng trăm triệu mẫu</b>. {10}
-Y The law that was passed in America in 2015 leaves important questions open. :: YES :: Ai tới trước, lấy bao nhiêu: <b>chưa ai trả lời</b>. {11}
-Y Luxembourg is going to send its own astronauts to the Moon. :: NOT GIVEN :: Bài <b>không nói</b> về phi hành gia Luxembourg. {12}
-Y Companies that explore space should be forbidden to make a profit. :: NO :: Tác giả <b>không phản đối</b> việc kiếm lời. {13}
-Y Rules should be agreed on before the mining begins. :: YES :: Luật chơi phải có <b>trước khi trận đấu bắt đầu</b>. {14}
+Y Lunar Embassy has had very few customers. :: NO :: Họ khoe đã bán <b>hàng trăm triệu mẫu</b>.
+Y The law that was passed in America in 2015 leaves important questions open. :: YES :: Ai tới trước, lấy bao nhiêu: <b>chưa ai trả lời</b>.
+Y Luxembourg is going to send its own astronauts to the Moon. :: NOT GIVEN :: Bài <b>không nói</b> về phi hành gia Luxembourg.
+Y Companies that explore space should be forbidden to make a profit. :: NO :: Tác giả <b>không phản đối</b> việc kiếm lời.
+Y Rules should be agreed on before the mining begins. :: YES :: Luật chơi phải có <b>trước khi trận đấu bắt đầu</b>.
 ---
 [A] For my fortieth birthday, my aunt gave me a piece of land. It’s a little smaller than a football pitch, it’s very quiet, and the view of the Earth is said to be magnificent. Unfortunately, it’s on the Moon. She’d paid some thirty dollars for it, and she’d received a beautiful certificate with my name on it. I thanked her, I hung it up in the bathroom, and {{1 then I began to wonder whether she’d bought it from somebody who was allowed to sell it.}}
 [B] The company is called Lunar Embassy, and it belongs to an American, Dennis Hope. In 1980, he wrote to the United Nations and informed them that the Moon was his. He also asked them to let him know if they had any objections. He never got an answer, and he took the silence for a yes. Since then, {{10 he claims to have sold more than 600 million acres to people all over the world}}, and several competitors have sold the same land again. As a business idea, it’s brilliant: the goods never run out, and no customer has ever come back to complain about the neighbours.

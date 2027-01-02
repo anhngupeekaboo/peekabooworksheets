@@ -34,21 +34,21 @@ pre NOT GIVEN means that ___. :: the passage doesn’t tell us|the passage says 
 pre The flow-chart shows steps. Where will you find the answers? :: in the same order in the passage|only in the last paragraph|in the title :: Theo thứ tự trong bài.
 ---
 H Questions 1–5
-T Before 1937, customers in Goldman’s shops had to carry their goods. :: TRUE :: Họ dùng <b>baskets</b> trên tay. {1}
-T Goldman got his idea from another shop owner. :: FALSE :: Ý tưởng đến từ một <b>folding chair</b> trong văn phòng ông. {2}
-T Fred Young was paid well for his work on the first trolley. :: NOT GIVEN :: Bài chỉ nói Young là thợ máy, <b>không nói tiền công</b>. {3}
-T On the first day, most customers were keen to try the trolleys. :: FALSE :: Hầu như <b>không ai</b> dùng. {4}
-T Some young women compared the trolley with something for babies. :: TRUE :: Họ nói đã đẩy đủ <b>baby carriages</b>. {5}
+T Before 1937, customers in Goldman’s shops had to carry their goods. :: TRUE :: Họ dùng <b>baskets</b> trên tay.
+T Goldman got his idea from another shop owner. :: FALSE :: Ý tưởng đến từ một <b>folding chair</b> trong văn phòng ông.
+T Fred Young was paid well for his work on the first trolley. :: NOT GIVEN :: Bài chỉ nói Young là thợ máy, <b>không nói tiền công</b>.
+T On the first day, most customers were keen to try the trolleys. :: FALSE :: Hầu như <b>không ai</b> dùng.
+T Some young women compared the trolley with something for babies. :: TRUE :: Họ nói đã đẩy đủ <b>baby carriages</b>.
 H Questions 6–10 · How the trolley became a success
-N People refused to use the trolleys. [[Men|men]] thought that they would look weak. :: <b>Men</b> sợ trông yếu đuối. {6}
-N ↓ Goldman paid people of different ages to push trolleys. They looked like real [[shoppers]]. :: Diễn viên giả làm <b>shoppers</b>. {7}
-N ↓ A woman stood at the [[entrance]] and offered trolleys to everybody. :: Một cô đứng ở <b>entrance</b>. {8}
-N ↓ The trolleys caught on, and other shops had to wait for [[years]]. :: Danh sách chờ dài tới bảy <b>years</b>. {9}
-N ↓ New supermarkets were built with wider [[aisles]]. :: Lối đi <b>aisles</b> được làm rộng hơn. {10}
+N People refused to use the trolleys. [[Men|men]] thought that they would look weak. :: <b>Men</b> sợ trông yếu đuối.
+N ↓ Goldman paid people of different ages to push trolleys. They looked like real [[shoppers]]. :: Diễn viên giả làm <b>shoppers</b>.
+N ↓ A woman stood at the [[entrance]] and offered trolleys to everybody. :: Một cô đứng ở <b>entrance</b>.
+N ↓ The trolleys caught on, and other shops had to wait for [[years]]. :: Danh sách chờ dài tới bảy <b>years</b>.
+N ↓ New supermarkets were built with wider [[aisles]]. :: Lối đi <b>aisles</b> được làm rộng hơn.
 H Questions 11–13
-C What was the advantage of Orla Watson’s trolley? | It was much cheaper. | It could carry children. | It took up less space. | It had better wheels. :: C :: Các xe lồng vào nhau nên <b>tốn ít chỗ</b>. {11}
-C What does the writer say about large trolleys? | They break more easily. | They make people buy more. | They are only used in America. | Customers complain about them. :: B :: Xe to gấp đôi thì người ta <b>mua nhiều hơn</b>. {12}
-C What is the writer’s main point in the last paragraph? | Goldman was not a kind man. | Trolleys will soon disappear. | People want to know who invented the trolley. | A good idea sometimes needs help before people accept it. :: D :: Ý hay vẫn cần <b>được giúp</b> thì người ta mới chấp nhận. {13}
+C What was the advantage of Orla Watson’s trolley? | It was much cheaper. | It could carry children. | It took up less space. | It had better wheels. :: C :: Các xe lồng vào nhau nên <b>tốn ít chỗ</b>.
+C What does the writer say about large trolleys? | They break more easily. | They make people buy more. | They are only used in America. | Customers complain about them. :: B :: Xe to gấp đôi thì người ta <b>mua nhiều hơn</b>.
+C What is the writer’s main point in the last paragraph? | Goldman was not a kind man. | Trolleys will soon disappear. | People want to know who invented the trolley. | A good idea sometimes needs help before people accept it. :: D :: Ý hay vẫn cần <b>được giúp</b> thì người ta mới chấp nhận.
 ---
 [A] In the 1930s, Sylvan Goldman owned a chain of supermarkets in Oklahoma City, and he had a problem. His shops were modern, and his prices were low, but his customers stopped shopping much too early. The reason was simple. {{1 They carried everything in a basket on one arm}}, and when the basket was heavy, they went to the checkout. Goldman watched them every day and asked himself how he could persuade them to go on.
 [B] One evening in 1936, he was sitting in his office, tired and out of ideas, when {{2 he noticed an ordinary folding chair}}. He imagined it with wheels under its legs and a basket on its seat. {{3 Together with a mechanic called Fred Young}}, he spent months on a frame which could hold two baskets, one above the other, and which could be folded when nobody needed it. The first models had a bad habit. If you pushed them a little too hard, they closed like a book, with the eggs inside.

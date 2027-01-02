@@ -236,12 +236,12 @@ rub Do the statements agree with the information in the passage? Choose TRUE, FA
 post Did you finish Passage 1 in 20 minutes? Which question took too long?
 pre The answer is NOT GIVEN if the passage ___. :: says nothing about it|says the opposite|uses other words :: Bài không nhắc tới.
 ---
-T The company’s earliest products were made for artists. :: FALSE :: Lúc đầu họ bán <b>bột màu cho chuồng trại</b> và màu đen. {1}
-T The new chalk improved the air in classrooms. :: TRUE :: Phấn mới <b>ít bụi</b>, trước đó giáo viên bị ho. {2}
-T Alice Binney had worked in a school. :: TRUE :: Bà từng là <b>giáo viên</b>. {3}
-T Alice Binney chose the eight colours of the first box. :: NOT GIVEN :: Bài chỉ nói bà đặt <b>tên</b>, không nói ai chọn màu. {4}
-T “Flesh” was the first colour to get a new name. :: FALSE :: <b>Prussian blue</b> đổi tên trước, năm 1958. {5}
-T Nobody has ever made more crayons than Emerson Moser. :: NOT GIVEN :: Bài cho biết số bút ông làm, <b>không so với người khác</b>. {6}
+T The company’s earliest products were made for artists. :: FALSE :: Lúc đầu họ bán <b>bột màu cho chuồng trại</b> và màu đen.
+T The new chalk improved the air in classrooms. :: TRUE :: Phấn mới <b>ít bụi</b>, trước đó giáo viên bị ho.
+T Alice Binney had worked in a school. :: TRUE :: Bà từng là <b>giáo viên</b>.
+T Alice Binney chose the eight colours of the first box. :: NOT GIVEN :: Bài chỉ nói bà đặt <b>tên</b>, không nói ai chọn màu.
+T “Flesh” was the first colour to get a new name. :: FALSE :: <b>Prussian blue</b> đổi tên trước, năm 1958.
+T Nobody has ever made more crayons than Emerson Moser. :: NOT GIVEN :: Bài cho biết số bút ông làm, <b>không so với người khác</b>.
 H Questions 7–13
 P Complete the notes. Choose ONE WORD ONLY from the passage for each answer.
 H The name of the crayons
@@ -290,9 +290,9 @@ N In Edina, most parents said that their children were [[easier]] to live with. 
 N The students in Seattle went to [[bed]] at about the same time as before. :: Giờ đi <b>bed</b> gần như không đổi.
 N In one school in Seattle, fewer students were [[absent|late]] in the first lesson. :: Ít người <b>absent</b> hoặc late hơn.
 H Questions 11–13
-C What was usually the most difficult problem for a district? | the results of the sports teams | the school buses | jobs after school | the teachers’ lunch break :: B :: Khó nhất là sắp xếp <b>xe buýt</b>. {11}
-C Why were the researchers in Seattle careful about the better marks? | The exams had become easier. | The students had cheated. | The marks were given by teachers who knew about the change. | Only two students had improved. :: C :: Giáo viên <b>biết về sự thay đổi</b> nên có thể chấm rộng tay hơn. {12}
-C What did the opponents of the new law in California say? | Every town should decide for itself. | Young people should go to bed earlier. | The law came too late. | Schools should be open at night. :: A :: Họ muốn <b>từng địa phương tự quyết</b>. {13}
+C What was usually the most difficult problem for a district? | the results of the sports teams | the school buses | jobs after school | the teachers’ lunch break :: B :: Khó nhất là sắp xếp <b>xe buýt</b>.
+C Why were the researchers in Seattle careful about the better marks? | The exams had become easier. | The students had cheated. | The marks were given by teachers who knew about the change. | Only two students had improved. :: C :: Giáo viên <b>biết về sự thay đổi</b> nên có thể chấm rộng tay hơn.
+C What did the opponents of the new law in California say? | Every town should decide for itself. | Young people should go to bed earlier. | The law came too late. | Schools should be open at night. :: A :: Họ muốn <b>từng địa phương tự quyết</b>.
 ---
 [A] It’s twenty past seven in the morning. The sun isn’t up yet, and a teacher is explaining the French Revolution to thirty pairs of half-closed eyes. For generations, adults have looked at this scene and made the same assumption: teenagers are lazy, and they’d be fine if they went to bed on time. It took a group of scientists, a lot of wires and many long nights to find out that the adults were wrong.
 [B] In 1975, a student called Mary Carskadon helped to run an unusual summer camp at Stanford University. During the day, the children played games. At night, they were connected to machines that recorded their sleep. They were between ten and twelve years old, and they came back for several summers, so the researchers could watch them grow up. {{6 Everybody, including Carskadon, was convinced that they would need less and less sleep with each year.}} {{1 It didn’t happen. Whether they were twelve or sixteen, they slept for about nine hours if nobody woke them.}}
@@ -308,16 +308,16 @@ rub The passage has seven paragraphs, A–G. Which paragraph contains the follow
 post Do you have a lucky colour or a lucky object? Does it work?
 pre If scientists “repeat” an experiment, they want to know if ___. :: the result is the same|the coffee is ready|the first team was famous :: Kiểm tra kết quả có lặp lại không.
 ---
-M an experiment in which people were shown two versions of the same event :: C :: Cùng một trận đấu, chỉ <b>đổi màu áo</b> trên video. {1}
-M a reason why some experiments remain unknown :: E :: Kết quả “không có gì” thường <b>nằm trong ngăn kéo</b>. {2}
-M how it was decided who would wear which colour :: B :: Màu áo được chia <b>ngẫu nhiên</b>. {3}
-M a technical change in the way points are counted :: F :: Từ 2012 có <b>cảm biến điện tử</b>. {4}
-M a personal memory of sporting failure :: A :: Tác giả kể đội của mình <b>thua liên tục</b>. {5}
+M an experiment in which people were shown two versions of the same event :: C :: Cùng một trận đấu, chỉ <b>đổi màu áo</b> trên video.
+M a reason why some experiments remain unknown :: E :: Kết quả “không có gì” thường <b>nằm trong ngăn kéo</b>.
+M how it was decided who would wear which colour :: B :: Màu áo được chia <b>ngẫu nhiên</b>.
+M a technical change in the way points are counted :: F :: Từ 2012 có <b>cảm biến điện tử</b>.
+M a personal memory of sporting failure :: A :: Tác giả kể đội của mình <b>thua liên tục</b>.
 H Questions 6–9 · YES, NO or NOT GIVEN
-Y The scientists who published the study in 2005 worked carelessly. :: NO :: Tác giả khen nghiên cứu đó <b>cẩn thận</b>. {6}
-Y Newspapers should also report on studies that correct a famous result. :: YES :: Tác giả mong việc đính chính cũng được <b>lên trang nhất</b>. {7}
-Y Sports shirts in red cost more than shirts in other colours. :: NOT GIVEN :: Bài <b>không nói gì</b> về giá áo. {8}
-Y Colours have no influence on people at all. :: NO :: Tác giả nói rõ là mình <b>không khẳng định</b> điều đó. {9}
+Y The scientists who published the study in 2005 worked carelessly. :: NO :: Tác giả khen nghiên cứu đó <b>cẩn thận</b>.
+Y Newspapers should also report on studies that correct a famous result. :: YES :: Tác giả mong việc đính chính cũng được <b>lên trang nhất</b>.
+Y Sports shirts in red cost more than shirts in other colours. :: NOT GIVEN :: Bài <b>không nói gì</b> về giá áo.
+Y Colours have no influence on people at all. :: NO :: Tác giả nói rõ là mình <b>không khẳng định</b> điều đó.
 H Questions 10–14
 P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
 P In 2005, scientists reported that fighters in red, who had received their colour by [[chance]], won more often. Two years later, another team claimed that a red [[cover]] made people do worse in a test. But in later studies, this effect became [[smaller]]. In the sports themselves, red no longer helps. Today, electronic [[sensors]] count many of the points, and the personal opinion of the [[referee]] is less important than it used to be. :: Màu áo được chia bằng <b>chance</b>, ngẫu nhiên. ;; Một cái bìa, <b>cover</b>, màu đỏ trước bài kiểm tra. ;; Ở các nghiên cứu sau, tác động <b>smaller</b> dần. ;; <b>Sensors</b> trong áo ghi lại cú đá. ;; Ý kiến riêng của <b>referee</b> ít quan trọng hơn trước.

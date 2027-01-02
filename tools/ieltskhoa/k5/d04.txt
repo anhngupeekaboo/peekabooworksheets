@@ -33,18 +33,18 @@ pre In Matching information, the questions are ___. :: not in the order of the p
 pre Which questions should you do first? :: the summary, because it is in one place|Matching information, always|the last one only :: Làm tóm tắt trước để hiểu bài.
 pre “Limestone” is a kind of ___. :: rock|fruit|boat :: đá vôi.
 ---
-M a description of what the money looks like :: B :: <b>Round</b>, có lỗ ở giữa như bánh doughnut. {1}
-M an order that people first did not follow :: F :: Người Đức ra lệnh <b>sửa đường</b> mà không ai làm. {2}
-M a comparison with the way in which modern countries keep their gold :: G :: Vàng ở New York được <b>chuyển từ kệ này sang kệ khác</b>. {3}
-M the reason why some stones have a lower value than others :: E :: Đá làm bằng dụng cụ sắt <b>dễ kiếm hơn</b> nên giá trị thấp hơn. {4}
-M the story of money which nobody alive had ever seen :: D :: Tảng đá <b>dưới đáy biển</b>. {5}
+M a description of what the money looks like :: B :: <b>Round</b>, có lỗ ở giữa như bánh doughnut.
+M an order that people first did not follow :: F :: Người Đức ra lệnh <b>sửa đường</b> mà không ai làm.
+M a comparison with the way in which modern countries keep their gold :: G :: Vàng ở New York được <b>chuyển từ kệ này sang kệ khác</b>.
+M the reason why some stones have a lower value than others :: E :: Đá làm bằng dụng cụ sắt <b>dễ kiếm hơn</b> nên giá trị thấp hơn.
+M the story of money which nobody alive had ever seen :: D :: Tảng đá <b>dưới đáy biển</b>.
 H Questions 6–10
 P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
-P The stones came from Palau, because there was no limestone on Yap. Workers used tools made of [[shells|shell]] and put a [[pole]] through the hole to carry the stones. The way home was dangerous, and some men were killed by [[storms]]. In 1871, an Irish captain called O’Keefe brought modern tools made of [[iron]]. In exchange, he received dried [[coconut]], which he sold in Asia. :: Dụng cụ làm bằng <b>shells</b>. ;; Xỏ một cây <b>pole</b> qua lỗ. ;; Nhiều người chết vì <b>storms</b>. ;; Dụng cụ bằng <b>iron</b>. ;; Đổi lấy <b>coconut</b> khô. {6}
+P The stones came from Palau, because there was no limestone on Yap. Workers used tools made of [[shells|shell]] and put a [[pole]] through the hole to carry the stones. The way home was dangerous, and some men were killed by [[storms]]. In 1871, an Irish captain called O’Keefe brought modern tools made of [[iron]]. In exchange, he received dried [[coconut]], which he sold in Asia. :: Dụng cụ làm bằng <b>shells</b>. ;; Xỏ một cây <b>pole</b> qua lỗ. ;; Nhiều người chết vì <b>storms</b>. ;; Dụng cụ bằng <b>iron</b>. ;; Đổi lấy <b>coconut</b> khô.
 H Questions 11–13 · YES, NO or NOT GIVEN
-Y The system of Yap only worked because the people knew each other. :: YES :: Trên đảo nhỏ, <b>ai cũng biết</b> đá của ai; tác giả nói đó là điều kiện để nó hoạt động. {11}
-Y The people of Yap were foolish to believe in money at the bottom of the sea. :: NO :: Tác giả nói <b>không có gì ngớ ngẩn</b>. {12}
-Y The people of Yap should use their stones again for everyday shopping. :: NOT GIVEN :: Tác giả chỉ kể ngày nay họ dùng đô la, <b>không nêu ý kiến</b> nên quay lại. {13}
+Y The system of Yap only worked because the people knew each other. :: YES :: Trên đảo nhỏ, <b>ai cũng biết</b> đá của ai; tác giả nói đó là điều kiện để nó hoạt động.
+Y The people of Yap were foolish to believe in money at the bottom of the sea. :: NO :: Tác giả nói <b>không có gì ngớ ngẩn</b>.
+Y The people of Yap should use their stones again for everyday shopping. :: NOT GIVEN :: Tác giả chỉ kể ngày nay họ dùng đô la, <b>không nêu ý kiến</b> nên quay lại.
 ---
 [A] What would you do if your money was too heavy to lift? On Yap, a small group of islands in the western Pacific, people have lived with this problem for centuries, and they have never seen it as a problem at all. Some of their coins stand in front of houses, others along village paths, and a few lie in the forest with flowers growing on them. Nobody locks them up. Nobody needs to.
 [B] The money of Yap is made of stone. {{1 The pieces are round and flat, with a hole in the middle, a little like a doughnut.}} The smallest would fit on a plate, but the largest are more than three metres high and weigh as much as several cars. The value of a stone depends on its size and beauty, but also on its story. A stone that was brought home by a famous sailor is worth more than its bigger neighbour, about which there is nothing to tell.

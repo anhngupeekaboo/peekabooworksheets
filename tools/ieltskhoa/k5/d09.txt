@@ -33,21 +33,21 @@ pre A “code” is ___. :: a system of signs with a meaning|a kind of lunch|a t
 pre In sentence completion, the answer must fit ___. :: the meaning and the grammar|only the meaning|only the grammar :: Đúng nghĩa và đúng ngữ pháp.
 pre You have 20 minutes. If you can’t find an answer after two minutes, ___. :: guess, mark it and go on|stop and cry|start again from paragraph A :: Đoán rồi đi tiếp.
 ---
-M an explanation of the signs on the boxes :: C :: Màu sắc, chữ và số trên nắp là <b>mã</b>. {1}
-M a reason why people don’t simply carry their own lunch :: A :: Tàu <b>quá đông</b> và đồ ăn chưa nấu xong. {2}
-M an example of an important visitor who had to follow the timetable :: F :: Hoàng tử Anh phải gặp họ <b>đúng giờ nghỉ</b>. {3}
-M the way in which the money is shared :: E :: Ai cũng nhận <b>gần như bằng nhau</b>. {4}
-M how the business began :: B :: Năm <b>1890</b>, một nhân viên ngân hàng muốn ăn cơm nhà. {5}
+M an explanation of the signs on the boxes :: C :: Màu sắc, chữ và số trên nắp là <b>mã</b>.
+M a reason why people don’t simply carry their own lunch :: A :: Tàu <b>quá đông</b> và đồ ăn chưa nấu xong.
+M an example of an important visitor who had to follow the timetable :: F :: Hoàng tử Anh phải gặp họ <b>đúng giờ nghỉ</b>.
+M the way in which the money is shared :: E :: Ai cũng nhận <b>gần như bằng nhau</b>.
+M how the business began :: B :: Năm <b>1890</b>, một nhân viên ngân hàng muốn ăn cơm nhà.
 H Questions 6–10 · TRUE, FALSE or NOT GIVEN
-T Most customers of the dabbawalas are tourists. :: FALSE :: Khách là <b>nhân viên văn phòng</b> và học sinh. {6}
-T One box is usually carried by several different men. :: TRUE :: Mỗi hộp <b>qua tay bốn hoặc năm người</b>. {7}
-T Dabbawalas must pass a reading test before they start. :: FALSE :: Nhiều người <b>chỉ đi học vài năm</b>, chỉ cần học mã trong vài tháng. {8}
-T The company has tried to export its system to other countries. :: NOT GIVEN :: Bài chỉ nói các trường kinh doanh <b>tới tham quan</b>. {9}
-T The figure of one mistake in six million deliveries has been proved. :: FALSE :: Con số đó <b>chưa ai kiểm chứng</b>. {10}
+T Most customers of the dabbawalas are tourists. :: FALSE :: Khách là <b>nhân viên văn phòng</b> và học sinh.
+T One box is usually carried by several different men. :: TRUE :: Mỗi hộp <b>qua tay bốn hoặc năm người</b>.
+T Dabbawalas must pass a reading test before they start. :: FALSE :: Nhiều người <b>chỉ đi học vài năm</b>, chỉ cần học mã trong vài tháng.
+T The company has tried to export its system to other countries. :: NOT GIVEN :: Bài chỉ nói các trường kinh doanh <b>tới tham quan</b>.
+T The figure of one mistake in six million deliveries has been proved. :: FALSE :: Con số đó <b>chưa ai kiểm chứng</b>.
 H Questions 11–13 · Choose ONE WORD ONLY from the passage
-N Every dabbawala has to wear a white [[cap]]. :: Mũ trắng: <b>cap</b>. {11}
-N If somebody is late, the [[train]] will not wait. :: Tàu chỉ dừng vài chục giây: <b>train</b>. {12}
-N In the afternoon, the [[empty]] boxes travel home again. :: Hộp <b>empty</b> được đưa về. {13}
+N Every dabbawala has to wear a white [[cap]]. :: Mũ trắng: <b>cap</b>.
+N If somebody is late, the [[train]] will not wait. :: Tàu chỉ dừng vài chục giây: <b>train</b>.
+N In the afternoon, the [[empty]] boxes travel home again. :: Hộp <b>empty</b> được đưa về.
 ---
 [A] Shortly before one o’clock, something wonderful happens in thousands of offices in Mumbai. The door opens, and a man in white puts a round metal box on the table. Inside, there are rice, vegetables and bread, still warm, cooked by a mother, a wife or a husband on the other side of the city. {{2 You may wonder why people don’t bring their lunch themselves. But the first trains leave early in the morning, long before anything is ready, and they are so full that there is hardly room for your own feet, let alone for a bag of hot soup.}}
 [B] The men in white are called dabbawalas, which means something like “those who carry the box”. {{5 Their story began in 1890, when a banker, tired of eating badly, paid a young man to fetch his lunch from home. His colleagues noticed the smell. Soon a man called Mahadeo Bachche had about a hundred carriers.}} Today, there are around 5,000 of them, and they deliver up to 200,000 boxes a day, {{6 mostly to office workers, but also to schoolchildren}}. At first, everything was carried on wooden trays on the head. Bicycles and trains have been added since then, but not very much else.

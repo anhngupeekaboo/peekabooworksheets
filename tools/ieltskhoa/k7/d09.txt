@@ -33,16 +33,16 @@ pre “an expression used by people who …” You should look for ___. :: words
 pre In a summary, the missing word must fit the grammar and ___. :: be in the passage|have six letters|be a name :: Phải có trong bài.
 ---
 P Which paragraph contains the following information? Write the correct letter, A–H.
-M a warning that a result should be read with care :: G :: Chỉ có <b>mười ba người</b> đo lại. {1}
-M how a device works out where it is :: C :: Tính từ tín hiệu của ít nhất <b>bốn vệ tinh</b>. {2}
-M a natural event that may explain an old mistake :: F :: <b>Đá bọt</b> núi lửa trôi trên biển. {3}
-M an expression that is used by people who look after a desert :: B :: Kiểm lâm gọi là <b>“death by GPS”</b>. {4}
+M a warning that a result should be read with care :: G :: Chỉ có <b>mười ba người</b> đo lại.
+M how a device works out where it is :: C :: Tính từ tín hiệu của ít nhất <b>bốn vệ tinh</b>.
+M a natural event that may explain an old mistake :: F :: <b>Đá bọt</b> núi lửa trôi trên biển.
+M an expression that is used by people who look after a desert :: B :: Kiểm lâm gọi là <b>“death by GPS”</b>.
 H Questions 5–9
-T The three students were able to drive their car back to the road. :: FALSE :: Họ phải <b>bỏ xe lại</b> và lội bộ vào bờ. {5}
-T The three students had bought a paper map of the island. :: NOT GIVEN :: Bài <b>không nói</b> gì về bản đồ giấy. {6}
-T The scientists on the “Southern Surveyor” had left the harbour only to look for the island. :: FALSE :: Họ đang <b>nghiên cứu đáy biển</b>. {7}
-T Some people had known before 2012 that the island did not exist. :: TRUE :: Người Pháp đã <b>xóa từ 1974</b>. {8}
-T The more the drivers in the study used their devices, the faster their sense of direction got worse. :: TRUE :: Dùng <b>càng nhiều</b> thì giảm càng nhanh. {9}
+T The three students were able to drive their car back to the road. :: FALSE :: Họ phải <b>bỏ xe lại</b> và lội bộ vào bờ.
+T The three students had bought a paper map of the island. :: NOT GIVEN :: Bài <b>không nói</b> gì về bản đồ giấy.
+T The scientists on the “Southern Surveyor” had left the harbour only to look for the island. :: FALSE :: Họ đang <b>nghiên cứu đáy biển</b>.
+T Some people had known before 2012 that the island did not exist. :: TRUE :: Người Pháp đã <b>xóa từ 1974</b>.
+T The more the drivers in the study used their devices, the faster their sense of direction got worse. :: TRUE :: Dùng <b>càng nhiều</b> thì giảm càng nhanh.
 H Questions 10–13 · The island that was never there
 P Complete the summary. Write ONE WORD ONLY from the passage.
 N In 1876, Sandy Island was reported by a ship that was hunting [[whales]]. :: Tàu săn <b>whales</b>, cá voi.

@@ -32,11 +32,11 @@ pre In “matching information”, the answers come ___. :: in any order|in the 
 pre In “matching features”, you should first ___. :: find the names in the passage|read only the last paragraph|translate the whole passage :: Tìm tên người trong bài trước.
 pre “A hilly area” may be called ___ in the passage. :: “steep slopes”|“a flat valley”|“the seaside” :: Từ đồng nghĩa.
 ---
-M a description of a walk that people used to take every day :: A :: Đoạn này kể <b>quãng đường đi bộ xuống đồi</b> trước đây. {1}
-M a financial risk that nobody else wanted to take :: B :: Không công ty bảo hiểm nào <b>chịu nhận</b>. {2}
-M a comparison between parts of the city with and without a cable car :: D :: So sánh <b>25 khu có</b> và 23 khu không có cáp treo. {3}
-M a problem that passengers have at certain times of the day :: E :: Giờ cao điểm phải <b>xếp hàng</b> tới 45 phút. {4}
-M an example of a similar project that came to an end :: F :: Cáp treo ở Rio <b>đóng cửa</b> sau năm năm. {5}
+M a description of a walk that people used to take every day :: A :: Đoạn này kể <b>quãng đường đi bộ xuống đồi</b> trước đây.
+M a financial risk that nobody else wanted to take :: B :: Không công ty bảo hiểm nào <b>chịu nhận</b>.
+M a comparison between parts of the city with and without a cable car :: D :: So sánh <b>25 khu có</b> và 23 khu không có cáp treo.
+M a problem that passengers have at certain times of the day :: E :: Giờ cao điểm phải <b>xếp hàng</b> tới 45 phút.
+M an example of a similar project that came to an end :: F :: Cáp treo ở Rio <b>đóng cửa</b> sau năm năm.
 H Questions 6–9
 P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
 N The mayor had the idea when he was visiting a ski [[resort]]. :: Ý tưởng tới ở một <b>resort</b> trượt tuyết.
@@ -49,10 +49,10 @@ N A. &nbsp;Luis Pérez, a former mayor
 N B. &nbsp;Magdalena Cerdá, a researcher
 N C. &nbsp;Julio Dávila, a professor of planning
 N D. &nbsp;a young man from the neighbourhood
-M It can’t solve the problem of poverty by itself. :: C :: Giáo sư nói cáp treo <b>không chữa được hết</b> nghèo khó. {10}
-M It belongs to us now. :: D :: Người dân nói <b>không ai lấy đi được</b>. {11}
-M Something that is used for fun could also be used for getting to work. :: A :: Thị trưởng nghĩ tới <b>việc đi làm</b>, không phải trượt tuyết. {12}
-M There was a clear drop in crime near the new line. :: B :: Nghiên cứu cho thấy <b>bạo lực giảm mạnh</b>. {13}
+M It can’t solve the problem of poverty by itself. :: C :: Giáo sư nói cáp treo <b>không chữa được hết</b> nghèo khó.
+M It belongs to us now. :: D :: Người dân nói <b>không ai lấy đi được</b>.
+M Something that is used for fun could also be used for getting to work. :: A :: Thị trưởng nghĩ tới <b>việc đi làm</b>, không phải trượt tuyết.
+M There was a clear drop in crime near the new line. :: B :: Nghiên cứu cho thấy <b>bạo lực giảm mạnh</b>.
 ---
 [A] Imagine a girl called Sofía. She is twelve, it’s the year 2003, and she lives on a hillside above the Colombian city of Medellín. From her window, she can see the whole valley, with its tall towers, its parks and its modern metro. But seeing isn’t the same as getting there. {{1 To reach the nearest metro station, she has to walk down hundreds of uneven steps. Going home is worse: the climb takes about three quarters of an hour, and when it rains, the steps turn into a river.}} The few buses are slow, and some of her neighbours spend more than two hours on their way to work. There’s something else, too. For years, armed gangs have ruled these streets. Even the police would rather stay away.
 [B] Sofía isn’t a real person, but a great many children grew up like this in Santo Domingo, one of the most deprived districts of the city. No train can climb such steep slopes. The solution came from an unexpected place. {{6 Luis Pérez, who was mayor at the time, was visiting a ski resort in France.}} {{12 He saw how easily the cabins carried people up the mountain, and he asked himself why only skiers should have such a comfortable life.}} Back home, many people laughed at him. {{2 No insurance company was prepared to cover a cable car above a poor part of the town, so the city had to put aside money of its own in case something went wrong.}}

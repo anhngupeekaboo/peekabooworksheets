@@ -34,18 +34,18 @@ pre A flow-chart describes ___. :: the steps of a process|a family|opinions :: C
 pre The passage says nothing about a statement. The answer is ___. :: NOT GIVEN|FALSE|TRUE :: Bài không nói tới.
 ---
 H Questions 1–4 · The life of Jules Chéret
-R <table class="qt2"><thead><tr><th>When</th><th>What happened</th><th>Details</th></tr></thead><tbody><tr><th>around 1849</th><td>He left school and went to work for a printer.</td><td>He was only [[13|thirteen]] years old.</td></tr><tr><th>1859–1866</th><td>He lived in [[London]].</td><td>He worked as a designer for a man who sold [[perfume]].</td></tr><tr><th>1895</th><td>He began to publish small copies of famous posters.</td><td>In the end, there were works by [[97|ninety-seven]] artists.</td></tr></tbody></table> :: Mới <b>13</b> tuổi đã đi học nghề in. {1} ;; Ông sống ở <b>London</b> bảy năm. {2} ;; Làm cho một người bán <b>perfume</b>, nước hoa. {3} ;; Bộ sưu tập có tranh của <b>97</b> nghệ sĩ. {4}
+R <table class="qt2"><thead><tr><th>When</th><th>What happened</th><th>Details</th></tr></thead><tbody><tr><th>around 1849</th><td>He left school and went to work for a printer.</td><td>He was only [[13|thirteen]] years old.</td></tr><tr><th>1859–1866</th><td>He lived in [[London]].</td><td>He worked as a designer for a man who sold [[perfume]].</td></tr><tr><th>1895</th><td>He began to publish small copies of famous posters.</td><td>In the end, there were works by [[97|ninety-seven]] artists.</td></tr></tbody></table> :: Mới <b>13</b> tuổi đã đi học nghề in. {1} ;; Ông sống ở <b>London</b> bảy năm. {2} ;; Làm cho một người bán <b>perfume</b>, nước hoa. {3} ;; Bộ sưu tập có tranh của <b>97</b> nghệ sĩ.
 H Questions 5–9 · How a colour poster was printed
-N The artist draws on a flat, heavy [[stone]] with a greasy crayon. :: Vẽ lên phiến <b>stone</b>, đá. {5}
-N ⬇ The surface is made wet with [[water]], which runs off the greasy lines. :: Làm ướt bằng <b>water</b>. {6}
-N ⬇ Oily [[ink]] is rolled over it and sticks only to the drawing. :: Lăn <b>ink</b>, mực dầu, lên. {7}
-N ⬇ A sheet of [[paper]] is pressed down hard. :: Ép tờ <b>paper</b> xuống. {8}
-N ⬇ Everything is done again for the next [[colour|color]]. :: Mỗi <b>colour</b> làm lại từ đầu. {9}
+N The artist draws on a flat, heavy [[stone]] with a greasy crayon. :: Vẽ lên phiến <b>stone</b>, đá.
+N ⬇ The surface is made wet with [[water]], which runs off the greasy lines. :: Làm ướt bằng <b>water</b>.
+N ⬇ Oily [[ink]] is rolled over it and sticks only to the drawing. :: Lăn <b>ink</b>, mực dầu, lên.
+N ⬇ A sheet of [[paper]] is pressed down hard. :: Ép tờ <b>paper</b> xuống.
+N ⬇ Everything is done again for the next [[colour|color]]. :: Mỗi <b>colour</b> làm lại từ đầu.
 H Questions 10–13
-T The law of 1881 made it more difficult to put up posters in Paris. :: FALSE :: Luật cho phép <b>tự do dán quảng cáo</b>, nên dễ hơn. {10}
-T Some collectors gave money to the men who put up the posters. :: TRUE :: Họ <b>đút tiền</b> cho thợ dán để lấy tờ mới. {11}
-T Chéret earned more money with his posters than Toulouse-Lautrec. :: NOT GIVEN :: Bài không so sánh <b>thu nhập</b> của hai người. {12}
-T Chéret was unable to see during the last years of his life. :: TRUE :: Mắt ông <b>hỏng năm 1925</b>, bảy năm trước khi mất. {13}
+T The law of 1881 made it more difficult to put up posters in Paris. :: FALSE :: Luật cho phép <b>tự do dán quảng cáo</b>, nên dễ hơn.
+T Some collectors gave money to the men who put up the posters. :: TRUE :: Họ <b>đút tiền</b> cho thợ dán để lấy tờ mới.
+T Chéret earned more money with his posters than Toulouse-Lautrec. :: NOT GIVEN :: Bài không so sánh <b>thu nhập</b> của hai người.
+T Chéret was unable to see during the last years of his life. :: TRUE :: Mắt ông <b>hỏng năm 1925</b>, bảy năm trước khi mất.
 ---
 [A] If you had walked through Paris in the spring of 1860, you would have seen a great deal of grey. There were advertisements, of course, but most of them were mundane sheets of black letters that shouted about soap and umbrellas. Forty years later, the same walls were covered with dancers, clowns and laughing ladies in yellow dresses. The change had many fathers, but one of them stood head and shoulders above the rest.
 [B] Jules Chéret was born in 1836. His parents were poor but skilled craftspeople, and there was no money for a long education. {{1 At thirteen, he began to learn the trade of a printer. For three years, he mostly drew letters, back to front.}} In the evenings, he taught himself to paint by staring at the pictures in the Louvre. Nobody in Paris seemed to need him, however. {{2 In 1859, he moved to London, and he stayed there for seven years.}} It was the best thing that could have happened. {{3 A businessman who had become rich by selling perfume hired him as a designer}}, and in the streets, he saw huge, cheerful posters for the circus. When he went home, he had a plan.

@@ -228,12 +228,12 @@ rub Do the statements agree with the information in the passage? Choose TRUE, FA
 post Did you finish Passage 1 in 20 minutes? Which question took too long?
 pre “Currents” are ___. :: movements of water in the sea|small fruits|letters :: dòng hải lưu.
 ---
-T Columbus’s message was found a few years after his journey. :: FALSE :: Thư của ông <b>chưa bao giờ được tìm thấy</b>. {1}
-T The German ships threw the bottles into the sea at a fixed place. :: FALSE :: Mỗi thuyền trưởng ghi lại vị trí, ở <b>nhiều nơi khác nhau</b>. {2}
-T The woman who found the bottle of 1886 first thought that it was only a nice object. :: TRUE :: Cô định dùng nó làm <b>đồ trang trí</b>. {3}
-T Ake Viking wrote his message because he was bored. :: TRUE :: Anh viết vì <b>buồn chán</b> trên tàu. {4}
-T Ake and Paolina’s children became sailors. :: NOT GIVEN :: Bài <b>không nói về con</b> của họ. {5}
-T Harold Hackett prefers a telephone call to a letter. :: FALSE :: Ông cố ý <b>không ghi số điện thoại</b>. {6}
+T Columbus’s message was found a few years after his journey. :: FALSE :: Thư của ông <b>chưa bao giờ được tìm thấy</b>.
+T The German ships threw the bottles into the sea at a fixed place. :: FALSE :: Mỗi thuyền trưởng ghi lại vị trí, ở <b>nhiều nơi khác nhau</b>.
+T The woman who found the bottle of 1886 first thought that it was only a nice object. :: TRUE :: Cô định dùng nó làm <b>đồ trang trí</b>.
+T Ake Viking wrote his message because he was bored. :: TRUE :: Anh viết vì <b>buồn chán</b> trên tàu.
+T Ake and Paolina’s children became sailors. :: NOT GIVEN :: Bài <b>không nói về con</b> của họ.
+T Harold Hackett prefers a telephone call to a letter. :: FALSE :: Ông cố ý <b>không ghi số điện thoại</b>.
 H Questions 7–13
 P Complete the notes. Choose ONE WORD ONLY from the passage for each answer.
 H Bottles for science
@@ -276,15 +276,15 @@ M Paragraph E :: vii :: Khác biệt duy nhất còn lại: <b>điểm thông mi
 M Paragraph F :: i :: Nhà nào cũng so đứa <b>10 tuổi với đứa 5 tuổi</b>.
 H Questions 6–10
 P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
-N Galton himself was the youngest of [[nine]] children. :: Con út trong <b>nine</b> người con. {6}
-N Adler compared a first child with a [[king]] who has lost his crown. :: Như <b>king</b> mất vương miện. {7}
-N Sulloway studied the lives of people who had changed science or [[politics]]. :: Khoa học và <b>politics</b>. {8}
-N In the Norwegian study, the results came from tests in the [[army]]. :: Bài kiểm tra của <b>army</b>, quân đội. {9}
-N An older child learns a lot by [[teaching]] a younger one. :: Học được nhờ <b>teaching</b> em. {10}
+N Galton himself was the youngest of [[nine]] children. :: Con út trong <b>nine</b> người con.
+N Adler compared a first child with a [[king]] who has lost his crown. :: Như <b>king</b> mất vương miện.
+N Sulloway studied the lives of people who had changed science or [[politics]]. :: Khoa học và <b>politics</b>.
+N In the Norwegian study, the results came from tests in the [[army]]. :: Bài kiểm tra của <b>army</b>, quân đội.
+N An older child learns a lot by [[teaching]] a younger one. :: Học được nhờ <b>teaching</b> em.
 H Questions 11–13
-C What was the problem with Galton’s numbers? | He had made them up. | They came only from rich families. | In his time, first sons received more education. | He forgot the women. :: C :: Con trai trưởng <b>được học hành, thừa kế</b> nhiều hơn. {11}
-C What was special about some second-born men in Norway? | They were taller. | They were more creative. | They refused to do the test. | They had grown up as the oldest, and their results were like those of first-borns. :: D :: Anh cả mất sớm nên họ <b>lớn lên như con cả</b>. {12}
-C What does the writer think about the stereotypes? | They are fun, but we shouldn’t take them seriously. | They are completely true. | They should be forbidden. | They are useful for employers. :: A :: Kể cho vui thì được, đừng <b>dán nhãn</b> lên trẻ. {13}
+C What was the problem with Galton’s numbers? | He had made them up. | They came only from rich families. | In his time, first sons received more education. | He forgot the women. :: C :: Con trai trưởng <b>được học hành, thừa kế</b> nhiều hơn.
+C What was special about some second-born men in Norway? | They were taller. | They were more creative. | They refused to do the test. | They had grown up as the oldest, and their results were like those of first-borns. :: D :: Anh cả mất sớm nên họ <b>lớn lên như con cả</b>.
+C What does the writer think about the stereotypes? | They are fun, but we shouldn’t take them seriously. | They are completely true. | They should be forbidden. | They are useful for employers. :: A :: Kể cho vui thì được, đừng <b>dán nhãn</b> lên trẻ.
 ---
 [A] Everybody knows them. The oldest child is responsible, serious and a little bossy. The middle one is a diplomat who feels forgotten. The youngest is charming, wild and always late, and an only child has never learned to share. Hundreds of books explain how your place in the family has shaped your character, your job and even your marriage. There is just one small problem with these books.
 [B] {{1 The first person who looked at the question with numbers was the English scientist Francis Galton.}} In 1874, he collected information about 180 famous researchers and noticed that a surprising number of them were first-born sons. {{6 Galton himself, by the way, was the youngest of nine}}, which doesn’t seem to have held him back. But what did his numbers prove? {{11 In his day, the first son inherited the house and was sent to the best schools, while his brothers had to look after themselves.}} The advantage was real, but it came from the law and the bank, not from the nursery.
@@ -299,19 +299,19 @@ rub The passage has seven paragraphs, A–G. Which paragraph contains the follow
 post Have you ever pointed at something for an animal? What happened?
 pre To “tame” a wild animal means to ___. :: make it used to people|hunt it|paint it :: thuần hóa.
 ---
-M a description of the changes in the bodies of some animals :: F :: Tai cụp, <b>đuôi cong</b>, lông đốm. {1}
-M the reason why the experiment with the smell was necessary :: D :: Phải chắc rằng chó <b>không dùng mũi</b>. {2}
-M a remark that a student made during a lesson :: B :: “<b>Chó của em làm được</b>.” {3}
-M a mistake that people often make about cleverness :: G :: Không thể xếp con vật lên <b>một cái thang</b>. {4}
-M a comparison with young children :: A :: Trẻ con hiểu ngón tay chỉ khi <b>chừng một tuổi</b>. {5}
+M a description of the changes in the bodies of some animals :: F :: Tai cụp, <b>đuôi cong</b>, lông đốm.
+M the reason why the experiment with the smell was necessary :: D :: Phải chắc rằng chó <b>không dùng mũi</b>.
+M a remark that a student made during a lesson :: B :: “<b>Chó của em làm được</b>.”
+M a mistake that people often make about cleverness :: G :: Không thể xếp con vật lên <b>một cái thang</b>.
+M a comparison with young children :: A :: Trẻ con hiểu ngón tay chỉ khi <b>chừng một tuổi</b>.
 H Questions 6–9 · YES, NO or NOT GIVEN
-Y Good ideas in science can begin in a very simple place. :: YES :: Phòng thí nghiệm đầu tiên là <b>ga-ra</b> của cha mẹ. {6}
-Y Puppies understand pointing only after long training with people. :: NO :: Chó con chín tuần tuổi <b>đã hiểu</b>. {7}
-Y It was wrong to keep foxes in cages for the experiment. :: NOT GIVEN :: Tác giả <b>không nêu ý kiến</b>. {8}
-Y Dogs are more intelligent than chimpanzees. :: NO :: Tác giả: <b>không có câu trả lời</b>, vì mỗi loài giỏi một việc. {9}
+Y Good ideas in science can begin in a very simple place. :: YES :: Phòng thí nghiệm đầu tiên là <b>ga-ra</b> của cha mẹ.
+Y Puppies understand pointing only after long training with people. :: NO :: Chó con chín tuần tuổi <b>đã hiểu</b>.
+Y It was wrong to keep foxes in cages for the experiment. :: NOT GIVEN :: Tác giả <b>không nêu ý kiến</b>.
+Y Dogs are more intelligent than chimpanzees. :: NO :: Tác giả: <b>không có câu trả lời</b>, vì mỗi loài giỏi một việc.
 H Questions 10–14
 P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
-P In 1959, scientists in Siberia began an experiment with [[foxes|fox]]. In every generation, they only chose the [[friendliest]] ones. After some years, the animals wanted to be near people and even moved their tails. They could also follow a human [[finger]] as well as puppies could, although nobody had chosen them for their [[intelligence]]. Perhaps wolves became dogs in a similar way, because the calmest of them came close to our [[rubbish]]. :: Thí nghiệm với <b>foxes</b>. ;; Chỉ chọn con <b>friendliest</b>. ;; Theo được <b>finger</b>, ngón tay. ;; Không hề chọn theo <b>intelligence</b>. ;; Lại gần <b>rubbish</b>, bãi rác. {10}
+P In 1959, scientists in Siberia began an experiment with [[foxes|fox]]. In every generation, they only chose the [[friendliest]] ones. After some years, the animals wanted to be near people and even moved their tails. They could also follow a human [[finger]] as well as puppies could, although nobody had chosen them for their [[intelligence]]. Perhaps wolves became dogs in a similar way, because the calmest of them came close to our [[rubbish]]. :: Thí nghiệm với <b>foxes</b>. ;; Chỉ chọn con <b>friendliest</b>. ;; Theo được <b>finger</b>, ngón tay. ;; Không hề chọn theo <b>intelligence</b>. ;; Lại gần <b>rubbish</b>, bãi rác.
 ---
 [A] When you point at a bird, your friend looks at the bird. That sounds like nothing. But try it with a cat, and the cat will probably look at your finger. To understand pointing, you have to understand that another person knows something that you don’t, and that he or she wants to share it with you. {{5 Human children begin to do this when they’re about a year old, shortly before they learn to speak}}, and many scientists believe that it’s the root of everything that we’ve built together.
 [B] In the 1990s, researchers in America tried to find out whether chimpanzees, our closest relatives, could do it, too. They hid some food under one of two cups and pointed at the right one. The result was disappointing. The clever apes, who can use tools and remember faces for years, simply guessed. Only humans, the professor told his students, understand what a pointing finger means. {{3 One of the students, a nineteen-year-old called Brian Hare, said, “I think my dog can do that.”}} Everybody laughed. The professor didn’t. He asked him to prove it.

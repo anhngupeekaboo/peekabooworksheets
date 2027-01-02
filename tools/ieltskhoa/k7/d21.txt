@@ -39,21 +39,21 @@ N iv. &nbsp;An hour inside somebody’s head
 N v. &nbsp;Saying hello in every way
 N vi. &nbsp;The first answer from space
 N vii. &nbsp;An argument about music
-M Paragraph B :: v :: Lời chào bằng <b>55 thứ tiếng</b> và nhiều âm thanh. {1}
-M Paragraph C :: vii :: Tranh cãi về việc đưa <b>nhạc rock</b> vào. {2}
-M Paragraph D :: ii :: Những gì <b>không được đưa vào</b> và lý do. {3}
-M Paragraph E :: iv :: Ghi lại <b>sóng não</b> của Ann Druyan suốt một giờ. {4}
-M Paragraph F :: i :: Con tàu <b>vẫn đang bay</b>. {5}
+M Paragraph B :: v :: Lời chào bằng <b>55 thứ tiếng</b> và nhiều âm thanh.
+M Paragraph C :: vii :: Tranh cãi về việc đưa <b>nhạc rock</b> vào.
+M Paragraph D :: ii :: Những gì <b>không được đưa vào</b> và lý do.
+M Paragraph E :: iv :: Ghi lại <b>sóng não</b> của Ann Druyan suốt một giờ.
+M Paragraph F :: i :: Con tàu <b>vẫn đang bay</b>.
 H Questions 6–9
-T The boy who spoke the English greeting was the son of one of the organisers. :: TRUE :: Cậu bé là <b>con trai của Sagan</b>. {6}
-T Everybody in the team liked the idea of including a rock song. :: FALSE :: Một chuyên gia <b>phản đối</b>. {7}
+T The boy who spoke the English greeting was the son of one of the organisers. :: TRUE :: Cậu bé là <b>con trai của Sagan</b>.
+T Everybody in the team liked the idea of including a rock song. :: FALSE :: Một chuyên gia <b>phản đối</b>.
 T The singers on the record were paid for their music. :: NOT GIVEN :: Bài <b>không nói</b> họ có được trả tiền hay không.
-T Voyager 1 has already passed close to another star. :: FALSE :: Còn khoảng <b>40.000 năm</b> nữa. {9}
+T Voyager 1 has already passed close to another star. :: FALSE :: Còn khoảng <b>40.000 năm</b> nữa.
 H Questions 10–13
-N The record comes with a [[needle]], so that the finders can play it. :: Có kèm <b>needle</b>, kim để phát đĩa. {10}
-N The team decided not to show [[war]], disease or poverty. :: Họ bỏ <b>war</b>, chiến tranh, ra ngoài. {11}
-N Druyan had recently become [[engaged]] to the head of the project. :: Cô vừa <b>engaged</b>, đính hôn. {12}
-N Sagan compared the record to a [[bottle]] that is thrown into the sea. :: Ông ví nó như một cái <b>bottle</b>, chai. {13}
+N The record comes with a [[needle]], so that the finders can play it. :: Có kèm <b>needle</b>, kim để phát đĩa.
+N The team decided not to show [[war]], disease or poverty. :: Họ bỏ <b>war</b>, chiến tranh, ra ngoài.
+N Druyan had recently become [[engaged]] to the head of the project. :: Cô vừa <b>engaged</b>, đính hôn.
+N Sagan compared the record to a [[bottle]] that is thrown into the sea. :: Ông ví nó như một cái <b>bottle</b>, chai.
 ---
 [A] In the summer of 1977, two spacecraft set off on a voyage to the outer planets. Nobody expected them to come back. Once they’d passed Jupiter and Saturn, they’d simply keep going and leave the solar system. And as they were on their way to the stars, somebody thought, they might as well take a letter along. So on the side of each of them, there’s a golden record in an aluminium case. Instructions are engraved on the lid. {{10 There’s even a needle, because nobody can be sure that the finders will have a record player at home.}}
 [B] The astronomer Carl Sagan was asked to compile the contents with a small group of friends and experts. {{1 They began, as every letter should, with a greeting. In fact, there are fifty-five of them, in fifty-five languages}}, some of which haven’t been spoken for thousands of years. One speaker asks the visitors politely whether they’ve eaten yet. The English one is the shortest and perhaps the best: “Hello from the children of planet Earth.” {{6 It was spoken by a boy of six, Sagan’s son Nick.}} After that come rain, wind, frogs, footsteps, laughter and a kiss. Even the whales are allowed to say something.

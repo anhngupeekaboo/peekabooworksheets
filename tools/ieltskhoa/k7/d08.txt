@@ -51,11 +51,11 @@ N D. &nbsp;had help from people around him.
 N E. &nbsp;was offered a place at a famous university.
 N F. &nbsp;notice when somebody is missing.
 N G. &nbsp;learned English within a year.
-M Students who only listen :: A :: Nguy cơ trượt cao <b>gấp rưỡi</b>. {10}
-M Real classrooms have one advantage: other people :: F :: Có người <b>nhận ra</b> khi bạn vắng mặt. {11}
-M People who have paid for a course :: B :: Người trả tiền <b>dễ học tới cùng</b> hơn. {12}
-M After his excellent result, the boy from Mongolia :: E :: Cậu được <b>nhận vào MIT</b>. {13}
-M What many articles left out is that the boy :: D :: Cậu có <b>thầy hiệu trưởng</b> và một kỹ sư trẻ giúp. {14}
+M Students who only listen :: A :: Nguy cơ trượt cao <b>gấp rưỡi</b>.
+M Real classrooms have one advantage: other people :: F :: Có người <b>nhận ra</b> khi bạn vắng mặt.
+M People who have paid for a course :: B :: Người trả tiền <b>dễ học tới cùng</b> hơn.
+M After his excellent result, the boy from Mongolia :: E :: Cậu được <b>nhận vào MIT</b>.
+M What many articles left out is that the boy :: D :: Cậu có <b>thầy hiệu trưởng</b> và một kỹ sư trẻ giúp.
 ---
 [A] In the autumn of 2011, two professors at Stanford University in California did something unusual. Sebastian Thrun and Peter Norvig were teaching a course on artificial intelligence, as they did every year, but this time, they recorded it and offered it to the whole world for nothing. {{1 Their lecture hall had room for about two hundred people. Within a few weeks, 160,000 had enrolled.}} There were soldiers among them, and grandmothers, and pupils who should have been doing something else. Volunteers translated the lessons into dozens of languages.
 [B] On the campus itself, something strange happened. {{2 The hall became emptier from week to week. The students hadn’t given up. They just preferred the videos, which they could stop, repeat and watch in bed.}} By the end, only about thirty of them were still coming to listen to one of the most respected experts in his field. Thrun was deeply impressed. Before long, he had started his own company.

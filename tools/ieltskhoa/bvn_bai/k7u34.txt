@@ -165,10 +165,10 @@ rub The passage has eight paragraphs, A–H. Questions 1–4: which paragraph co
 post Who do you think should own a stone that falls from the sky: the person it hits, the owner of the house or the state?
 ---
 H Questions 1–4
-M an example of somebody who made money from the event :: F :: <b>McKinney</b> bán viên đá và mua được nhà, xe. {1}
-M wrong explanations for a loud noise :: B :: Người ta tưởng <b>máy bay rơi</b> hoặc bếp nổ. {2}
-M an everyday use for a very old object :: G :: Viên đá dùng để <b>chặn cửa</b>. {3}
-M how rare such an accident is :: H :: Người đầu tiên được <b>ghi nhận</b> bị trúng. {4}
+M an example of somebody who made money from the event :: F :: <b>McKinney</b> bán viên đá và mua được nhà, xe.
+M wrong explanations for a loud noise :: B :: Người ta tưởng <b>máy bay rơi</b> hoặc bếp nổ.
+M an everyday use for a very old object :: G :: Viên đá dùng để <b>chặn cửa</b>.
+M how rare such an accident is :: H :: Người đầu tiên được <b>ghi nhận</b> bị trúng.
 H Questions 5–8
 T The stone touched something else before it hit Ann Hodges. :: TRUE :: Nó đập vào <b>chiếc radio</b> trước.
 T Hodges’s mother saw the stone falling from the sky. :: FALSE :: Bà chỉ thấy <b>một đám mây đen</b>.

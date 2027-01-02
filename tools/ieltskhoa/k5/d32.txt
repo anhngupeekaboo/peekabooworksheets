@@ -46,14 +46,14 @@ M Paragraph D :: vi :: Từ chở hàng tới chở <b>khách mua sắm</b>.
 M Paragraph E :: ii :: Tầng trên trước rẻ, nay <b>đắt nhất</b>.
 M Paragraph F :: iii :: Ông vua, võ sĩ: những người đi <b>thang máy</b> thời xưa.
 H Questions 6–9
-C What was the main problem of lifts before Otis? | They were too slow. | Nobody could stop them when the rope broke. | They were too small for goods. | They made too much noise. :: B :: Dây đứt là <b>rơi thẳng xuống</b>. {6}
-C Why did Otis go to the exhibition? | He needed money for a holiday. | He wanted to see the Crystal Palace. | He had been invited by the president. | Hardly anybody was buying his lifts. :: D :: Ông gần như <b>không bán được cái nào</b>. {7}
-C What does the writer say about the lift in the department store? | It was faster than walking. | People came to see it although they could have used the stairs. | It broke down after a week. | Only women were allowed to use it. :: B :: Chậm hơn đi bộ mà người ta vẫn <b>đến xem</b>. {8}
-C How did the lift change houses in the cities? | The best flats moved to the top. | Houses became cheaper. | Stairs disappeared. | Hotels had to close. :: A :: Tầng cao nhất thành <b>căn đắt nhất</b>. {9}
+C What was the main problem of lifts before Otis? | They were too slow. | Nobody could stop them when the rope broke. | They were too small for goods. | They made too much noise. :: B :: Dây đứt là <b>rơi thẳng xuống</b>.
+C Why did Otis go to the exhibition? | He needed money for a holiday. | He wanted to see the Crystal Palace. | He had been invited by the president. | Hardly anybody was buying his lifts. :: D :: Ông gần như <b>không bán được cái nào</b>.
+C What does the writer say about the lift in the department store? | It was faster than walking. | People came to see it although they could have used the stairs. | It broke down after a week. | Only women were allowed to use it. :: B :: Chậm hơn đi bộ mà người ta vẫn <b>đến xem</b>.
+C How did the lift change houses in the cities? | The best flats moved to the top. | Houses became cheaper. | Stairs disappeared. | Hotels had to close. :: A :: Tầng cao nhất thành <b>căn đắt nhất</b>.
 H Questions 10–13
 P Label the diagram. Choose ONE WORD ONLY from the passage for each answer.
 S otis 10 11 12 13
-P [[rope]] &nbsp; [[spring]] &nbsp; [[teeth]] &nbsp; [[platform]] :: Sợi <b>rope</b> kéo thang lên. ;; Cây <b>spring</b> cong nằm trên nóc. ;; Hai thanh ray có <b>teeth</b>, răng cưa. ;; Hàng hóa đứng trên <b>platform</b>. {10}
+P [[rope]] &nbsp; [[spring]] &nbsp; [[teeth]] &nbsp; [[platform]] :: Sợi <b>rope</b> kéo thang lên. ;; Cây <b>spring</b> cong nằm trên nóc. ;; Hai thanh ray có <b>teeth</b>, răng cưa. ;; Hàng hóa đứng trên <b>platform</b>.
 ---
 [A] For thousands of years, people have lifted heavy things with ropes. The Romans did it, and so did the builders of the great churches. There was only one problem. {{6 If the rope broke, everything that hung on it fell like a stone, and there was nothing that anybody could do.}} So nobody who loved his life stepped onto a lift. Goods went up by rope, and people climbed the stairs.
 [B] In 1852, a factory owner in Yonkers, near New York, wanted to move some heavy machines to the upper floor. He gave the job to Elisha Otis, a mechanic who had already failed with several companies of his own. Otis built a lift, but he didn’t trust the rope. {{1 Then he remembered the bent steel spring under the seat of a wagon, which gives way when there is weight on it.}} {{11 He put such a spring on the roof of the lift}} and {{10 tied the rope to it.}} {{12 On both sides, he fixed rails with teeth, like two long saws.}} The mechanism was wonderfully simple. {{13 As long as the platform hung on the rope, its weight kept the spring bent.}} If the rope broke, the spring jumped back and pushed two hooks into the teeth. The lift stopped at once.

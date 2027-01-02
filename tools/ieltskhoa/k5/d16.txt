@@ -33,21 +33,21 @@ pre “Primates” are ___. :: monkeys, apes and humans|birds|teachers :: Linh t
 pre “To groom” another animal is to ___. :: clean its hair|bite it|marry it :: Chải, bắt chấy cho nhau.
 pre In YES / NO / NOT GIVEN, a word like “certainly” in the statement is ___. :: a warning: check how sure the writer is|not important|always wrong :: Kiểm tra mức độ chắc chắn.
 ---
-M an example of a company that uses the number when it builds :: D :: Công ty Gore: <b>150 chỗ đỗ xe</b>. {1}
-M a way in which monkeys keep their friendships alive :: B :: Khỉ <b>chải lông</b> cho nhau. {2}
-M the effect that a new love has on other friendships :: E :: Yêu một người thì <b>mất hai người bạn</b>. {3}
-M a description of circles of different sizes :: C :: Vòng <b>5, 15, 50, 150</b>. {4}
-M a study which found that the number cannot be calculated exactly :: F :: Nhóm ở Stockholm: từ <b>2 tới 520</b>. {5}
+M an example of a company that uses the number when it builds :: D :: Công ty Gore: <b>150 chỗ đỗ xe</b>.
+M a way in which monkeys keep their friendships alive :: B :: Khỉ <b>chải lông</b> cho nhau.
+M the effect that a new love has on other friendships :: E :: Yêu một người thì <b>mất hai người bạn</b>.
+M a description of circles of different sizes :: C :: Vòng <b>5, 15, 50, 150</b>.
+M a study which found that the number cannot be calculated exactly :: F :: Nhóm ở Stockholm: từ <b>2 tới 520</b>.
 H Questions 6–9
-C What did Dunbar compare in the early 1990s? | the size of the brain and the size of the group | the age of monkeys and their food | humans and dogs | the weight and the height of apes :: A :: So <b>kích thước não và kích thước nhóm</b>. {6}
-C Why did he look at Christmas cards? | He wanted to know how much they cost. | They show whom people really want to keep in touch with. | He collected them. | They were an old tradition in his family. :: B :: Gửi thiệp <b>tốn thời gian và tiền</b>, nên chỉ gửi cho người thật sự quan trọng. {7}
-C What does “gossip” do for humans, according to Dunbar? | It starts conflicts. | It helps children to learn to read. | It makes the brain grow. | It saves time, because we can reach several people at once. :: D :: Nói chuyện thì <b>cùng lúc với ba người</b>. {8}
-C What have social networks changed, in the writer’s view? | the number of our close friends | the size of our brain | the way in which old friendships end | the meaning of Christmas :: C :: Bạn cũ không biến mất hẳn mà <b>chỉ mờ dần</b>. {9}
+C What did Dunbar compare in the early 1990s? | the size of the brain and the size of the group | the age of monkeys and their food | humans and dogs | the weight and the height of apes :: A :: So <b>kích thước não và kích thước nhóm</b>.
+C Why did he look at Christmas cards? | He wanted to know how much they cost. | They show whom people really want to keep in touch with. | He collected them. | They were an old tradition in his family. :: B :: Gửi thiệp <b>tốn thời gian và tiền</b>, nên chỉ gửi cho người thật sự quan trọng.
+C What does “gossip” do for humans, according to Dunbar? | It starts conflicts. | It helps children to learn to read. | It makes the brain grow. | It saves time, because we can reach several people at once. :: D :: Nói chuyện thì <b>cùng lúc với ba người</b>.
+C What have social networks changed, in the writer’s view? | the number of our close friends | the size of our brain | the way in which old friendships end | the meaning of Christmas :: C :: Bạn cũ không biến mất hẳn mà <b>chỉ mờ dần</b>.
 H Questions 10–13 · YES, NO or NOT GIVEN
-Y The number 150 should not be taken as an exact limit. :: YES :: Tác giả gọi nó là <b>dấu hiệu</b> chứ không phải bức tường. {10}
-Y People with many online friends are lonelier than others. :: NOT GIVEN :: Bài không so sánh mức cô đơn. {11}
-Y Friendship needs time more than anything else. :: YES :: Tác giả nói thứ khan hiếm là <b>thời gian</b>. {12}
-Y Critics have proved that Dunbar’s idea is worthless. :: NO :: Họ nghi ngờ con số, nhưng ý tưởng <b>vẫn có ích</b>. {13}
+Y The number 150 should not be taken as an exact limit. :: YES :: Tác giả gọi nó là <b>dấu hiệu</b> chứ không phải bức tường.
+Y People with many online friends are lonelier than others. :: NOT GIVEN :: Bài không so sánh mức cô đơn.
+Y Friendship needs time more than anything else. :: YES :: Tác giả nói thứ khan hiếm là <b>thời gian</b>.
+Y Critics have proved that Dunbar’s idea is worthless. :: NO :: Họ nghi ngờ con số, nhưng ý tưởng <b>vẫn có ích</b>.
 ---
 [A] How many friends do you have? Your phone will answer at once: 412, perhaps, or 1,387. But if you ran into one of them at an airport at midnight, would you sit down next to them without feeling awkward? That simple test comes from Robin Dunbar, a British professor who has been counting friends for more than thirty years. According to him, the honest answer for most of us is about 150.
 [B] It all began with monkeys. {{2 In many kinds of primates, two animals become friends by grooming each other. One sits still, and the other one searches its hair for hours. It is less about cleaning than about trust.}} The larger the group is, the more time its members need for this, up to a fifth of the day. {{6 In the early 1990s, Dunbar noticed that groups were larger in animals with a larger outer brain. He drew a line through his data, put in the size of a human brain and read off the result: 148.}} Friendship, he concluded, is hard work for the head. You have to remember not only who your friends are, but also who likes whom, and who has fallen out.

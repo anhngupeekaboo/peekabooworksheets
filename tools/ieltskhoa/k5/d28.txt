@@ -33,22 +33,22 @@ pre “A handbag” is a bag that you ___. :: carry in your hand|wear on your fo
 pre “Equality” means that everybody ___. :: has the same rights|has the same nose|is rich :: sự bình đẳng.
 pre In a 20-minute reading, how long should you look for one difficult answer? :: about one minute, then go on|ten minutes|until you find it :: Không dừng quá lâu.
 ---
-M the results of a study with a ruler :: B :: Nghiên cứu đo <b>80 chiếc quần jean</b>. {1}
-M a reason why pockets disappeared from women’s dresses :: D :: Váy mới <b>mỏng và ôm</b>, không còn chỗ cho túi. {2}
-M a description of what was found in lost pockets :: C :: Trong túi bị mất có <b>kim chỉ, tiền, bánh</b>. {3}
-M an example of women who asked for more pockets in their working clothes :: F :: Nữ <b>đưa thư, công nhân</b> trong chiến tranh. {4}
-M the reason why companies are not in a hurry to change anything :: G :: Người không có túi thì phải <b>mua túi xách</b>. {5}
+M the results of a study with a ruler :: B :: Nghiên cứu đo <b>80 chiếc quần jean</b>.
+M a reason why pockets disappeared from women’s dresses :: D :: Váy mới <b>mỏng và ôm</b>, không còn chỗ cho túi.
+M a description of what was found in lost pockets :: C :: Trong túi bị mất có <b>kim chỉ, tiền, bánh</b>.
+M an example of women who asked for more pockets in their working clothes :: F :: Nữ <b>đưa thư, công nhân</b> trong chiến tranh.
+M the reason why companies are not in a hurry to change anything :: G :: Người không có túi thì phải <b>mua túi xách</b>.
 H Questions 6–9 · YES, NO or NOT GIVEN
-Y Small pockets are only a tiny problem that nobody should discuss. :: NO :: Tác giả: chuyện nhỏ này <b>nói lên nhiều điều</b>. {6}
-Y The women of the eighteenth century were better equipped than women today. :: YES :: Theo tác giả, họ có túi mà ngày nay ta <b>chỉ có thể mơ</b>. {7}
-Y Men should carry handbags, too. :: NOT GIVEN :: Tác giả <b>không nêu ý kiến</b> này. {8}
-Y Customers have the power to change the size of pockets. :: YES :: Tác giả: nếu ai cũng thử điện thoại <b>trước khi mua</b> thì mọi thứ sẽ đổi. {9}
+Y Small pockets are only a tiny problem that nobody should discuss. :: NO :: Tác giả: chuyện nhỏ này <b>nói lên nhiều điều</b>.
+Y The women of the eighteenth century were better equipped than women today. :: YES :: Theo tác giả, họ có túi mà ngày nay ta <b>chỉ có thể mơ</b>.
+Y Men should carry handbags, too. :: NOT GIVEN :: Tác giả <b>không nêu ý kiến</b> này.
+Y Customers have the power to change the size of pockets. :: YES :: Tác giả: nếu ai cũng thử điện thoại <b>trước khi mua</b> thì mọi thứ sẽ đổi.
 H Questions 10–13
 P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
 P In the 1600s, men’s pockets were sewn into the [[lining]] of their coats. :: Túi được may vào <b>lining</b>, lớp lót.
-P Women reached their pockets through a [[hole]] in the skirt. :: Thò tay qua <b>hole</b> trên váy. {11}
-P The new little bags were carried on a [[string]] and were not very practical. :: Túi nhỏ treo trên <b>string</b>. {12}
-P In 1910, a newspaper wrote about a suit for women with [[six]] pockets. :: Bộ đồ có <b>six</b> túi. {13}
+P Women reached their pockets through a [[hole]] in the skirt. :: Thò tay qua <b>hole</b> trên váy.
+P The new little bags were carried on a [[string]] and were not very practical. :: Túi nhỏ treo trên <b>string</b>.
+P In 1910, a newspaper wrote about a suit for women with [[six]] pockets. :: Bộ đồ có <b>six</b> túi.
 ---
 [A] A little girl gets a new pair of jeans, puts her hand into the pocket and looks surprised. There’s no pocket. There’s only a line of thread that pretends to be one. Her brother’s jeans, which cost exactly the same, have room for a phone, two stones and a sandwich. {{6 You may think that this is the smallest problem in the world. But if you follow the history of the pocket, you will discover who was expected to do things and who was expected to look pretty.}}
 [B] {{1 In 2018, two American journalists took a ruler and measured the front pockets of eighty pairs of jeans from twenty famous brands.}} On average, the women’s pockets were almost half as long as the men’s and a little narrower, too. Fewer than half of them were big enough for a normal phone, and only one in ten had enough room for a woman’s hand. The hand of a man fitted into all of the men’s pockets.

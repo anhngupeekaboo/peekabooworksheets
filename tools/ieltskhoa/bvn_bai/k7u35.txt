@@ -1,0 +1,493 @@
+=== 25
+--- use
+Local [[cuisine]] often tells you a lot about a region. (c…) :: <b>cuisine</b>: ẩm thực.
+In this family, chips are a ___, not a treat. :: staple|fungus|plantation :: <b>a staple</b>: món ăn gần như mỗi ngày.
+The pear was so [[ripe]] that it jumped off the plate. (r…) :: <b>ripe</b>: chín.
+I ___ salt as other people crave chocolate. :: crave|cultivate|go off :: <b>crave</b>: thèm.
+He ate the decoration because he thought that it was [[edible]]. (e…) :: <b>edible</b>: ăn được.
+Snails with garlic are considered a ___ here. :: delicacy|plantation|staple of :: <b>considered a delicacy</b>: được xem là món quý.
+Cream is highly [[perishable]], so I ate it all at once. (p…) :: <b>perishable</b>: mau hỏng.
+The monks have [[cultivated]] roses here for 300 years. (CULTIVATE) :: have + V3.
+Old wood is ___ to damp. :: susceptible|perishable|bland :: <b>susceptible to</b>: dễ bị ảnh hưởng.
+A strange orange [[fungus]] is growing on the shed. (f…) :: <b>fungus</b>: nấm.
+Smell the milk first. It may have gone ___. :: off|out|over :: <b>go off</b>: bị hỏng.
+~The soup is rather bland without garlic. :: rather bland: khá nhạt.
+--- gram Five rooms in one sentence | who, V3, while, so … that, whether · 12 questions | The cat that lives next door, having eaten our fish, was so full that she couldn’t climb back. That’s three rooms already!
+R extra information | … **, which** … · … **, most of which** … · **whose** + noun | The pie, **half of which** was burnt, was still delicious.
+R short clause | **V-ing / V3 / Having** + V3 …, S + V | **Fried** in butter, everything tastes good.
+R contrast, result | **while / although** … · **so** … **that** … | It was **so** cheap **that** I bought two.
+R a clause inside | **what / whether / the fact that** … | I don’t know **whether** it’s fish.
+He bought twelve eggs, two of ___ were broken. :: which|that|them :: two of <b>which</b>.
+[[Made]] from goat’s milk, this cheese has a strong character. (MAKE) :: Bị động, cùng chủ ngữ: <b>V3</b>.
+The baker ___ oven exploded is opening again on Monday. :: whose|who|which his :: <b>whose</b> + danh từ.
+The plate was [[so]] hot that the waiter started to dance. (s…) :: <b>so</b> … that.
+I have no idea [[whether]] this is soup or tea. (w…) :: <b>whether</b> … or: liệu là … hay.
+While my brother loves spicy food, ___ after one pepper. :: I cry|but I cry|so I cry :: While rồi thì bỏ but.
+Having [[eaten]] the evidence, the dog looked out of the window. (eat) :: Having + <b>V3</b>.
+The ___ that it’s organic doesn’t make it a salad. :: fact|thing what|true :: <b>the fact that</b>.
+Find the mistake: “What he cooked it was a mystery.” :: it|What|mystery :: Bỏ it: What he cooked <b>was</b>.
+Find the mistake: “Serving cold, this soup is a classic.” :: Serving|soup|classic :: Súp được dọn: <b>Served</b>.
+~The fruit, most of which was green, came by ship. :: most of which.
+~Nobody knows whether the plan will work. :: whether: liệu có.
+--- build Build your writing – Crunch! A process and a chart (your plan) | Step 2: sentences · Step 3: put the plan together | A potato goes in at one end, and a party comes out at the other. What happens in between?
+C {"kind": "multi", "charts": [{"kind": "flow", "title": "How potatoes become crisps", "steps": [["🥔", "potatoes are washed"], ["🔪", "a machine peels them and cuts them into thin slices"], ["🚿", "the slices are rinsed in cold water"], ["🍳", "they are fried in hot oil for 3 minutes"], ["🧂", "salt and spices are added"], ["⚖️", "the crisps are weighed and filled into bags"], ["📦", "the bags are packed into boxes and taken to the shops"]]}, {"kind": "gbar", "title": "Crisps sold in Norland (million bags)", "unit": "", "x": ["Salt", "Cheese", "Paprika", "Seaweed"], "series": [["2005", [90, 45, 20, 1]], ["2025", [60, 50, 70, 35]]]}]}
+What do both pictures have in common? :: crisps|cheese|boxes :: Cùng nói về khoai tây chiên lát.
+How many stages are there? :: seven|four|ten :: Đếm các bước: bảy.
+The process begins when the potatoes are [[washed]]. (WASH) :: are + V3.
+Which two stages can be joined best? :: the slices are rinsed and then fried|the potatoes are washed and the bags are packed|salt is added and the potatoes are peeled :: Hai bước liền nhau.
+The slices spend only three [[minutes]] in the oil. (MINUTE) :: Danh từ số nhiều.
+Which flavour lost customers? :: salt|cheese|paprika :: 90 xuống 60.
+Seaweed crisps, which hardly [[existed]] in 2005, reached 35 million bags. (exist) :: Quá khứ đơn: <b>existed</b>.
+By 2025, paprika had ___ salt as the most popular flavour. :: replaced|taken place of|become of :: <b>replace … as</b>: thay thế vị trí.
+~Cheese remained almost unchanged. :: remain unchanged.
+~Every stage of the process takes place in the factory. :: take place: diễn ra.
+--- cloze Step 3 | Put the plan together · 12 gaps
+[[Both]] pictures deal with crisps. The diagram explains [[how]] they are made, [[while]] the chart shows how many bags of four flavours [[were]] sold in 2005 and 2025.
+First, the potatoes are washed, peeled and [[cut]] into thin slices, [[which]] are then rinsed in cold water. [[After]] that, the slices are fried for three minutes, and salt and spices are [[added]]. [[Finally]], the crisps are weighed, filled [[into]] bags and taken to the shops.
+The most striking [[change]] was the rise of paprika, which overtook salt. Seaweed, a new flavour, [[came]] fourth.
+--- para Your turn: juice for breakfast (your plan) | 90
+C {"kind": "multi", "charts": [{"kind": "flow", "title": "How orange juice gets to the breakfast table", "steps": [["🍊", "the oranges are picked by hand"], ["🚿", "they are washed and sorted by size"], ["⚙️", "a machine presses out the juice"], ["🌡️", "the juice is heated for a few seconds"], ["💨", "most of the water is removed"], ["🧊", "the rest is frozen and shipped to other countries"], ["💧", "water is added again"], ["🧃", "the juice is filled into cartons"]]}, {"kind": "gbar", "title": "What people in Norland drink for breakfast (%)", "x": ["Coffee", "Tea", "Orange juice", "Water"], "series": [["2000", [48, 30, 16, 6]], ["2025", [52, 21, 9, 18]]]}]}
+T Write your plan in full sentences: the link, the stages in three groups, and three facts from the chart.
+S The link | **Both pictures deal with** … **. The diagram explains** … **, while** … | 25
+S The process in three groups | **First,** … **Then** … **Finally,** … | 40
+S The chart in three facts | **The most striking change was** … | 25
+K One sentence that links both pictures
+K Every stage is in one of the three groups
+K Not more than four figures
+M Both pictures deal with what we drink for breakfast. The diagram explains how orange juice is produced, while the chart compares the popularity of four drinks in two different years. / First, the oranges are picked, washed and sorted, and a machine presses out the juice. Then it is heated for a few seconds, and most of the water is removed, so that the rest can be frozen and shipped. Finally, water is added again, and the juice is filled into cartons. / The most striking change was the rise of water, from 6% to 18%. Coffee remained at the top, whereas orange juice fell to 9%.
+--- rnew The banana that disappeared | True / False / Not Given, Sentence completion, Multiple choice · 12 questions · 20 minutes | Your great-grandparents ate bananas. But they didn’t eat your bananas. Theirs were sweeter, stronger and better at travelling, and then they were gone!
+rub Questions 1–5: TRUE, FALSE or NOT GIVEN? Questions 6–9: complete the sentences. Write ONE WORD ONLY from the passage for each answer. Questions 10–12: choose the correct letter, A, B, C or D.
+post Would you pay more for five different kinds of banana? Why might that be safer for everybody?
+---
+H Questions 1–5
+T The Gros Michel banana was easily damaged on its way to the shops. :: FALSE :: Vỏ dày, nải chặt nên <b>đi tàu rất tốt</b>.
+T The song about bananas was written in New York. :: NOT GIVEN :: Bài <b>không nói</b> bài hát được viết ở đâu.
+T Every Gros Michel plant was genetically the same. :: TRUE :: Cây trồng từ chồi nên là <b>bản sao giống hệt</b>.
+T The companies replaced the Gros Michel as soon as they knew about stronger kinds. :: FALSE :: Biết từ 1910 nhưng <b>gần 50 năm sau</b> mới đổi.
+T The gardener Joseph Paxton received a prize for his banana plant. :: TRUE :: Ông được <b>huy chương</b> năm 1835.
+H Questions 6–9
+N The disease is caused by a fungus that attacks the [[roots]] of the plant. :: Nấm xâm nhập qua <b>roots</b>, rễ.
+N The fungus can survive in the [[soil]] for up to thirty years. :: Nấm sống trong <b>soil</b>, đất, tới ba mươi năm.
+N The Cavendish was named after the family of an English [[duke]]. :: Đặt theo họ của một <b>duke</b>, công tước.
+N Because of its thin skin, the Cavendish has to travel in [[boxes]]. :: Vỏ mỏng nên phải đóng <b>boxes</b>, thùng.
+H Questions 10–12
+C What do we learn about the new form of the disease? | It has only been found in Asia. | It attacks the banana that replaced the old one. | It can be stopped with a spray. | It disappears in cold weather. :: B :: Dạng mới tấn công chính <b>chuối Cavendish</b>.
+C What happened in Australia in 2024? | The last banana farm was closed. | The Gros Michel was brought back. | A banana that had been changed in a laboratory was allowed. | All old plants were burned. :: C :: Cho phép một giống chuối <b>biến đổi gen</b>.
+C What is the writer’s main point in the last paragraph? | Bananas are too cheap. | We should all eat less fruit. | Scientists always find an answer. | It’s dangerous to depend on a single kind of plant. :: D :: Dựa vào <b>một giống duy nhất</b> là nguy hiểm.
+---
+[A] Ask anybody to draw a banana, and everybody will draw the same one. That’s the strange thing about it. There are hundreds of kinds of banana in the world: red ones, tiny ones, and some that taste of apple. But the one in the supermarket is always the same. And until about 1960, it was a different one.
+[B] It was called Gros Michel, “Big Mike”. People who can still remember it say that it was creamier and had a stronger smell. {{1 Above all, it was a wonderful traveller. Its peel was so thick, and its fruit grew so close together, that whole bunches could simply be thrown into a ship.}} By 1913, the average American was eating more than nine kilos of bananas a year. Entire countries in Central America lived off this one fruit, and so did some very powerful companies.
+[C] In the 1920s, a grocer in a popular song sang, “Yes! We have no bananas.” It was meant to be funny. The truth behind it was less so. On the plantations, whole fields were turning yellow and dying. {{6 The reason was a fungus, which enters a plant through the roots}} and stops it from drinking. It was named Panama disease, and nothing helped against it. {{7 The fungus can wait in the soil for up to thirty years.}} A farmer whose boots were dirty could carry it from one valley to the next.
+[D] Why was there no plant that was a little stronger than the others? {{3 Because there were no others. The bananas that we eat have no seeds. A new plant grows from a piece of an old one, so every Big Mike was an identical copy of its neighbour.}} What killed one of them could kill them all. {{4 The companies had known since 1910 that there were bananas which the fungus didn’t touch. But these tasted different, and changing everything would have been expensive.}} Instead, they cut down more forest and moved on. They went on moving until the late 1950s, when there was hardly anywhere left to go.
+[E] The rescuer came from a greenhouse in England. {{8 In the 1830s, Joseph Paxton, who was the gardener of the Duke of Devonshire, had bought a small banana plant for ten pounds.}} It took him years to make it bear fruit. {{5 In 1835, he showed it in London and won a medal.}} The family name of the duke was Cavendish, and that’s the name of almost every banana that crosses an ocean today. It’s blander than Big Mike, {{9 and its skin is so thin that it has to be packed in boxes}}, but it could grow in the sick soil.
+[F] You can probably guess what comes next. {{10 In Taiwan, a new form of the fungus was found, and this one does like the Cavendish.}} It has since travelled to Australia, to Africa and, in 2019, to South America, which grows more bananas for export than any other place. And Cavendish plants are, of course, identical copies as well.
+[G] {{11 In 2024, Australia became the first country to allow a banana that had been given an extra gene in the laboratory.}} It comes from a wild relative that is immune to the disease. Nobody is selling this banana yet. It’s only there in case everything goes wrong. {{12 But many scientists say that the real mistake is an older one. If you put all your eggs in one basket, you shouldn’t be surprised when somebody trips. The next banana may be better than this one. It just shouldn’t be the only one.}}
+--- rlex
+creamy | adjective | soft, thick and rich, like cream | béo mịn, như kem | like soft butter | The soup was so [[creamy]] that my moustache drank half of it.
+bunch | noun | a group of things that grow or are held together | nải, chùm, bó | grapes come in one | He brought her a [[bunch]] of onions, because the flowers were sold out.
+grocer | noun | a person who sells food in a small shop | người bán tạp phẩm | he sells rice and eggs | The [[grocer]] knows who eats the most chocolate in our street.
+basket | noun | a light container with a handle | cái giỏ, rổ | you carry apples in it | The cat sleeps in the bread [[basket]], so we eat rice.
+greenhouse | noun | a building made of glass, for plants | nhà kính | tomatoes live in it | It’s so hot in the [[greenhouse]] that the cactus is asking for water.
+gardener | noun | a person whose job is to look after plants | người làm vườn | he looks after the roses | Our [[gardener]] has three helpers, and all of them are snails.
+bear | verb | to produce (fruit or flowers) | ra (quả, hoa) | give fruit | Our old tree still [[bears]] fruit: one pear a year.
+gene | noun | a tiny part of every cell that you get from your parents | gen | it decides the colour of your eyes | My grandfather gave me a watch and the [[gene]] for big ears.
+boots | noun plural | strong shoes that cover your ankles | đôi ủng, giày cao cổ | wear them in the mud | He put on his [[boots]] and found a frog in the left one.
+apple | noun | a round red or green fruit | quả táo | a teacher gets one in old films | She threw the [[apple]] to me, and my glasses caught it.
+--- rtrans
+There are hundreds of kinds of banana in the world. :: Trên thế giới có hàng trăm loại chuối.|Trên thế giới có hàng trăm quả chuối tử tế.|Hàng trăm nước trên thế giới có chuối. :: kinds of: loại.
+But the one in the supermarket is always the same. :: Nhưng loại trong siêu thị thì lúc nào cũng giống nhau.|Nhưng chỉ có một siêu thị lúc nào cũng bán chuối.|Nhưng siêu thị nào cũng giống nhau. :: the one: loại chuối (đã nhắc).
+Above all, it was a wonderful traveller. :: Trên hết, nó chịu đi xa rất giỏi.|Trên hết, đó là một du khách tuyệt vời.|Ở trên cao, nó đi rất nhanh. :: nói về chuối: chịu vận chuyển tốt.
+It was meant to be funny. :: Người ta định làm cho nó buồn cười.|Nó có nghĩa là vui vẻ.|Ý nghĩa của nó thật kỳ lạ. :: be meant to be: có chủ ý là.
+On the plantations, whole fields were turning yellow and dying. :: Trên các đồn điền, cả cánh đồng vàng úa rồi chết.|Trên các đồn điền, cánh đồng được nhuộm vàng rất đẹp.|Các đồn điền bán hết cánh đồng màu vàng. :: turn yellow: ngả vàng.
+It was named Panama disease, and nothing helped against it. :: Người ta gọi nó là bệnh Panama, và không gì chống lại được nó.|Panama đặt tên cho bệnh và không giúp gì.|Nó tên là bệnh Panama, và không ai muốn giúp. :: nothing helped against: không gì trị được.
+What killed one of them could kill them all. :: Thứ giết được một cây thì giết được tất cả.|Một cây trong số đó giết hết các cây khác.|Điều giết chết một cây thì không hại cây nào nữa. :: What killed one: thứ giết một cây.
+Instead, they cut down more forest and moved on. :: Thay vào đó, họ phá thêm rừng rồi dời đi tiếp.|Thay vào đó, họ trồng thêm rừng rồi ở lại.|Thay vì vậy, họ cắt cỏ trong rừng rồi nghỉ. :: move on: đi tiếp nơi khác.
+It took him years to make it bear fruit. :: Ông mất nhiều năm mới làm nó ra quả.|Ông mang quả về nhà sau nhiều năm.|Nhiều năm ông phải ăn quả của gấu. :: bear fruit: ra quả.
+You can probably guess what comes next. :: Có lẽ bạn đoán được chuyện gì xảy ra tiếp theo.|Bạn có thể đoán người kế tiếp là ai.|Có lẽ bạn nên đoán chỗ tiếp theo. :: what comes next: điều xảy ra tiếp.
+Nobody is selling this banana yet. :: Chưa ai bán loại chuối này cả.|Không ai bán được quả chuối này nữa.|Ai cũng đang bán loại chuối này. :: not … yet: chưa.
+It’s only there in case everything goes wrong. :: Nó chỉ để phòng khi mọi chuyện hỏng hết.|Nó chỉ ở đó nếu mọi thứ đi lạc.|Nó là nguyên nhân làm mọi thứ hỏng. :: in case: phòng khi.
+=== 26
+--- use
+The kitchen’s so [[compact]] that the cook has to go out to turn round. (c…) :: <b>compact</b>: nhỏ gọn.
+We [[stacked]] the plates, and the cat knocked them down. (STACK) :: Quá khứ đơn: <b>stacked</b>.
+Spinach, lettuce and other ___ vegetables are good for you. :: leafy|ripe|bland :: <b>leafy vegetables</b>: rau ăn lá.
+[[Soak]] the burnt pan, and hide it from your mother. (S…) :: <b>soak</b>: ngâm.
+Banana peel makes a good natural ___. :: fertiliser|nutrition|yield of :: <b>natural fertiliser</b>: phân bón tự nhiên.
+The [[yield]] of this tree is two apples and a spider. (y…) :: <b>yield</b>: sản lượng.
+Brown bread is rich in ___. :: nutrients|stacks|leaves :: <b>rich in nutrients</b>: giàu dinh dưỡng.
+With eleven hens, we’re [[self-sufficient]] in eggs, and in noise. (s…) :: <b>self-sufficient in</b>: tự túc.
+My doctor says I should ___ back on coffee. I said, “Which one?” :: cut|run|go :: <b>cut back on</b>: cắt giảm.
+Take his fishing stories with a [[pinch]] of salt. (p…) :: <b>a pinch of salt</b>: đừng tin hẳn.
+A ___ of bread and a jar of honey, please. :: loaf|clove|slice of :: <b>a loaf of bread</b>: ổ bánh mì.
+~Plants absorb nutrients through their roots. :: absorb nutrients.
+--- gram A slice, a pinch and a handful | a loaf of, a dozen, a piece of advice · 12 questions | May I have a loaf of advice and a slice of luck? Almost! Put the right measure on the right spoon!
+R flat, thin | a **slice** of · a **sheet** of · a **layer** of | a **sheet** of paper
+R tiny | a **pinch** of · a **drop** of · a **grain** of | a **grain** of truth
+R solid | a **loaf** of · a **bar** of · a **lump** of · a **clove** of | a **bar** of soap
+R without “of” | a **dozen** eggs · **half a dozen** rolls | a **dozen** reasons
+He washed his hair with a ___ of soap. :: bar|loaf|slice :: <b>a bar of soap</b>: bánh xà phòng.
+I need a clean [[sheet]] of paper. This one has soup on it. (s…) :: <b>a sheet of paper</b>: tờ giấy.
+Half a dozen ___, please. :: eggs|of eggs|egg :: half a dozen + danh từ số nhiều, không có of.
+There isn’t a [[grain]] of truth in that story. (g…) :: <b>a grain of truth</b>: một chút sự thật.
+Somebody has eaten three [[loaves]] of bread overnight. (LOAF) :: Số nhiều: <b>loaves</b>.
+Can I give you a ___ of advice? Don’t touch the blue one. :: piece|slice|grain :: <b>a piece of advice</b>: lời khuyên.
+Put one [[lump]] of sugar into his tea, and nine into mine. (l…) :: <b>a lump of sugar</b>: viên đường.
+There’s only a ___ of oil left in the bottle. :: drop|sheet|clove :: <b>a drop of</b>: một giọt.
+Find the mistake: “She bought two breads.” :: two breads|She|bought :: bread không đếm được: two <b>loaves of bread</b>.
+Find the mistake: “I need some informations.” :: informations|need|some :: information: không đếm được.
+~The cake has three layers of cream. :: a layer of: một lớp.
+~Only a handful of guests stayed for pudding. :: a handful of.
+--- build Build your writing – Crunch! A process and a chart (introduction and overview) | Step 2: sentences · Step 3: introduction and overview | One hat for two heads! Introduce the potato and the chart in one breath.
+C {"kind": "multi", "charts": [{"kind": "flow", "title": "How potatoes become crisps", "steps": [["🥔", "potatoes are washed"], ["🔪", "a machine peels them and cuts them into thin slices"], ["🚿", "the slices are rinsed in cold water"], ["🍳", "they are fried in hot oil for 3 minutes"], ["🧂", "salt and spices are added"], ["⚖️", "the crisps are weighed and filled into bags"], ["📦", "the bags are packed into boxes and taken to the shops"]]}, {"kind": "gbar", "title": "Crisps sold in Norland (million bags)", "unit": "", "x": ["Salt", "Cheese", "Paprika", "Seaweed"], "series": [["2005", [90, 45, 20, 1]], ["2025", [60, 50, 70, 35]]]}]}
+“how crisps are made” = “how crisps are [[produced|manufactured]]” (p…) :: <b>produce</b>: sản xuất.
+Which introduction is the best one? :: The diagram illustrates how crisps are produced, while the chart compares the sales of four flavours in 2005 and 2025.|The diagram illustrates how crisps are produced in seven stages, from the washing of the potatoes to the shops.|There are two pictures about crisps, which are a very popular kind of food in many countries of the world. :: Nhắc cả hai hình.
+“how many bags were sold” = “the ___ of crisps” :: sales|sells|sellers :: <b>sales</b>: doanh số.
+The process consists [[of]] seven stages. (o…) :: consist <b>of</b>.
+It begins with the washing of the potatoes and ends with their ___ to the shops. :: delivery|deliver|delivering of :: Sau their cần danh từ.
+What’s special about this process? :: It’s very fast, because the frying only takes three minutes.|It’s a circle without an end.|It takes place outdoors. :: Nét đặc biệt của quy trình.
+Which fact belongs in the overview of the chart? :: Paprika replaced salt as the favourite flavour.|Cheese rose from 45 to 50 million bags.|Salt stood at 90 million bags in 2005. :: Nét chính, không số liệu.
+Find the mistake: “As the chart, one flavour stands out.” :: As the chart|one|stands out :: <b>As for</b> the chart.
+~The diagram illustrates how crisps are produced. :: how + S + V.
+~As for the chart, new flavours became popular. :: As for.
+--- cloze Step 3 | Put the introduction and the overview together · 12 gaps
+The diagram [[illustrates]] how potatoes are [[turned]] into crisps, [[while]] the chart compares the [[sales]] of four flavours in Norland in 2005 and twenty years [[later]].
+[[Overall]], the process consists [[of]] seven stages, [[beginning]] with the washing of the potatoes and [[ending]] with the delivery to the shops. As [[for]] the chart, it is clear [[that]] new flavours became popular, and that paprika [[replaced]] salt at the top.
+--- para Your turn: juice for breakfast (introduction and overview) | 80
+C {"kind": "multi", "charts": [{"kind": "flow", "title": "How orange juice gets to the breakfast table", "steps": [["🍊", "the oranges are picked by hand"], ["🚿", "they are washed and sorted by size"], ["⚙️", "a machine presses out the juice"], ["🌡️", "the juice is heated for a few seconds"], ["💨", "most of the water is removed"], ["🧊", "the rest is frozen and shipped to other countries"], ["💧", "water is added again"], ["🧃", "the juice is filled into cartons"]]}, {"kind": "gbar", "title": "What people in Norland drink for breakfast (%)", "x": ["Coffee", "Tea", "Orange juice", "Water"], "series": [["2000", [48, 30, 16, 6]], ["2025", [52, 21, 9, 18]]]}]}
+T Write one introduction and one overview for both pictures.
+S Introduction | **The diagram illustrates how** … **, while the chart compares** … | 30
+S Overview: the process | **Overall, the process** … **, beginning with** … **and ending with** … | 25
+S Overview: the chart | **As for the chart, it is clear that** … | 25
+K Both pictures in the introduction
+K Both pictures in the overview
+K No exact figures in the overview
+M The diagram illustrates how orange juice is produced and transported, while the chart compares how popular four breakfast drinks were in Norland in 2000 and twenty-five years later. / Overall, the process consists of eight stages, beginning with the picking of the oranges and ending with the filling of the cartons. What is special is that the water is first removed and later added again. / As for the chart, it is clear that coffee remained the favourite drink, whereas orange juice lost ground and water became more common.
+--- rnew Soldiers in the potato field | Matching information, True / False / Not Given, Summary completion · 12 questions · 20 minutes | Nobody in Paris wanted to eat potatoes. So a clever man asked for a few soldiers, and not to make people eat them. They were there to keep people away!
+rub Questions 1–4: which paragraph contains this information? Choose the correct letter, A–G. Questions 5–8: TRUE, FALSE or NOT GIVEN? Questions 9–12: complete the summary. Write ONE WORD ONLY from the passage for each answer.
+post Is it all right to play a trick on people if it’s for their own good?
+---
+H Questions 1–4
+P Which paragraph contains this information? Choose the correct letter, A–G.
+M some dishes that remind us of Parmentier today :: G :: Đoạn G: <b>món ăn</b> mang tên ông.
+M a reason why the potato was forbidden in France :: B :: Đoạn B: sợ nó gây <b>bệnh phong</b>.
+M famous guests who were served a special dinner :: D :: Đoạn D: <b>Franklin và Lavoisier</b>.
+M how Parmentier first got to know potatoes :: A :: Đoạn A: trong <b>nhà tù</b>.
+H Questions 5–8
+T In Prussia, prisoners were given the same food as the officers. :: NOT GIVEN :: Bài <b>không so sánh</b> với sĩ quan.
+T Experts in Paris said in 1772 that it was safe to eat potatoes. :: TRUE :: Năm 1772, các <b>bác sĩ</b> tuyên bố ăn được.
+T The king refused to help Parmentier. :: FALSE :: Vua cho ông <b>đất</b> và khen ông.
+T The story of the soldiers is only told about Parmentier. :: FALSE :: Chuyện tương tự cũng được kể về <b>vua Phổ</b>.
+H Questions 9–12 · The trick with the field
+P Complete the summary. Write ONE WORD ONLY from the passage.
+P Near Paris, Parmentier planted potatoes in [[sandy]] soil. During the day, the field was guarded by [[soldiers]]. People therefore thought that something [[valuable]] was growing there. At [[night]], nobody was watching, and so the neighbours helped themselves. :: Đất <b>sandy</b>, đất cát. ;; <b>soldiers</b>, binh lính, canh ban ngày. ;; Tưởng thứ gì <b>valuable</b>, quý giá. ;; Ban <b>night</b>, đêm, không ai canh.
+---
+[A] Antoine Parmentier was a pharmacist, and he was unlucky in war. In the 1750s and 60s, when France was fighting against Prussia, he was captured several times. {{4 In prison, he was given the same thing every day: potatoes.}} At home, people only fed them to pigs. Parmentier waited to become ill. He didn’t. On the contrary, he noticed that he was in excellent health, and he began to think.
+[B] In France, the potato had a terrible reputation. It grew in the dark, it was dirty, and it wasn’t mentioned in the Bible. {{2 Some people believed that it caused leprosy, because its skin looked ill, and in 1748, growing it for food had been forbidden.}} Bread was everything. When the wheat harvest failed, which happened often, people died.
+[C] So Parmentier went home and started to write. In a competition, he was asked which plants could save lives during a famine, and he won it with his potato. {{6 In 1772, the doctors of the Paris Faculty of Medicine finally announced that potatoes were safe to eat.}} It was a victory, but only on paper. The law had changed, and the dinner table hadn’t. Nuns who owned the land next to his hospital even made him give up his little potato garden.
+[D] He realised that facts weren’t enough. He needed a bit of theatre. {{3 He invited important people to dinner, among them the American Benjamin Franklin and the chemist Lavoisier, and it is said that every course was made of potatoes}}, from the soup to the brandy. He also took a bunch of purple potato flowers to the palace. The king wore one in his buttonhole, and the queen put some into her hair. Within a week, rich people were asking their gardeners for the plant.
+[E] But how do you reach people who don’t have a gardener? {{7 The king gave him a piece of land near Paris.}} {{9 It was nothing but sandy soil, on which nothing had ever grown.}} Parmentier planted potatoes on it, and then, as the story goes, he did something brilliant. {{10 He asked for soldiers.}} All day long, they marched up and down in front of the field with serious faces. {{11 What was growing there had to be very valuable, people thought.}} {{12 At night, however, the soldiers went home}}, and they weren’t told to hurry. By the morning, there were holes in the field. Parmentier was delighted. Each hole meant that there was one more potato in somebody’s garden.
+[F] Is it true? {{8 A very similar story is told about the king of Prussia, and nobody can prove either of them.}} What we do know is that the field existed, and that the king told Parmentier that France would thank him one day for having found the bread of the poor. A few years later, the king had lost his head, and the potato was growing in the royal gardens.
+[G] Parmentier lived to be seventy-six. He also worked on sugar from beets, and he organised a campaign against a deadly disease. But that isn’t what people remember. {{1 In France, several dishes carry his name, and all of them contain the same vegetable. The best known is minced meat under a thick layer of mashed potato.}} His grave is in Paris, and there are potato plants around it. Visitors leave potatoes on the stone instead of flowers. Some of them even write “thank you” on the skin.
+--- rlex
+pharmacist | noun | a person who prepares and sells medicine | dược sĩ | she sells medicine | The [[pharmacist]] gave him a cream for his foot, and he put it on his cake.
+capture | verb | to catch somebody and make them a prisoner | bắt giữ | catch and keep | The police [[captured]] a parrot that had insulted eleven people.
+prison | noun | a building where criminals are kept | nhà tù | thieves live there | The [[prison]] has a library, and the most popular book is a map.
+pig | noun | a fat pink farm animal | con heo | ham comes from it | Our [[pig]] can open doors, and it never closes them.
+nun | noun | a woman who lives a religious life with other women | nữ tu | a woman in a convent | The [[nun]] on the motorbike was faster than all of us.
+theatre | noun | a building where plays are performed | nhà hát | actors work there | He cried so loudly in the [[theatre]] that the actors stopped.
+hospital | noun | a place where ill people are looked after | bệnh viện | doctors and nurses work there | The [[hospital]] gave him a new knee and a green pudding.
+wheat | noun | a plant that flour is made from | lúa mì | flour comes from it | We got lost in the [[wheat]], and only our hats could be seen.
+royal | adjective | belonging to a king or queen | thuộc hoàng gia | of the king and the queen | The [[royal]] dog has its own chair, and the prince hasn’t.
+mashed | adjective | (of food) crushed until it’s soft | nghiền | soft potatoes | Babies and tired dads like [[mashed]] bananas.
+--- rtrans
+At home, people only fed them to pigs. :: Ở quê ông, người ta chỉ cho heo ăn thứ đó.|Ở nhà, người ta chỉ ăn thịt heo.|Ở quê ông, heo nuôi sống con người. :: feed … to: cho … ăn.
+Parmentier waited to become ill. :: Parmentier chờ mình đổ bệnh.|Parmentier bị ốm vì phải chờ đợi quá lâu.|Parmentier chờ người ta ốm để bán thuốc. :: become ill: đổ bệnh.
+In France, the potato had a terrible reputation. :: Ở Pháp, khoai tây mang tiếng rất xấu.|Ở Pháp, món khoai tây có vị rất kinh khủng.|Ở Pháp, khoai tây rất nổi tiếng. :: reputation: tiếng tăm.
+When the wheat harvest failed, which happened often, people died. :: Khi lúa mì mất mùa, chuyện vẫn thường xảy ra, người ta chết đói.|Khi lúa mì được mùa, người ta thường làm việc tới chết.|Người ta chết nên lúa mì thường không được gặt. :: harvest fails: mất mùa.
+It was a victory, but only on paper. :: Đó là một chiến thắng, nhưng chỉ trên giấy tờ.|Chiến thắng được in trên giấy.|Đó là chiến thắng của nhà làm giấy. :: on paper: trên giấy tờ.
+He realised that facts weren’t enough. :: Ông nhận ra chỉ có sự thật thôi thì chưa đủ.|Ông nhận ra những điều mình biết không có thật.|Ông có đủ bằng chứng thật. :: weren’t enough: chưa đủ.
+He needed a bit of theatre. :: Ông cần diễn một chút.|Ông cần mua lại một phần của nhà hát.|Ông cần vé đi xem kịch. :: a bit of theatre: màn diễn cho gây chú ý.
+Within a week, rich people were asking their gardeners for the plant. :: Chưa đầy một tuần, người giàu đã hỏi người làm vườn của mình về cây này.|Một tuần sau, người giàu thuê người làm vườn hái hoa.|Trong một tuần, người làm vườn đã trở nên giàu có. :: within a week: trong vòng một tuần.
+But how do you reach people who don’t have a gardener? :: Nhưng làm sao tới được với những người không có người làm vườn?|Nhưng làm sao tìm được người làm vườn cho tất cả những người đó?|Nhưng làm sao đi bộ tới nhà người không có vườn? :: reach people: tiếp cận người ta.
+By the morning, there were holes in the field. :: Tới sáng, trên ruộng đã có những cái hố.|Buổi sáng, ông đào hố trên ruộng.|Sáng nào ruộng cũng ngập nước. :: by the morning: tới sáng.
+Is it true? :: Chuyện này có thật không?|Có đúng chỗ này không?|Nó có chung thủy không? :: true: thật.
+Visitors leave potatoes on the stone instead of flowers. :: Khách viếng để khoai tây trên bia đá thay vì hoa.|Khách viếng mang khoai tây về nhà và để lại hoa trên bia đá.|Khách viếng trồng hoa và khoai tây trên đá. :: instead of: thay vì.
+=== 27
+--- use
+Put your bicycle in the cellar to [[safeguard]] it against the goat. (s…) :: <b>safeguard against</b>: phòng ngừa.
+The beans began to ___ in my son’s pocket. :: germinate|withdraw|duplicate :: <b>germinate</b>: nảy mầm.
+He [[withdrew]] all his money and bought a boat without an engine. (WITHDRAW) :: Quá khứ: <b>withdrew</b>.
+I’ve made a ___ of the key, and now I’ve lost both. :: duplicate|grain|famine :: <b>a duplicate of</b>: bản sao.
+Grandma is ninety and as [[resilient]] as an old boot. (r…) :: <b>resilient</b>: dẻo dai.
+Under the [[permafrost]], scientists found a frozen puppy. (p…) :: <b>permafrost</b>: đất đóng băng vĩnh cửu.
+The price of ___ has gone up, and so has the price of bread. :: grain|drought|a duplicate :: <b>grain</b>: ngũ cốc.
+Millions of people were saved from [[famine]]. (f…) :: <b>famine</b>: nạn đói.
+We’re running low ___ biscuits. Please don’t panic. :: on|of|off :: <b>run low on</b>: sắp hết.
+Sheep [[outnumber]] the people on our island, and they know it. (NUMBER) :: <b>out-</b>: nhiều hơn.
+The chef ___ the number of guests, so we shared one potato. :: underestimated|overcooked|outgrew :: <b>underestimate</b>: đánh giá thấp.
+~The vault safeguards seeds from all over the world. :: safeguard: bảo vệ.
+--- gram Little words in front | over-, under-, out-, self-, pre-, mis- · 12 questions | The food was overpriced, the waiter was underpaid, and we misunderstood the bill. What a lovely evening!
+R over- | too much | **over**eat, **over**cooked
+R under- | too little | **under**paid, **under**cooked
+R out- | more or better than | **out**live, **out**number
+R self- / mis- / pre- | by yourself · wrongly · before | **self**-taught, **mis**lead, **pre**cook
+The chicken was pink inside. It was [[undercooked]]. (COOK) :: <b>under-</b>: chưa đủ chín.
+Every Christmas, we ___ and regret it. :: overeat|undereat|outeat :: <b>overeat</b>: ăn quá nhiều.
+She has never had a lesson. She’s completely [[self-taught]]. (TEACH) :: <b>self-taught</b>: tự học.
+My trousers are too short. I’ve ___ them. :: outgrown|overgrown|misgrown :: <b>outgrow</b>: lớn quá không mặc vừa.
+I [[misread]] the recipe and used salt instead of sugar. (READ) :: <b>mis-</b>: sai.
+The tortoise has ___ three vets. :: outlived|overlived|prelived :: <b>outlive</b>: sống lâu hơn.
+Ten euros for a glass of water? That’s [[overpriced]]. (PRICE) :: <b>over-</b>: quá mức.
+The sign “Fresh fish” was ___. It came from a tin. :: misleading|outleading|underled :: <b>misleading</b>: gây hiểu nhầm.
+Find the mistake: “He’s a self confident cook.” :: self confident|cook|He’s :: Cần gạch nối: <b>self-confident</b>.
+Find the mistake: “I misunderstanded the question.” :: misunderstanded|question|the :: Bất quy tắc: <b>misunderstood</b>.
+~Don’t underestimate the time that you need. :: underestimate.
+~The soup is overpriced but delicious. :: overpriced: đắt quá mức.
+--- build Build your writing – Crunch! A process and a chart (two body paragraphs) | Step 2: sentences · Step 3: two bodies with varied openings | Seven stages, and not one “then”! Open every sentence through a different door.
+C {"kind": "multi", "charts": [{"kind": "flow", "title": "How potatoes become crisps", "steps": [["🥔", "potatoes are washed"], ["🔪", "a machine peels them and cuts them into thin slices"], ["🚿", "the slices are rinsed in cold water"], ["🍳", "they are fried in hot oil for 3 minutes"], ["🧂", "salt and spices are added"], ["⚖️", "the crisps are weighed and filled into bags"], ["📦", "the bags are packed into boxes and taken to the shops"]]}, {"kind": "gbar", "title": "Crisps sold in Norland (million bags)", "unit": "", "x": ["Salt", "Cheese", "Paprika", "Seaweed"], "series": [["2005", [90, 45, 20, 1]], ["2025", [60, 50, 70, 35]]]}]}
+[[Once]] the potatoes have been washed, they are peeled by a machine. (O…) :: <b>Once</b> + hiện tại hoàn thành.
+After being ___ into thin slices, they are rinsed in cold water. :: cut|cutting|to cut :: After being + <b>V3</b>.
+The slices are then placed in hot oil, ___ they stay for three minutes. :: where|which|what :: , <b>where</b>: nơi.
+[[To]] give them more taste, salt and spices are added. (T…) :: <b>To</b> + V: để.
+Which sentence opens with a noun instead of “then”? :: The last stage is the delivery to the shops.|Then they are delivered to the shops.|After then, the shops get them. :: Mở câu bằng danh từ.
+Turning [[to]] the chart, salt was by far the favourite in 2005. (t…) :: Turning <b>to</b>.
+Twenty years later, it had lost a ___ of its customers. :: third|half|quarter of :: 90 xuống 60: mất một phần ba.
+Paprika, by contrast, more than [[tripled]], from 20 to 70 million bags. (THREE) :: <b>triple</b>: gấp ba, quá khứ.
+~Unlike salt, cheese remained stable. :: Unlike + danh từ.
+~The slices are fried until they are golden. :: until + hiện tại đơn.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+[[Once]] the potatoes have been washed, a machine peels them and cuts them [[into]] thin slices. After [[being]] rinsed in cold water, the slices are fried in hot oil [[for]] three minutes. Salt and spices are [[added]] to give them their flavour. In the last two stages, the crisps are weighed and [[filled]] into bags, which are packed into boxes and [[taken]] to the shops.
+[[Turning]] to the chart, 90 million bags of salted crisps were sold in 2005, twice as [[many]] as cheese. Twenty years [[later]], this figure had fallen to 60 million, [[whereas]] paprika had climbed from 20 to 70 million. Seaweed, which had hardly existed [[before]], reached 35 million.
+--- para Your turn: juice for breakfast (two body paragraphs) | 120
+C {"kind": "multi", "charts": [{"kind": "flow", "title": "How orange juice gets to the breakfast table", "steps": [["🍊", "the oranges are picked by hand"], ["🚿", "they are washed and sorted by size"], ["⚙️", "a machine presses out the juice"], ["🌡️", "the juice is heated for a few seconds"], ["💨", "most of the water is removed"], ["🧊", "the rest is frozen and shipped to other countries"], ["💧", "water is added again"], ["🧃", "the juice is filled into cartons"]]}, {"kind": "gbar", "title": "What people in Norland drink for breakfast (%)", "x": ["Coffee", "Tea", "Orange juice", "Water"], "series": [["2000", [48, 30, 16, 6]], ["2025", [52, 21, 9, 18]]]}]}
+T Write Body 1 about the process and Body 2 about the chart. Begin every sentence in a different way.
+S Body 1: the process | **Once** … **have been picked,** … **After being** … **To** … **,** … | 70
+S Body 2: the chart | **Turning to the chart,** … **By 2025,** … **The remaining** … | 50
+K All eight stages
+K At least four different sentence openings
+K Present for the process, past for the chart
+M Once the oranges have been picked by hand, they are washed and sorted by size. A machine then presses out the juice, which is heated for a few seconds. To save space on the ships, most of the water is removed, and what is left is frozen. After arriving in another country, the juice gets its water back and is finally filled into cartons. / Turning to the chart, almost half of the people in Norland began their day with coffee in 2000. By 2025, this figure had risen slightly, to 52%, whereas tea had fallen from 30% to 21%. Meanwhile, the share of water tripled, to 18%. Orange juice, which had fallen by almost half since 2000, came last, at only 9%.
+--- lex
+cricket | noun | a small brown insect that makes a loud noise at night | con dế | it sings in the grass at night | The [[cricket]] under my bed knows only one song.
+stall | noun | a small open shop at a market | quầy, sạp | a table at the market | There’s a [[stall]] that only sells left gloves.
+garlic | noun | a small white vegetable with a very strong smell | tỏi | vampires hate it | He eats so much [[garlic]] that the plants turn away.
+flour | noun | a fine white powder that is used for bread | bột mì | bread is made of it | There was [[flour]] on the floor, on the lamp and on the cat.
+protein | noun | something in meat, eggs and beans that makes you strong | chất đạm | eggs are full of it | He drinks [[protein]] and lifts the dog.
+allergic | adjective | becoming ill when you eat or touch something | bị dị ứng | it makes you sneeze | I’m [[allergic]] to cats, and the cat has noticed.
+shrimp | noun | a small pink sea animal with many legs | con tôm | a small animal in the sea | One [[shrimp]] looked at me, and I ordered a salad.
+related | adjective | belonging to the same family | có họ hàng | cousins are | They’re [[related]], and you can see it by the ears.
+market | noun | a place with many stalls where people buy and sell things | chợ | many stalls in one place | I went to the [[market]] for an onion and came back with a goat.
+asleep | adjective | sleeping | đang ngủ | not awake | He fell [[asleep]] at the cinema, and everybody clapped when he woke up.
+--- lmiss
+Question 1 – “Why did Daniel choose this topic?” Option B says “He saw insects at a market”. What might you hear? :: There was a stall with a mountain of them.|My brother breeds them at home.|I swallowed a fly. :: Cách nói khác của <b>market</b>.
+Question 2 – “They’d do it if they couldn’t see them.” The speaker may say, “as long as they ___”. :: didn’t have to look|got them for free|were very hungry :: Điều kiện: không phải nhìn.
+Question 4 – “sounding like an advertisement” means that the students are ___. :: too positive|too quiet|too late :: Khen quá lời.
+Question 5 – The first plan is often ___ by the professor. :: changed|sung|forgotten :: Kế hoạch đầu hay bị sửa.
+Question 6 – “for more than ___ years”. You need ___. :: a number|a country|an adjective :: Con số.
+Question 8 – “the crickets are put into a ___”. What could it be? :: a place or a container|a feeling|a date :: Sau into a cần danh từ chỉ nơi chứa.
+Question 9 – “People who can’t eat ___ should be careful.” What are you listening for? :: a kind of food|a kind of music|a job :: Món gây dị ứng.
+Question 10 – “tastes of ___”. Another way to say this is, “It tastes a bit ___ nuts.” :: like|as|by :: taste <b>like</b>.
+--- lseg
+3 :: What did Daniel do when he saw the insects? :: He stayed and looked.|He ran away, like his brother.|He bought a bag of them for his mother. :: I stayed, and I’ve been thinking about it ever since.
+4 :: How many students did they ask? :: eighty|eighteen|a quarter of the class :: We asked eighty students whether they’d eat insects.
+7 :: What does Daniel mean? :: People don’t mind as long as it doesn’t look like an insect.|People with good eyes eat more insects.|Crickets have got very large eyes. :: As flour in a biscuit, it’s fine.
+10 :: What does Lily compare? :: the food that two animals need|the price of two animals|the size of two farms :: For the same amount of protein, cattle need six times as much food.
+13 :: What should they add, according to the professor? :: the problems|more photos|a price list :: Tell me about the problems, too.
+16 :: Where are the crickets often kept? :: behind the family’s house|in the centre of the city|on a ship :: It’s often a family business, behind the house.
+18 :: Why does the professor find this kind? :: The crickets simply fall asleep.|The crickets are set free in winter.|The crickets are given food. :: then they fall asleep.
+21 :: Why is the professor against the secret? :: Somebody in the audience might be allergic.|The biscuits taste of fish.|The talk would be too long. :: Absolutely not!
+--- ldic
+Professor :: I’ve just had [[breakfast]], thank you.
+Lily :: But only about a [[quarter]] said “never”.
+Lily :: They’d do it, as long as they didn’t have to look at the [[legs]].
+Professor :: I thought you wanted to [[sell]] me something.
+Lily :: It’s rather [[loud]], apparently.
+Professor :: That sounds [[kinder]] than I’d expected.
+Daniel :: Would you like to be the [[first]], Professor?
+Professor :: The biscuits, yes. You can keep the [[bowl]].
+=== 28
+--- use
+In May, strawberries are cheap and [[plentiful]]. (p…) :: <b>plentiful</b>: dồi dào.
+After the party, our stocks of cheese were badly ___. :: depleted|plentiful|compensated :: <b>badly depleted</b>: cạn kiệt.
+The [[collapse]] of the tent woke the whole campsite. (c…) :: <b>collapse</b>: sự sụp đổ.
+There was a sudden ___ in the sale of umbrellas. :: surge|quota|livelihood :: <b>a surge in</b>: sự tăng vọt.
+My first haircut had [[disastrous]] consequences. (DISASTER) :: Trước danh từ cần tính từ.
+Each child has a ___ of two sweets a day. Grandpa has none. :: quota|collapse|surge :: <b>quota</b>: định mức.
+Tourism is the main [[livelihood]] of the island. (l…) :: <b>livelihood</b>: kế sinh nhai.
+Nothing can ___ for a wet sandwich. :: compensate|deplete|withdraw :: <b>compensate for</b>: bù đắp cho.
+He lives [[off]] his parents and a large fridge. (o…) :: <b>live off</b>: sống nhờ vào.
+The team was on the ___ of collapse, and then it was lunchtime. :: verge|end up|yield :: <b>on the verge of collapse</b>: trên bờ sụp đổ.
+They were paid [[compensation]] for the broken windows. (COMPENSATE) :: Sau paid cần danh từ.
+~There is a plentiful supply of clean water. :: a plentiful supply of.
+--- gram Two pictures, two clocks | is made, was sold, had risen · 12 questions | The potato is fried every day. The chart was fried in 2005. No, wait. Let’s look at those clocks again!
+R a process | **is / are** + V3 | The slices **are fried**.
+R one step before | **Once** … **has / have been** + V3 | **Once** they **have been fried**, …
+R dates in the past | V2 · **was / were** + V3 | In 2005, 90 million bags **were sold**.
+R before a past date | **By** 2025 … **had** + V3 | **By 2025,** paprika **had overtaken** salt.
+In general, crisps ___ from potatoes. :: are made|were made|have made :: Nói chung: hiện tại đơn, bị động.
+In 2005, 45 million bags of cheese crisps [[were]] sold. (be) :: 2005: quá khứ đơn, bị động.
+By 2025, seaweed had [[become]] a common flavour. (become) :: By 2025: had + <b>V3</b>.
+Once the slices ___ rinsed, they are fried. :: have been|were|had :: Once + hiện tại hoàn thành.
+The bags are weighed before they [[are]] packed. (be) :: Cùng thì hiện tại.
+Sales of salted crisps ___ by a third between 2005 and 2025. :: fell|fall|have fallen :: Mốc đã qua: quá khứ đơn.
+Find the mistake: “In 2025, paprika is the most popular flavour.” :: is|most|flavour :: 2025 đã qua: <b>was</b>.
+Find the mistake: “The potatoes are washed and were peeled.” :: were|washed|potatoes :: are washed and peeled.
+The chart has no dates. “Lettuce [[needs]] less water than tomatoes.” (need) :: Không có mốc: hiện tại đơn.
+Which sentence is right? :: By 2025, sales had doubled.|By 2025, sales have doubled.|By 2025, sales are doubled. :: By + năm quá khứ: had + V3.
+~Once the oil is hot, the slices are added. :: Once + hiện tại đơn.
+~By 2025, the figure had risen to 70 million. :: had + V3.
+--- build Build your writing – Crunch! A process and a chart (proofread it) | Step 2: sentences · Step 3: the links of a whole report | There’s salt on the verbs and oil on the commas. Wash your hands, and repair the report!
+C {"kind": "multi", "charts": [{"kind": "flow", "title": "How potatoes become crisps", "steps": [["🥔", "potatoes are washed"], ["🔪", "a machine peels them and cuts them into thin slices"], ["🚿", "the slices are rinsed in cold water"], ["🍳", "they are fried in hot oil for 3 minutes"], ["🧂", "salt and spices are added"], ["⚖️", "the crisps are weighed and filled into bags"], ["📦", "the bags are packed into boxes and taken to the shops"]]}, {"kind": "gbar", "title": "Crisps sold in Norland (million bags)", "unit": "", "x": ["Salt", "Cheese", "Paprika", "Seaweed"], "series": [["2005", [90, 45, 20, 1]], ["2025", [60, 50, 70, 35]]]}]}
+“The potatoes are wash.” Repair it: are [[washed]]. (WASH) :: are + <b>V3</b>.
+“The diagram shows how are crisps made.” Repair it. ___ :: how crisps are made|how made crisps|how do crisps make :: Câu hỏi gián tiếp.
+“In 2025, 70 million bags of paprika crisps are sold.” Repair it: [[were]] sold. (BE) :: 2025: quá khứ.
+“The sales of salt fell to 30 million.” Repair it. ___ :: fell by 30 million|fell at 30 million|fell of 30 million :: 90 xuống 60: giảm <b>đi</b> 30.
+“a three minutes process” → “a three-[[minute]] process” (MINUTES) :: Trước danh từ: <b>three-minute</b>.
+Which sentence should you cross out? :: Seaweed crisps taste much better than they sound.|Seaweed crisps hardly existed in 2005.|Seaweed crisps reached 35 million bags. :: Ý kiến riêng.
+“After have been fried, salt is added.” ___ :: After the slices have been fried, salt is added.|After being fried, salt is added.|After fried, salt is added. :: Hai vế khác chủ ngữ, cần mệnh đề đủ.
+Your report has “then” in every sentence. Replace one: “In the [[next]] stage, …” (n…) :: In the next stage: ở bước tiếp theo.
+~The crisps are weighed and filled into bags. :: are weighed and filled.
+~Paprika overtook salt as the favourite flavour. :: overtake … as.
+--- cloze Step 3 | Put the links of a whole report together · 12 gaps
+The diagram illustrates [[how]] crisps are produced, [[while]] the chart compares the sales of four flavours in Norland in 2005 and 2025.
+[[Overall]], the process consists of seven stages. As [[for]] the chart, paprika [[replaced]] salt as the favourite flavour.
+[[Once]] the potatoes have been washed, they are peeled and cut into slices. [[After]] being rinsed, these are fried for three minutes. Salt and spices [[are]] added, and the bags are filled and taken to the shops.
+[[Turning]] to the chart, salt was by [[far]] the most popular flavour in 2005. [[By]] 2025, however, its sales had fallen by a [[third]], and paprika had climbed to 70 million bags.
+--- para Your turn: juice for breakfast (the whole report) | 170
+C {"kind": "multi", "charts": [{"kind": "flow", "title": "How orange juice gets to the breakfast table", "steps": [["🍊", "the oranges are picked by hand"], ["🚿", "they are washed and sorted by size"], ["⚙️", "a machine presses out the juice"], ["🌡️", "the juice is heated for a few seconds"], ["💨", "most of the water is removed"], ["🧊", "the rest is frozen and shipped to other countries"], ["💧", "water is added again"], ["🧃", "the juice is filled into cartons"]]}, {"kind": "gbar", "title": "What people in Norland drink for breakfast (%)", "x": ["Coffee", "Tea", "Orange juice", "Water"], "series": [["2000", [48, 30, 16, 6]], ["2025", [52, 21, 9, 18]]]}]}
+T Write the whole report. Use your sentences from Day 25 to Day 27, and proofread them first.
+S Introduction | **The diagram illustrates how** … **, while** … | 30
+S Overview | **Overall,** … **As for the chart,** … | 40
+S Body 1: the process | **Once** … **After** … | 55
+S Body 2: the chart | **Turning to the chart,** … **By 2025,** … | 45
+K Both pictures in the introduction and in the overview
+K Present for the process, past for the chart
+K “to” or “by”, singular or plural
+K At least 160 words and no opinion
+M The diagram illustrates how orange juice is produced and transported, while the chart compares how popular four breakfast drinks were in Norland in 2000 and twenty-five years later. / Overall, the process consists of eight stages, and what is special is that the water is first removed and later added again. As for the chart, coffee remained the favourite drink, whereas orange juice lost ground and water became more common. / Once the oranges have been picked by hand, they are washed and sorted by size. A machine then presses out the juice, which is heated for a few seconds. To save space on the ships, most of the water is removed, and the rest is frozen. After arriving in another country, the juice gets its water back and is filled into cartons. / Turning to the chart, almost half of the people in Norland began their day with coffee in 2000. By 2025, this figure had risen slightly, to 52%, whereas tea had fallen from 30% to 21%. Water tripled, to 18%. Orange juice, at only 9%, came last.
+--- lex
+cork | noun | a piece of soft wood that closes a wine bottle | nút bần | it goes “pop” | The [[cork]] hit the lamp, and the party was over.
+syrup | noun | a thick sweet liquid | xi-rô | you pour it on pancakes | There’s so much [[syrup]] on it that the pancake’s swimming.
+rotten | adjective | so old that it smells and can’t be eaten | thối, ươn | worse than old | Something’s [[rotten]] in my schoolbag. It used to be a pear.
+laboratory | noun | a room where scientists work | phòng thí nghiệm | experiments are done there | The [[laboratory]] smells of eggs, and nobody has brought any.
+explode | verb | to burst with a loud noise | nổ | what a bomb does | The egg [[exploded]] in the microwave, and so did my mother.
+bacteria | noun plural | very small living things that can make you ill | vi khuẩn | too small to see, and they’re on your phone | There are more [[bacteria]] on my phone than people in Hanoi.
+builder | noun | a person who makes houses | thợ xây | she makes walls and roofs | The [[builder]] forgot the door, so we climb through the window.
+printed | adjective | put on paper by a machine | được in | not written by hand | The date is [[printed]] on the lid, and it was my birthday in 2009.
+sword | noun | a weapon with a long blade | thanh kiếm | a knight’s knife | He cut the birthday cake with a [[sword]].
+ring | noun | a round piece of metal | cái vòng, nhẫn | you wear it on your finger | She lost her [[ring]] in the salad, and we found it on Thursday.
+--- lmiss
+Question 1 – “Appert made ___ in Paris.” Before an inventor became famous, he had ___. :: an ordinary job|a big prize|a large factory :: Nghề cũ trước khi nổi tiếng.
+Question 2 – “the army offered a ___”. Which verb goes well with it in the recording? :: was announced|was eaten|was washed :: a prize <b>was announced</b>: công bố giải.
+Question 3 – “His first bottles had been made for ___.” You’re listening for ___. :: a drink|a country|a person :: Loại đồ uống.
+Question 5 – “close it with a ___”. What closes a bottle? :: a cork|a door|a key :: Nút chai.
+Question 6 – “The reason was found by ___.” The answer is ___. :: a name|a number|a verb :: Tên người.
+Question 8 – “The tins were heavier than the ___.” In the recording: “an empty tin weighed ___ than …” :: more|less|as much :: heavier = <b>weigh more</b>.
+Question 9 – “a chisel and a ___”. Which word is likely? :: a tool|a fruit|a place :: Dụng cụ.
+Question 10 – “was used by ___ but was too dangerous for the kitchen”. Who might need to open tins outdoors? :: an army|a choir|a school of dance :: Quân đội.
+--- lseg
+1 :: What does a sweet maker learn very quickly? :: Cooked fruit in sugar stays good.|Fresh fruit sells better than sweets.|Sugar is very expensive. :: cooked fruit in syrup keeps for months.
+2 :: What was the army’s problem? :: The food went bad on the way.|There were too many cooks.|Nobody liked the meat. :: their meat was rotten before it reached them.
+3 :: Why did Appert use champagne bottles? :: They didn’t break easily.|They were very beautiful and very cheap.|They’d been a present. :: because they’re the strongest ones, as they have to be.
+4 :: How did his experiments go? :: There were accidents, but he didn’t give up.|They worked from the first day.|His wife stopped them after a year. :: he went on with his experiments for fourteen years.
+5 :: What did he have to do for his money? :: tell everybody how it worked|move to London|give up making sweets :: he had to publish his method, so that everybody could use it.
+6 :: Why did people start to use iron boxes? :: Glass is a problem in a war.|Iron makes food taste better.|Glass had become too rare. :: glass has a weakness, especially in a war.
+8 :: What does the lecturer find strange? :: Nobody complained about it.|Builders ate a lot of carrots.|The instructions were in French. :: And nobody seemed to find this strange.
+9 :: Why didn’t families buy the American opener? :: They thought that it was dangerous.|It cost more than a sword.|It could only open bottles. :: people were afraid for their fingers.
+--- ldic
+Lecturer :: I’ve brought [[something]] with me today.
+Lecturer :: He had a [[kitchen]].
+Lecturer :: Have you ever tried to get a [[chicken]] into a champagne bottle?
+Lecturer :: Everything went into a [[bottle]].
+Lecturer :: Nobody knew [[anything]] about bacteria yet.
+Lecturer :: Nothing could [[break]] them.
+Lecturer :: Inventors love to [[solve]] a problem.
+Lecturer :: I didn’t need the [[opener]] at all.
+=== 29
+--- gram The report grammar of Unit 35 | Complex sentences, measures, prefixes, two clocks · 14 questions | Fourteen ingredients for one good report. Stir well, and don’t lick the screen!
+R Five rooms | **which / whose** · **V3** … · **while** · **so … that** · **what / whether** | **Dried** in the sun, it keeps for a year.
+R Measures | a **slice / pinch / loaf / handful** of · a **dozen** eggs | a **pinch** of salt
+R Little words in front | **over-** · **under-** · **out-** · **self-** · **mis-** | an **under**paid cook
+R Two clocks | process: **is / are** + V3 · dates: V2 · **By** … **had** + V3 | **By 2025,** it **had doubled**.
+The seaweed, most of ___ is dried, is sold in strips. :: which|that|it :: most of <b>which</b>.
+[[Tied]] to long ropes, the plants grow for five months. (TIE) :: Bị động: <b>V3</b>.
+___ the strips are dry, they are packed. :: Once|During|Despite :: <b>Once</b> + S + V.
+Nobody knows [[whether]] there’s enough for everybody. (w…) :: <b>whether</b>: liệu có.
+A dozen ___ and a loaf of bread, please. :: eggs|of eggs|egg :: a dozen + danh từ số nhiều.
+Add a [[pinch]] of pepper, and sneeze. (p…) :: <b>a pinch of</b>: một nhúm.
+The steak was black. It was completely [[overcooked]]. (COOK) :: <b>over-</b>: quá mức.
+Our hens ___ us by nine to two. :: outnumber|overnumber|undernumber :: <b>outnumber</b>: đông hơn.
+In 2005, most of the seaweed [[was]] fed to animals. (be) :: 2005: quá khứ.
+By 2025, food ___ animal feed. :: had overtaken|has overtaken|overtakes :: By 2025: had + <b>V3</b>.
+Find the mistake: “The fish is clean and then it is fried.” :: clean|then|fried :: is + V3: <b>cleaned</b>.
+Find the mistake: “It was so salty so nobody ate it.” :: so nobody|salty|ate :: so … <b>that</b> nobody.
+~After being washed, the seaweed is cut into strips. :: After being + V3.
+~As for the graph, two trends stand out. :: As for.
+--- build Build your writing – Nobody throws away a loaf (one more report) | Step 2: sentences · Step 3: a very short report | Old bread is hard, sad and very useful. Five stages later, it’s sitting on a fish!
+C {"kind": "multi", "charts": [{"kind": "flow", "title": "How old bread becomes breadcrumbs", "steps": [["🥖", "old bread is collected from bakeries"], ["🔪", "it is cut into small pieces"], ["♨️", "the pieces are dried in an oven"], ["⚙️", "a machine breaks them into crumbs"], ["🛍️", "the crumbs are filled into paper bags"]]}, {"kind": "gbar", "title": "Food thrown away per person in Norland (kilos a year)", "unit": "", "x": ["Vegetables", "Fruit", "Bread", "Meat"], "series": [["2015", [22, 16, 14, 8]], ["2025", [15, 13, 6, 5]]]}]}
+What links the two pictures? :: food that isn’t thrown away, or is|the price of bread|machines in a bakery :: Liên quan tới đồ ăn bị bỏ đi.
+Which introduction is complete? :: The diagram shows how old bread is turned into breadcrumbs, while the chart compares four kinds of food waste in 2015 and 2025.|The diagram shows how old bread is turned into breadcrumbs by means of a knife, an oven and a machine.|The chart shows how much food was thrown away, and the food is vegetables, fruit, bread and meat. :: Nhắc cả hai hình.
+The process is short and only has five [[stages]]. (STAGE) :: Số nhiều.
+After being dried, the pieces are ___ into crumbs. :: broken|broke|break :: are + V3.
+In 2015, the average person threw away 14 [[kilos]] of bread. (KILO) :: Số nhiều.
+Ten years later, this figure had more than ___. :: halved|doubled|half :: 14 xuống 6: hơn giảm một nửa.
+Vegetables came [[first]] in both years. (ONE) :: <b>come first</b>: đứng đầu.
+Less ___ thrown away in all four groups. :: was|were|has :: Less: không đếm được, số ít.
+~The greatest progress was made with bread. :: make progress.
+~Fruit fell only slightly, from 16 to 13 kilos. :: fall from … to.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The diagram illustrates how old bread is [[turned]] into breadcrumbs, [[while]] the chart compares the amounts of four kinds of food that [[were]] thrown away in Norland in 2015 and ten years later.
+[[Overall]], the process is simple and consists [[of]] five stages. As [[for]] the chart, food waste fell in all four groups.
+[[Once]] the bread has been collected from bakeries, it is cut into pieces and [[dried]] in an oven. A machine breaks these into crumbs, [[which]] are then filled into paper bags.
+[[Turning]] to the chart, vegetables remained at the top, although the figure fell [[from]] 22 to 15 kilos. The greatest progress was made with bread, where waste more than [[halved]].
+--- rnew Seven weeks without sliced bread | Multiple choice, True / False / Not Given, Sentence completion · 12 questions · 20 minutes | Meat, sugar, petrol and shoes: people had given up everything without a word. Then the government took away one little thing, and the whole country put down its knife!
+rub Questions 1–4: choose the correct letter, A, B, C or D. Questions 5–8: TRUE, FALSE or NOT GIVEN? Questions 9–12: complete the sentences. Write ONE WORD ONLY from the passage for each answer.
+post Which small everyday thing would you miss most if it were suddenly forbidden?
+---
+H Questions 1–4
+C What was Otto Rohwedder’s job before he built his machine? | He was a baker. | He sold jewellery. | He was a farmer. | He taught at a school. :: B :: Ông có ba <b>tiệm trang sức</b>.
+C Why did it take so long until the machine was ready? | The housewives couldn’t agree on the size. | The bakers had destroyed it. | The plans were lost in a fire. | There was no flour. :: C :: Bản vẽ bị <b>cháy</b>.
+C What was the government’s main reason for the ban? | It wanted to save paper and keep prices down. | It wanted people to eat less bread. | The bread slicers were needed by the army. | Too many people had been hurt. :: A :: Tiết kiệm <b>giấy sáp</b> và giữ giá bánh.
+C What does the writer find most interesting about the story? | the price of bread | the shape of the machine | the power of the newspapers | what made people finally lose their patience :: D :: Người ta chịu mọi thứ, rồi nổi giận vì <b>một điều nhỏ</b>.
+H Questions 5–8
+T Sliced bread was an immediate success in Chillicothe. :: TRUE :: Doanh số <b>tăng vọt</b> chỉ trong vài tháng.
+T Sue Forrester’s letter was answered by the president. :: NOT GIVEN :: Bài <b>không nói</b> tổng thống trả lời.
+T The ban lasted for more than three months. :: FALSE :: Từ 18/1 tới 8/3, <b>chưa tới hai tháng</b>.
+T A man who had been in favour of the ban was later punished for breaking it. :: TRUE :: Emil Fink bị <b>phạt</b> vì chính ông cắt bánh.
+H Questions 9–12
+N In Rohwedder’s early machine, the slices were held together with metal [[pins]]. :: Giữ bằng <b>pins</b>, ghim.
+N During the war, people got only small amounts of meat, sugar, petrol and [[shoes]]. :: Bốn thứ bị hạn chế, trong đó có <b>shoes</b>, giày.
+N Mrs Forrester had to cut more than thirty slices before her family left in the [[morning]]. :: Trước khi cả nhà đi buổi <b>morning</b>, sáng.
+N The minister admitted that the country had enough [[paper]]. :: Nước Mỹ vẫn đủ <b>paper</b>, giấy.
+---
+[A] {{1 Otto Rohwedder owned three jewellery shops in Missouri}}, and he was probably the only jeweller in America who dreamed of bread. In 1912, he had an idea for a machine that could cut a whole loaf at once. He sold his shops, he put all of his money into the plan, and he asked housewives how thick a slice ought to be. Just under half an inch, they told him.
+[B] The bakers weren’t impressed. Sliced bread would dry out within hours, they said. And {{2 in 1917, a fire broke out in the factory where his machine was going to be built, and all of his drawings burned.}} He started again from the beginning. {{9 In one of his first models, the slices were held together with metal pins}}, which wasn’t a great success, for obvious reasons. In the end, he found the answer: the machine had to wrap the bread as well.
+[C] On 7 July 1928, the first loaves of sliced bread were sold in the small town of Chillicothe. {{5 Within a few months, the bakery was selling many times as much as before.}} Five years later, four out of five loaves in America were sold in slices. Children could make their own sandwiches, and people ate more bread, more butter and more jam. If something was really good, they began to say that it was the best thing since sliced bread.
+[D] Then came the war. {{10 By the beginning of 1943, meat, sugar, petrol and even shoes were limited}}, and hardly anybody had complained. On 18 January, the minister of agriculture, Claude Wickard, added one more thing to the list. From that day on, bread had to be sold in one piece. {{3 Slices dried out faster, so they needed thicker waxed paper, and paper was to be saved. Besides, flour had become more expensive, and he was hoping to keep the price of a loaf down.}} Housewives, he was sure, would be happy to help.
+[E] They weren’t. Some of them walked out of the shops without a word. Others ran to buy a bread knife, only to find out that there weren’t any, because steel was needed for the war. The news agencies advised people to keep an eye on the loaf and not to press too hard. On 26 January, a letter appeared in the New York Times. {{11 Sue Forrester from Connecticut explained that she had to cut more than thirty slices by hand, in a hurry, before her husband and children left in the morning.}} Sliced bread, she wrote, was important for the peace of a household.
+[F] The mayor of New York was on her side. Bakers reported that they weren’t saving any money. In parliament, a politician spoke of a dictator. And on 8 March, {{7 after only seven weeks, the ban was lifted.}} {{12 It hadn’t saved as much as he’d expected, Wickard admitted, and there was enough paper in the country after all.}} On the next day, a newspaper congratulated the housewives, who had risked their thumbs and their tempers.
+[G] There’s a small epilogue. {{8 One of the men who had fought for the ban was a New York baker called Emil Fink. Later, he had to pay a fine of a thousand dollars. He’d been caught slicing bread.}} {{4 It’s easy to laugh about the whole affair. But it tells us something about people. They’ll carry a heavy load for years without complaining. And then somebody puts a slice of bread on top.}}
+--- rlex
+jewellery | noun | rings, necklaces and other pretty things that people wear | đồ trang sức | rings and necklaces | The only [[jewellery]] that he wears is his key.
+slice | noun | a thin flat piece that has been cut from something | lát | a piece of toast before it’s toast | One more [[slice]], and then I’ll start my diet.
+butter | noun | a soft yellow food that is made from cream | bơ | you put it on bread | The bread fell on the floor, on the side with the [[butter]].
+jam | noun | a sweet food that is made from fruit and sugar | mứt | strawberries and sugar, in a jar | There’s [[jam]] on page 47, and page 48 won’t open.
+sandwich | noun | two pieces of bread with something between them | bánh mì kẹp | bread, cheese, bread | There’s a [[sandwich]] in the piano, and it has been there since May.
+knife | noun | a tool with a sharp edge that you cut with | con dao | the fork’s neighbour | He needed a fork, a [[knife]] and a saw for the steak.
+wax | noun | a soft material that candles are made of | sáp | candles are made of it | There’s [[wax]] on the carpet and a candle on the cat’s bed.
+dictator | noun | a ruler who has total power over a country | nhà độc tài | he rules alone, and nobody may disagree | Our three-year-old is a small [[dictator]] in pink socks.
+temper | noun | your ability to stay calm; how easily you get angry | tính khí, sự bình tĩnh | you lose it when you’re angry | Dad loses his [[temper]] and then his glasses.
+pin | noun | a short thin piece of metal with a sharp point | cái ghim, đinh ghim | a tailor holds cloth together with it | She found the [[pin]] by sitting on it.
+--- rtrans
+The bakers weren’t impressed. :: Các thợ bánh không thấy ấn tượng.|Các thợ bánh không bị ép buộc.|Các thợ bánh không in được gì. :: be impressed: thấy ấn tượng.
+Sliced bread would dry out within hours, they said. :: Họ nói bánh cắt sẵn sẽ khô chỉ sau vài giờ.|Họ nói nên phơi bánh trong vài giờ.|Họ nói vài giờ sau mới được cắt bánh. :: dry out: khô đi.
+He started again from the beginning. :: Ông làm lại từ đầu.|Ông bắt đầu cãi nhau từ đầu.|Ngay từ đầu ông đã thành công. :: from the beginning: từ đầu.
+In the end, he found the answer: the machine had to wrap the bread as well. :: Cuối cùng ông tìm ra lời giải: máy phải gói luôn cả bánh.|Cuối cùng ông trả lời rằng bánh phải được gói bằng tay.|Ông tìm thấy câu trả lời ở cuối tờ giấy gói bánh. :: as well: cũng, luôn.
+Children could make their own sandwiches, and people ate more bread, more butter and more jam. :: Trẻ con tự làm được bánh kẹp, và người ta ăn nhiều bánh mì, bơ và mứt hơn.|Trẻ con bán bánh kẹp để mua thêm bơ và mứt.|Trẻ con bị cấm làm bánh kẹp vì ăn quá nhiều mứt. :: their own: của chính mình.
+From that day on, bread had to be sold in one piece. :: Từ hôm đó, bánh mì phải được bán nguyên ổ.|Từ hôm đó, mỗi người chỉ được mua một miếng bánh.|Hôm đó, bánh mì được bán trong hòa bình. :: in one piece: nguyên khối.
+Housewives, he was sure, would be happy to help. :: Ông tin chắc các bà nội trợ sẽ vui lòng giúp.|Các bà nội trợ tin chắc ông sẽ giúp.|Ông chắc rằng bà nội trợ nào cũng hạnh phúc. :: be happy to: vui lòng.
+Some of them walked out of the shops without a word. :: Vài người bỏ ra khỏi tiệm không nói một lời.|Vài người rời tiệm vì không biết chữ.|Vài người nói chuyện rồi mới ra khỏi tiệm. :: without a word: không nói lời nào.
+Others ran to buy a bread knife, only to find out that there weren’t any. :: Người khác chạy đi mua dao cắt bánh, để rồi phát hiện chẳng còn cái nào.|Người khác chỉ tìm thấy một con dao cắt bánh.|Người khác chạy đi bán dao cắt bánh vì có quá nhiều. :: only to find out: để rồi nhận ra.
+The mayor of New York was on her side. :: Thị trưởng New York đứng về phía bà.|Thị trưởng New York ngồi bên cạnh bà.|Bà đứng ở rìa thành phố New York. :: be on somebody’s side: ủng hộ ai.
+He’d been caught slicing bread. :: Ông bị bắt quả tang đang cắt bánh mì.|Ông bắt được ổ bánh mì đang rơi.|Ông đã bắt đầu cắt bánh mì. :: be caught + V-ing: bị bắt quả tang.
+And then somebody puts a slice of bread on top. :: Rồi ai đó đặt thêm một lát bánh mì lên trên.|Rồi ai đó cắt lát bánh trên cùng.|Rồi ai đó leo lên đỉnh với một lát bánh. :: on top: lên trên cùng.

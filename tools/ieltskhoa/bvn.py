@@ -142,7 +142,8 @@ DE = {4: {1: ('R', 'How baby talk gives infant brains a boost', 'cambridge/c13t3
           13: ('R', 'Why we need to protect polar bears', 'cambridge/c16t1p1'), 14: ('L', 'Whale migration', 'listening-dang-2/bai-25'), 15: ('R', 'Bats to the rescue', 'cambridge/c17t4p1'),
           16: ('R', 'Bring back the big cats', 'cambridge/c12t8p2'), 17: ('L', 'The Sumatran orangutan', 'listening-dang-2/bai-30'),
           18: ('R', 'What is exploration?', 'cambridge/c15t1p3'), 19: ('R', 'The ISS', 'reading/bai-26'), 20: ('R', 'Beyond the blue horizon', 'cambridge/c10t3p3'), 21: ('R', 'Physical reality', 'reading/bai-37'), 22: ('L', 'Full Test 2 · with a lecture on space traffic', 'listening-full/test-2'),
-          23: ('R', 'Should we try to bring extinct species back to life?', 'cambridge/c15t2p2'), 24: ('L', 'El Nino', 'listening-dang-2/bai-27')}}
+          23: ('R', 'Should we try to bring extinct species back to life?', 'cambridge/c15t2p2'), 24: ('L', 'El Nino', 'listening-dang-2/bai-27'),
+          25: ('R', 'The coconut palm', 'cambridge/c13t3p1'), 26: ('L', 'A cookery course', 'listening-dang-2/bai-14'), 27: ('R', 'Crop-growing skyscrapers', 'cambridge/c11t1p1'), 28: ('R', 'The risks agriculture faces', 'cambridge/c12t6p1'), 29: ('L', 'Full Test 1', 'listening-full/test-1')}}
 _kho = {x['p'].replace('/ielts-', '', 1).strip('/'): x for x in json.load(open(os.path.join(HERE, 'kho.json'), encoding='utf-8'))}
 for _k in DE:
     for _n, (_c, _t, _u) in DE[_k].items(): assert _kho[_u]['k'] == _c, (_k, _n, _u)

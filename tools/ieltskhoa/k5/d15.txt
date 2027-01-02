@@ -40,21 +40,21 @@ N iv. &nbsp;What the machine really measures
 N v. &nbsp;The best policeman in America
 N vi. &nbsp;A theft in a student house
 N vii. &nbsp;Are people better than machines?
-M Paragraph B :: iii :: <b>Marston</b> và vợ ông, Elizabeth, nảy ra ý tưởng. {1}
-M Paragraph C :: vi :: Vụ trộm ở <b>ký túc xá</b> nữ sinh. {2}
-M Paragraph D :: i :: Keeler làm máy nhỏ lại, <b>đựng vừa một cái hộp</b>. {3}
-M Paragraph E :: iv :: Máy chỉ đo <b>sự căng thẳng</b>, không đo lời nói dối. {4}
-M Paragraph F :: vii :: Con người đoán đúng chỉ <b>54%</b>. {5}
+M Paragraph B :: iii :: <b>Marston</b> và vợ ông, Elizabeth, nảy ra ý tưởng.
+M Paragraph C :: vi :: Vụ trộm ở <b>ký túc xá</b> nữ sinh.
+M Paragraph D :: i :: Keeler làm máy nhỏ lại, <b>đựng vừa một cái hộp</b>.
+M Paragraph E :: iv :: Máy chỉ đo <b>sự căng thẳng</b>, không đo lời nói dối.
+M Paragraph F :: vii :: Con người đoán đúng chỉ <b>54%</b>.
 H Questions 6–9
 P Match each statement with the correct person, A–C. You may use any letter more than once.
 N A. &nbsp;William Marston &nbsp; B. &nbsp;John Larson &nbsp; C. &nbsp;Leonarde Keeler
-M He later invented a famous comic book character. :: A :: Marston tạo ra <b>Wonder Woman</b>. {6}
-M He came to regret what he had helped to create. :: B :: Larson gọi nó là <b>quái vật</b>. {7}
-M He turned the invention into a successful business. :: C :: Keeler bán máy, mở trường: <b>kiếm tiền</b>. {8}
-M He was the first to use such a machine in regular police work. :: B :: Larson là <b>cảnh sát</b> ở Berkeley. {9}
+M He later invented a famous comic book character. :: A :: Marston tạo ra <b>Wonder Woman</b>.
+M He came to regret what he had helped to create. :: B :: Larson gọi nó là <b>quái vật</b>.
+M He turned the invention into a successful business. :: C :: Keeler bán máy, mở trường: <b>kiếm tiền</b>.
+M He was the first to use such a machine in regular police work. :: B :: Larson là <b>cảnh sát</b> ở Berkeley.
 H Questions 10–13
 P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
-P In ancient times, suspects had to chew dry [[rice]], because fear makes the mouth dry. The modern machine is based on a similar idea. It measures the heart, the breath and the skin, but an innocent person who is [[nervous]] can look guilty, while a trained [[liar]] can stay calm. Most [[courts|court]] no longer accept the results. :: Nhai <b>rice</b> khô. ;; Người vô tội mà <b>nervous</b> cũng bị nghi. ;; Kẻ nói dối giỏi, <b>liar</b>, vẫn bình tĩnh. ;; Hầu hết <b>courts</b> không chấp nhận. {10}
+P In ancient times, suspects had to chew dry [[rice]], because fear makes the mouth dry. The modern machine is based on a similar idea. It measures the heart, the breath and the skin, but an innocent person who is [[nervous]] can look guilty, while a trained [[liar]] can stay calm. Most [[courts|court]] no longer accept the results. :: Nhai <b>rice</b> khô. ;; Người vô tội mà <b>nervous</b> cũng bị nghi. ;; Kẻ nói dối giỏi, <b>liar</b>, vẫn bình tĩnh. ;; Hầu hết <b>courts</b> không chấp nhận.
 ---
 [A] Three thousand years ago, so the story goes, suspicious people in some parts of Asia were given {{10 a handful of dry rice}}. They had to chew it and spit it out. If it came out dry, they were guilty, because fear dries the mouth. It was not a perfect method. Whoever is accused of murder will be afraid, guilty or not. But the idea behind it has never died: the mouth can deceive, whereas the body tells the truth.
 [B] In 1915, {{1 William Marston, a student at Harvard, was talking to his wife Elizabeth about feelings. She mentioned that whenever she got angry or excited, her blood pressure seemed to climb. Marston was electrified.}} He measured the blood pressure of friends while they were telling true and false stories, and he soon announced that he could detect a lie in almost every case. He wrote to newspapers, to judges and to the army. He was a brilliant man, and a brilliant advertisement for himself. {{6 Many years later, he created a comic heroine called Wonder Woman. She carries a golden rope, and anyone who is caught in it has to tell the truth.}}

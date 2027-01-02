@@ -435,3 +435,23 @@ def nature_reserve():   # Day 14 (Listening): khu bảo tồn, đứng ở bãi 
         + '<rect x="372" y="268" width="72" height="44" fill="#fff" stroke="#444" stroke-width="2.5"/><rect x="176" y="398" width="128" height="34" fill="#e2e2e2" stroke="#444" stroke-width="2.5"/>'
         + '<g fill="#222">' + T(92, 74, 'forest', 16, M) + T(342, 106, 'lake', 17, M) + T(60, 232, 'river', 16, M) + T(212, 196, 'bridge', 15, ' text-anchor="end"') + T(408, 295, 'mill', 16, M) + T(240, 420, '★ car park', 16, M) + T(122, 330, 'meadow', 16, M)
         + N(92, 102, 'A') + N(252, 38, 'B') + N(446, 100, 'C') + N(178, 232, 'D') + N(292, 274, 'E') + N(38, 400, 'F') + N(430, 346, 'G') + '</g>')
+def tower_farm():   # Day 26 (Listening): tầng trệt của tòa nhà trồng rau, đứng ở cửa phía dưới nhìn lên
+    N = lambda x, y, t: f'<circle cx="{x}" cy="{y}" r="18" fill="#fff" stroke="#444" stroke-width="2"/>' + T(x, y + 8, t, 22, M + ' font-weight="900"')
+    room = lambda x, y, w, h, f='#e6f3dc': _box(x, y, w, h, f)
+    return _svg('Plan of the ground floor of a tower farm with places A to G', 480, 430,
+        '<rect x="14" y="14" width="452" height="366" fill="#fbf8ee" stroke="#444" stroke-width="4"/>'
+        + room(14, 14, 146, 96) + room(160, 14, 160, 96) + room(320, 14, 146, 96) + room(14, 168, 116, 92) + room(350, 140, 116, 70) + room(350, 210, 116, 74)
+        + room(14, 308, 130, 72, '#e2e2e2') + room(336, 308, 130, 72, '#e2e2e2') + _box(196, 150, 88, 66, '#d9ecfb') + '<path d="M240 150V216" stroke="#444" stroke-width="2"/>'
+        + '<circle cx="240" cy="284" r="32" fill="#d9ecfb" stroke="#8ab8dc" stroke-width="2.5"/><rect x="204" y="374" width="72" height="12" fill="#fff"/>'
+        + '<g fill="#222">' + T(218, 189, 'lift', 16, M) + T(262, 189, 'lift', 16, M) + T(79, 350, 'cloakroom', 17, M) + T(401, 350, 'shop', 17, M) + T(240, 414, '★ entrance', 17, M)
+        + N(87, 62, 'A') + N(240, 62, 'B') + N(393, 62, 'C') + N(72, 214, 'D') + N(408, 175, 'E') + N(408, 247, 'F') + N(240, 284, 'G') + '</g>')
+def seed_vault(a, b, c, d):   # Day 27 (Reading): kho hạt giống trong núi, bốn nhãn cần điền
+    shelf = ''.join(f'<path d="M{x} 226V286" stroke="#7a5a3a" stroke-width="3"/>' + ''.join(f'<rect x="{x + 3}" y="{y}" width="14" height="12" fill="#c9a56b" stroke="#444" stroke-width="1"/>' for y in (228, 244, 260, 274)) for x in (372, 392, 412))
+    return _svg('Diagram of a seed vault inside a mountain', 480, 400,
+        '<path d="M0 300L60 262L120 150L210 62L300 34L400 52L480 96V400H0z" fill="#dfe6ee" stroke="#8a97a8" stroke-width="2.5"/><path d="M168 103L210 62L300 34L400 52L448 79Q380 84 340 66Q300 88 262 74Q220 92 168 103z" fill="#fff"/>'
+        + _box(40, 222, 30, 62, '#b9b9b9') + '<rect x="70" y="248" width="230" height="24" fill="#fff" stroke="#444" stroke-width="2.5"/>'
+        + _box(300, 140, 150, 50, '#fff') + _box(300, 212, 150, 78, '#fff') + _box(300, 312, 150, 50, '#fff') + '<path d="M300 165H286V337H300" fill="none" stroke="#444" stroke-width="3"/>' + shelf
+        + '<path d="M330 56V134" stroke="#444" stroke-width="2"/><path d="M324 64l6-10 6 10M324 126l6 10 6-10" fill="none" stroke="#444" stroke-width="2"/>'
+        + '<g fill="#222">' + NB(54, 196, a) + T(20, 318, 'entrance, made of', 14) + T(20, 336, '…………………', 15) + T(184, 240, 'tunnel, over 100 m', 14, M)
+        + NB(236, 110, b) + T(254, 116, '………', 15) + T(206, 138, '40 to 60 m thick', 14) + NB(326, 240, c) + T(308, 272, '………', 15)
+        + NB(326, 337, d) + T(344, 342, '…………', 15) + T(375, 170, 'hall', 15, M) + T(400, 386, 'hall', 15, M) + '</g>')

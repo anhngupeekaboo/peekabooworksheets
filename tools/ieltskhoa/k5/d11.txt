@@ -226,12 +226,12 @@ rub Do the statements agree with the information in the passage? Choose TRUE, FA
 post Did you finish Passage 1 in 20 minutes? Which question took too long?
 pre Passage 1 is usually ___. :: the easiest of the three|the hardest|the longest in the world :: Thường dễ nhất.
 ---
-T The oldest known coin machine sold food. :: FALSE :: Máy của Heron bán <b>nước thánh</b>. {1}
-T Heron’s machine gave everybody the same amount. :: TRUE :: Nắp mở cho tới khi đồng xu trượt xuống, nên <b>ai cũng được một lượng</b>. {2}
-T The first modern machines in London were often damaged by users. :: TRUE :: Người ta nhét <b>giấy, vỏ cam</b> và đá vào. {3}
-T Thomas Adams earned more from machines than from shops. :: NOT GIVEN :: Bài không so sánh hai nguồn thu. {4}
-T In the Automat, customers were served by friendly waiters. :: FALSE :: Khách <b>không thấy ai phục vụ</b>, chỉ có tủ kính. {5}
-T Japan has more machines than any other country. :: NOT GIVEN :: Bài chỉ nói Nhật có <b>hàng triệu</b> máy, không so với mọi nước. {6}
+T The oldest known coin machine sold food. :: FALSE :: Máy của Heron bán <b>nước thánh</b>.
+T Heron’s machine gave everybody the same amount. :: TRUE :: Nắp mở cho tới khi đồng xu trượt xuống, nên <b>ai cũng được một lượng</b>.
+T The first modern machines in London were often damaged by users. :: TRUE :: Người ta nhét <b>giấy, vỏ cam</b> và đá vào.
+T Thomas Adams earned more from machines than from shops. :: NOT GIVEN :: Bài không so sánh hai nguồn thu.
+T In the Automat, customers were served by friendly waiters. :: FALSE :: Khách <b>không thấy ai phục vụ</b>, chỉ có tủ kính.
+T Japan has more machines than any other country. :: NOT GIVEN :: Bài chỉ nói Nhật có <b>hàng triệu</b> máy, không so với mọi nước.
 H Questions 7–13
 P Complete the notes. Choose ONE WORD ONLY from the passage for each answer.
 H How a machine knows a real coin
@@ -275,15 +275,15 @@ M Paragraph E :: ii :: Vẽ mặt cười, thêm một viên kẹo: <b>mẹo nh�
 M Paragraph F :: vi :: Người rửa bát không được gì, thu nhập <b>bấp bênh</b>.
 H Questions 6–10
 P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
-N In the 1700s, some guests refused invitations because of the high [[cost]]. :: Vì <b>cost</b> tiền cho người hầu quá cao. {6}
-N The three-letter story cannot be true, because the word is [[older]] than the coffee houses. :: Từ tip <b>older</b>, lâu đời hơn. {7}
-N After the war, rich Americans learned about the custom in [[Europe]]. :: Học thói quen này ở <b>Europe</b>. {8}
-N In one study, a smiling face on the bill helped the [[waitress]], but not her colleague. :: Chỉ giúp <b>waitress</b>. {9}
-N Guests hardly ever think about the person who does the [[dishes]]. :: Người rửa <b>dishes</b> trong bếp. {10}
+N In the 1700s, some guests refused invitations because of the high [[cost]]. :: Vì <b>cost</b> tiền cho người hầu quá cao.
+N The three-letter story cannot be true, because the word is [[older]] than the coffee houses. :: Từ tip <b>older</b>, lâu đời hơn.
+N After the war, rich Americans learned about the custom in [[Europe]]. :: Học thói quen này ở <b>Europe</b>.
+N In one study, a smiling face on the bill helped the [[waitress]], but not her colleague. :: Chỉ giúp <b>waitress</b>.
+N Guests hardly ever think about the person who does the [[dishes]]. :: Người rửa <b>dishes</b> trong bếp.
 H Questions 11–13
-C What did the opponents of tipping in America believe? | It made food too expensive. | It didn’t fit with the idea that all people are equal. | It was only for women. | It came from the wrong country. :: B :: Họ cho rằng nó <b>trái với tinh thần bình đẳng</b>. {11}
-C Why did the mints work best when the waiter came back? | It seemed to be a personal present. | They were better mints. | The guests were hungry. | The guests had more time. :: A :: Khách cảm thấy đó là <b>món quà riêng</b> cho mình. {12}
-C What have some restaurants done recently? | They have asked for larger tips. | They have closed their kitchens. | They let guests decide the prices. | They pay higher wages and accept no tips. :: D :: Lương cao hơn và <b>không nhận tiền boa</b>. {13}
+C What did the opponents of tipping in America believe? | It made food too expensive. | It didn’t fit with the idea that all people are equal. | It was only for women. | It came from the wrong country. :: B :: Họ cho rằng nó <b>trái với tinh thần bình đẳng</b>.
+C Why did the mints work best when the waiter came back? | It seemed to be a personal present. | They were better mints. | The guests were hungry. | The guests had more time. :: A :: Khách cảm thấy đó là <b>món quà riêng</b> cho mình.
+C What have some restaurants done recently? | They have asked for larger tips. | They have closed their kitchens. | They let guests decide the prices. | They pay higher wages and accept no tips. :: D :: Lương cao hơn và <b>không nhận tiền boa</b>.
 ---
 [A] You give the hairdresser something, but not the dentist. You leave a few coins for the waiter who brought your soup, but not for the pilot who brought you safely across the ocean. Nobody has ever explained the rules to you, and yet you feel uncomfortable when you break them. Tipping is one of the strangest things that we do with our money: we pay more than we have to, after we have already received what we wanted, and often to somebody whom we will never see again.
 [B] The habit seems to have started in the great private houses of England. In the seventeenth and eighteenth centuries, guests who had spent a night there were expected to give something to the servants. When a visitor left, the whole staff stood in a row at the door, from the butler to the boy who had cleaned the boots, and each of them held out a hand. {{6 It became so expensive that some gentlemen no longer accepted invitations, because they could not afford the cost of a free dinner.}} {{1 From there, the custom moved to the coffee houses and inns of London, where people were served by strangers.}}
@@ -298,19 +298,19 @@ rub The passage has seven paragraphs, A–G. Which paragraph contains the follow
 post If you could lend 27 dollars to somebody, who would it be, and what for?
 pre “Interest” on a loan is ___. :: the extra money that you pay for borrowing|a hobby|a kind of bank :: Tiền lãi.
 ---
-M a reason why a normal bank refused to help :: C :: Người nghèo <b>không có gì để bảo đảm</b>. {1}
-M a comparison of what one woman earned with what her work was worth :: B :: Cô làm ghế đẹp mà mỗi ngày <b>chỉ lãi hai xu</b>. {2}
-M a description of what happened every week in the villages :: D :: Họp <b>mỗi tuần</b> dưới gốc cây. {3}
-M the results of studies from several countries :: F :: Sáu nghiên cứu ở <b>sáu nước</b>. {4}
-M examples of people who suffered because of their loans :: E :: Có người vay chỗ này <b>trả chỗ kia</b>. {5}
+M a reason why a normal bank refused to help :: C :: Người nghèo <b>không có gì để bảo đảm</b>.
+M a comparison of what one woman earned with what her work was worth :: B :: Cô làm ghế đẹp mà mỗi ngày <b>chỉ lãi hai xu</b>.
+M a description of what happened every week in the villages :: D :: Họp <b>mỗi tuần</b> dưới gốc cây.
+M the results of studies from several countries :: F :: Sáu nghiên cứu ở <b>sáu nước</b>.
+M examples of people who suffered because of their loans :: E :: Có người vay chỗ này <b>trả chỗ kia</b>.
 H Questions 6–9 · YES, NO or NOT GIVEN
-Y Yunus was right to think that poor people can be trusted with money. :: YES :: Tác giả: hầu hết đã <b>trả lại</b>, điều đó đã được chứng minh. {6}
-Y Economics lessons at university are a waste of time. :: NOT GIVEN :: Tác giả không nêu ý kiến về việc này. {7}
-Y Everybody who receives a small loan will become an entrepreneur. :: NO :: Phần lớn người ta <b>không muốn làm chủ</b>. {8}
-Y Small loans are useless because they have not ended poverty. :: NO :: Tác giả thấy chúng vẫn <b>có ích</b>, như một công cụ. {9}
+Y Yunus was right to think that poor people can be trusted with money. :: YES :: Tác giả: hầu hết đã <b>trả lại</b>, điều đó đã được chứng minh.
+Y Economics lessons at university are a waste of time. :: NOT GIVEN :: Tác giả không nêu ý kiến về việc này.
+Y Everybody who receives a small loan will become an entrepreneur. :: NO :: Phần lớn người ta <b>không muốn làm chủ</b>.
+Y Small loans are useless because they have not ended poverty. :: NO :: Tác giả thấy chúng vẫn <b>có ích</b>, như một công cụ.
 H Questions 10–14
 P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
-P Yunus first lent his own money to [[42|forty-two]] people in a village. Later, borrowers had to form groups of [[five]]. Nearly all of them were [[women]], because they spent more on their children. Studies found that small loans gave families more [[freedom]], but did not make them rich. In the end, a loan is only a [[tool]]. :: Danh sách <b>42</b> người. ;; Nhóm <b>five</b> người. ;; Hầu hết là <b>women</b>. ;; Có thêm <b>freedom</b> để chọn. ;; Khoản vay chỉ là một <b>tool</b>. {10}
+P Yunus first lent his own money to [[42|forty-two]] people in a village. Later, borrowers had to form groups of [[five]]. Nearly all of them were [[women]], because they spent more on their children. Studies found that small loans gave families more [[freedom]], but did not make them rich. In the end, a loan is only a [[tool]]. :: Danh sách <b>42</b> người. ;; Nhóm <b>five</b> người. ;; Hầu hết là <b>women</b>. ;; Có thêm <b>freedom</b> để chọn. ;; Khoản vay chỉ là một <b>tool</b>.
 ---
 [A] In 1974, a terrible famine killed hundreds of thousands of people in Bangladesh. At the university of Chittagong, a young professor was teaching his students elegant theories about money. His name was Muhammad Yunus, and he began to feel ashamed. “Why did people who worked twelve hours a day not have enough to eat?” he asked himself. None of his books gave him an answer. So he left the campus and walked to the nearest village, which was called Jobra.
 [B] There, he met a woman who was sitting in front of her hut and making bamboo stools. {{2 They were beautiful, and he asked how much she made with them. The answer was two cents a day.}} She had no money for the bamboo, she explained, so a trader lent it to her, and in return, she had to sell him all the stools at a price that he decided. She was not poor because she was lazy or stupid. She was poor because she lacked a sum that was smaller than the price of a cup of coffee. Yunus sent a student through the village to find out how many others were in the same situation. {{10 There were 42 of them, and all together, they needed 27 dollars.}}

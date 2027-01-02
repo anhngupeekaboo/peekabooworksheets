@@ -172,10 +172,10 @@ N C. &nbsp;received as much money for food as a human one.
 N D. &nbsp;was bought by the judge.
 N E. &nbsp;could not come to court because of the cats.
 N F. &nbsp;was allowed to speak for itself.
-M A pig in prison :: C :: Tiền ăn <b>bằng của người</b>. {1}
-M The six piglets of Savigny :: A :: Được tha vì <b>không có bằng chứng</b>. {2}
-M A cockerel in Basel :: B :: Bị buộc tội <b>đẻ trứng</b>. {3}
-M The rats of Autun :: E :: Dọc đường có <b>mèo</b>. {4}
+M A pig in prison :: C :: Tiền ăn <b>bằng của người</b>.
+M The six piglets of Savigny :: A :: Được tha vì <b>không có bằng chứng</b>.
+M A cockerel in Basel :: B :: Bị buộc tội <b>đẻ trứng</b>.
+M The rats of Autun :: E :: Dọc đường có <b>mèo</b>.
 H Questions 5–8
 T In a proper trial, the animal had a lawyer. :: TRUE :: Con vật có <b>luật sư</b>.
 T Most of the animals in the old lists were horses. :: FALSE :: Nhiều nhất là <b>heo</b>.

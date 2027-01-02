@@ -39,11 +39,11 @@ N iv. &nbsp;Why the shop was angry
 N v. &nbsp;How a small argument became a big one
 N vi. &nbsp;What the brain takes away from a picture
 N vii. &nbsp;Early birds and night owls
-M Paragraph B :: iii :: Bức ảnh chụp trước một <b>đám cưới</b>. {1}
-M Paragraph C :: v :: Từ cuộc tranh cãi nhỏ thành chuyện <b>cả thế giới</b>. {2}
-M Paragraph D :: vi :: Não <b>trừ đi</b> màu của ánh sáng. {3}
-M Paragraph E :: ii :: Khảo sát 1.400 người: <b>đếm</b> hai phe. {4}
-M Paragraph F :: vii :: Người <b>dậy sớm</b> và người <b>thức khuya</b>. {5}
+M Paragraph B :: iii :: Bức ảnh chụp trước một <b>đám cưới</b>.
+M Paragraph C :: v :: Từ cuộc tranh cãi nhỏ thành chuyện <b>cả thế giới</b>.
+M Paragraph D :: vi :: Não <b>trừ đi</b> màu của ánh sáng.
+M Paragraph E :: ii :: Khảo sát 1.400 người: <b>đếm</b> hai phe.
+M Paragraph F :: vii :: Người <b>dậy sớm</b> và người <b>thức khuya</b>.
 H Questions 6–7
 P Which TWO facts about the real dress are given in the passage? Choose TWO letters, A–E, in alphabetical order.
 N A. &nbsp;It was made for the bride.
@@ -51,7 +51,7 @@ N B. &nbsp;It was blue and black.
 N C. &nbsp;It had been worn before.
 N D. &nbsp;It sold out very quickly after the photo became famous.
 N E. &nbsp;It was cheaper than the white one.
-P Answers: [[B]] and [[D]] :: Chiếc váy thật màu <b>xanh và đen</b>. ;; Hết hàng chỉ trong <b>ba mươi phút</b>. {6}
+P Answers: [[B]] and [[D]] :: Chiếc váy thật màu <b>xanh và đen</b>. ;; Hết hàng chỉ trong <b>ba mươi phút</b>.
 H Questions 8–9
 P According to the survey, who was more likely to see a white and gold dress? Choose TWO letters, A–E, in alphabetical order.
 N A. &nbsp;older people
@@ -59,10 +59,10 @@ N B. &nbsp;people with poor eyes
 N C. &nbsp;people who like fashion
 N D. &nbsp;women
 N E. &nbsp;people in cold countries
-P Answers: [[A]] and [[D]] :: Người <b>lớn tuổi</b> hơn. ;; Và <b>phụ nữ</b>. {8}
+P Answers: [[A]] and [[D]] :: Người <b>lớn tuổi</b> hơn. ;; Và <b>phụ nữ</b>.
 H Questions 10–13
 P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
-P The same object can send very different light to our eyes, for example at noon and in the light of a [[candle]]. The brain therefore tries to ignore the colour of the light. In the photo, there is hardly any [[information]] about the light. People who think that the dress is in a [[shadow]] take away blue, so they see white and gold. People who imagine a warm [[lamp]] take away yellow, so they see blue and black. :: Ánh <b>candle</b>. ;; Ảnh gần như không cho <b>information</b> gì về nguồn sáng. ;; Nghĩ váy ở trong <b>shadow</b> thì não trừ màu xanh. ;; Nghĩ có <b>lamp</b> vàng thì não trừ màu vàng. {10}
+P The same object can send very different light to our eyes, for example at noon and in the light of a [[candle]]. The brain therefore tries to ignore the colour of the light. In the photo, there is hardly any [[information]] about the light. People who think that the dress is in a [[shadow]] take away blue, so they see white and gold. People who imagine a warm [[lamp]] take away yellow, so they see blue and black. :: Ánh <b>candle</b>. ;; Ảnh gần như không cho <b>information</b> gì về nguồn sáng. ;; Nghĩ váy ở trong <b>shadow</b> thì não trừ màu xanh. ;; Nghĩ có <b>lamp</b> vàng thì não trừ màu vàng.
 ---
 [A] Is it blue and black, or is it white and gold? If you were on the internet in February 2015, you’ll remember the question, and you probably still remember your answer. Nobody could understand how the others could be so wrong. Friends stared at the same screen and accused one another of joking. It was only a dress. But in a single night, it taught the world more about the brain than many a school lesson.
 [B] {{1 It all began shortly before a wedding in Scotland. The mother of the bride was looking for something to wear. She took a picture of three dresses in a shop near Chester and sent it to her daughter, explaining that she’d bought the third one.}} It wasn’t a good photo. The light was strange, and the background was much too bright. The bride saw a white dress with gold lace. Her future husband saw a blue one with black lace. Since they couldn’t agree, they did what people do these days. They asked their friends online, and their friends couldn’t agree, either.

@@ -89,7 +89,7 @@ Write the word: a good overview contains no small [[details]]. (d…) :: Tổng 
 The ash protected the walls [[rather]] than destroying them. (r…) :: rather than + V-ing.
 Which sentence is NOT allowed in Task 1? :: This must have been terrible for the families.|The town was covered by ash.|The site was later opened to visitors. :: Task 1: không thêm cảm xúc.
 ~The process can be divided into two main phases. :: be divided into.
-* Order: links you can’t hear | this + noun · **such** + noun · the former / the latter · *-ing* and *which* | “Programs never get tired. **This consistency** is their greatest strength.” · “The ash cooled, **forming** a hard layer.” | If three sentences begin with “Furthermore”, two of them are crying!
+* Order: links you can’t hear | this + noun · **such** + noun · the former / the latter · -ing and “which” | “Programs never get tired. **This consistency** is their greatest strength.” · “The ash cooled, **forming** a hard layer.” | If three sentences begin with “Furthermore”, two of them are crying!
 Programs mark every essay in the same way. This [[consistency]] is a great advantage. (CONSISTENT) :: This + danh từ tóm ý: consistency.
 A village or a town: I prefer the ___. :: latter|later|lately :: the latter: cái thứ hai.
 The roofs collapsed, [[leaving]] only the walls. (leave) :: Kết quả: V-ing.
@@ -237,12 +237,12 @@ rub Do the statements agree with the information in the passage? Choose TRUE, FA
 post Did you finish Passage 1 in 20 minutes? Which question took too long?
 pre If the passage says “only thirty” and the statement says “all”, the answer is ___. :: FALSE|NOT GIVEN|TRUE :: Trái với thông tin trong bài.
 ---
-T The men who found the first clay figure were looking for water. :: TRUE :: Họ đang <b>đào giếng</b>. {1}
-T Ancient writers had described the clay soldiers in detail. :: FALSE :: Sử sách có tả lăng mộ nhưng <b>không hề nhắc tới</b> đội quân. {2}
-T It took the workshops more than thirty years to make the soldiers. :: NOT GIVEN :: Bài <b>không nói</b> mất bao lâu. {3}
-T Officers are usually taller than ordinary soldiers. :: TRUE :: Sĩ quan thường <b>cao hơn</b>. {4}
-T Scientists have compared the ears of all the soldiers. :: FALSE :: Họ chỉ đo <b>ba mươi</b> bức tượng. {5}
-T The soldiers are copies of real men whose names are known. :: NOT GIVEN :: Bài chỉ nói <b>có thể</b> là chân dung người thật, không nói biết tên. {6}
+T The men who found the first clay figure were looking for water. :: TRUE :: Họ đang <b>đào giếng</b>.
+T Ancient writers had described the clay soldiers in detail. :: FALSE :: Sử sách có tả lăng mộ nhưng <b>không hề nhắc tới</b> đội quân.
+T It took the workshops more than thirty years to make the soldiers. :: NOT GIVEN :: Bài <b>không nói</b> mất bao lâu.
+T Officers are usually taller than ordinary soldiers. :: TRUE :: Sĩ quan thường <b>cao hơn</b>.
+T Scientists have compared the ears of all the soldiers. :: FALSE :: Họ chỉ đo <b>ba mươi</b> bức tượng.
+T The soldiers are copies of real men whose names are known. :: NOT GIVEN :: Bài chỉ nói <b>có thể</b> là chân dung người thật, không nói biết tên.
 H Questions 7–13
 P Complete the notes. Choose ONE WORD ONLY from the passage for each answer.
 H How the figures were made
@@ -310,16 +310,16 @@ rub The passage has seven paragraphs, A–G. Which paragraph contains the follow
 post Is there a new machine that you wouldn’t want in your home? Why not?
 pre If a word is used “as an insult”, it is used ___. :: to hurt or laugh at somebody|to thank somebody very politely|in a dictionary :: Dùng để chê bai.
 ---
-M a comparison between the soldiers used at home and those used abroad :: E :: So với <b>đội quân đưa sang Bồ Đào Nha</b>. {1}
-M how old a certain machine was at that time :: B :: Khung dệt đã có <b>hơn hai trăm năm</b>. {2}
-M the writer’s reason for not buying a product :: A :: Tác giả <b>không muốn tranh luận với cái tủ lạnh</b>. {3}
-M examples of the protesters’ sense of humour :: D :: Thư ký tên từ <b>rừng Sherwood</b>, đàn ông mặc váy. {4}
-M an admission that the protesters themselves did wrong :: F :: Tác giả nhận là họ <b>đốt phá, giết một chủ xưởng</b>. {5}
+M a comparison between the soldiers used at home and those used abroad :: E :: So với <b>đội quân đưa sang Bồ Đào Nha</b>.
+M how old a certain machine was at that time :: B :: Khung dệt đã có <b>hơn hai trăm năm</b>.
+M the writer’s reason for not buying a product :: A :: Tác giả <b>không muốn tranh luận với cái tủ lạnh</b>.
+M examples of the protesters’ sense of humour :: D :: Thư ký tên từ <b>rừng Sherwood</b>, đàn ông mặc váy.
+M an admission that the protesters themselves did wrong :: F :: Tác giả nhận là họ <b>đốt phá, giết một chủ xưởng</b>.
 H Questions 6–9 · YES, NO or NOT GIVEN
-Y The Luddites destroyed every machine that they could find. :: NO :: Họ <b>chừa lại</b> máy của chủ xưởng trả công tử tế. {6}
-Y Ned Ludd was cleverer than the men who owned the factories. :: NOT GIVEN :: Bài chỉ nói ông có lẽ <b>không có thật</b>. {7}
-Y The modern meaning of the word “Luddite” is useful to some people. :: YES :: Tác giả nói nghĩa mới này rất <b>tiện lợi</b> cho người bán máy. {8}
-Y Nobody can influence the way in which technology develops. :: NO :: Công nghệ <b>không phải thời tiết</b>, do con người quyết định. {9}
+Y The Luddites destroyed every machine that they could find. :: NO :: Họ <b>chừa lại</b> máy của chủ xưởng trả công tử tế.
+Y Ned Ludd was cleverer than the men who owned the factories. :: NOT GIVEN :: Bài chỉ nói ông có lẽ <b>không có thật</b>.
+Y The modern meaning of the word “Luddite” is useful to some people. :: YES :: Tác giả nói nghĩa mới này rất <b>tiện lợi</b> cho người bán máy.
+Y Nobody can influence the way in which technology develops. :: NO :: Công nghệ <b>không phải thời tiết</b>, do con người quyết định.
 H Questions 10–14
 P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
 P The first Luddites made stockings near Nottingham. They weren’t afraid of machines. What made them angry was that some employers used the wide frames to produce goods of poor [[quality]], that they hired people who had no [[training]], and that they cut the [[wages]] of everybody else. First, the workers wrote [[letters]]. When nobody answered, they took up their hammers. Parliament reacted with a law that made the breaking of machines a crime punishable by [[death]]. :: hàng kém <b>quality</b> ;; người không có <b>training</b> ;; cắt <b>wages</b>, tiền công ;; trước tiên họ viết <b>letters</b> ;; bị phạt bằng <b>death</b>

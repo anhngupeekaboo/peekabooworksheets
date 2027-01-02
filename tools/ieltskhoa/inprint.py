@@ -87,7 +87,7 @@ def block(b, K):
             for kw, tx, _ in two:
                 n += 1; a = re.search(r'\[\[(.+?)\]\]', tx)[1].split('|')[0]; key.append((n, a))
                 out.append(B(f'<b class="n">{n}</b> <i>{e(o)}</i><br>' + re.sub(r'\[\[.+?\]\]', lambda m: line(max(22, len(a) * 2.4)), e(tx)) + f' <b>{kw}</b>', 'q'))
-        K.append((t, key)); return H(t) + note('Complete the new sentence so that it means the same as the sentence in italics. Use the word in CAPITALS and do not change it. Write 1–5 words.') + ''.join(out)
+        K.append((t, key)); return H(t) + note('Complete the new sentence so that it means the same as the sentence in italics. Use the word in CAPITALS and do not change it. Write 1–5 words.' if all(w == w.upper() for r in b['rows'] for w, _, _ in r[1:]) else 'Read the sentence in italics and the tip in bold. Then complete the better answer. Write ONE word in each gap.') + ''.join(out)
     if k == 'vt': return H(t) + B(grid(['Word', 'Meaning', b['last']], [[f'<b>{e(w)}</b> <small>{e(p)}</small>', f'{e(d)}<br><em lang="vi">{e(v)}</em>', e(s)] for w, p, d, v, s in b['rows']], 'vo'), 'w')
     if k == 'mt':
         P = list(b['pairs']); random.Random(P[0][0]).shuffle(P); K.append((t, [(j, p[0]) for j, p in enumerate(P, 1)]))

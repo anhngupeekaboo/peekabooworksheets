@@ -33,11 +33,11 @@ pre For “matching features”, the fastest first step is to ___. :: find the n
 pre In sentence completion, your word has to ___. :: be copied exactly from the passage|be changed into a better one|have five letters :: Chép đúng từ trong bài.
 ---
 P Which paragraph contains the following information? Write the correct letter, A–H.
-M an explanation that has to do with small animals :: D :: Loài gặm nhấm hoặc ong <b>mang hoa vào</b>. {1}
-M a mistake that was made because one man had been ill :: B :: Bộ xương của người <b>bị viêm khớp nặng</b>. {2}
-M a building project in complete darkness :: E :: Vòng măng đá <b>sâu trong hang</b>. {3}
-M something that most of us carry with us :: G :: Khoảng <b>hai phần trăm</b> gen. {4}
-M the parents of a very unusual child :: F :: Mẹ <b>Neanderthal</b>, bố <b>Denisovan</b>. {5}
+M an explanation that has to do with small animals :: D :: Loài gặm nhấm hoặc ong <b>mang hoa vào</b>.
+M a mistake that was made because one man had been ill :: B :: Bộ xương của người <b>bị viêm khớp nặng</b>.
+M a building project in complete darkness :: E :: Vòng măng đá <b>sâu trong hang</b>.
+M something that most of us carry with us :: G :: Khoảng <b>hai phần trăm</b> gen.
+M the parents of a very unusual child :: F :: Mẹ <b>Neanderthal</b>, bố <b>Denisovan</b>.
 H Questions 6–9
 P Complete the sentences. Write ONE WORD ONLY from the passage.
 N The workers who found the first bones thought that they belonged to a [[bear]]. :: Thợ tưởng là xương <b>bear</b>, con gấu.
@@ -51,11 +51,11 @@ N B. &nbsp;Erik Trinkaus
 N C. &nbsp;Svante Pääbo
 N D. &nbsp;Chris Stringer
 N E. &nbsp;April Nowell
-M A badly injured man could only grow old because others helped him. :: B :: Trinkaus: người đàn ông <b>cần cả nhóm giúp đỡ</b>. {10}
-M Changes in the climate may have made life too difficult for them. :: D :: Stringer: <b>khí hậu</b> thất thường. {11}
-M The two groups must have had children together quite often. :: C :: Pääbo: có con chung <b>thường xuyên hơn ta nghĩ</b>. {12}
-M There were never very many of them. :: E :: Nowell: <b>chưa bao giờ quá 100.000</b>. {13}
-M The dead were given flowers by people who loved them. :: A :: Solecki tin rằng <b>người ta đặt hoa</b> lên mộ. {14}
+M A badly injured man could only grow old because others helped him. :: B :: Trinkaus: người đàn ông <b>cần cả nhóm giúp đỡ</b>.
+M Changes in the climate may have made life too difficult for them. :: D :: Stringer: <b>khí hậu</b> thất thường.
+M The two groups must have had children together quite often. :: C :: Pääbo: có con chung <b>thường xuyên hơn ta nghĩ</b>.
+M There were never very many of them. :: E :: Nowell: <b>chưa bao giờ quá 100.000</b>.
+M The dead were given flowers by people who loved them. :: A :: Solecki tin rằng <b>người ta đặt hoa</b> lên mộ.
 ---
 [A] In the summer of 1856, some workers were clearing out a cave in the valley of the Neander, near Düsseldorf in Germany. Under the mud, they came across a few thick brown bones. {{6 They assumed that they had found the remains of a bear}}, and they would have thrown them away if it hadn’t been for a local schoolteacher. He looked at the strange low forehead and realised that this was no animal. It was a human being, but not one that anybody had ever met. The Neanderthals had come back to light, and for the next hundred years, we were rude to them.
 [B] The misconception that they were stupid had an unlucky beginning. In 1908, an almost complete skeleton was discovered in France. {{2 The expert who examined it described a creature that could hardly walk upright, with bent knees and its head pushed forward like an ape. It took decades before other researchers noticed that this particular man had simply been old and had suffered from severe arthritis.}} By then, it was too late. The picture of the primitive caveman had already moved into every cartoon and every schoolbook.

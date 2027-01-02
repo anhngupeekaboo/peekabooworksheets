@@ -33,21 +33,21 @@ pre You have 20 minutes and 13 questions. How much time should you keep for a la
 pre “The writer is not sure that it always works.” Which word can you expect in the passage? :: however|hooray|hamster :: Từ báo hiệu ý trái ngược.
 ---
 H Questions 1–5 · The first experiment
-N The volunteers did a short test in [[mathematics|maths]]. :: Bài thi ngắn môn <b>mathematics</b>. {1}
-N Before the second test, they were told that they could win or lose [[money]]. :: Có <b>money</b> được mất. {2}
-N They were also told that the test would be filmed, and that [[teachers]] would watch the film. :: <b>Teachers</b> sẽ xem lại phim. {3}
-N Half of the students sat in [[silence]] for ten minutes. :: Nhóm này ngồi trong <b>silence</b>. {4}
-N The others wrote about their [[feelings|worries|fears]], and their results improved by 5 per cent. :: Nhóm kia viết ra <b>feelings</b>. {5}
+N The volunteers did a short test in [[mathematics|maths]]. :: Bài thi ngắn môn <b>mathematics</b>.
+N Before the second test, they were told that they could win or lose [[money]]. :: Có <b>money</b> được mất.
+N They were also told that the test would be filmed, and that [[teachers]] would watch the film. :: <b>Teachers</b> sẽ xem lại phim.
+N Half of the students sat in [[silence]] for ten minutes. :: Nhóm này ngồi trong <b>silence</b>.
+N The others wrote about their [[feelings|worries|fears]], and their results improved by 5 per cent. :: Nhóm kia viết ra <b>feelings</b>.
 H Questions 6–10
-T Worrying takes up some of the space in our short-term memory. :: TRUE :: Nỗi lo <b>chiếm chỗ</b> của trí nhớ làm việc. {6}
-T Writing about any topic helps people to do better in a test. :: FALSE :: Viết về chuyện khác thì <b>không có tác dụng</b>. {7}
-T The school pupils in the study were taking their first big exam of this kind. :: TRUE :: Đây là <b>kỳ thi cuối kỳ đầu tiên</b> ở trường trung học. {8}
-T Girls profited more from the writing than boys. :: NOT GIVEN :: Bài <b>không hề so sánh</b> nam và nữ. {9}
-T When another team repeated the first experiment, the result was the same. :: FALSE :: Nhóm khác làm lại thì <b>không thấy</b> tác dụng. {10}
+T Worrying takes up some of the space in our short-term memory. :: TRUE :: Nỗi lo <b>chiếm chỗ</b> của trí nhớ làm việc.
+T Writing about any topic helps people to do better in a test. :: FALSE :: Viết về chuyện khác thì <b>không có tác dụng</b>.
+T The school pupils in the study were taking their first big exam of this kind. :: TRUE :: Đây là <b>kỳ thi cuối kỳ đầu tiên</b> ở trường trung học.
+T Girls profited more from the writing than boys. :: NOT GIVEN :: Bài <b>không hề so sánh</b> nam và nữ.
+T When another team repeated the first experiment, the result was the same. :: FALSE :: Nhóm khác làm lại thì <b>không thấy</b> tác dụng.
 H Questions 11–13
-N What happened to the results of the students who did not write? They dropped by [[12 per cent|12%|12 percent|twelve per cent]]. :: Giảm <b>12 per cent</b>. {11}
-N What average grade did very anxious pupils get if they had written about their worries? [[B plus|a B plus|B+|a B+]] :: Đạt trung bình <b>B plus</b>. {12}
-N What does the writer tell you to put into your bag, together with some paper? [[a pencil|pencil]] :: Mang theo <b>a pencil</b> và một mẩu giấy. {13}
+N What happened to the results of the students who did not write? They dropped by [[12 per cent|12%|12 percent|twelve per cent]]. :: Giảm <b>12 per cent</b>.
+N What average grade did very anxious pupils get if they had written about their worries? [[B plus|a B plus|B+|a B+]] :: Đạt trung bình <b>B plus</b>.
+N What does the writer tell you to put into your bag, together with some paper? [[a pencil|pencil]] :: Mang theo <b>a pencil</b> và một mẩu giấy.
 ---
 [A] You have read every page of the syllabus. You have rehearsed the formulas in the bath and explained them to your dog. Then the door opens, somebody puts a sheet of paper in front of you, and your mind goes completely blank. Most people know this overwhelming feeling. What is going on in there? {{6 Psychologists explain it like this: to solve a problem, we need our working memory, a small mental table on which we put the things that we are using right now. Worries need space on that table, too.}} The more you worry about failing, the less room there is for the question.
 [B] In 2011, two researchers at the University of Chicago, Gerardo Ramirez and Sian Beilock, published an idea which sounds almost too simple. If worries take up space, why not put them somewhere else? On paper, for instance. {{1 They invited twenty students and gave them a short test in mathematics.}} Everybody was told to do their best, and nobody was very nervous. So far, so good.

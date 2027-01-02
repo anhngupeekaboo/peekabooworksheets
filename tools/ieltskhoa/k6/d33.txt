@@ -49,11 +49,11 @@ N E. &nbsp;was sent back to prison.
 N F. &nbsp;cannot remember the colour of a door.
 N G. &nbsp;refused to answer the questions.
 N H. &nbsp;should be written down at once.
-M Only about a third of the students who ran at night :: A :: Chỉ 7 trong 20 người <b>thấy vụ đánh nhau</b>. {10}
-M Students who heard the word “smashed” :: B :: Ước tính xe chạy <b>nhanh hơn</b>. {11}
-M Ronald Cotton and the woman who had picked him out :: D :: Hai người <b>viết chung một cuốn sách</b>. {12}
-M The officer who is in charge of a line-up :: C :: <b>Không nên biết</b> ai là nghi phạm. {13}
-M The writer of this article :: F :: Tác giả <b>không nhớ màu cửa</b> nhà hàng xóm. {14}
+M Only about a third of the students who ran at night :: A :: Chỉ 7 trong 20 người <b>thấy vụ đánh nhau</b>.
+M Students who heard the word “smashed” :: B :: Ước tính xe chạy <b>nhanh hơn</b>.
+M Ronald Cotton and the woman who had picked him out :: D :: Hai người <b>viết chung một cuốn sách</b>.
+M The officer who is in charge of a line-up :: C :: <b>Không nên biết</b> ai là nghi phạm.
+M The writer of this article :: F :: Tác giả <b>không nhớ màu cửa</b> nhà hàng xóm.
 ---
 [A] It was two o’clock in the morning in Boston, in January 1995, and a young policeman called Kenny Conley was running after a man who was suspected of a shooting. He climbed over a fence and caught him. Later, he was asked about something else. On the way to the fence, he must have run past several of his colleagues, who were beating a man on the ground. By mistake, it was another policeman, in ordinary clothes. What had Conley seen? Nothing, he said. {{1 Nobody believed him, and who can blame them? How can you run past a fight and not see it?}} He was sentenced to thirty-four months in prison for lying. It took years until he won his appeal.
 [B] Some psychologists weren’t so sure that he had lied. They asked students to run behind a man at night and to count how often he touched his hat. Next to the path, three people were staging a noisy fight. {{10 Of the twenty students, only seven noticed it.}} In daylight, it was a little more than half. {{6 Rarely do we see what’s in front of us. We see what we’re looking for, and Conley was looking for a man on the run.}}

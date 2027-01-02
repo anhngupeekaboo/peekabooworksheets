@@ -52,10 +52,10 @@ N D. &nbsp;must share a bedroom with five others.
 N E. &nbsp;goes back to the island of his own free will.
 N F. &nbsp;is allowed to choose his own guard.
 N G. &nbsp;has to pay for the ferry.
-M Every inmate :: B :: Chỉ có <b>một bữa chung</b> mỗi ngày, còn lại tự nấu. {11}
-M Anybody who breaks one of the three main rules :: A :: Phải quay về <b>nhà tù có tường</b>. {12}
-M A man who hasn’t made a decision for years :: C :: Khó trở thành <b>hàng xóm tốt</b>. {13}
-M At the end of his working day, the man on the ferry :: E :: Chiều nào ông cũng <b>tự lái phà về</b>. {14}
+M Every inmate :: B :: Chỉ có <b>một bữa chung</b> mỗi ngày, còn lại tự nấu.
+M Anybody who breaks one of the three main rules :: A :: Phải quay về <b>nhà tù có tường</b>.
+M A man who hasn’t made a decision for years :: C :: Khó trở thành <b>hàng xóm tốt</b>.
+M At the end of his working day, the man on the ferry :: E :: Chiều nào ông cũng <b>tự lái phà về</b>.
 ---
 [A] The small ferry to the island of Bastøy is steered by a friendly man in a thick jacket. He checks the ropes, helps an old lady with her bag and asks a visitor about the weather in Oslo. {{1 He seems to be good at his job. He’s also serving a sentence of fourteen years.}} He is an inmate of the prison on the other side, and every day, he could simply walk away.
 [B] Bastøy lies in a fjord about seventy-five kilometres south of the Norwegian capital. Around 115 men live there, in small wooden houses that are painted in bright colours. Up to six of them share a house, but each has his own room. There is no wall, and there is no fence. They look after sheep and horses, repair bicycles, cut wood and grow vegetables, and they earn about six pounds a day. {{11 Only one meal a day is served in the dining hall. Breakfast and supper they have to make themselves, with food from the island’s little shop.}} At five o’clock, everybody is counted, and then most of the staff go home.

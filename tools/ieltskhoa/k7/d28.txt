@@ -1,0 +1,287 @@
+# 28 | Who ate the last fish? | thinking | Complete 6.5–7.5 SB pages 31–33 and 120 (Review: Reading Section 2; Writing Task 1); Workbook pages 10–15 (any exercise that’s still empty)
+mins 8 4 25 13 25 15
+path Reading Passage 2: labelling a diagram, matching information · over-, under-, out-, self- · two body paragraphs with varied openings | 8 new words · Reading Passage 2 in 18 minutes: matching headings, summary completion, matching people · two pictures, two tenses · a full report in 17 minutes · Speaking Part 3: ask for time, correct yourself | Unit 35 Challenge: Food for the future
+book Complete 6.5–7.5 SB pages 31–33 and 120 · Workbook pages 10–15 · Ask somebody at a market or a fish stall which fish has become rare or expensive. Write down what you learn in four sentences
+app Speaking app: Part 3, Food, farming and the sea (3 questions)
+@flash when the nets come up empty
+plentiful | adjective | existing in large amounts | dồi dào, phong phú | Excuses were plentiful, and homework was rare. | How many are left? | 🐠 | plenty of = nhiều | a plentiful supply = nguồn cung dồi dào · fish were plentiful = cá rất nhiều
+depleted | adjective | reduced so much that there isn’t enough left | cạn kiệt | My energy’s depleted, and it’s only Monday. | How many are left? | 🪫 | deplete v = làm cạn kiệt · depletion n = sự cạn kiệt | depleted stocks = trữ lượng cạn kiệt · badly depleted = cạn kiệt trầm trọng
+surge | noun | a sudden large increase | sự tăng vọt | There was a surge in visitors when they smelled the pancakes. | How many are left? | 🌊 | surge v = tăng vọt, dâng trào | a surge in demand = nhu cầu tăng vọt · a surge of = một cơn (cảm xúc)
+collapse | noun | the sudden failure or end of something | sự sụp đổ | The collapse of the cake was followed by the collapse of the cook. | When it goes wrong | 🏚️ | collapse v = sụp đổ | on the verge of collapse = trên bờ vực sụp đổ · economic collapse = sụp đổ kinh tế
+disastrous | adjective | extremely bad, or causing a lot of damage | thảm khốc, tai hại | The dinner was disastrous. Even the candles left early. | When it goes wrong | 💥 | disaster n = thảm họa · disastrously adv = một cách tai hại | disastrous consequences = hậu quả thảm khốc · a disastrous decision = quyết định tai hại
+quota | noun | the largest amount of something that is allowed | hạn ngạch, chỉ tiêu | He’d used up his quota of biscuits by nine o’clock. | Rules and people | 📋 | - | set a quota = đặt hạn ngạch · a fishing quota = hạn ngạch đánh bắt
+livelihood | noun | the way in which somebody earns the money that they need to live | sinh kế, kế sinh nhai | Cats have no livelihood. They have us. | Rules and people | 🎣 | - | lose your livelihood = mất kế sinh nhai · depend on … for a livelihood = sống nhờ vào
+compensate | verb | to pay somebody, or to do something good, because of a loss | đền bù, bù đắp | He compensated me for the broken cup with half a chocolate. | Rules and people | 🤝 | compensation n = tiền đền bù | compensate for = bù đắp cho · pay compensation = trả tiền đền bù
+@use live off | to get the food or the money that you need from something | The whole village lives off the sea, and off my aunt’s cooking. | sống nhờ vào
+There was a ___ in demand for eggs before Easter. :: surge|quota|collapse|livelihood :: <b>a surge in demand</b>: nhu cầu tăng vọt.
+The mistake had ___ consequences for the whole region. :: disastrous|plentiful|depleted|surging :: <b>disastrous consequences</b>: hậu quả thảm khốc.
+The airline had to ___ the passengers for the delay. :: compensate|deplete|collapse|surge :: <b>compensate … for</b>: đền bù cho.
+Thousands of people lost their ___ when the factory closed. :: livelihood|quota|lively|surge :: <b>lose your livelihood</b>: mất kế sinh nhai.
+Whole families live ___ what they catch. :: off|out|up|down of :: Phrasal verb <b>live off</b>: sống nhờ vào.
+The government has set a strict ___ for tuna. :: quota|surge|collapse|plenty :: <b>set a quota</b>: đặt hạn ngạch.
+He received a large sum in [[compensation]]. (COMPENSATE) :: Sau in cần danh từ: đuôi <b>-ion</b>, tiền đền bù.
+The [[depletion]] of the soil worries the farmers. (DEPLETED) :: Sau the và trước of cần danh từ: đuôi <b>-ion</b>.
+The plan went [[disastrously]] wrong. (DISASTROUS) :: Bổ nghĩa cho wrong cần trạng từ: đuôi <b>-ly</b>.
+There’s [[plenty]] of time before the train leaves. (PLENTIFUL) :: Cụm <b>plenty of</b>: nhiều.
+@read 18 | Reading | Reading – Who ate the last fish? | Matching headings, Summary completion, Matching people · 13 questions · 18 minutes | Once, you only had to put a basket into the water. Five hundred years later, there wasn’t enough left for a sandwich. What on earth had happened?
+qtitle Questions 1–13
+ptitle Who ate the last fish?
+rub Questions 1–5: choose the correct heading for paragraphs B–F. There are two headings that you do not need. Questions 6–9: complete the summary. Write ONE WORD ONLY from the passage for each answer. Questions 10–13: match each statement with the correct people, A–D.
+post Who should decide how many fish may be caught: scientists, politicians or the people who catch them?
+pre You’ve got 18 minutes for 13 questions. How long can you spend on each part? :: about six minutes|about fifteen minutes|as long as you like :: Ba phần, mỗi phần khoảng 6 phút.
+pre In “matching people”, first ___. :: find the names or groups in the passage|read the whole passage aloud|answer question 13 :: Tìm tên người, nhóm người trong bài.
+pre “They thought that there were twice as many as there really were.” Another word for this is that they ___ the number. :: overestimated|underestimated|counted :: overestimate: đánh giá quá cao.
+---
+N i. &nbsp;The day the nets stayed dry
+N ii. &nbsp;Why fish is good for your health
+N iii. &nbsp;New owners, old habits
+N iv. &nbsp;Ships that hardly ever had to go home
+N v. &nbsp;A warning from the small boats
+N vi. &nbsp;A disease that came from fish farms
+N vii. &nbsp;How clever machines hid the truth
+M Paragraph B :: iv :: Tàu có tủ đông, ở ngoài khơi <b>nhiều tháng liền</b>.
+M Paragraph C :: iii :: Canada đuổi tàu nước ngoài rồi <b>làm y như họ</b>.
+M Paragraph D :: vii :: Máy dò vẫn tìm ra cá nên số liệu <b>trông vẫn tốt</b>.
+M Paragraph E :: v :: Ngư dân <b>thuyền nhỏ</b> đã báo trước.
+M Paragraph F :: i :: Ngày <b>cấm đánh bắt</b>, 2/7/1992.
+H Questions 6–9 · Why the numbers were wrong
+P Complete the summary. Write ONE WORD ONLY from the passage.
+P To find out how many cod there were, scientists mainly used the reports of the big [[trawlers]]. However, the captains of these ships had [[sonar]], and so they could still find the last fish. In addition, the cod moved closer [[together]] when there were fewer of them. This is why the catch hardly changed, although the population was getting smaller. The result looked good on [[paper]], and the quotas remained too high. :: Dùng báo cáo của <b>trawlers</b>, tàu lưới lớn. ;; Tàu có <b>sonar</b>, máy dò. ;; Cá tụ lại <b>together</b>, gần nhau hơn. ;; Kết quả nhìn đẹp trên <b>paper</b>, giấy tờ.
+H Questions 10–13
+P Match each statement with the correct people, A–D.
+N A. &nbsp;the crew of John Cabot
+N B. &nbsp;the scientists of the government
+N C. &nbsp;the people who fished near the coast
+N D. &nbsp;the minister, John Crosbie
+M They noticed that the cod were changing in size. :: C :: Ngư dân <b>gần bờ</b> thấy cá nhỏ dần.
+M They believed that there were twice as many fish as there really were. :: B :: Cuộc kiểm tra năm 1989: <b>ước tính cao gấp đôi</b>.
+M They talked about a surprisingly easy way of catching fish. :: A :: Thủy thủ kể chỉ cần <b>thả cái giỏ</b>.
+M They had understanding for people who were angry with them. :: D :: Ông nói ông <b>không thể trách</b> họ.
+---
+[A] In the summer of 1497, a captain called John Cabot sailed to an island in the far west, which was later named Newfoundland. {{12 When his crew came home, they told a story that nobody believed at first. The sea over there was so full of cod, they said, that you only had to let down a basket.}} For more than four centuries, they were right. Fleets came from half of Europe, whole villages lived off the fish, and in 1885, a Canadian ministry announced that the supply could not be exhausted, whatever people did.
+[B] {{1 Then, in the 1950s, a new kind of ship appeared on the horizon. It was as long as a football field, and it carried its own factory. The fish were cut up and frozen on board, so a crew could stay at sea for months, day and night, in any weather.}} In 1968, the catch reached 810,000 tons, and most of it was taken by foreign ships. People on the coast could see their lights at night. It looked as if somebody had built a city on the water.
+[C] The catch fell sharply after that, and in 1977, Canada closed its waters to foreign fleets, up to two hundred miles from the coast. It would have been a good moment for a pause. {{2 Instead, Canadians built big ships of their own and did exactly what the others had done.}} The government wanted to create jobs, and it succeeded. Within five years, the number of fishers in Newfoundland rose from 15,000 to 35,000. There was a surge in new factories, and money was plentiful.
+[D] Of course, there were quotas. Every year, scientists had to work out how many cod were left. {{6 Their most important source was the reports of the trawlers, as the big ships were called.}} If the ships caught a lot, there had to be a lot. {{3 It sounds logical, and it was a trap. {{7 With their sonar, the captains could see a group of fish through two hundred metres of dark water.}}}} And cod have a habit that makes things worse. {{8 When there are fewer of them, they move closer together.}} So the catch stayed the same until the very end, {{9 and on paper, everything was fine.}}
+[E] {{4 In the small boats near the coast, nobody had sonar, and nobody needed a computer. The nets told them enough.}} {{10 Every summer, the cod were fewer, and every summer, they were a little smaller.}} The inshore fishers complained, and in the end, they even paid for a report of their own. {{11 In 1989, the government checked its figures, and it turned out that the population had been overestimated by about a hundred per cent.}} The scientists advised the politicians to cut the quota by half. This would cost thousands of people their livelihood, the politicians replied, and they did hardly anything.
+[F] {{5 On 2 July 1992, the minister for fisheries, John Crosbie, went into a hotel in the town of St John’s and announced that cod fishing was over. Nobody was allowed to catch a single fish, for two years.}} Outside, angry fishermen were trying to break down the door. {{13 “I understood why they were so upset,” he said later, “and I couldn’t blame them.”}} Overnight, about 30,000 people were out of work. It was the largest loss of jobs in the history of the country. They were compensated, but you can’t compensate a village for its harbour. Within ten years, one person in ten had left the province.
+[G] The two years became thirty-two. A handful of fish had survived, far too few for such a large and cold sea. It wasn’t until 2024 that the ban was lifted, and the new quota is only a small fraction of the old catch. Some scientists believe that even this is too much. So who ate the last fish? Everybody did, and nobody. Each ship had taken only its share, and each captain had been able to say that one net more or less wouldn’t make any difference. That was true every single time, until it wasn’t.
+@page 123 | Vocabulary + Grammar | Grammar – Two pictures, two clocks | the right tense for a process and for a chart | The process is a clock that goes round and round. The chart is a photo with a date on the back. Don’t mix them up, or your mushrooms will grow in the past!
++ gram Tenses for two pictures | Ask one question before every verb: “Does this happen again and again, or did it happen in a certain year?”
+r process: general | present simple, mostly passive: **is / are** + V3 | The bags **are moved** to a second room.
+r process: one step before | **Once / After** + present perfect | **Once** the bags **have been filled,** …
+r chart: dates in the past | past simple | In 2010, 84% **was thrown** away.
+r chart: before a past date | **By** 2025 … **had** + V3 | **By 2025,** the figure **had halved**.
+r chart: no dates | present simple | A tower **needs** six litres.
+In 2010, hardly any mushrooms ___ on coffee grounds. :: were grown|are grown|have been grown :: 2010: quá khứ đơn, bị động.
+In general, the mixture ___ into plastic bags. :: is filled|was filled|fills :: Quy trình nói chung: bị động hiện tại.
+Once the holes have been [[cut]], the bags are sprayed. (cut) :: have been + V3: cut.
+By 2025, the proportion of waste [[had]] fallen to 38%. (have) :: By + năm trong quá khứ: had + V3.
+Find the mistake: “In 2025, a quarter is used for mushrooms.” :: is|a quarter|for :: 2025 đã qua: was used.
+The chart has no dates. So you write, “A field ___ 240 litres.” :: needs|needed|had needed :: Không có mốc thời gian: hiện tại đơn.
+The mushrooms [[are]] picked after ten days. (be) :: Hiện tại đơn, bị động.
+After the trays have been ___, the lamps are switched on. :: stacked|stack|stacking :: have been + V3.
+Find the mistake: “The seaweed is washed and was dried.” :: was dried|washed|seaweed :: Hai bước cùng thì: is washed and dried.
+In the twenty years between 2005 and 2025, production [[rose]] sharply. (RISE) :: Mốc đã qua: rose.
+Production rose sharply in 2025, after it ___ for years. :: had fallen|falls|has fallen :: Xảy ra trước một mốc quá khứ: had + V3.
+Which report mixes the two clocks? :: The bags are filled, and then they hung in a dark room.|The bags are filled, and then they are hung in a dark room.|The bags are filled, and in 2010, few cafés did this. :: are filled và hung khác thì.
+The plants grow for five months, until they ___ two metres long. :: are|will be|were :: Sau until: hiện tại đơn.
+~By 2025, this figure had more than halved. :: By + năm quá khứ, had + V3.
+~Once the seaweed has been dried, it is packed. :: Once + hiện tại hoàn thành.
+@page write | Writing Task 1 | Writing Task 1 – Seventeen minutes, four paragraphs | The whole report against the clock | Two minutes to look, thirteen to write, two to check. If the phone rings, it’s the mushroom, and it can wait!
++ chart chart=coffee
++ drill
+* Two minutes to look | the link · the number of stages · the first and the last one · the greatest change · the two tenses | Link: coffee grounds · 8 stages · collect → sell · waste 84 → 38 · present / past | Write these five things down in the margin. Ten words are enough!
+How many minutes of the 20 do you save if you finish in 17? :: three, and Task 2 will thank you|none, because you have to wait|ten, if you write very quickly :: Để dành thêm cho Task 2.
+What do you write down first? :: the link between the pictures|the name of the café|the last sentence :: Mối liên hệ giữa hai hình.
+Notes like “8 stages, collect → sell” are ___ for the overview. :: enough|too short|forbidden :: Ghi chú ngắn là đủ.
+Your notes should [[contain]] the greatest change. (CONTAINER) :: should + V.
+Which notes are the most useful? :: waste 84 → 38, mushrooms 1 → 24|coffee is brown, mushrooms are white|there are two pictures on the page :: Nét chính của số liệu.
+Before you begin, [[decide]] which tense each picture needs. (DECISION) :: Câu mệnh lệnh: động từ nguyên mẫu.
+What should you NOT do in these two minutes? :: count every word in the question|look at both pictures|find the first and the last stage :: Mất thời gian vô ích.
+Find the mistake in this plan: “Body 1: the chart. Body 2: the chart again.” :: The process is missing.|The chart is missing.|The plan is too long. :: Thiếu quy trình.
+Count the [[stages]] twice, because one of them likes to hide. (STAGE) :: the + danh từ số nhiều.
+~A good plan takes no more than two minutes. :: no more than + số.
+* Thirteen minutes to write | introduction 2 · overview 2 · Body 1 5 · Body 2 4 | If you’re stuck for a word, write an easy one and go on. **“The remains”** or **“what is left”**: nobody will take marks off. | Look at the clock after the overview. It should say “four”, and not “eleven”!
+Which paragraph needs the most time? :: Body 1, the process|the introduction|the overview :: Quy trình có nhiều bước nhất.
+You’ve forgotten the word “straw”. What do you do? :: I copy it from the diagram.|I leave out the stage.|I draw a small picture. :: Từ có sẵn trong đề.
+You may copy single words from the diagram, but you shouldn’t copy the whole [[question]]. (q…) :: Không chép nguyên đề bài.
+After nine minutes, you’ve only finished the introduction. What was wrong? :: I was looking for perfect words.|I was writing too fast.|I had made a plan. :: Cầu toàn ở mở bài.
+Ten sentences of seventeen words each [[make]] 170 words. (make) :: Chủ ngữ số nhiều.
+Is it a good idea to write 250 words for Task 1? :: No, it takes time from Task 2.|Yes, more is always better.|Yes, the minimum is 250. :: Task 1 chỉ cần từ 150 chữ.
+In Body 2, you need about ___ figures. :: five|twenty|none of the :: Khoảng năm số liệu.
+Don’t worry [[about]] small mistakes while you’re writing. (a…) :: worry about.
+You’re on Body 2, and there are three minutes left. Which fact do you write first? :: the greatest change|the smallest number|the last year :: Ý quan trọng nhất viết trước.
+~It takes about five minutes to describe the process. :: It takes … to + V.
+* Two minutes to check | every **year** and **tense** · every **%** · **is / are, was / were** · **are** + V**3** | “The bags are fill …” → “The bags are **filled** …” | Check only the verbs first. Put a finger under each of them, from top to bottom!
+“The grounds are collect from cafés.” Repair it: are [[collected]]. (COLLECT) :: are + V3.
+“In 2010, 84% are thrown away.” Repair it: ___ thrown away. :: was|has|be :: 2010: quá khứ, was.
+“Gardens took 27” Something is missing. What is it? :: per cent|a comma|a verb :: Thiếu đơn vị.
+“The bags is moved.” Repair it: The bags [[are]] moved. (be) :: bags: số nhiều.
+“Waste fell to 46 points.” Repair it: fell ___ 46 points. :: by|at|from :: fall by: giảm đi bao nhiêu.
+“a three weeks period” Repair it: a three-[[week]] period. (WEEKS) :: Trước danh từ: three-week.
+Which one should you cross out? :: I think mushrooms are a great idea.|As much as 84% was thrown away.|The process has eight stages. :: Ý kiến riêng không có chỗ trong Task 1.
+Find the mistake: “Overall, the process consists in eight stages.” :: in|Overall|stages :: consist of.
+“Mushrooms raised to 24%.” Repair it: Mushrooms ___ to 24%. :: rose|rised|risen :: rise, rose, risen; raise cần tân ngữ.
+~Every verb in the process is in the present. :: in the present.
+* MIX
+You’ve got one minute left and no overview. What now? :: I write two sentences and mark where they belong.|I leave it out, because it isn’t important.|I start again from the beginning. :: Không có tổng quan thì mất điểm nặng.
+Once the bags ___ cut open, they are moved to another room. :: have been|are being|had :: Once + hiện tại hoàn thành.
+By 2025, mushrooms [[had]] become a common use. (have) :: By 2025: had + V3.
+Which ending is the best for a Task 1 report? :: the last important fact of Body 2|a conclusion with your opinion|a question to the reader :: Task 1 không cần kết luận.
+The report should have at least [[150]] words. (number) :: Tối thiểu 150 chữ.
+“Turning to the chart” is a ___ between the two bodies. :: bridge|tense|stage :: Cầu nối hai đoạn.
+What is left over [[is]] sold to gardeners. (be) :: What is left over: số ít.
+Somebody has written “Firstly, secondly, thirdly …” eight times. What’s better? :: Once …, After …, To …, In a second room, …|First, first, first, first …|no linking words at all :: Đa dạng cách mở câu.
+The two pictures ___ each other: one explains a use, and the other one shows how common it is. :: complement|compliment|complete with :: complement: bổ sung cho nhau.
+Find the mistake: “The mushrooms, that are picked after ten days, are sold.” :: that|picked|sold :: Mệnh đề giữa hai dấu phẩy: which.
+~The process takes just over a month. :: just over.
+~None of the uses disappeared. :: None of.
++ write Step 4 | Write the whole report in 17 minutes | 180 | chart=coffee
+<p>The diagram shows how used coffee grounds become mushrooms. The chart shows what cafés in Norland did with their coffee grounds in 2010 and 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+STEP Introduction | **The diagram illustrates how** … **, while the chart compares** … | 30
+STEP Overview | **Overall, the process** … **. As for the chart,** … | 45
+STEP Body 1: the process | **Once** … **After being** … **To** … **Finally,** … | 60
+STEP Body 2: the chart | **Turning to the chart, in 2010,** … **Fifteen years later,** … | 45
+CHECK Both pictures in the introduction and in the overview | All eight stages | Present for the process, past for the chart | At least 160 words and no opinion
+MODEL
+The diagram illustrates how used coffee grounds can be turned into mushrooms, while the chart compares what the cafés of Norland did with this waste in 2010 and fifteen years later.
+Overall, the process consists of eight stages and takes just over a month, and hardly anything is wasted. As for the chart, it is clear that far fewer grounds were thrown away in 2025, and that all three other uses, including mushrooms, became more common.
+Once the grounds have been collected from cafés, they are mixed with straw and tiny pieces of mushroom. After being filled into bags, the mixture is left in a warm, dark room for three weeks. Holes are then cut into the bags, which are moved to a cool, light room and sprayed twice a day. Ten days later, the mushrooms can be picked, and the rest is sold to gardeners.
+Turning to the chart, in 2010, as much as 84% of the grounds were thrown away. By 2025, this figure had fallen to 38%. Gardens took 27%, closely followed by mushrooms, which had accounted for a mere 1% before. Only 11% was turned into fuel.
+@page speak | Speaking Part 3 | Speaking Part 3 – Sorry, what I meant was … | Ask for time, and correct yourself | Everybody gets stuck. Everybody says something silly. The difference between band 6 and band 7 is what you do in the next three seconds!
++ ways
+o You need three seconds
+Repeat the question in your own words :: Whether we should eat less fish? That’s a [[tricky]] one. (t…) :: tricky: khó nhằn.
+Say honestly that you need to think :: Let me think about that [[for]] a moment. (f…) :: for a moment: một lát.
+o You haven’t understood a word
+Ask politely :: Sorry, could you [[explain]] what you mean by “sustainable”? (EXPLANATION) :: could you + V.
+Check your understanding :: Do you mean whether fishing should be [[forbidden]]? (FORBID) :: should be + V3.
+o You’ve said something wrong
+Correct a word :: Fish is cheaper, sorry, I [[mean]] more expensive, than meat. (m…) :: I mean: ý tôi là.
+Correct an idea :: Or [[rather]], it depends on where you live. (r…) :: or rather: nói đúng hơn là.
+o You’ve forgotten the word
+Describe it :: It’s the thing that you [[use]] to catch fish, like a large bag with holes. (use) :: the thing that you use to.
+Admit it and go on :: The word [[escapes]] me, but it’s a kind of farm in the sea. (ESCAPE) :: The word escapes me: tôi quên mất từ đó.
+o You’ve lost the thread
+Come back to the question :: Anyway, to get [[back]] to your question, I’d say yes. (b…) :: get back to: quay lại.
+Sum up :: What I’m trying to [[say]] is that we need clear rules. (s…) :: What I’m trying to say is.
++ aime Part 3: Food, farming and the sea
+Q Should people eat less fish in order to protect the sea?
+A That’s a tricky one. Let me think about that for a moment. // Do you mean everybody, or just people in rich countries?
+I Yes, or rather, we should choose more carefully,| because some kinds are plentiful and others are almost gone. // For millions of people, it isn’t a luxury. It’s lunch.
+M The trouble is that a customer can’t see that on a plate. // So it’s the shops, sorry, I mean the governments, that have to set the limits.
+E I once asked a waiter where the tuna came from.| He said, “From the kitchen.” // My uncle used to catch fish as long as my arm. Now he shows us photos of them.
+S **That’s a tricky one. Let me think about that for a moment.** Yes, **or rather,** we should choose more carefully, because some kinds are plentiful and others are almost gone. **The trouble is that** a customer can’t see that on a plate. I once asked a waiter where the tuna came from. He said, “From the kitchen.” **So what I’m trying to say is that** we need clear labels, and strict quotas.
+Q Are large farms better than small ones?
+A It depends on what you mean by “better”. // In terms of price, they probably are.
+I Large farms produce cheap food,| and that matters if you’ve got four children. // Small farms employ more people, and they usually grow more than one thing.
+M On the other hand, if a disease hits a farm with only one kind of plant, everything’s lost. // I suppose what we really need is, what’s the word, a mixture.
+E That’s what happened to the old banana, if I remember correctly. // My aunt’s farm has eleven cows, and she knows all their birthdays.
+S **It depends on what you mean by “better”.** Large farms produce cheap food, and that matters if you’ve got four children. **On the other hand,** if a disease hits a farm with only one kind of plant, everything’s lost. That’s what happened to the old banana, **if I remember correctly.** **I suppose what we really need is,** what’s the word, a mixture. My aunt’s farm has eleven cows, and she knows all their birthdays. That isn’t efficient, but the milk’s wonderful.
+Q Why do governments often ignore the warnings of scientists?
+A I’m afraid it’s because scientists talk about thirty years,| and politicians think about the next election. // Sorry, do you mean warnings about food, or in general?
+I If you save the fish, nobody will thank you before you retire. // A warning costs something today, and the disaster only comes tomorrow.
+M To be fair, scientists can be wrong as well. // Anyway, to get back to your question, it’s also a matter of language.
+E In Canada, they counted twice as many cod as there actually were. // A report of four hundred pages doesn’t wake anybody up. An empty net does.
+S **I’m afraid it’s because** scientists talk about thirty years, and politicians think about the next election. If you save the fish, nobody will thank you before you retire. **To be fair,** scientists can be wrong as well. In Canada, they counted twice as many cod as there actually were. **Anyway, to get back to your question,** it’s also a matter of language. A report of four hundred pages doesn’t wake anybody up. An empty net does.
+@hw
+@page spell | Vocabulary | Vocabulary review – The great biscuit crisis | 8 new words and 4 words from before | The office kitchen used to be full of biscuits. Nobody has done anything wrong. Everybody has only taken one!
++ cloze Part A | Complete the text
+Once upon a time, biscuits were [[plentiful]] in our office. There was a large tin in the kitchen, and it was never empty. Thirty people [[lived]] off that tin. Nobody asked where the biscuits came from.
+Then, one winter, there was a sudden [[surge]] in demand. It was cold, everybody was working late, and somebody had put chocolate ones into the tin. By February, stocks were badly [[depleted]]. “We’re running [[low]] on biscuits,” said Mr Hale from the post room, who came past the tin more often than anybody else. Nobody listened.
+The [[collapse]] came on a Tuesday. At ten o’clock in the morning, the tin was empty. The consequences were [[disastrous]]. There were arguments, there were tears, and two people resigned. At last, the director set a [[quota]]: two biscuits a day, and not a [[grain]] of sugar more.
+It was only then that we found out who had been filling the tin for eleven years. It was Mrs Novak, the cleaner. She’d baked them at night, and it was hard work, because this was hardly her main [[livelihood]]. We were all terribly ashamed. We [[compensated]] her for the flour, we bought her a better oven, and now it’s our turn. On Mondays, the biscuits are made by the sales team. Some of them are even [[edible]].
++ set Part B | Choose or write
+Fruit is cheap and [[plentiful]] in summer. (PLENTY) :: Sau is cheap and cần tính từ.
+The bank was on the verge of ___. :: collapse|livelihood|quota :: trên bờ vực sụp đổ.
+The company offered to [[compensate]] us for the damage. (c…) :: đền bù.
+There’s been a ___ in the price of rice. :: surge|famine|crave :: tăng vọt.
+It was a [[disastrous]] decision. (DISASTER) :: Trước danh từ cần tính từ.
+Fishing is the only ___ that they know. :: livelihood|quota|delicacy :: kế sinh nhai.
+The stocks of cod are still badly [[depleted]]. (d…) :: cạn kiệt.
+Each boat has its own ___ of fish. :: quota|collapse|surge :: hạn ngạch.
+She lives [[off]] the money from her first book. (o…) :: live off.
+By 2025, the figure ___ to 38%. :: had fallen|has fallen|falls :: By 2025: had + V3.
+~Whole villages used to live off the sea. :: live off.
+~Nothing can compensate for the loss. :: compensate for.
+@partc
+The victims were paid [[compensation]] by the company. (COMPENSATE) :: Sau paid cần danh từ: đuôi <b>-ion</b>.
+Overfishing has [[depleted]] the oceans. (DEPLETION) :: has + V3.
+It was a complete [[disaster]] from start to finish. (DISASTROUS) :: Sau a complete cần danh từ: <b>disaster</b>.
+Don’t hurry. There’s [[plenty]] of food for everybody. (PLENTIFUL) :: Cụm <b>plenty of</b>.
+The bridge ___ during the storm. :: collapsed|depleted|withdrew|compensated :: <b>collapse</b>: sụp đổ.
+The factory was on the ___ of collapse. :: verge|side|corner|end of :: <b>on the verge of</b>: trên bờ vực.
+She felt a sudden ___ of anger. :: surge|quota|yield|plenty :: <b>a surge of</b>: một cơn, cảm xúc dâng trào.
+Each country has been ___ a quota. :: given|made|put|done :: <b>be given a quota</b>: được giao hạn ngạch.
+Good weather can’t compensate ___ bad food. :: for|of|to|against :: <b>compensate for</b>: bù đắp cho.
+There’s a ___ supply of fresh water on the island. :: plentiful|plenty|depleting|crowded :: <b>a plentiful supply</b>: nguồn cung dồi dào.
+@page write | Writing | Writing – Salad from the tenth floor | The whole report in 17 minutes | The lettuce is packed, the bicycle is waiting, and the shop opens in seventeen minutes. Go!
++ chart chart=tower
++ set Step 1 | The report police | 👮 Each of these sentences comes from a student’s report.
+“The seeds are place on wet cloth.” Repair it: are [[placed]]. (PLACE) :: are + V3.
+“The diagram shows how is lettuce grown.” Repair it. ___ :: how lettuce is grown|how grows lettuce|how does lettuce grow :: Câu hỏi gián tiếp.
+“A field needed 240 litres.” There are no dates, so write: A field [[needs]]. (NEED) :: Không có mốc thời gian: hiện tại đơn.
+“Tomatoes need twice more water.” Repair it. ___ :: twice as much water|two times water more|double more water :: twice as much … as.
+“After have been cut, the lettuce is sent.” Repair it: After [[being]] cut. (BE) :: After being + V3.
+Which sentence breaks the rule “no opinion”? :: Tower farms are clearly the best solution for our planet.|The tower farm requires the least water in all three cases.|The whole process is completed in just over a month. :: Ý kiến cá nhân.
+“The lamps shine during 16 hours.” Repair it: [[for]] 16 hours. (f…) :: for + khoảng thời gian.
+“the latter” = ___ :: the last one that was mentioned|the first one|both of them :: the latter: cái được nhắc sau.
+“a thirty days process” Repair it: a thirty-[[day]] process. (DAYS) :: Trước danh từ: thirty-day.
+Which word is missing? “Strawberries, by contrast, need ___ as 300 litres.” :: as much|so many|more :: as much as.
+~Once the seeds have germinated, they are moved to trays. :: Once + hiện tại hoàn thành.
+~The water is used again and again. :: again and again.
++ write Step 2 | Write the whole report | 180 | chart=tower
+<p>The diagram shows how lettuce is grown in a tower farm. The chart compares the amount of water that is needed to grow one kilogram of three foods in three different ways.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+STEP Introduction | | 30
+STEP Overview | | 45
+STEP Body 1: the process | | 60
+STEP Body 2: the chart | | 45
+CHECK Both pictures in the introduction and in the overview | All eight stages | The present simple everywhere | At least 160 words and no opinion
+MODEL
+The diagram illustrates how lettuce is produced in a tower farm, while the chart compares how much water is required to grow one kilogram of lettuce, tomatoes and strawberries by three different methods.
+Overall, the process consists of eight stages and takes just over a month, and it requires neither soil nor sunlight. As for the chart, an open field needs the most water in all three cases, whereas the tower farm manages with only a small part of this amount.
+Once the seeds have been placed on wet cloth, they are kept in a dark, warm room for two days. The young plants are then moved to long trays, which are stacked on ten levels. Lamps shine for sixteen hours a day, while water with plant food flows under the roots and is used again. After thirty days, the lettuce is cut, and it reaches the shops within three hours.
+Turning to the chart, as much as 240 litres are needed for one kilogram of lettuce from a field, but only 30 in a greenhouse and six in a tower. The same pattern can be seen for tomatoes and strawberries. The latter need the most water everywhere, from 300 litres to 20.
+@dict Fish and chips
+Woman: One fish and [[chips]], please. // Man: We’ve got no fish.
+Woman: No [[fish]]? // Man: No. It’s Friday.
+Woman: This is a fish [[shop]]! // Man: The boat hasn’t come back.
+Woman: When did it [[leave]]? // Man: On Tuesday.
+Woman: Aren’t you [[worried]]? // Man: No. My brother’s on it.
+Woman: And what’s he [[doing]] out there? // Man: He’s on a diet.
+Woman: I don’t [[understand]]. // Man: He can’t see our chips from there.
+Woman: So what can I [[have]]? // Man: Chips and chips.
+Woman: Is it [[cheaper]] without the fish? // Man: No, it’s quieter.
+Woman: Fine. With [[salt]], please. // Man: We’ve run out of salt.
+Woman: In a town by the [[sea]]? // Man: I know. It’s embarrassing.
+@listen Extra practice | Extra listening – Forty-five years without a tin opener | Listening Part 4 · Note completion · 10 questions | Somebody invented the tin. Everybody clapped. Then they tried to open it. Part 4: listen once, as in the test!
+rub Questions 1–10: complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post Can you think of another invention that was sold before it was really finished?
+pre The notes say, “made for ___.” Which kind of word do you expect? :: a noun|a verb in the past|an adverb :: Sau for cần danh từ.
+pre “He tried it out for ___ years.” What could the answer be? :: a number|a colour|a country :: Con số.
+pre In Part 4, the headings in the notes show you ___. :: where you are in the lecture|the answers|who is speaking :: Tiêu đề giúp bám theo bài giảng.
+---
+H Nicolas Appert’s bottles
+N Before he became an inventor, Appert made [[sweets]] in Paris :: Ông làm <b>sweets</b>, kẹo.
+N In 1795, the French army offered a [[prize]] for a way of keeping food fresh :: Quân đội treo <b>prize</b>, giải thưởng.
+N His first bottles had been made for [[champagne]] :: Chai ban đầu là chai <b>champagne</b>.
+N He did experiments for [[14|fourteen]] years :: Thử nghiệm suốt <b>14</b> năm.
+N Method: fill the bottle, close it with a [[cork]], and boil it :: Đóng bằng <b>cork</b>, nút bần.
+N He didn’t know why it worked. The reason was found by [[Pasteur]] about fifty years later :: <b>Pasteur</b> tìm ra lý do.
+H The first tins
+N The first factory was opened in [[London]] in 1813 :: Nhà máy đầu tiên ở <b>London</b>.
+N The tins were heavier than the [[food]] inside them :: Hộp nặng hơn cả <b>food</b>, thức ăn bên trong.
+N People were told to use a chisel and a [[hammer]] :: Mở bằng đục và <b>hammer</b>, búa.
+N An early American tin opener was used by [[soldiers]] but was too dangerous for the kitchen :: Được <b>soldiers</b>, binh lính, dùng.
+---
+Lecturer: Good morning, everybody. I’ve brought something with me today. It’s a tin of beans. I’ve also brought a tin opener, and you’re probably thinking that the two belong together. Well, for forty-five years, they didn’t.
+Lecturer: Our story begins in Paris, in the shop of a man called Nicolas Appert. He’d been a cook for a prince, and now he had his own business and made sweets. Anybody who works with sugar learns one thing very quickly: cooked fruit in syrup keeps for months. Fresh fruit doesn’t. Appert wondered why.
+Lecturer: In 1795, the army began to wonder, too. French soldiers were fighting in half of Europe, and their meat was rotten before it reached them. So a prize was announced: twelve thousand francs for anybody who could find a way of keeping food fresh. That was a fortune.
+Lecturer: Appert had no laboratory. He had a kitchen. He didn’t own any special jars, either, so he took what every Frenchman has in his cellar. He used champagne bottles, because they’re the strongest ones, as they have to be. Later, he had bottles made with a much wider neck. Have you ever tried to get a chicken into a champagne bottle?
+Lecturer: His wife must have been a patient woman, because he went on with his experiments for fourteen years. Peas, milk, eggs, soup: everything went into a bottle. Some of them exploded. But in the end, he had it, and it was wonderfully simple. Fill the bottle almost to the top. Close it with a cork, as if it were wine, and put some wax on it. Then place the whole thing in hot water, and let it boil.
+Lecturer: The food stayed fresh for months, even on a ship. In 1810, he received his money, on one condition: he had to publish his method, so that everybody could use it. He did, and he became famous. What he couldn’t explain was why it worked. He thought that it had something to do with the air. Nobody knew anything about bacteria yet. It was Louis Pasteur who solved that mystery, about half a century later.
+Lecturer: Now, glass has a weakness, especially in a war. It breaks. In the very same year, 1810, an Englishman was given the rights to a new idea: why not use a box of iron, covered with a thin layer of tin? Three years later, the first factory opened its doors, not in Paris but in London, and the navy was its best customer.
+Lecturer: These tins were serious objects. They were made by hand, and a good worker could finish about six in an hour. The walls were so thick that an empty tin weighed more than the food that had been in it. Nothing could break them. And that, of course, was the problem.
+Lecturer: How did you get at your dinner? The instructions were printed on the outside. I’ll read them to you: “Cut round the top near the outer edge with a chisel and hammer.” So you needed the tools of a builder in order to eat a carrot. And nobody seemed to find this strange. It went on for decades.
+Lecturer: Only when the walls became thinner did people begin to think about an easier way. The first tin opener was designed in England in 1855, by a man who normally produced knives for surgeons. Three years later, there was one in America as well. It looked like something between a sword and a beak. It was given to soldiers in the Civil War, but nobody wanted it in the kitchen, because people were afraid for their fingers.
+Lecturer: So what can we learn from this? Inventors love to solve a problem. They don’t always notice the one that they’ve just created. Appert himself died poor, by the way, in spite of his prize. And now, if you’ll excuse me, I’m going to open my beans. Oh. How embarrassing. This tin has a ring on top. I didn’t need the opener at all.

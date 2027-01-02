@@ -228,15 +228,15 @@ M Paragraph E :: vi :: Kẻ trộm <b>đề nghị bán</b> bức tranh ở Flor
 M Paragraph F :: vii :: Vụ trộm <b>làm bức tranh nổi tiếng hơn</b>.
 H Questions 19–23
 P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
-P Peruggia had once helped to build a case out of [[glass]] for the painting. :: Ông từng đóng hộp <b>glass</b>, kính. {6}
-P A friendly [[plumber]] opened the door for the thief. :: Một <b>plumber</b>, thợ ống nước, mở giúp cửa. {7}
-P Visitors left [[flowers|flower]] in front of the empty wall. :: Họ để lại <b>flowers</b>. {8}
-P For more than two years, the picture was hidden in a [[trunk]]. :: Giấu trong <b>trunk</b>, cái rương. {9}
-P Peruggia said that he had done it for his [[country]]. :: Ông nói mình làm vì <b>country</b>, đất nước. {10}
+P Peruggia had once helped to build a case out of [[glass]] for the painting. :: Ông từng đóng hộp <b>glass</b>, kính.
+P A friendly [[plumber]] opened the door for the thief. :: Một <b>plumber</b>, thợ ống nước, mở giúp cửa.
+P Visitors left [[flowers|flower]] in front of the empty wall. :: Họ để lại <b>flowers</b>.
+P For more than two years, the picture was hidden in a [[trunk]]. :: Giấu trong <b>trunk</b>, cái rương.
+P Peruggia said that he had done it for his [[country]]. :: Ông nói mình làm vì <b>country</b>, đất nước.
 H Questions 24–26
-C Why did the guards not worry about the empty space? | They thought that it was a joke. | They believed that the painting was being photographed. | They had not been told its name. | They were afraid of the director. :: B :: Họ tưởng tranh đang được <b>chụp ảnh</b>. {11}
-C Why did the police not arrest Peruggia in 1911? | They accepted his excuse. | They could not find him. | He had already left France. | He had an important friend. :: A :: Họ <b>tin lời</b> ông nói ngủ quên. {12}
-C What does the writer think about the fame of the painting? | It is only due to its quality. | It will soon disappear. | It has a lot to do with the theft. | It is bad for the museum. :: C :: Nổi tiếng <b>phần lớn nhờ vụ trộm</b>. {13}
+C Why did the guards not worry about the empty space? | They thought that it was a joke. | They believed that the painting was being photographed. | They had not been told its name. | They were afraid of the director. :: B :: Họ tưởng tranh đang được <b>chụp ảnh</b>.
+C Why did the police not arrest Peruggia in 1911? | They accepted his excuse. | They could not find him. | He had already left France. | He had an important friend. :: A :: Họ <b>tin lời</b> ông nói ngủ quên.
+C What does the writer think about the fame of the painting? | It is only due to its quality. | It will soon disappear. | It has a lot to do with the theft. | It is bad for the museum. :: C :: Nổi tiếng <b>phần lớn nhờ vụ trộm</b>.
 ---
 [A] On a Monday in August 1911, a small man with a moustache walked through the Louvre in Paris. It was early in the morning, the museum was closed to visitors, and he was wearing a white coat, like everybody who worked there. He wasn’t a stranger. Vincenzo Peruggia was an Italian workman, and {{6 he’d been employed by the museum some time before, when some of the most valuable pictures were put behind glass. One of the cases that he’d helped to make was hers.}} He took the Mona Lisa off the wall, carried her to a staircase and freed her from her frame. Then he found that the door at the bottom was locked. {{7 At that moment, a plumber came down the stairs, saw a colleague with a problem, and kindly opened it for him.}}
 [B] {{1 What is amazing about this crime isn’t how it was done. It’s how long it took until anybody noticed.}} All through Monday, people walked past four empty hooks. {{11 The guards saw them, too. But it was quite normal for a picture to be taken upstairs to the photographer, so they thought no more about it.}} There were fewer than 150 of them, after all, for about a quarter of a million works of art. On Tuesday, a painter arrived who wanted to draw the room. He was annoyed, and he asked a guard when she’d be back. Only then did somebody go upstairs and ask. More than a day had passed.
@@ -252,17 +252,17 @@ post What do you do when you have to wait? Does it work?
 pre In an essay, the writer’s own view often comes after words such as ___. :: “I suspect that …”|“In 1912 …”|“Table 1” :: Từ báo ý kiến.
 pre With five minutes left, you should ___. :: fill every gap and check the spelling|start a new passage|go home :: Điền hết, soát chính tả.
 ---
-C Why does the writer begin with the story about the airport? | to show that baggage is often lost | to show that feelings matter more than minutes | to criticise American airports | to explain how to build a shorter corridor :: B :: <b>Cảm giác</b> quan trọng hơn số phút. {1}
-C What does the writer admit about the airport story? | It is out of date. | The writer invented it. | Nobody has been able to find proof of it. | It happened in another country. :: C :: <b>Chưa ai tìm ra bằng chứng</b>. {2}
-C What is special about the single queue? | It makes everybody’s wait shorter. | Nobody can be overtaken by a person who came later. | It needs more staff. | It was invented in Britain. :: B :: Người đến sau <b>không vượt được</b> người đến trước. {3}
-C What did the two Danish economists find out on paper? | Queues would be shorter if the last person were served first. | People like to talk to strangers in a queue. | Queues are shorter in Denmark. | First come, first served is the fastest system. :: A :: Phục vụ <b>người đến cuối trước</b> thì hàng ngắn hơn. {4}
+C Why does the writer begin with the story about the airport? | to show that baggage is often lost | to show that feelings matter more than minutes | to criticise American airports | to explain how to build a shorter corridor :: B :: <b>Cảm giác</b> quan trọng hơn số phút.
+C What does the writer admit about the airport story? | It is out of date. | The writer invented it. | Nobody has been able to find proof of it. | It happened in another country. :: C :: <b>Chưa ai tìm ra bằng chứng</b>.
+C What is special about the single queue? | It makes everybody’s wait shorter. | Nobody can be overtaken by a person who came later. | It needs more staff. | It was invented in Britain. :: B :: Người đến sau <b>không vượt được</b> người đến trước.
+C What did the two Danish economists find out on paper? | Queues would be shorter if the last person were served first. | People like to talk to strangers in a queue. | Queues are shorter in Denmark. | First come, first served is the fastest system. :: A :: Phục vụ <b>người đến cuối trước</b> thì hàng ngắn hơn.
 H Questions 31–35
 P Do the statements agree with the views of the writer? Choose YES, NO or NOT GIVEN.
-Y Mirrors next to a lift make the lift arrive sooner. :: NO :: Thang không nhanh hơn, chỉ là ta <b>bận soi gương</b>. {5}
-Y Amusement parks are honest about waiting times. :: NO :: Họ <b>báo giờ dài hơn</b> thực tế. {6}
+Y Mirrors next to a lift make the lift arrive sooner. :: NO :: Thang không nhanh hơn, chỉ là ta <b>bận soi gương</b>.
+Y Amusement parks are honest about waiting times. :: NO :: Họ <b>báo giờ dài hơn</b> thực tế.
 Y People should be paid for the time that they spend in queues. :: NOT GIVEN :: Bài <b>không bàn</b> chuyện trả tiền.
-Y A queue shows that people can be fair without a judge or a policeman. :: YES :: Không có luật mà ai cũng <b>giữ trật tự</b>. {7}
-Y Telephones have made waiting more valuable. :: NO :: Điện thoại đã <b>lấy mất</b> những phút trống. {8}
+Y A queue shows that people can be fair without a judge or a policeman. :: YES :: Không có luật mà ai cũng <b>giữ trật tự</b>.
+Y Telephones have made waiting more valuable. :: NO :: Điện thoại đã <b>lấy mất</b> những phút trống.
 H Questions 36–40
 P Complete each sentence with the correct ending, A–H.
 N A. &nbsp;feels longer than it really is.
@@ -273,11 +273,11 @@ N E. &nbsp;was only tested in a mathematical model.
 N F. &nbsp;is usually accepted if there is a reason.
 N G. &nbsp;should be forbidden in hospitals.
 N H. &nbsp;always choose the longest line.
-M The Danish engineer Erlang :: D :: Ông tính <b>số đường dây điện thoại</b>. {9}
-M Waiting with nothing to do :: A :: Chờ không làm gì thì <b>thấy lâu hơn</b>. {10}
-M Being overtaken by somebody who came later :: B :: Bị vượt mặt khiến người ta <b>tức giận</b>. {11}
-M Asking politely to go first :: F :: Thường được <b>chấp nhận nếu có lý do</b>. {12}
-M The idea of serving the last person first :: E :: Chỉ thử trong <b>mô hình toán</b>. {13}
+M The Danish engineer Erlang :: D :: Ông tính <b>số đường dây điện thoại</b>.
+M Waiting with nothing to do :: A :: Chờ không làm gì thì <b>thấy lâu hơn</b>.
+M Being overtaken by somebody who came later :: B :: Bị vượt mặt khiến người ta <b>tức giận</b>.
+M Asking politely to go first :: F :: Thường được <b>chấp nhận nếu có lý do</b>.
+M The idea of serving the last person first :: E :: Chỉ thử trong <b>mô hình toán</b>.
 ---
 [A] Here’s a story that people who study queues love to tell. At an airport in Houston, passengers complained that they had to wait too long for their baggage. The airport employed more staff, and the average wait went down to eight minutes. The complaints went on. Then somebody had a better idea. The planes were sent to gates that were much further away, so that the passengers had to walk for six minutes and only waited for two. {{1 They got their suitcases no sooner than before, and yet nobody complained any more. A wait, it seems, isn’t measured in minutes. It’s measured in moods.}}
 [B] {{2 I should add that no one has ever found a document that proves this story.}} I like it all the same, because the idea behind it is right. {{10 When we have nothing to do, we believe that we’ve waited for much longer than we really have.}} That’s why there are mirrors next to the lifts in tall buildings. {{5 They don’t make the lift any faster. But as long as we’re busy with our hair, we don’t look at our watch.}} {{6 Amusement parks go one step further. The sign says forty-five minutes, and after thirty-five, you’re at the front. The people who run the park knew that all along. You feel like a winner, and you haven’t won anything.}}

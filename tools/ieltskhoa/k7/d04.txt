@@ -32,11 +32,11 @@ pre Twenty minutes, thirteen questions. When should you move on from a difficult
 pre “Nobody knows how old it is” and the statement gives an age. The answer is ___. :: FALSE or NOT GIVEN, never TRUE|always TRUE|always FALSE :: Đọc kỹ câu để chọn.
 pre In a multiple choice question, three answers often contain ___. :: words from the passage that don’t answer the question|spelling mistakes|nothing from the passage :: Cẩn thận chữ giống bài.
 ---
-T The builders in Meols were asked to keep quiet about what they had found. :: TRUE :: Họ bị bảo <b>lấp lại và đừng nói gì</b>. {1}
-T John McRae wrote a book about the boat. :: FALSE :: Ông chỉ <b>vẽ và ghi chú</b>; con trai viết báo cáo. {2}
-T The name of Meols has to do with sand. :: TRUE :: Từ Bắc Âu cổ nghĩa là <b>đụn cát</b>. {3}
-T The radar showed that the boat had been damaged by the builders. :: NOT GIVEN :: Radar cho thấy <b>hình dạng</b>, không nói về hư hại. {4}
-T Scientists have been able to take the whole boat out of the ground. :: FALSE :: Họ chỉ <b>lấy mẫu nhỏ</b>, con tàu vẫn ở đó. {5}
+T The builders in Meols were asked to keep quiet about what they had found. :: TRUE :: Họ bị bảo <b>lấp lại và đừng nói gì</b>.
+T John McRae wrote a book about the boat. :: FALSE :: Ông chỉ <b>vẽ và ghi chú</b>; con trai viết báo cáo.
+T The name of Meols has to do with sand. :: TRUE :: Từ Bắc Âu cổ nghĩa là <b>đụn cát</b>.
+T The radar showed that the boat had been damaged by the builders. :: NOT GIVEN :: Radar cho thấy <b>hình dạng</b>, không nói về hư hại.
+T Scientists have been able to take the whole boat out of the ground. :: FALSE :: Họ chỉ <b>lấy mẫu nhỏ</b>, con tàu vẫn ở đó.
 H Questions 6–9 · What happens to old wood
 P Complete the summary. Write ONE WORD ONLY from the passage.
 N Wood can survive for a thousand years in wet clay because there is hardly any [[oxygen]] there. :: Trong đất sét ngập nước hầu như không có <b>oxygen</b>, khí oxy.
@@ -44,10 +44,10 @@ N As soon as it dries, however, it shrinks and [[cracks]]. :: Khi khô, gỗ co 
 N That is why the timbers from Newport were first kept in [[tanks]] of water. :: Gỗ được ngâm trong <b>tanks</b>, bể nước.
 N Later, the water inside them was slowly replaced by a kind of [[wax]]. :: Nước được thay bằng một loại <b>wax</b>, sáp.
 H Questions 10–13
-C What was surprising about the ships at Roskilde? | They were found while a museum for ships was being extended. | They were all exactly the same length. | They had been buried on purpose by the king. | They were found by children. :: A :: Tìm thấy khi <b>mở rộng bảo tàng tàu</b>. {10}
-C What does the coin in the Newport ship tell us? | The ship belonged to a rich man. | The ship cannot be older than the coin. | The ship was built in Wales. | Somebody lost his money on board. :: B :: Đồng xu đúc năm 1447, nên tàu <b>không thể cũ hơn</b>. {11}
-C Why was the Newport ship not destroyed? | The builders had run out of money. | It was too heavy to move. | The people of the town protested. | A museum had already bought it. :: C :: <b>Người dân phản đối</b> nhiều tuần. {12}
-C What does the writer suggest at the end? | All old ships should be lifted at once. | Car parks should be forbidden in old towns. | Modern science has solved every problem. | It may be wise to leave some things where they are. :: D :: Đôi khi cách tốt nhất là <b>để yên</b>. {13}
+C What was surprising about the ships at Roskilde? | They were found while a museum for ships was being extended. | They were all exactly the same length. | They had been buried on purpose by the king. | They were found by children. :: A :: Tìm thấy khi <b>mở rộng bảo tàng tàu</b>.
+C What does the coin in the Newport ship tell us? | The ship belonged to a rich man. | The ship cannot be older than the coin. | The ship was built in Wales. | Somebody lost his money on board. :: B :: Đồng xu đúc năm 1447, nên tàu <b>không thể cũ hơn</b>.
+C Why was the Newport ship not destroyed? | The builders had run out of money. | It was too heavy to move. | The people of the town protested. | A museum had already bought it. :: C :: <b>Người dân phản đối</b> nhiều tuần.
+C What does the writer suggest at the end? | All old ships should be lifted at once. | Car parks should be forbidden in old towns. | Modern science has solved every problem. | It may be wise to leave some things where they are. :: D :: Đôi khi cách tốt nhất là <b>để yên</b>.
 ---
 [A] In 1938, some builders were working on a pub in Meols, a village on the coast near Liverpool. The old Railway Inn was being pulled down and rebuilt a little further back from the road. Two or three metres below the surface, the men hit something that wasn’t stone. It was the side of a wooden boat, and its planks overlapped like the tiles on a roof. {{1 The foreman wasn’t pleased. A boat would mean visitors, questions and weeks of delay. He told the men to cover it up again and to say nothing.}} They did as they were told. The place where the boat lay became the car park.
 [B] One of the builders, John McRae, couldn’t forget it. {{2 He had made a few notes and a small drawing of what he’d seen, and many years later, in 1991, his son turned them into a short report.}} A policeman who was interested in history told a professor about it. His name was Stephen Harding, and he knew exactly why this was worth looking into. {{3 The name of the village comes from an Old Norse word for a sandbank}}, because Vikings had settled along this coast about a thousand years ago. And the Vikings built their ships with overlapping planks.

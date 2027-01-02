@@ -39,11 +39,11 @@ N iv. &nbsp;Why ants dislike oranges
 N v. &nbsp;What the numbers say
 N vi. &nbsp;Ants for sale
 N vii. &nbsp;A new law for farmers
-M Paragraph B :: vi :: Người ta <b>bán tổ kiến</b> ở chợ. {1}
-M Paragraph C :: iii :: Cách kiến <b>dệt lá làm tổ</b>. {2}
-M Paragraph D :: ii :: Ý tưởng cũ <b>gần như bị quên</b> vì có thuốc trừ sâu. {3}
-M Paragraph E :: v :: Kết quả nghiên cứu bằng <b>con số</b>. {4}
-M Paragraph F :: i :: Những <b>mặt phiền</b> của loài kiến. {5}
+M Paragraph B :: vi :: Người ta <b>bán tổ kiến</b> ở chợ.
+M Paragraph C :: iii :: Cách kiến <b>dệt lá làm tổ</b>.
+M Paragraph D :: ii :: Ý tưởng cũ <b>gần như bị quên</b> vì có thuốc trừ sâu.
+M Paragraph E :: v :: Kết quả nghiên cứu bằng <b>con số</b>.
+M Paragraph F :: i :: Những <b>mặt phiền</b> của loài kiến.
 H Questions 6–9
 P Complete the sentences. Write ONE WORD ONLY from the passage.
 N According to the old book, without ants, every orange would be damaged by [[insects]]. :: Không có kiến, quả nào cũng bị <b>insects</b> phá.

@@ -1,0 +1,178 @@
+# 29 | Unit 35 Challenge: Food for the future | trophy | Writing Task 1 (full report, a process and a chart) · Use of English, Unit 35 · Destination B2 pages 104–105
+nomatch 1
+mins 5 5 15 50 15
+path Everything from Day 25 to Day 28 | Formula challenge · a full report about a process and a chart in 20 minutes · Speaking: a full test, Parts 1, 2 and 3 | Unit 36, Playing to win: what makes a winner?
+book Destination B2 pages 104–105 · Copy your three best sentences of today into your notebook
+app Speaking app: Part 2, one full card, and Part 3, Cooking and learning (2 questions)
+@flash key words of Unit 35
+old cuisine, staple, bland, crave, edible, cultivate, ripe, fungus, susceptible, perishable, nutrient, soak, yield, self-sufficient, grain, germinate, safeguard, withdraw, plentiful, depleted, quota, collapse, livelihood, compensate
+@use boil down to | to have something as the main point or the real reason | It all boils down to one question: who ate my cheese? | chung quy là do, rốt cuộc là
+Our problems boil ___ to a lack of time. :: down|up|off|over :: Phrasal verb <b>boil down to</b>: chung quy là.
+Young plants are highly ___ to frost. :: susceptible|perishable|plentiful|self-sufficient :: <b>susceptible to</b>: dễ bị ảnh hưởng bởi.
+The country is almost self-sufficient ___ rice. :: in|of|on|for :: <b>self-sufficient in</b>.
+New methods have led to much higher ___. :: yields|staples|quotas|famines :: <b>high yields</b>: năng suất cao.
+They had to ___ their money from the bank. :: withdraw|germinate|stack|soak :: <b>withdraw money</b>: rút tiền.
+We’ve cut ___ on meat and fish. :: back|off|low|out of :: Phrasal verb <b>cut back on</b>: cắt giảm.
+Nobody expected the [[withdrawal]] of the largest sponsor. (WITHDRAW) :: Sau the và trước of cần danh từ: đuôi <b>-al</b>.
+Most mushrooms in this forest are [[inedible]]. (EDIBLE) :: Nghĩa trái ngược: tiền tố <b>in-</b>.
+The farmers asked for [[compensation]] after the flood. (COMPENSATE) :: Sau for cần danh từ: đuôi <b>-ion</b>.
+Overfishing has had [[disastrous]] effects. (DISASTER) :: Trước danh từ effects cần tính từ: đuôi <b>-ous</b>.
+@page 123 | Writing Task 1 | Formula challenge – Eight stages and a pinch of salt | 15 questions against the clock | Two teams, one saucepan and fifteen questions. The winning team may lick the spoon!
++ chart chart=coffee
++ set Game | Fast and correct | 🍄 Teams take turns. One point for the answer, one more point for a new sentence with the same formula.
+The diagram [[illustrates]] how mushrooms are grown. (ILLUSTRATION) :: Chủ ngữ số ít: thêm -s.
+Overall, the process consists ___ eight stages. :: of|in|from :: consist of.
+After [[being]] mixed, the grounds are filled into bags. (be) :: After being + V3.
+___ the bags have been filled, they are hung in the dark. :: Once|While|During :: Once + hiện tại hoàn thành.
+In 2010, as [[much]] as 84% was thrown away. (m…) :: as much as.
+___ for the chart, far less was wasted in 2025. :: As|So|Like :: As for.
+By 2025, the figure [[had]] more than halved. (have) :: By + năm quá khứ: had + V3.
+Gardens took 27%, closely ___ by mushrooms. :: followed|following|follow :: followed by.
+To let the mushrooms grow out, holes are [[cut]] into the bags. (cut) :: are + V3: cut.
+Which sentence belongs in the overview? :: Hardly anything is wasted in the process.|The bags are sprayed twice a day.|Fuel rose from 2% to 11%. :: Nét chính, không chi tiết.
+What is left over ___ sold to gardeners. :: is|are|being :: What is left over: số ít.
+It is only after ten days [[that]] the mushrooms can be picked. (t…) :: It is only after … that.
+Find the mistake: “The bags are moved and was sprayed.” :: was|moved|bags :: are moved and sprayed.
+~Turning to the chart, one trend stands out. :: Turning to, dấu phẩy.
+~The remaining 11% was turned into fuel. :: the remaining.
+@page write | Writing test | Writing test – Salad from the sea | 20 minutes to write, then work with a partner | Two minutes to look, sixteen to write, two to check. This vegetable has never seen a field, and it can swim!
++ timer 20
++ write Test | Your report | 180 | chart=seaweed
+<p>The diagram shows how seaweed is farmed. The graph shows how much seaweed was produced in Norland for three different purposes between 2005 and 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+STEP Introduction | | 30
+STEP Overview | | 40
+STEP Body 1: the process | | 60
+STEP Body 2: the graph | | 50
+CHECK Both pictures in the introduction and in the overview | All seven stages | Present for the process, past for the graph | At least five different sentence openings | No opinion and no extra reasons
+MODEL
+The diagram illustrates how seaweed is farmed, while the graph shows how much of it was produced in Norland for food, animal feed and medicine between 2005 and 2025.
+Overall, the process consists of seven stages, begins on land and ends there as well, with a long period in the sea in between. As for the graph, food replaced animal feed as the main purpose, and production as a whole increased considerably.
+First, tiny plants are fixed to strings in a tank. In autumn, these are taken out to sea and tied to long ropes, where the plants grow for five months, reaching a length of up to two metres. Once the ropes have been lifted into a boat in spring, the seaweed is washed and cut into strips. After being dried in the sun or in an oven, it is packed and sent to the shops.
+Turning to the graph, as much as 200 tonnes were produced for animals in 2005, but only 40 for people. Ten years later, the gap had almost disappeared. By 2025, the figure for food had risen to 480 tonnes, whereas that for animal feed had fallen to 110. Seaweed for medicine, which had hardly existed before, reached 140 tonnes and came second.
+@page speak | Speaking Part 2 and 3 | Speaking – A full test in fifteen minutes | Two quick questions, one full card and a short Part 3 | First a small talk, then a long one, and then a deep one. Change gears like a driver in the mountains!
++ upgrade From band 6.5 to band 7
+I want chocolate very much. => I’ve got **a craving for** chocolate.
+We don’t have much rice any more. => We’re **running low on** rice.
+I try to eat less sugar. => I’m trying to **cut back on** sugar.
+The soup had no taste. => The soup was **rather bland**, to put it mildly.
+The main reason is time. => It all **boils down to** time.
+Sorry, that’s wrong. => **Or rather**, it’s the other way round.
++ cue Describe somebody you know who is a very good cook
+P who this person is :: I’d like to talk about my neighbour, Mr Binh,| who’s a retired bus driver. // The best cook I know is my older sister,| although she’d never admit it.
+P how you know this person :: He’s lived next door to us for as long as I can remember. // We shared a room for sixteen years,| so I’ve tasted all her disasters, too.
+P what this person cooks :: His speciality is a fish soup| that takes two days and one argument. // She can turn leftovers into something| that you’d pay for in a restaurant.
+L explain why this person is such a good cook
+A What makes him so good is his patience. // It all boils down to one thing: he tastes everything three times.
+I He soaks, he stirs, he waits, and he never looks at a recipe. // He says that a recipe’s like a map: you only need it if you’re lost.
+M He didn’t learn it from his mother. He taught himself at sixty,| after his wife had died. // For him, it’s a way of bringing people together.
+E On the first evening, he burned the rice, and he brought it to us anyway. // Every Sunday, there’s a pot in front of our door, and nobody ever says a word about it.
+S **I’d like to talk about my neighbour, Mr Binh.** He’s a retired bus driver, and he’s lived next door to us for as long as I can remember.
+His speciality is a fish soup that takes two days and one argument. He goes to the market himself, at five in the morning, and he doesn’t trust anybody who sells fish with a smile. He soaks, he stirs, he waits, and he never looks at a recipe. **He says that a recipe’s like a map:** you only need it if you’re lost.
+**What surprises people is that** he couldn’t even boil an egg until he was sixty. He taught himself after his wife had died, because he was missing the smell in the kitchen. On the first evening, he burned the rice, and he brought it to us anyway. We ate it. It was terrible, and he knew it.
+**What makes him so good, I think, is his patience.** He tastes everything three times, and then he throws in a pinch of something that he won’t tell you about. Every Sunday, there’s a pot in front of our door, and nobody ever says a word about it. We just wash the pot, and we put it back. Last week, we put a cake in it. He said that it was rather bland.
++ aime Part 3: Cooking and learning
+Q Should all children learn to cook at school?
+A Absolutely. I can’t think of a more useful subject. // In principle, yes, or rather, as long as it’s done properly.
+I You can forget a formula and still live a good life,| but you’ll get hungry every single day. // It’s maths, chemistry and teamwork, all in one saucepan.
+M Some schools say that they’ve got no money for a kitchen. // That said, most of the learning happens when something goes wrong.
+E My cousin’s class cooked with one electric pot on a teacher’s desk.| They made soup for thirty, and the head teacher asked for a second bowl. // At my school, we once mixed up the salt and the sugar. Nobody in that room has done it since.
+S **Absolutely. I can’t think of a more useful subject.** You can forget a formula and still live a good life, but you’ll get hungry every single day. Some schools say that they’ve got no money for a kitchen. **That may be true, but** my cousin’s class cooked with one electric pot on a teacher’s desk. They made soup for thirty, and the head teacher asked for a second bowl.
+Q Why do so many people watch cooking programmes but never cook?
+A That’s a good question. Let me think for a second. // I suppose it all boils down to time.
+I Watching is relaxing, and cooking means washing up. // On television, somebody’s already cut the onions, and nobody cries.
+M What’s more, the food looks so perfect that you lose the courage to try. // To be fair, I do it myself. I watch, and I eat toast.
+E I once tried a dish that had taken eight minutes on television.| After two hours, we ordered a pizza. // My father knows the names of twelve famous cooks, and he can’t find our pepper.
+S **I suppose it all boils down to** time. Watching is relaxing, and cooking means washing up. On television, somebody’s already cut the onions, and nobody cries. **What’s more,** the food looks so perfect that you lose the courage to try. I once tried a dish that had taken eight minutes on television. After two hours, we ordered a pizza.
+@hw
+@page quiz | Vocabulary | Unit 35 Test | Words, grammar and report sentences · 20 questions | Twenty questions on one plate. Take small bites, and don’t speak with your mouth full!
++ set Test | Unit 35
+A food that people eat almost every day is a [[staple]]. (s…) :: lương thực chính.
+Fresh milk is highly ___. :: perishable|susceptible|resilient :: mau hỏng.
+This soup has no taste at all. It’s rather [[bland]]. (b…) :: nhạt.
+The disease is caused by a ___ in the soil. :: fungus|grain|staple :: nấm.
+Are these berries [[edible]]? (e…) :: ăn được.
+Leave the beans to ___ overnight. :: soak|stack|yield :: ngâm.
+The soil needs more [[nutrients]]. (NUTRITION) :: Sau more cần danh từ đếm được số nhiều.
+The seeds began to ___ after five days. :: germinate|safeguard|collapse :: nảy mầm.
+The laws are meant to [[safeguard]] the forest. (s…) :: bảo vệ.
+The stocks of fish are badly ___. :: depleted|plentiful|compact :: cạn kiệt.
+The storm had [[disastrous]] consequences. (DISASTER) :: Trước danh từ cần tính từ.
+We’re running ___ on sugar. :: low|off|back :: run low on.
+It all boils [[down]] to money. (d…) :: boil down to.
+I’d like a ___ of bread and a bar of chocolate. :: loaf|pinch|bunch :: a loaf of bread.
+Nurses are often [[underpaid]]. (PAY) :: under-: quá ít.
+After ___ washed, the strips are dried. :: being|be|been :: After being + V3.
+In 2010, most of the waste [[was]] thrown away. (be) :: 2010: quá khứ.
+The bags are moved to a room ___ it is cooler. :: where|which|what :: where: nơi.
+~It was so bland that nobody finished it. :: so … that.
+~As for the chart, one change stands out. :: As for.
+@page spell | Vocabulary | Use of English – Unit 35 | Collocations and word families from Day 25 to Day 28 · 20 questions | A potato with a secret and a restaurant without a cook. Look at the words around each gap!
++ mcz The restaurant without a cook
+There’s a restaurant in our street where nobody cooks. Mr Sato opened it three years ago, and at first, we thought that it was a joke. There are eight tables and a long row of fridges, but there isn’t a single {1} of salt in the whole house.
+The idea is simple. Every evening at six, people come in with something that they’ve cooked at home, because they’ve made too much. He pays them a small sum, and he sells it to people who live on their own. “Most food isn’t bad,” he says. “It’s only lonely.”
+He’s strict about one thing. Food is {2}, so nothing stays in the fridge for more than a day. Last winter, somebody brought a fish that had gone {3}, and he threw it out, together with its owner.
+Of course, he can’t promise you anything. On some days, soup is {4}, and on others, there’s nothing but pudding. One Tuesday, there was a {5} in the number of potato salads: eleven of them, and all different. My favourite is made by a shy young man on the third floor. He won’t tell anybody the secret, but he once admitted that it has to do with a {6} of garlic.
+Not everybody was happy. A famous cook from across the street complained that Mr Sato was threatening his {7}. Mr Sato invited him to dinner. The famous cook ate a bowl of somebody’s grandmother’s chicken soup, and he didn’t speak for a while. Then he asked if he could come back. He’d been {8} that taste for thirty years.
+Now he brings something himself every Friday. He’s even {9} back on butter. When people ask Mr Sato why it works, he says that it all {10} down to one question: who would like a little more?
+- pinch|loaf|bunch|slice :: <b>a pinch of salt</b>: một nhúm muối.
+- perishable|susceptible|resilient|plentiful :: <b>perishable</b>: mau hỏng.
+- off|out|away|down :: <b>go off</b>: bị hỏng.
+- plentiful|depleted|compact|disastrous :: <b>plentiful</b>: dồi dào.
+- surge|quota|collapse|famine :: <b>a surge in</b>: sự tăng vọt về.
+- clove|bar|loaf|sheet :: <b>a clove of garlic</b>: tép tỏi.
+- livelihood|cuisine|delicacy|quota :: <b>livelihood</b>: kế sinh nhai.
+- craving|cultivating|soaking|safeguarding :: <b>crave</b>: thèm.
+- cut|run|gone|lived :: <b>cut back on</b>: cắt giảm.
+- boils|cooks|comes|falls :: <b>boil down to</b>: chung quy là.
++ wform The potato that won a medal
+In our village, there’s a competition every autumn for the ugliest potato. It’s a serious matter. Last year, my uncle won it, and his [[RESILIENT>resilience]] was finally rewarded: he’d taken part twenty-six times.
+The secret, he says, is in the soil. It has to be [[FERTILISER>fertile]], but not too soft, so that the potato meets a few stones on its way. He doesn’t believe in [[ART>artificial]] help of any kind. He talks to his plants every morning, and he sings to them if there’s been a [[DISASTER>disastrous]] storm.
+His winner looked like an elephant with a cold. The judges were speechless. They spent an hour in front of it, and then there was a [[HEAT>heated]] discussion, because another potato looked exactly like the mayor. In the end, the elephant won. It was [[ABSOLUTE>absolutely]] the right decision.
+My uncle was given a medal and, as a small [[COMPENSATE>compensation]] for his bad back, a bottle of oil. Somebody from a museum wanted to buy the potato. My uncle thought about it for a [[CONSIDER>considerable]] time, and then he shook his head. He took it home, he washed it, and he made [[CHIP>chips]] out of it. “They were completely [[FORGET>unforgettable]],” he told us. “You could taste the elephant.”
+- Sau his cần danh từ: đuôi <b>-ence</b>.
+- Sau to be cần tính từ: <b>fertile</b>, màu mỡ.
+- Trước danh từ help cần tính từ: <b>artificial</b>, nhân tạo.
+- Trước danh từ storm cần tính từ: đuôi <b>-ous</b>.
+- Cụm <b>a heated discussion</b>: cuộc tranh luận gay gắt.
+- Bổ nghĩa cho cả cụm the right decision cần trạng từ: đuôi <b>-ly</b>.
+- Sau a small cần danh từ: đuôi <b>-ion</b>.
+- Trước danh từ time cần tính từ: đuôi <b>-able</b>.
+- Sau made cần danh từ số nhiều: <b>chips</b>.
+- Nghĩa “không thể quên”: tiền tố <b>un-</b>, đuôi <b>-able</b>.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write the report again | Good soup tastes better on the second day, and so does a good report. Warm it up, add a pinch of salt and serve!
++ set Step 1 | Check your report | ✅ What would you do? | chart=seaweed
+Your introduction only mentions the seaweed farm. What’s missing? :: the graph|your opinion|the price of seaweed :: Phải nhắc cả hai hình.
+“The process has seven steps.” Use a stronger verb: The process [[consists]] of seven stages. (CONSIST) :: consist of.
+“The strings take to the sea.” ___ :: The strings are taken out to sea.|The strings are taking to sea.|The strings took the sea. :: Bị động hiện tại.
+You’ve written “then” six times. What’s the best idea? :: Begin with a season, a place or a purpose.|Write “after then” three times.|Cross out every second sentence. :: Mở câu bằng mùa, nơi chốn, mục đích.
+In 2005, 200 tonnes [[were]] produced for animals. (be) :: 2005: quá khứ, bị động.
+By 2025, food had [[become]] the main purpose. (become) :: had + V3: become.
+Which fact belongs in the overview? :: Food replaced animal feed as the main purpose.|In 2010, 12 tonnes were used for medicine.|The ropes are lifted into a boat in spring. :: Nét chính của biểu đồ.
+“the figure for animal feed” = “___ for animal feed” :: that|those|it :: that thay cho the figure.
+The figure for medicine rose more than [[tenfold]]. (TEN) :: 10 lên 140: hơn gấp mười.
+What should you do with the sentence “Seaweed is very healthy”? :: Cross it out.|Put it into the overview.|Write it twice. :: Không có trong đề.
+~Food overtook animal feed after 2015. :: overtake, overtook.
+~The plants grow to a length of two metres. :: to a length of.
++ write Step 2 | Write the report again | 180 | chart=seaweed
+<p>The diagram shows how seaweed is farmed. The graph shows how much seaweed was produced in Norland for three different purposes between 2005 and 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+STEP Introduction | **The diagram illustrates how** … **, while the graph shows** … | 30
+STEP Overview | **Overall, the process** … **. As for the graph,** … | 40
+STEP Body 1: the process | **First,** … **In autumn,** … **Once** … **After being** … | 60
+STEP Body 2: the graph | **Turning to the graph,** … **Ten years later,** … **By 2025,** … | 50
+CHECK Every correction from your teacher | Both pictures | Five different sentence openings | At least 160 words
+MODEL
+The diagram illustrates how seaweed is farmed, while the graph shows how much of it was produced in Norland for food, animal feed and medicine between 2005 and 2025.
+Overall, the process consists of seven stages, begins on land and ends there as well, with a long period in the sea in between. As for the graph, food replaced animal feed as the main purpose, and production as a whole increased considerably.
+First, tiny plants are fixed to strings in a tank. In autumn, these are taken out to sea and tied to long ropes, where the plants grow for five months, reaching a length of up to two metres. Once the ropes have been lifted into a boat in spring, the seaweed is washed and cut into strips. After being dried in the sun or in an oven, it is packed and sent to the shops.
+Turning to the graph, as much as 200 tonnes were produced for animals in 2005, but only 40 for people. Ten years later, the gap had almost disappeared. By 2025, the figure for food had risen to 480 tonnes, whereas that for animal feed had fallen to 110. Seaweed for medicine, which had hardly existed before, reached 140 tonnes and came second.
+@dict The secret soup
+Man: What’s in this [[soup]]? // Woman: I can’t tell you.
+Man: Is it a [[secret]]? // Woman: No, I’ve forgotten.
+Man: It’s [[purple]]. // Woman: That’s the carrot.
+Man: Carrots are [[orange]]. // Woman: Not in this house.
+Man: There’s a [[button]] in it! // Woman: Oh, good. I’ve been looking for that.
+Man: And a [[key]]! // Woman: That’s from the garage.
+Man: Have you cooked your [[coat]]? // Woman: Only the left pocket.
+Man: I’m not [[hungry]] any more. // Woman: Just try it.
+Man: It’s [[delicious]]! // Woman: I know. It’s the button.
+Man: Can I have the [[recipe]]? // Woman: First, you need a coat.

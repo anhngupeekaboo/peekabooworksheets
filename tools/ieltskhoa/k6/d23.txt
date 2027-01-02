@@ -26,11 +26,11 @@ pre A “ward” is ___. :: a large room with beds in a hospital|a kind of medic
 pre A “reproduction” of a painting is ___. :: a copy of it|the person who painted it|its price :: bản sao.
 pre In a flow-chart, the steps come ___. :: in the order of time|in alphabetical order|in any order :: Theo trình tự thời gian.
 ---
-T In the war, Hill’s first drawings were made for an exhibition. :: FALSE :: Chúng cho quân đội biết <b>vị trí của đối phương</b>. {1}
-T When Hill fell ill, there was no drug that could cure him. :: TRUE :: Thời đó <b>chưa có thuốc</b> chữa bệnh này. {2}
-T Hill paid for his stay in the sanatorium himself. :: NOT GIVEN :: Bài <b>không nói</b> ai trả tiền. {3}
-T At first, Hill drew the faces of the other patients. :: FALSE :: Ông vẽ <b>đồ vật quanh giường</b>. {4}
-T The first people he taught at Midhurst had been in the war. :: TRUE :: Học trò đầu tiên là <b>lính bị thương</b>. {5}
+T In the war, Hill’s first drawings were made for an exhibition. :: FALSE :: Chúng cho quân đội biết <b>vị trí của đối phương</b>.
+T When Hill fell ill, there was no drug that could cure him. :: TRUE :: Thời đó <b>chưa có thuốc</b> chữa bệnh này.
+T Hill paid for his stay in the sanatorium himself. :: NOT GIVEN :: Bài <b>không nói</b> ai trả tiền.
+T At first, Hill drew the faces of the other patients. :: FALSE :: Ông vẽ <b>đồ vật quanh giường</b>.
+T The first people he taught at Midhurst had been in the war. :: TRUE :: Học trò đầu tiên là <b>lính bị thương</b>.
 H Questions 6–9 · How one idea travelled
 N While he’s drawing, Hill forgets his [[worries|worry]]. :: Khi vẽ, ông quên đi <b>worries</b>.
 N ⬇ The sanatorium introduces a new kind of treatment and asks Hill to [[teach]]. :: Ông được mời <b>teach</b>.
@@ -224,12 +224,12 @@ rub Questions 1–6: write TRUE, FALSE or NOT GIVEN. Questions 7–13: choose ON
 post Did you finish Passage 1 in 20 minutes? Which question took too long?
 pre The answer is FALSE if the passage ___. :: says the opposite|says nothing about it|uses other words :: Bài nói ngược lại.
 ---
-T Before 1816, doctors had no way of listening to a patient’s heart. :: FALSE :: Họ <b>áp tai trực tiếp</b> lên ngực. {1}
-T The patient in 1816 had been sent home by another doctor. :: NOT GIVEN :: Bài <b>không nhắc</b> tới bác sĩ khác. {2}
-T Laennec heard the young woman’s heart better than he had expected. :: TRUE :: Ông <b>ngạc nhiên và vui</b> vì nghe rõ hơn. {3}
-T Laennec bought his first wooden instruments from a flute maker. :: FALSE :: Ông <b>tự làm</b> chúng. {4}
-T His book was soon read outside France. :: TRUE :: Sách được <b>dịch</b> và lan khắp châu Âu. {5}
-T Every doctor welcomed the new instrument at once. :: FALSE :: Nhiều bác sĩ <b>ngần ngại</b> trong nhiều thập kỷ. {6}
+T Before 1816, doctors had no way of listening to a patient’s heart. :: FALSE :: Họ <b>áp tai trực tiếp</b> lên ngực.
+T The patient in 1816 had been sent home by another doctor. :: NOT GIVEN :: Bài <b>không nhắc</b> tới bác sĩ khác.
+T Laennec heard the young woman’s heart better than he had expected. :: TRUE :: Ông <b>ngạc nhiên và vui</b> vì nghe rõ hơn.
+T Laennec bought his first wooden instruments from a flute maker. :: FALSE :: Ông <b>tự làm</b> chúng.
+T His book was soon read outside France. :: TRUE :: Sách được <b>dịch</b> và lan khắp châu Âu.
+T Every doctor welcomed the new instrument at once. :: FALSE :: Nhiều bác sĩ <b>ngần ngại</b> trong nhiều thập kỷ.
 H Questions 7–10 · How the stethoscope was born
 N Laennec is too [[embarrassed]] to put his ear on the patient’s chest. :: Ông thấy <b>embarrassed</b>, ngại.
 N ⬇ He remembers a game in which children sent sounds through a piece of [[wood]]. :: Trẻ em nghe qua một khúc <b>wood</b>.
@@ -262,12 +262,12 @@ N v. &nbsp;A watch in the gallery
 N vi. &nbsp;The painter who hated visitors
 N vii. &nbsp;In defence of the quick look
 N viii. &nbsp;Less to see, more to remember
-M Paragraph B :: v :: Nhà nghiên cứu <b>bấm giờ</b> khách xem tranh. {1}
-M Paragraph C :: ii :: Thời gian như cũ, nhưng giờ có người <b>chụp hình</b>. {2}
-M Paragraph D :: iv :: Bảo tàng làm người ta <b>mỏi chân, mỏi lưng</b>. {3}
-M Paragraph E :: i :: Một người xem <b>một bức tranh suốt một giờ</b>. {4}
-M Paragraph F :: viii :: Trưng <b>ít tác phẩm</b> hơn để nhớ nhiều hơn. {5}
-M Paragraph G :: vii :: Tác giả <b>bênh vực</b> việc xem lướt. {6}
+M Paragraph B :: v :: Nhà nghiên cứu <b>bấm giờ</b> khách xem tranh.
+M Paragraph C :: ii :: Thời gian như cũ, nhưng giờ có người <b>chụp hình</b>.
+M Paragraph D :: iv :: Bảo tàng làm người ta <b>mỏi chân, mỏi lưng</b>.
+M Paragraph E :: i :: Một người xem <b>một bức tranh suốt một giờ</b>.
+M Paragraph F :: viii :: Trưng <b>ít tác phẩm</b> hơn để nhớ nhiều hơn.
+M Paragraph G :: vii :: Tác giả <b>bênh vực</b> việc xem lướt.
 H Questions 7–11
 P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
 N Most of the time in front of a painting was often spent on the [[label]]. :: Đọc <b>label</b>, bảng ghi chú.
@@ -298,16 +298,16 @@ rub The passage has seven paragraphs, A–G. Which paragraph contains the follow
 post Should the town restore the old picture or keep the new one? Why?
 pre In “Yes / No / Not Given”, you have to find ___. :: the writer’s opinion|the writer’s address|facts that everybody knows :: Tìm quan điểm của người viết.
 ---
-M the physical reason why the painting needed help :: B :: Tường <b>ẩm</b> nên lớp sơn bong ra. {1}
-M how the income from visitors was used :: E :: Tiền vé trả lương và giúp <b>nhà dưỡng lão</b>. {2}
-M a first theory which turned out to be wrong :: C :: Lúc đầu người ta nghĩ là có <b>kẻ phá hoại</b>. {3}
-M the effect of the affair on the health of the person who caused it :: D :: Bà <b>không ăn được</b> và sụt cân. {4}
-M a comparison between the value of two kinds of fame :: G :: So sánh bức tranh <b>hoàn hảo bị quên</b> với bức tranh hỏng được yêu. {5}
+M the physical reason why the painting needed help :: B :: Tường <b>ẩm</b> nên lớp sơn bong ra.
+M how the income from visitors was used :: E :: Tiền vé trả lương và giúp <b>nhà dưỡng lão</b>.
+M a first theory which turned out to be wrong :: C :: Lúc đầu người ta nghĩ là có <b>kẻ phá hoại</b>.
+M the effect of the affair on the health of the person who caused it :: D :: Bà <b>không ăn được</b> và sụt cân.
+M a comparison between the value of two kinds of fame :: G :: So sánh bức tranh <b>hoàn hảo bị quên</b> với bức tranh hỏng được yêu.
 H Questions 6–9 · YES, NO or NOT GIVEN
-Y The original painting was one of the great masterpieces of Spanish art. :: NO :: Tác giả nói nó <b>khá bình thường</b>. {6}
-Y Cecilia Giménez had bad intentions. :: NO :: Bà làm vì <b>yêu bức tranh</b>. {7}
-Y Journalists should have spoken to Cecilia before they wrote about her. :: NOT GIVEN :: Bài <b>không bàn</b> việc nhà báo có hỏi bà hay không. {8}
-Y The people on the Internet laughed without thinking of the person behind the picture. :: YES :: Tác giả trách mạng xã hội <b>quên mất con người thật</b>. {9}
+Y The original painting was one of the great masterpieces of Spanish art. :: NO :: Tác giả nói nó <b>khá bình thường</b>.
+Y Cecilia Giménez had bad intentions. :: NO :: Bà làm vì <b>yêu bức tranh</b>.
+Y Journalists should have spoken to Cecilia before they wrote about her. :: NOT GIVEN :: Bài <b>không bàn</b> việc nhà báo có hỏi bà hay không.
+Y The people on the Internet laughed without thinking of the person behind the picture. :: YES :: Tác giả trách mạng xã hội <b>quên mất con người thật</b>.
 H Questions 10–14
 P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
 P In 2012, an amateur painter tried to save a picture in a church. When she left for a [[holiday]], it wasn’t finished. Soon, the whole world was laughing at it. But instead of staying away, [[tourists|tourist]] came in large numbers. A centre was opened, an [[opera]] was written, and the picture was printed on souvenirs such as [[mugs|mug]]. Cecilia received almost [[half]] of the profit from these things. :: Bà để tranh khô rồi đi <b>holiday</b>. ;; <b>Tourists</b> kéo tới. ;; Một vở <b>opera</b> hài. ;; In lên <b>mugs</b> và áo thun. ;; 49%, gần một <b>half</b>.

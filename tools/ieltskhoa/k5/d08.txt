@@ -42,21 +42,21 @@ N v. &nbsp;Workers who didn’t want to stay
 N vi. &nbsp;Rules for life at home
 N vii. &nbsp;The effects on the whole country
 N viii. &nbsp;Ford’s childhood on a farm
-M Paragraph A :: iii :: Khung xe từ hơn 12 giờ xuống <b>93 phút</b>. {1}
-M Paragraph B :: v :: Người ta bỏ việc liên tục, có người <b>không ở nổi tới giờ ăn trưa</b>. {2}
-M Paragraph C :: ii :: Hơn mười nghìn người đứng chờ trong <b>gió lạnh</b>. {3}
-M Paragraph D :: vi :: Muốn đủ năm đô la phải sống “đúng cách”, có người <b>tới tận nhà kiểm tra</b>. {4}
-M Paragraph E :: i :: Không phải quà: ông <b>tiết kiệm được</b> nhờ không phải đào tạo người mới. {5}
-M Paragraph F :: vii :: Các công ty khác làm theo, công nhân trở thành <b>khách hàng</b>. {6}
+M Paragraph A :: iii :: Khung xe từ hơn 12 giờ xuống <b>93 phút</b>.
+M Paragraph B :: v :: Người ta bỏ việc liên tục, có người <b>không ở nổi tới giờ ăn trưa</b>.
+M Paragraph C :: ii :: Hơn mười nghìn người đứng chờ trong <b>gió lạnh</b>.
+M Paragraph D :: vi :: Muốn đủ năm đô la phải sống “đúng cách”, có người <b>tới tận nhà kiểm tra</b>.
+M Paragraph E :: i :: Không phải quà: ông <b>tiết kiệm được</b> nhờ không phải đào tạo người mới.
+M Paragraph F :: vii :: Các công ty khác làm theo, công nhân trở thành <b>khách hàng</b>.
 H Questions 7–9
-C Why did so many workers leave in 1913? | They were laid off. | The factory was too far from the city. | The work was boring and hard. | They were too old. :: C :: Việc <b>lặp đi lặp lại</b>, không được nói chuyện. {7}
-C What happened to the people outside the gates in January 1914? | They were all taken on. | They broke the machines. | They were given hot soup. | They were made wet with water. :: D :: Vòi <b>nước</b> được dùng để xua đám đông. {8}
-C What does the writer think about the famous story that Ford wanted his workers to buy his cars? | It is only a small part of the truth. | It is completely true. | It was invented by his enemies. | It is the most important reason. :: A :: Nghe hay, nhưng số công nhân quá ít; lý do chính là <b>giữ người</b>. {9}
+C Why did so many workers leave in 1913? | They were laid off. | The factory was too far from the city. | The work was boring and hard. | They were too old. :: C :: Việc <b>lặp đi lặp lại</b>, không được nói chuyện.
+C What happened to the people outside the gates in January 1914? | They were all taken on. | They broke the machines. | They were given hot soup. | They were made wet with water. :: D :: Vòi <b>nước</b> được dùng để xua đám đông.
+C What does the writer think about the famous story that Ford wanted his workers to buy his cars? | It is only a small part of the truth. | It is completely true. | It was invented by his enemies. | It is the most important reason. :: A :: Nghe hay, nhưng số công nhân quá ít; lý do chính là <b>giữ người</b>.
 H Questions 10–13 · What happened after the pay rise
-N Workers earned more and stopped changing jobs. ↓ The company needed fewer new people and saved money on [[training]]. :: Đỡ tốn tiền <b>training</b>. {10}
-N ↓ The price of the car [[fell|dropped]]. :: Giá xe <b>fell</b> gần như mỗi năm. {11}
-N ↓ [[Demand|demand]] for the car grew. :: <b>Demand</b> tăng. {12}
-N ↓ Other companies had to raise their [[wages]], too. :: Các công ty khác cũng phải tăng <b>wages</b>. {13}
+N Workers earned more and stopped changing jobs. ↓ The company needed fewer new people and saved money on [[training]]. :: Đỡ tốn tiền <b>training</b>.
+N ↓ The price of the car [[fell|dropped]]. :: Giá xe <b>fell</b> gần như mỗi năm.
+N ↓ [[Demand|demand]] for the car grew. :: <b>Demand</b> tăng.
+N ↓ Other companies had to raise their [[wages]], too. :: Các công ty khác cũng phải tăng <b>wages</b>.
 ---
 [A] In 1913, there was no better place to see the future than Highland Park, a factory near Detroit where Henry Ford manufactured his Model T. Until then, a car had stood in the middle of the floor while workers walked around it with their tools. Now it was the car that moved. {{1 It was pulled slowly past a line of men, and each of them had one small job to do. Before, it had taken more than twelve hours to put together the frame of a car. With the moving line, it took 93 minutes.}}
 [B] For the company, it was a miracle. For the workers, it was something else. {{7 A man might put the same four screws into the same four holes all day long. He wasn’t allowed to sit, whistle or talk to his neighbour.}} One worker told his wife that he dreamed of screws. People voted with their feet. {{2 In 1913, Ford had to take on about 52,000 people in order to keep a workforce of 14,000. Some of them didn’t even stay until lunch.}}

@@ -33,22 +33,22 @@ pre Before you search for information, you should first ___. :: read all the que
 pre “Genes” are the things in your body that you get from ___. :: your parents|your teachers|the supermarket :: gen, từ cha mẹ.
 pre Which one is the hardest to find quickly? :: a reason|a name|a year :: Lý do không có chữ hoa hay số.
 ---
-M a problem with the way in which the twins were chosen :: F :: Chỉ những cặp <b>có chuyện hay</b> mới lên báo, nên cách chọn không công bằng. {1}
-M a description of a telephone call :: B :: Cuộc gọi: “<b>Có phải anh là anh trai tôi không?</b>” {2}
-M a reason why twins are useful for science :: D :: Cùng gen, khác gia đình: chỉ còn <b>môi trường</b> khác nhau. {3}
-M an example of a difference between the two men :: C :: Một người giỏi <b>nói</b>, người kia giỏi <b>viết</b>. {4}
-M advice for parents :: G :: Đừng cố nặn con, hãy <b>cho con nhiều thứ để thử</b>. {5}
+M a problem with the way in which the twins were chosen :: F :: Chỉ những cặp <b>có chuyện hay</b> mới lên báo, nên cách chọn không công bằng.
+M a description of a telephone call :: B :: Cuộc gọi: “<b>Có phải anh là anh trai tôi không?</b>”
+M a reason why twins are useful for science :: D :: Cùng gen, khác gia đình: chỉ còn <b>môi trường</b> khác nhau.
+M an example of a difference between the two men :: C :: Một người giỏi <b>nói</b>, người kia giỏi <b>viết</b>.
+M advice for parents :: G :: Đừng cố nặn con, hãy <b>cho con nhiều thứ để thử</b>.
 H Questions 6–9 · TRUE, FALSE or NOT GIVEN
-T Both boys were told that their brother had died. :: TRUE :: Cả hai gia đình đều được nói là đứa kia <b>đã chết</b>. {6}
-T The brothers grew up in different countries. :: FALSE :: Hai nhà chỉ cách nhau khoảng <b>60 km</b>, cùng bang Ohio. {7}
-T The two men’s wives became good friends. :: NOT GIVEN :: Chỉ nói tên các bà vợ, <b>không nói</b> họ có thân nhau. {8}
-T Twins who grew up apart were much less similar in character than twins who grew up together. :: FALSE :: Kết quả: gần như <b>giống nhau ngang nhau</b>. {9}
+T Both boys were told that their brother had died. :: TRUE :: Cả hai gia đình đều được nói là đứa kia <b>đã chết</b>.
+T The brothers grew up in different countries. :: FALSE :: Hai nhà chỉ cách nhau khoảng <b>60 km</b>, cùng bang Ohio.
+T The two men’s wives became good friends. :: NOT GIVEN :: Chỉ nói tên các bà vợ, <b>không nói</b> họ có thân nhau.
+T Twins who grew up apart were much less similar in character than twins who grew up together. :: FALSE :: Kết quả: gần như <b>giống nhau ngang nhau</b>.
 H Questions 10–13
 P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
 P On the first day in Minnesota, the brothers had to answer more than ten thousand [[questions|question]] in total. :: Trả lời hàng nghìn <b>questions</b>.
-P The researchers were surprised that even a person’s taste in [[jobs|job]] partly depends on the genes. :: Sở thích về <b>jobs</b>. {11}
-P Critics said that James was one of the most common [[names|name]] in America at the time. :: James là một trong những <b>names</b> phổ biến nhất. {12}
-P According to one researcher, genes are like a [[pencil]] and not like a pen. :: Gen viết bằng <b>pencil</b>, có thể sửa. {13}
+P The researchers were surprised that even a person’s taste in [[jobs|job]] partly depends on the genes. :: Sở thích về <b>jobs</b>.
+P Critics said that James was one of the most common [[names|name]] in America at the time. :: James là một trong những <b>names</b> phổ biến nhất.
+P According to one researcher, genes are like a [[pencil]] and not like a pen. :: Gen viết bằng <b>pencil</b>, có thể sửa.
 ---
 [A] In 1940, an unmarried woman in Ohio had twin boys. She was fifteen and alone, and she couldn’t keep them. When they were four weeks old, two families came and adopted one child each. {{6 By mistake or on purpose, both couples were told that the other baby had died.}} Mr and Mrs Springer called their son James. {{7 About sixty kilometres away}}, Mr and Mrs Lewis were also looking for a good name. They chose James.
 [B] It was Mrs Lewis who heard the truth by accident. She was signing some papers at the court when an official said, “They named the other little boy Jim, too.” For years, she told her son to look for his brother, and for years, he was afraid of what he would find. In 1979, when he was thirty-nine, he finally wrote to the court, got a number and rang it. {{2 There was a long silence. Then he asked, “Are you my brother?” “Yep,” said the voice at the other end.}}

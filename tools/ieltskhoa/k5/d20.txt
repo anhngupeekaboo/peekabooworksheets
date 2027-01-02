@@ -40,19 +40,19 @@ N D. &nbsp;are too dangerous to be studied.
 N E. &nbsp;lost more of their young when an old female died.
 N F. &nbsp;had more grandchildren who survived.
 N G. &nbsp;prefer their grandsons to their granddaughters.
-M Very few animals :: B :: Chỉ người và vài loài cá voi <b>sống lâu sau khi hết sinh nở</b>. {1}
-M At first, the researchers in Tanzania :: C :: Ban đầu họ tới để xem đàn ông <b>săn bắn</b>. {2}
-M The old women of the Hadza :: A :: Các bà lão làm việc <b>nhiều hơn mọi người nghĩ</b>. {3}
-M In old church books, women who lived longer :: F :: Sống lâu hơn thì <b>nhiều cháu sống sót hơn</b>. {4}
-M Families of orcas :: E :: Bà cá voi chết thì cá con <b>dễ chết hơn</b>. {5}
+M Very few animals :: B :: Chỉ người và vài loài cá voi <b>sống lâu sau khi hết sinh nở</b>.
+M At first, the researchers in Tanzania :: C :: Ban đầu họ tới để xem đàn ông <b>săn bắn</b>.
+M The old women of the Hadza :: A :: Các bà lão làm việc <b>nhiều hơn mọi người nghĩ</b>.
+M In old church books, women who lived longer :: F :: Sống lâu hơn thì <b>nhiều cháu sống sót hơn</b>.
+M Families of orcas :: E :: Bà cá voi chết thì cá con <b>dễ chết hơn</b>.
 H Questions 6–9
-C Why did the grandmothers’ work become important when a baby was born? | The baby ate too much. | The mother could no longer collect enough food for the older children. | The father left the group. | The baby was given to the grandmother. :: B :: Mẹ bận con nhỏ nên <b>đứa lớn phụ thuộc vào bà</b>. {6}
-C What does Hawkes believe about the long life of humans? | It began with modern medicine. | It is caused by meat. | It has no explanation. | It developed because helpful grandmothers passed on their genes. :: D :: Bà nào khỏe, giúp được thì <b>gen được truyền lại</b>. {7}
-C What do critics of the idea say? | The food that men brought home was also important. | Grandmothers did not exist. | The Hadza were lying. | Old women cannot dig. :: A :: Phê bình: đừng quên <b>thịt của đàn ông</b>. {8}
-C What did the brain study show? | Grandmothers feel what their grandchildren feel. | Grandmothers prefer their own children. | Old brains react slowly. | Photos make people sad. :: A :: Vùng não của <b>cảm xúc</b> sáng lên. {9}
+C Why did the grandmothers’ work become important when a baby was born? | The baby ate too much. | The mother could no longer collect enough food for the older children. | The father left the group. | The baby was given to the grandmother. :: B :: Mẹ bận con nhỏ nên <b>đứa lớn phụ thuộc vào bà</b>.
+C What does Hawkes believe about the long life of humans? | It began with modern medicine. | It is caused by meat. | It has no explanation. | It developed because helpful grandmothers passed on their genes. :: D :: Bà nào khỏe, giúp được thì <b>gen được truyền lại</b>.
+C What do critics of the idea say? | The food that men brought home was also important. | Grandmothers did not exist. | The Hadza were lying. | Old women cannot dig. :: A :: Phê bình: đừng quên <b>thịt của đàn ông</b>.
+C What did the brain study show? | Grandmothers feel what their grandchildren feel. | Grandmothers prefer their own children. | Old brains react slowly. | Photos make people sad. :: A :: Vùng não của <b>cảm xúc</b> sáng lên.
 H Questions 10–13
 P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
-P In Finland and Canada, researchers studied old church books. For every ten [[years]] that a woman lived after the age of fifty, she had two more grandchildren. This only worked if she lived [[near]] her family. The same books showed no such effect for [[grandfathers|grandfather]]. Among orcas, old females lead the group to the [[salmon]] when food is hard to find. :: Cứ mười <b>years</b> thêm hai cháu. ;; Phải sống <b>near</b>, gần nhà. ;; Với <b>grandfathers</b> thì không thấy tác động. ;; Dẫn đàn tới chỗ có <b>salmon</b>. {10}
+P In Finland and Canada, researchers studied old church books. For every ten [[years]] that a woman lived after the age of fifty, she had two more grandchildren. This only worked if she lived [[near]] her family. The same books showed no such effect for [[grandfathers|grandfather]]. Among orcas, old females lead the group to the [[salmon]] when food is hard to find. :: Cứ mười <b>years</b> thêm hai cháu. ;; Phải sống <b>near</b>, gần nhà. ;; Với <b>grandfathers</b> thì không thấy tác động. ;; Dẫn đàn tới chỗ có <b>salmon</b>.
 ---
 [A] From the point of view of nature, a grandmother is a mystery. {{1 Almost all female animals can have babies until they die, or they die soon after their last one. A chimpanzee of fifty is a very old lady. Humans are different, and so are a few kinds of whales. A woman may live for thirty or even forty years after her last child was born.}} Why? If life is about having as many descendants as possible, those years look like a waste of time.
 [B] In the 1980s, the American researcher Kristen Hawkes was living with the Hadza, a people in Tanzania who don’t have farms but live on what they can find. {{2 She and her colleagues had come to study the men and their hunting.}} It was exciting to watch, but there was a problem. On most days, the hunters came home with nothing. Yet the children weren’t hungry. Who was feeding them?

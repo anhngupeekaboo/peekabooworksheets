@@ -32,11 +32,11 @@ pre You have 20 minutes, and the last question of the first part is difficult. W
 pre A writer who uses “it seems”, “some scientists argue” and “perhaps” is probably ___. :: careful about the facts|sure about everything|telling a fairy tale :: Dấu hiệu thận trọng.
 pre In a summary, the words around the gap are usually ___. :: paraphrases of the passage|exactly the same as in the passage|from another text :: Diễn đạt lại.
 ---
-T All the wolves in Yellowstone were killed by farmers. :: NOT GIVEN :: Bài không nói <b>ai</b> đã giết. {1}
-T Few people were interested in the plan to bring the wolves back. :: FALSE :: Hơn <b>160.000 ý kiến</b> được gửi tới. {2}
-T The first wolves were kept behind a fence before they were set free. :: TRUE :: Ban đầu chúng ở trong <b>khu có rào</b>. {3}
-T The wolves killed more livestock than the ranchers had feared. :: FALSE :: <b>Ít hơn nhiều</b> so với dự đoán. {4}
-T Nowadays, there are about a hundred wolves in the park. :: TRUE :: Hiện có <b>khoảng một trăm</b> con. {5}
+T All the wolves in Yellowstone were killed by farmers. :: NOT GIVEN :: Bài không nói <b>ai</b> đã giết.
+T Few people were interested in the plan to bring the wolves back. :: FALSE :: Hơn <b>160.000 ý kiến</b> được gửi tới.
+T The first wolves were kept behind a fence before they were set free. :: TRUE :: Ban đầu chúng ở trong <b>khu có rào</b>.
+T The wolves killed more livestock than the ranchers had feared. :: FALSE :: <b>Ít hơn nhiều</b> so với dự đoán.
+T Nowadays, there are about a hundred wolves in the park. :: TRUE :: Hiện có <b>khoảng một trăm</b> con.
 H Questions 6–9 · The theory of the wolves and the trees
 P Complete the summary. Write ONE WORD ONLY from the passage.
 N Without wolves, there were too many elk, and the animals ate the young [[trees]]. :: Hươu ăn hết <b>trees</b>, cây non.
@@ -44,10 +44,10 @@ N This was bad for beavers, since they need wood for food and for their [[dams]]
 N As soon as the wolves were back, willows and aspens grew again along the [[streams]]. :: Cây mọc lại dọc các <b>streams</b>, con suối.
 N Other animals, such as ravens and [[bears]], fed on what the wolves had left. :: Quạ và <b>bears</b>, gấu, ăn phần còn lại.
 H Questions 10–13
-C According to the writer, why did the number of elk go down? | because of the wolves alone | because of several causes at the same time | because there was no grass left | because the beavers had returned :: B :: Sói, gấu, thợ săn và <b>một mùa đông khắc nghiệt</b>. {10}
-C What was the problem with the first study of the aspens? | It looked only at the tallest trees. | It was carried out in the wrong park. | It took too long. | It was paid for by ranchers. :: A :: Nghiên cứu chỉ đo <b>những cây cao nhất</b>. {11}
-C What does Tom Hobbs’s work suggest about the rivers? | They are cleaner than they used to be. | They were moved by the wolves. | Some of the damage can’t be repaired so easily. | Beavers are not important for them. :: C :: Suối đã <b>bị khoét quá sâu</b>. {12}
-C What is the writer’s conclusion? | The wolves should never have come back. | The film told the whole truth. | Scientists always agree in the end. | It is easier to lose something than to get it back. :: D :: Lấy đi thì nhanh, <b>trả lại thì lâu</b>. {13}
+C According to the writer, why did the number of elk go down? | because of the wolves alone | because of several causes at the same time | because there was no grass left | because the beavers had returned :: B :: Sói, gấu, thợ săn và <b>một mùa đông khắc nghiệt</b>.
+C What was the problem with the first study of the aspens? | It looked only at the tallest trees. | It was carried out in the wrong park. | It took too long. | It was paid for by ranchers. :: A :: Nghiên cứu chỉ đo <b>những cây cao nhất</b>.
+C What does Tom Hobbs’s work suggest about the rivers? | They are cleaner than they used to be. | They were moved by the wolves. | Some of the damage can’t be repaired so easily. | Beavers are not important for them. :: C :: Suối đã <b>bị khoét quá sâu</b>.
+C What is the writer’s conclusion? | The wolves should never have come back. | The film told the whole truth. | Scientists always agree in the end. | It is easier to lose something than to get it back. :: D :: Lấy đi thì nhanh, <b>trả lại thì lâu</b>.
 ---
 [A] When Yellowstone became the first national park in the world, in 1872, wolves were not what people wanted to protect. They were what people wanted to get rid of. Deer and elk were considered to be “good” animals, and anything that ate them was “bad”. Between 1914 and 1926, at least 136 wolves were killed in the park. {{1 After that, there was silence.}} For almost seventy years, not a single pack lived there.
 [B] By the 1970s, many people had begun to regret it. But how do you reintroduce an animal that has been the villain of every fairy tale? {{2 When the government asked the public for its opinion, it received more than 160,000 comments, a record at that time.}} Nobody was angrier than the ranchers in the region, whose cows and sheep were grazing just outside the park.

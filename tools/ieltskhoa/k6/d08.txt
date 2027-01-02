@@ -41,15 +41,15 @@ N v. &nbsp;One word more, a moment faster
 N vi. &nbsp;A word for a thing that you can hold
 N vii. &nbsp;The most popular colour for a flag
 N viii. &nbsp;The same gap in other old books
-M Paragraph B :: i :: Gladstone, một <b>chính trị gia</b>, ngồi đếm màu trong thơ Homer. {1}
-M Paragraph C :: viii :: Các sách cổ khác <b>cũng thiếu</b> màu xanh. {2}
-M Paragraph D :: iv :: Có phải <b>mắt</b> người xưa có vấn đề không? {3}
-M Paragraph E :: ii :: Các ngôn ngữ đặt tên màu theo gần như <b>cùng một thứ tự</b>. {4}
-M Paragraph F :: vi :: Chỉ cần tên khi <b>làm ra được</b> một vật màu xanh. {5}
-M Paragraph G :: v :: Người Nga có hai từ, và <b>nhanh hơn</b> một chút. {6}
+M Paragraph B :: i :: Gladstone, một <b>chính trị gia</b>, ngồi đếm màu trong thơ Homer.
+M Paragraph C :: viii :: Các sách cổ khác <b>cũng thiếu</b> màu xanh.
+M Paragraph D :: iv :: Có phải <b>mắt</b> người xưa có vấn đề không?
+M Paragraph E :: ii :: Các ngôn ngữ đặt tên màu theo gần như <b>cùng một thứ tự</b>.
+M Paragraph F :: vi :: Chỉ cần tên khi <b>làm ra được</b> một vật màu xanh.
+M Paragraph G :: v :: Người Nga có hai từ, và <b>nhanh hơn</b> một chút.
 H Questions 7–11
 P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
-P In 1969, two researchers in California showed small pieces of [[colour]] to speakers of twenty languages. They found that a language with only two colour words has one for dark and one for [[light]]. The third is nearly always [[red]]. Blue comes later than green and [[yellow]]. However, not all experts accept this, and some languages have no special [[word]] for colours at all. :: Mảnh màu: <b>colour</b>. ;; Hai từ đầu: tối và <b>light</b>. ;; Từ thứ ba: <b>red</b>. ;; Xanh dương đến sau green và <b>yellow</b>. ;; Có ngôn ngữ không có cả từ “màu sắc”: <b>word</b>. {7}
+P In 1969, two researchers in California showed small pieces of [[colour]] to speakers of twenty languages. They found that a language with only two colour words has one for dark and one for [[light]]. The third is nearly always [[red]]. Blue comes later than green and [[yellow]]. However, not all experts accept this, and some languages have no special [[word]] for colours at all. :: Mảnh màu: <b>colour</b>. ;; Hai từ đầu: tối và <b>light</b>. ;; Từ thứ ba: <b>red</b>. ;; Xanh dương đến sau green và <b>yellow</b>. ;; Có ngôn ngữ không có cả từ “màu sắc”: <b>word</b>.
 H Questions 12–13
 P Which TWO statements about the experiment with the Russian speakers are correct? Choose TWO letters, A–E, in alphabetical order.
 N A. &nbsp;They had to name as many colours as possible.
@@ -57,7 +57,7 @@ N B. &nbsp;Their language has two everyday words for blue.
 N C. &nbsp;The English speakers made many more mistakes.
 N D. &nbsp;The effect disappeared when they had to remember numbers.
 N E. &nbsp;They could see shades that other people can’t see.
-P Answers: [[B]] and [[D]] :: Tiếng Nga có <b>hai từ</b> cho xanh nhạt và xanh đậm. ;; Khi phải nhớ số thì lợi thế <b>biến mất</b>. {12}
+P Answers: [[B]] and [[D]] :: Tiếng Nga có <b>hai từ</b> cho xanh nhạt và xanh đậm. ;; Khi phải nhớ số thì lợi thế <b>biến mất</b>.
 ---
 [A] The sea is the colour of wine. Honey is green. Sheep are violet, and so is iron. Anyone who reads Homer, the great poet of ancient Greece, will sooner or later ask what he had in his cup. His long poems about war and the sea are almost three thousand years old, and they are full of sharp little details. But when it comes to colour, something seems to be missing.
 [B] {{1 The first person to take this seriously was William Gladstone, who would later be the prime minister of Britain four times. In 1858, he published a huge study of Homer, and in one chapter, he did something novel. He went through the poems, line by line, and made a list of every colour.}} Black appeared well over a hundred times, and white was common, too. Red came up only thirteen times. And blue? He found practically nothing. The sky was starry, or wide, or made of iron, but nobody ever said that it was blue.

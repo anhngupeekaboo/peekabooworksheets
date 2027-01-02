@@ -33,11 +33,11 @@ pre A “rivet” is a small ___ that holds two things together. :: piece of met
 pre A “patent” means that ___ may make your invention. :: nobody else|everybody|only the king :: bằng sáng chế.
 pre In Matching features, one person can ___. :: be the answer more than once, if the rules say so|never be the answer|have two names :: Đọc kỹ đề bài.
 ---
-T Davis’s first strong trousers were made for a woman. :: FALSE :: Một người vợ đặt may cho <b>chồng</b>, một thợ đốn củi. {1}
-T Davis had used rivets for other things before he put them on trousers. :: TRUE :: Trước đó ông dùng chúng cho <b>chăn ngựa</b>. {2}
-T Davis learned to write English at a school in Riga. :: NOT GIVEN :: Chỉ biết ông viết sai chính tả, <b>không nói học ở đâu</b>. {3}
-T Strauss had a shop in San Francisco before he met Davis. :: TRUE :: Ông đã <b>bán vải</b> ở San Francisco. {4}
-T The first jeans had a special pocket for a small bottle. :: FALSE :: Túi nhỏ là để đựng <b>đồng hồ</b>. {5}
+T Davis’s first strong trousers were made for a woman. :: FALSE :: Một người vợ đặt may cho <b>chồng</b>, một thợ đốn củi.
+T Davis had used rivets for other things before he put them on trousers. :: TRUE :: Trước đó ông dùng chúng cho <b>chăn ngựa</b>.
+T Davis learned to write English at a school in Riga. :: NOT GIVEN :: Chỉ biết ông viết sai chính tả, <b>không nói học ở đâu</b>.
+T Strauss had a shop in San Francisco before he met Davis. :: TRUE :: Ông đã <b>bán vải</b> ở San Francisco.
+T The first jeans had a special pocket for a small bottle. :: FALSE :: Túi nhỏ là để đựng <b>đồng hồ</b>.
 H Questions 6–9
 P Match each statement with the correct person or group, A–E.
 N A. &nbsp;Jacob Davis
@@ -45,13 +45,13 @@ N B. &nbsp;Levi Strauss
 N C. &nbsp;cowboys
 N D. &nbsp;young film stars
 N E. &nbsp;head teachers
-M paid for the patent :: B :: <b>Strauss</b> trả tiền xin bằng sáng chế. {6}
-M complained about one of the rivets :: C :: <b>Cao bồi</b> ngồi gần lửa trại bị nóng. {7}
-M sent people home because of their jeans :: E :: <b>Hiệu trưởng</b> đuổi học sinh về. {8}
-M turned working trousers into a symbol of freedom :: D :: <b>Diễn viên trẻ</b> trong thập niên 1950. {9}
+M paid for the patent :: B :: <b>Strauss</b> trả tiền xin bằng sáng chế.
+M complained about one of the rivets :: C :: <b>Cao bồi</b> ngồi gần lửa trại bị nóng.
+M sent people home because of their jeans :: E :: <b>Hiệu trưởng</b> đuổi học sinh về.
+M turned working trousers into a symbol of freedom :: D :: <b>Diễn viên trẻ</b> trong thập niên 1950.
 H Questions 10–13
 P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
-P The word “denim” comes from the name of a French [[town]], and “jeans” from an Italian [[port]]. Jeans are not good for the environment. A single pair needs thousands of litres of [[water]], mainly because of the cotton. One pair from the nineteenth century, which was discovered in an old [[mine]], was sold for a fortune. :: Denim là tên một <b>town</b> ở Pháp. ;; Jeans là tên một <b>port</b>, Genoa. ;; Cần hàng nghìn lít <b>water</b>. ;; Tìm thấy trong <b>mine</b>, hầm mỏ. {10}
+P The word “denim” comes from the name of a French [[town]], and “jeans” from an Italian [[port]]. Jeans are not good for the environment. A single pair needs thousands of litres of [[water]], mainly because of the cotton. One pair from the nineteenth century, which was discovered in an old [[mine]], was sold for a fortune. :: Denim là tên một <b>town</b> ở Pháp. ;; Jeans là tên một <b>port</b>, Genoa. ;; Cần hàng nghìn lít <b>water</b>. ;; Tìm thấy trong <b>mine</b>, hầm mỏ.
 ---
 [A] In December 1870, a woman walked into a small tailor’s shop in Reno, in the American West. {{1 Her husband was a woodcutter, and she needed a pair of trousers for him}}, as strong as possible and as cheap as possible. He couldn’t come himself, she explained, because he had nothing left to wear. He was a very large man, and every pair tore within weeks, always in the same place: at the pockets.
 [B] The tailor was called Jacob Davis. He had come from Riga, had changed his name, had tried his luck with gold and beer, and had failed with both. He took some thick white cloth and began to sew. When the trousers were ready, his eyes fell on a handful of copper rivets on the table. {{2 He normally used them for horse blankets.}} Why not? He hammered them into the corners of the pockets, took three dollars and forgot about it. The woodcutter didn’t. He told everybody. Within eighteen months, Davis had sold two hundred pairs.

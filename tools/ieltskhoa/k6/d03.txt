@@ -34,21 +34,21 @@ pre “NO MORE THAN TWO WORDS” means that you can write ___. :: one or two wor
 pre The statement says “most students”, and the passage only says “some students”. Be careful: it’s probably ___. :: FALSE or NOT GIVEN|always TRUE|a spelling mistake :: most khác some: đừng vội chọn TRUE.
 ---
 H Questions 1–5
-T At this university, the word “hack” can mean a clever practical joke. :: TRUE :: Ở đây hack là một <b>trò đùa khéo léo</b>. {1}
-T Oliver Smoot chose to be measured because he was the tallest. :: FALSE :: Anh <b>được chọn</b>, và cao chỉ 1,70 m. {2}
-T The police wanted the marks on the bridge to be removed. :: FALSE :: Cảnh sát <b>xin giữ lại</b> các vạch. {3}
-T It took the students one night to put the car on the roof. :: NOT GIVEN :: Bài chỉ nói sáng hôm đó xe đã ở trên mái, <b>không nói mất bao lâu</b>. {4}
-T The car on the dome could still be driven. :: FALSE :: Đó chỉ là <b>lớp vỏ</b>, bên trong trống. {5}
+T At this university, the word “hack” can mean a clever practical joke. :: TRUE :: Ở đây hack là một <b>trò đùa khéo léo</b>.
+T Oliver Smoot chose to be measured because he was the tallest. :: FALSE :: Anh <b>được chọn</b>, và cao chỉ 1,70 m.
+T The police wanted the marks on the bridge to be removed. :: FALSE :: Cảnh sát <b>xin giữ lại</b> các vạch.
+T It took the students one night to put the car on the roof. :: NOT GIVEN :: Bài chỉ nói sáng hôm đó xe đã ở trên mái, <b>không nói mất bao lâu</b>.
+T The car on the dome could still be driven. :: FALSE :: Đó chỉ là <b>lớp vỏ</b>, bên trong trống.
 H Questions 6–10 · Three famous pranks
-N 1982: in the middle of a football game, a large [[balloon]] came out of the ground. :: Một quả <b>balloon</b> phồng lên giữa sân. {6}
-N 1982: a guard climbed up to a phone booth on the dome, and the phone [[rang]]. :: Ông vừa lên tới thì điện thoại <b>rang</b>. {7}
-N 1994: in the police car, there was a figure with a cup of coffee and a box of [[doughnuts]]. :: Hình nộm có hộp <b>doughnuts</b>. {8}
-N 2006: students dressed as workers of a moving company took a [[cannon]] across the country. :: Họ chở đi một khẩu <b>cannon</b>. {9}
-N 2006: the owners took it back and left a [[toy]]. :: Chủ nhân để lại một món <b>toy</b>. {10}
+N 1982: in the middle of a football game, a large [[balloon]] came out of the ground. :: Một quả <b>balloon</b> phồng lên giữa sân.
+N 1982: a guard climbed up to a phone booth on the dome, and the phone [[rang]]. :: Ông vừa lên tới thì điện thoại <b>rang</b>.
+N 1994: in the police car, there was a figure with a cup of coffee and a box of [[doughnuts]]. :: Hình nộm có hộp <b>doughnuts</b>.
+N 2006: students dressed as workers of a moving company took a [[cannon]] across the country. :: Họ chở đi một khẩu <b>cannon</b>.
+N 2006: the owners took it back and left a [[toy]]. :: Chủ nhân để lại một món <b>toy</b>.
 H Questions 11–13
-N How long is the bridge in smoots? [[364.4|364.4 smoots]] :: Dài <b>364.4</b> smoot. {11}
-N What do the students leave behind to help the people who remove a hack? [[a note|note|drawings|technical drawings]] :: Họ để lại <b>a note</b> hoặc bản vẽ. {12}
-N Where can visitors see the police car today? [[university building|campus building|a building]] :: Nay xe nằm trong một <b>university building</b>. {13}
+N How long is the bridge in smoots? [[364.4|364.4 smoots]] :: Dài <b>364.4</b> smoot.
+N What do the students leave behind to help the people who remove a hack? [[a note|note|drawings|technical drawings]] :: Họ để lại <b>a note</b> hoặc bản vẽ.
+N Where can visitors see the police car today? [[university building|campus building|a building]] :: Nay xe nằm trong một <b>university building</b>.
 ---
 [A] The Massachusetts Institute of Technology, or MIT, is one of the most prestigious universities in the world. It is famous for its engineers, its inventions and its extremely heavy workload. It is also famous for something that you won’t find in any syllabus. {{1 On this campus, a “hack” isn’t only something that is done to a computer. Long before there were computers in every room, students used the word for an ingenious prank}}, and planning one seems to be a tradition as old as the exams.
 [B] One of the best-known hacks is still under people’s feet. On an October night in 1958, a group of undergraduates decided to measure the long bridge between the university and the city of Boston. They had no ruler, but they did have Oliver Smoot. {{2 He had been chosen by the older members of his student club. He was not a tall man, at about 1.70 metres, and he was told to lie down.}} They drew a line, he stood up, and then he lay down again, more than three hundred times. When he couldn’t move any more, his friends carried him. {{11 In the end, the bridge was found to be 364.4 smoots long, “plus or minus one ear”.}}

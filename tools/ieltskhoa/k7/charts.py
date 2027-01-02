@@ -21,9 +21,16 @@ CHARTS = {
  # Day 23–24
  'museum': G('Visitors to the Fenwick Space Museum (in thousands)', ['Moon rocks', 'Planetarium', 'Film room', 'Old telescopes', 'Star maps', 'Rocket simulator', 'Mars robot', 'Space kitchen'], ('2015', [88, 80, 60, 52, 44, 28, 20, 15]), ('2025', [90, 83, 25, 21, 17, 84, 75, 62]), unit=''),
  'park': G('Why people visited Norland National Park, 2005 and 2025 (%)', ['Walking', 'Picnics', 'Fishing', 'Camping', 'Watching birds', 'Taking photos', 'Running', 'Stargazing', 'Peace and quiet'], ('2005', [72, 58, 34, 29, 12, 21, 6, 2, 25]), ('2025', [75, 31, 11, 27, 38, 64, 22, 19, 57])),
+ # Unit 35
+ 'coffee': M(W('How used coffee grounds become mushrooms', ('☕', 'used coffee grounds are collected from cafés'), ('🥣', 'they are mixed with straw and tiny pieces of mushroom'), ('🛍️', 'the mixture is filled into plastic bags'), ('🌑', 'the bags hang in a warm, dark room for 3 weeks'), ('✂️', 'holes are cut into the bags'), ('🚿', 'the bags are moved to a cool, light room and sprayed with water twice a day'), ('🍄', 'after 10 days, the mushrooms are picked'), ('🌱', 'the rest is sold to gardeners')),
+           G('What Norland’s cafés did with their coffee grounds (%)', ['Thrown away', 'Gardens', 'Mushrooms', 'Fuel'], ('2010', [84, 13, 1, 2]), ('2025', [38, 27, 24, 11]))),
+ 'tower': M(W('How lettuce is grown in a tower farm', ('🌱', 'seeds are placed on small pieces of wet cloth'), ('🌡️', 'they are kept in a dark, warm room for 2 days'), ('🪴', 'the young plants are moved to long trays'), ('🏢', 'the trays are stacked on ten levels'), ('💡', 'lamps shine for 16 hours a day'), ('💧', 'water with plant food flows under the roots and is used again'), ('✂️', 'after 30 days, the lettuce is cut'), ('🚲', 'it reaches the shops within 3 hours')),
+          G('Water needed to grow one kilogram of food (litres)', ['Lettuce', 'Tomatoes', 'Strawberries'], ('Open field', [240, 180, 300]), ('Greenhouse', [30, 60, 90]), ('Tower farm', [6, 15, 20]), unit='')),
+ 'seaweed': M(W('How seaweed is farmed', ('🧵', 'tiny plants are fixed to strings in a tank'), ('🚤', 'in autumn, the strings are taken out to sea and tied to long ropes'), ('🌊', 'the plants grow for 5 months, up to 2 metres long'), ('🪝', 'in spring, the ropes are lifted into a boat'), ('🚿', 'the seaweed is washed and cut into strips'), ('☀️', 'the strips are dried in the sun or in an oven'), ('📦', 'they are packed and sent to the shops')),
+            L('Seaweed produced in Norland (in tonnes)', ['2005', '2010', '2015', '2020', '2025'], ('For food', [40, 60, 150, 320, 480]), ('For animal feed', [200, 210, 190, 160, 110]), ('For medicine', [10, 12, 25, 60, 140]), unit='')),
 }
-UNITS = {1: (31, 'Stepping back in time'), 6: (32, 'IT society'), 13: (33, 'Our relationship with nature'), 18: (34, 'Across the universe')}
-LABEL = {31: 'Task 1 · A diagram in stages', 32: 'Task 2 · Do the advantages outweigh the disadvantages?', 33: 'Task 1 · Charts with many categories', 34: 'Task 2 · Two questions in one task'}
+UNITS = {1: (31, 'Stepping back in time'), 6: (32, 'IT society'), 13: (33, 'Our relationship with nature'), 18: (34, 'Across the universe'), 25: (35, 'Food for the future')}
+LABEL = {31: 'Task 1 · A diagram in stages', 32: 'Task 2 · Do the advantages outweigh the disadvantages?', 33: 'Task 1 · Charts with many categories', 34: 'Task 2 · Two questions in one task', 35: 'Task 1 · A process and a chart together'}
 SKIP = set()
 _l = lambda d, n: f'/ielts-listening-dang-{d}/bai-{n}/'
 _r = lambda n: f'/ielts-reading/bai-{n}/'
@@ -32,4 +39,5 @@ EXTRA = {1: [_r(14)], 2: [_r(2)], 3: [_r(42)], 4: [_c('c11t2p1')], 5: [_l(2, 17)
          6: [_r(6)], 7: [_c('c16t4p2')], 8: [_c('c16t4p3')], 9: [_l(2, 18)], 10: [_c('c13t1p1')], 11: [_c('c17t2p1')], 12: [_l(2, 22)],
          13: [_c('c16t1p1')], 14: [_l(2, 25)], 15: [_c('c17t4p1')], 16: [_c('c12t8p2')], 17: [_l(2, 30)],
          18: [_c('c15t1p3')], 19: [_r(26)], 20: [_c('c10t3p3')], 21: [_r(37)], 22: ['/ielts-listening-full/test-2/'],
-         23: [_c('c15t2p2')], 24: [_l(2, 27)]}
+         23: [_c('c15t2p2')], 24: [_l(2, 27)],
+         25: [_c('c13t3p1')], 26: [_l(2, 14)], 27: [_c('c11t1p1')], 28: [_c('c12t6p1')], 29: ['/ielts-listening-full/test-1/']}
