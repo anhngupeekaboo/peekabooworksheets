@@ -187,6 +187,39 @@ ok('đổi tên: học phí, điểm danh, phụ đạo, phiếu, bài tập đi
   assert.deepEqual([w.get(4, 1), w.get(4, 2), w.get(5, 1), dd.get(2, 5), dd.get(3, 5), pd.get(2, 2)], ['Trần Bảo Ân', 'Tommy', 'Trần Bảo An', 'Trần Bảo Ân', 'Trần Bảo An', 'Trần Bảo Ân']); var s = JSON.parse(px.get(3, 5)).students[0]; assert.deepEqual([s.name, s.nickname, s.ws], ['Trần Bảo Ân', 'Tommy', ['9']]);
   assert.match(call(y, { type: 'hs_edit', ten: 'LÊ MINH (Leo)', lop: LB, row: 4, moi: { ten: 'TRẦN BẢO ÂN', nick: 'Tommy' } }).error, /Trong lớp đã có/);
 });
+/* ---------- chuyển lớp giữa khoá ---------- */
+/* khoá cũ 30 buổi 4.800.000, sách 450.000, đã đóng đủ, lớp cũ học 22 buổi; lớp mới 5.100.000, đã học 3 buổi, sách 500.000 */
+var CU_ = 'GRF-MOVERS_1-30-MS LÊ PHƯƠNG-A28', MOI_ = '2024_FLYERS-30-Ms Trang-B21';
+function chuyen(thu) {
+  var x = G.make(Date.parse('2027-01-02T10:00:00+07:00')), o = [], them = function (ten, d0, so, ng, r) { for (var i = 0, d = Date.parse(d0); so[0] <= so[1]; i++, d += 864e5) if (d !== Date.parse('2027-01-01') && ng.indexOf(new Date(d).getUTCDay()) >= 0) o.push(C(new Date(d).toISOString().slice(0, 10), r, ten + ' [' + so[0]++ + ']\nMS TRANG', 'B1')); };
+  them('9_[LTM]_GRF MOVERS A28 -', '2026-12-01', [14, 28], [2, 4], 45); them('9_MOVERS A28 -', '2026-12-01', [3, 20], [1, 3], 46); them('9_[LTM_30D] FLYERS B21', '2026-12-19', [1, 9], [5, 6], 41);
+  o.forEach(function (c) { if (/GRF MOVERS A28/.test(c.t)) c.t = c.t.replace(/\[(\d+)\]/, function (a, k) { return '[' + (+k - (c.d > '2026-12-10' ? 1 : 0)) + ']'; }); });
+  G.month(x.lich, 'THANG 12', '2026-11-30', 32, o); G.month(x.lich, 'THANG 1.2027', '2027-01-01', 31, o);
+  x.f = G.dshs(x, [[CU_, 'MS LÊ PHƯƠNG', 4800000, 450000, 'NOT'], [MOI_, 'Ms Trang', 3750000, 500000, 'NOT']], [['NGUYỄN VĂN AN (Andy)', '2015', 'A', '0900000001', CU_]], thu || [['20/10/2026', 'NGUYỄN VĂN AN (Andy)', CU_, 5250000]]);
+  return x;
+}
+var VAO = { ngay: '2027-01-02', tru: 3, tong: 30, hp: 5100000, giam: 510000, tl: 500000, nd: '', cl: { lop: 'GRF MOVERS A28', tong: 30, tru: 0, hoc: 22, hp: 4800000, no: 0, du: 1280000 } };
+ok('chuyển lớp giữa khoá: trừ học phí dư một lần, lưu phần lớp cũ, sửa lại được; thiếu vao thì chạy như trước', function () {
+  var x = chuyen(), q = { type: 'hs_move', ten: 'NGUYỄN VĂN AN (Andy)', lop: CU_, row: 2, to: MOI_ }, r;
+  r = call(x, { type: 'vgk_dem', lop: CU_, ngay: '2027-01-02' }); assert.equal(r.tru, 22); r = call(x, { type: 'vgk_dem', lop: MOI_, ngay: '2027-01-02' }); assert.deepEqual([r.tru, r.kg, r.dau], [3, '2026-12-19', '2027-01-02']);
+  assert.match(call(x, Object.assign({}, q, { vao: Object.assign({}, VAO, { cl: undefined }) })).error, /lớp cũ/); assert.match(call(x, Object.assign({}, q, { vao: Object.assign({}, VAO, { cl: Object.assign({}, VAO.cl, { no: 5 }) }) })).error, /vừa thay đổi/); assert.equal(x.f.ds.get(2, 8), CU_);
+  r = call(x, Object.assign({}, q, { vao: VAO })); assert(r.ok, r.error); assert.deepEqual([r.hs.lop, r.hs.hp, r.hs.giam, r.hs.tl, r.hs.phai, r.hs.da, r.hs.con], [MOI_, 5100000, 1790000, 500000, 3810000, 0, 3810000]); assert.equal(x.f.kt.getLastRow(), 2);
+  var v = call(x, { type: 'center' }); assert.equal(v.cl, 1); v = v.vgk['NGUYỄN VĂN AN (Andy)|' + MOI_]; assert.deepEqual([v.tru, v.giam, v.cl.du, v.cl.hoc, v.cl.lop], [3, 510000, 1280000, 22, 'GRF MOVERS A28']);
+  r = call(x, { type: 'hs_vgk', ten: q.ten, lop: MOI_, row: 2, phi: 1, vao: Object.assign({}, VAO, { tru: 4, giam: 680000 }) }); assert(r.ok, r.error); assert.deepEqual([r.hs.phai, r.hs.hp], [3640000, 5100000]);
+  x = chuyen(); r = call(x, q); assert(r.ok, r.error); assert.deepEqual([r.hs.da, r.vgk], [5250000, undefined]);
+});
+ok('chuyển lớp: cách tính học phí dư và chữ của phiếu', function () {
+  var w = { document: { currentScript: { src: '' } } }; new Function('window', 'document', fs.readFileSync(path.join(root, 'office/phieu-hp.js'), 'utf8'))(w, w.document); var P = w.PKHp, du = function (a) { return P.du(Object.assign({ tong: 30, tru: 0, hoc: 22, hp: 4800000, no: 0 }, a)); };
+  assert.deepEqual([du({}), du({ hoc: 15 }), du({ no: 1000000 }), du({ no: 2000000 }), du({ hoc: 30 }), du({ tru: 10, hp: 3200000 }), du({ tru: 10, hp: 3200000, hoc: 5 })], [1280000, 2400000, 280000, -720000, 0, 1280000, 3200000]);
+  var o = { ten: 'Andy', ck: 'Văn An Andy', lop: 'FLYERS B21', cap: 'FLYERS', tong: 30, hp: 5100000, giam: 510000, tl: 500000, tru: 3, ngay: '2027-01-02', kg: '2026-12-19', gia: [5100000, 4125000], cl: VAO.cl }, t = P.mau(o);
+  assert.match(t, /tham gia được 22 buổi, còn lại 8 buổi, vì vậy trung tâm trừ học phí 8 buổi là 1\.280\.000/); assert.match(t, /5\.100\.000 - 510\.000 - 1\.280\.000 = 3\.310\.000/); assert.match(t, /tổng học phí và tài liệu của con là: 3\.810\.000/); assert.match(t, /Hoc phi Van An Andy FLYERS B21/);
+  /* mẫu cô gửi: MOVERS B19 */
+  t = P.mau({ ten: 'Ben', lop: 'MOVERS B19', cap: 'MOVERS', tong: 30, hp: 4800000, giam: 0, tl: 0, tru: 0, ngay: '2026-09-22', kg: '2026-10-01', gia: [4800000, 4125000], cl: { lop: 'MOVERS A19', tong: 30, tru: 0, hoc: 15, hp: 4800000, no: 0, du: 2400000 } });
+  assert.match(t, /còn lại 15 buổi, vì vậy trung tâm trừ học phí 15 buổi là 2\.400\.000/); assert.match(t, /4\.800\.000 - 2\.400\.000 = 2\.400\.000/); assert.match(t, /tiếp tục sử dụng tài liệu/); assert.match(t, /tổng học phí của con là: 2\.400\.000/);
+  t = P.mau(Object.assign({}, o, { hp: 1000000, giam: 0, tl: 0 })); assert.match(t, /còn dư là 280\.000/); assert.doesNotMatch(t, /Vietcombank/);
+  /* mã VietQR: không có số tiền thì y hệt mã in sẵn phieu/qr-vcb.png */
+  assert.equal(P.qr(0, ''), '00020101021138540010A00000072701240006970436011010724579790208QRIBFTTA53037045802VN63049F0A'); assert.match(P.qr(3810000, 'Hoc phi Văn An (Andy)'), /^000201010212.*5407\d{7}5802VN62\d\d08\d\dHoc phi Van An Andy6304[0-9A-F]{4}$/);
+});
 /* ---------- vinh danh ---------- */
 ok('vinh danh: ghi 1 lần, giáo viên của lớp được báo, nhắc tới khi bấm Đã chụp, đi theo lớp mới và tên mới', function () {
   var y = truong(), leo = { ten: 'LÊ MINH (Leo)', lop: LB, row: 4 }, L = { gv: 'Ms. Lan', pw: 'thu' }, q = Object.assign({ type: 'vd_luu', id: 'vdtest00001', nd: 'Cambridge Flyers 15 khiên', ngay: '' }, leo), ds = function (u) { return y.post(Object.assign({ type: 'vd' }, u || L)).vd; };

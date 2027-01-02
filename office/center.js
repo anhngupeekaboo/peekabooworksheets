@@ -480,9 +480,10 @@
       function feeBox() {
         var box = el('section', { class: 'pkd-b pkd-fee' }), can = D.v >= 3, sua = can && hsEdit(D), st = h.con > 0 ? ['n', 'Còn ' + vnd(h.con)] : h.con < 0 ? ['y', 'Dư ' + vnd(-h.con)] : h.phai ? ['y', 'Đã đóng đủ'] : ['', ''];
         var line = function (a, b, c) { return el('div', c ? { class: c } : {}, [el('span', {}, [a]), el('b', {}, [b])]); };
+        var clv = vgkOf(h); if (!(clv && clv.cl && h.giam === clv.giam + clv.cl.du)) clv = null;   /* bé chuyển lớp giữa khoá: cột Giảm giá = buổi chưa học + học phí dư lớp cũ */
         var bt = laBt(L0()), bx = bt && btOf(h); if (bt && btChua(h)) st = ['', 'Chưa tính'];
         box.append(el('h3', {}, [bt ? '🧩 Học phí bổ trợ' : '💰 Học phí & sách', st[1] ? el('em', { class: st[0] }, [st[1]]) : null]),
-          el('div', { class: 'pkd-ln' }, [bx && bx.n ? line('Số buổi', bx.n + (bx.gia ? ' × ' + vnd(bx.gia) : '')) : null, line('Học phí', bt && btChua(h) ? 'chưa tính' : zero(h.hp)), bt ? null : line('Sách', zero(h.tl)), h.giam ? line(vgkOf(h) && vgkOf(h).tru && vgkOf(h).giam === h.giam ? 'Trừ ' + vgkOf(h).tru + ' buổi đã qua' : 'Giảm giá', '−' + vnd(h.giam)) : null, line('Phải thu', zero(h.phai), 'sum'), line('Đã thu', zero(h.da))]));
+          el('div', { class: 'pkd-ln' }, [bx && bx.n ? line('Số buổi', bx.n + (bx.gia ? ' × ' + vnd(bx.gia) : '')) : null, line('Học phí', bt && btChua(h) ? 'chưa tính' : zero(h.hp)), bt ? null : line('Sách', zero(h.tl)), clv && clv.giam ? line('Trừ ' + clv.tru + ' buổi đã qua', '−' + vnd(clv.giam)) : null, clv ? line(clv.cl.du < 0 ? 'Còn thiếu lớp ' + clv.cl.lop : 'Học phí dư lớp ' + clv.cl.lop, (clv.cl.du < 0 ? '+' : '−') + vnd(Math.abs(clv.cl.du))) : h.giam ? line(vgkOf(h) && vgkOf(h).tru && vgkOf(h).giam === h.giam ? 'Trừ ' + vgkOf(h).tru + ' buổi đã qua' : 'Giảm giá', '−' + vnd(h.giam)) : null, line('Phải thu', zero(h.phai), 'sum'), line('Đã thu', zero(h.da))]));
         if (bt && btCho(L0())) box.append(el('p', { class: 'pkc-m' }, ['🔔 Nhắc học phí sau khi lớp kết.']));
         if (TH && TH.che && !h.off && !bt) { var kg0 = TH.kg && L0() ? kgLop(L0()) : null; box.append(modeBtn(h, kg0 && kg0.d > h.dk ? kg0.d : h.dk, function () { changed = true; paint(); })); }
         var debt = D.hs.filter(function (x) { return x !== h && x.ten.trim() === h.ten.trim() && x.con > 0; });
@@ -660,11 +661,17 @@
         var from = lopOf(h.lop), pick = null, sum = el('div', { class: 'pkd-sum' }), warn = el('p', { class: 'pkc-m' });
         var pk = picker(function (L) { pick = L; show(); });
         var ok = sheet('🔁 Chuyển lớp cho ' + (nick(h.ten) || bare(h.ten)), [el('p', { class: 'pkc-m' }, ['Chọn lớp mới. Sĩ số trên Lịch dạy tự cập nhật.'])].concat(pk, [sum, warn]), 'Xác nhận chuyển lớp', 'yes', function () { return api(me({ type: 'hs_move', to: pick.id.trim() })); });
+        /* chuyển lớp giữa khoá: chọn lớp xong thì sang bảng tính học phí dư lớp cũ và học phí lớp mới (office/phieu-hp.js), lưu ở đó mới chuyển */
+        if (D.cl && window.PKHp && h.hp) {
+          ok.textContent = 'Tiếp: tính học phí'; ok.closest('dialog').querySelectorAll('.pkd-f').forEach(function (x) { x.hidden = true; x.style.display = 'none'; });
+          ok.onclick = function () { ok.closest('dialog').close(); moPhieuHp(h, { from: from, to: pick, xong: function (j) { apply(j); } }); };
+        }
         ok.disabled = true; sum.hidden = true;
         function show() {
           ok.disabled = false; sum.hidden = false; sum.textContent = '';
           var side = function (n, a, b, c) { return el('div', {}, [el('b', {}, [n]), el('small', { class: c }, [a == null ? '' : a + ' → ' + b + ' bé'])]); };
           sum.append(side(lopName(from, h.lop), from ? from.hs : null, from ? Math.max(0, from.hs - 1) : 0, 'dn'), el('span', {}, ['➜']), side(pick.lich, pick.hs, pick.hs + 1, 'up'));
+          if (D.cl && window.PKHp && h.hp) { warn.textContent = 'Bước sau: web tính học phí dư của lớp cũ, trừ các buổi lớp mới đã học và làm phiếu báo phụ huynh.'; return; }
           var a = from ? from.hp + from.tl : 0, b = pick.hp + pick.tl;
           warn.textContent = from && a !== b ? '💰 Lớp mới có học phí + tài liệu ' + vnd(b) + ' (lớp cũ ' + vnd(a) + '), nên số phải thu của bé có thể đổi theo. Tiền đã đóng vẫn giữ.' : 'Tiền đã đóng ở lớp cũ vẫn được tính cho bé.';
         }
@@ -780,13 +787,30 @@
     function vgkOf(h) { return (D && D.vgk && D.vgk[String(h.ten).trim() + '|' + String(h.lop).trim()]) || null; }
     function vgkChu(v) { return 'Vào học ' + vdate(v.ngay) + (v.tru ? ' từ buổi ' + (v.tru + 1) + ', còn học ' + (v.tong - v.tru) + '/' + v.tong + ' buổi' : ''); }
     /* 📄 phiếu thông báo học phí (office/phieu-hp.js) */
-    function moPhieuHp(h) {
+    /* giá lớp mới của bé chuyển lớp: bé đang đóng giá niêm yết thì lớp mới tính niêm yết, đang đóng ưu đãi thì tính ưu đãi; không khớp bảng giá (office/phieu.js) thì theo học phí của lớp trong file */
+    function giaCl(h, cu, moi) {
+      var G = window.PKPhieu ? PKPhieu.GIA : {}, c = function (L) { return L ? String(L.lich).toUpperCase().replace(/ [A-D]\d+$/, '') : ''; }, a = G[c(cu)], b = G[c(moi)], k = a && b ? (h.hp === a[0] ? 0 : h.hp === a[1] ? 1 : -1) : -1;
+      /* sách: cùng cấp thì bé dùng tiếp sách cũ; khác cấp thì bé chưa có sách, tính sách khoá A */
+      return { gia: b ? [b[0], +b[1] || 0] : null, hp: k >= 0 && b[k] ? b[k] : moi.hp, tl: c(cu) === c(moi) ? 0 : b ? +b[2][0] || 0 : moi.tl };
+    }
+    function moPhieuHp(h, cl) {
+      if (cl) return moChuyen(h, cl);
       var jl = null, dong = function () { var c = document.querySelector('dialog.pkd[open]'); if (jl && c && c.veLai) c.veLai(jl); };
       var L = lopOf(h.lop) || {}, v = vgkOf(h), lop = lopName(L, h.lop), g = TH && TH.kg && L.lich ? kgLop(L) : null, tu = bare(h.ten).split(' ');
-      PKHp.mo({ ten: tu.slice(tu.length > 2 ? -2 : 0).join(' '), lop: lop, cap: lop.replace(/ [A-D]\d+$/, ''), tong: (v && v.tong) || L.buoi || 30, hp: h.hp || 0, giam: h.giam || 0, tl: h.tl || 0, tru: v ? v.tru : 0, ngay: v ? v.ngay : h.dk || '', kg: g && !g.som ? g.d : L.d1 || '', nd: v ? v.nd : '',
+      PKHp.mo({ ten: v && v.cl ? tenCl(h).ten : tu.slice(tu.length > 2 ? -2 : 0).join(' '), ck: v && v.cl ? tenCl(h).ck : '', lop: lop, cap: lop.replace(/ [A-D]\d+$/, ''), tong: (v && v.tong) || L.buoi || 30, hp: h.hp || 0, giam: h.giam || 0, tl: h.tl || 0, tru: v ? v.tru : 0, ngay: v ? v.ngay : h.dk || '', kg: g && !g.som ? g.d : L.d1 || '', nd: v ? v.nd : '', cl: v && v.cl ? Object.assign({}, v.cl) : null, gia: giaCl(h, null, L.lich ? L : { lich: '', hp: 0, tl: 0 }).gia,
         dem: function (n) { return api({ type: 'vgk_dem', lop: h.lop.trim(), ngay: n }); }, ng: nguoiSua(), dong: dong,
         luu: function (o, phi) { var q = { type: 'hs_vgk', ten: h.ten, lop: h.lop, row: h.row, vao: o, phi: phi ? 1 : 0 }; if (this.ng) this.ng.add(q); return api(q); },
         xong: function (j) { D.vgk[String(h.ten).trim() + '|' + String(h.lop).trim()] = j.vgk; var no0 = h.con > 0, l = lopOf(h.lop); Object.keys(j.hs).forEach(function (k) { h[k] = j.hs[k]; }); if (l && no0 !== (h.con > 0) && !h.off) l.no = Math.max(0, l.no + (no0 ? -1 : 1)); if (opt.onData) opt.onData(D); thuCount(); jl = j; } });
+    }
+    function tenCl(h) { var t = bare(h.ten), n = nick(h.ten), w = t.split(' '); return { ten: n || w.slice(w.length > 2 ? -2 : 0).join(' '), ck: w.slice(w.length > 2 ? -2 : 0).join(' ') + (n ? ' ' + n : '') }; }
+    function moChuyen(h, m) {
+      var v = vgkOf(h), cu = m.from || {}, L = m.to, lop = lopName(L, L.id), g = giaCl(h, cu, L), id0 = h.lop.trim(), t = tenCl(h), ng = nguoiSua(), xong = 0;
+      var c = { lop: lopName(cu, h.lop), tong: (v && v.tong) || cu.buoi || 30, tru: v ? v.tru : 0, hoc: v ? v.tru : 0, hp: h.hp - h.giam + (v && v.cl ? v.cl.du : 0), no: h.con, du: 0 }; c.du = PKHp.du(c);
+      var gui = function (q) { if (ng) ng.add(q); return api(q); }, nay = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10), kg = TH && TH.kg && L.lich ? kgLop(L) : null;
+      PKHp.mo({ ten: t.ten, ck: t.ck, lop: lop, cap: lop.replace(/ [A-D]\d+$/, ''), tong: L.buoi || 30, hp: g.hp, giam: 0, tl: g.tl, tru: 0, ngay: nay, kg: kg && !kg.som ? kg.d : L.d1 || '', gia: g.gia, cl: c, nut: '✅ Chuyển lớp và lưu',
+        dem: function (n) { return api({ type: 'vgk_dem', lop: L.id.trim(), ngay: n }); }, demCu: function (n) { return api({ type: 'vgk_dem', lop: id0, ngay: n }); }, ng: ng,
+        luu: function (o, phi) { return gui(xong ? { type: 'hs_vgk', ten: h.ten, lop: h.lop, row: h.row, vao: o, phi: phi ? 1 : 0 } : { type: 'hs_move', ten: h.ten, lop: h.lop, row: h.row, to: L.id.trim(), vao: o }); },
+        xong: function (j) { D.vgk[String(j.hs.ten).trim() + '|' + String(j.hs.lop).trim()] = j.vgk; var moi = !xong; xong = 1; if (moi) m.xong(j); else { Object.keys(j.hs).forEach(function (k) { h[k] = j.hs[k]; }); if (opt.onData) opt.onData(D); thuCount(); } } });
     }
     function nutThem(L, xong, chu) {
       var b = el('button', { type: 'button', class: 'pke-add' }, [chu || (laBt(L) ? '➕ Thêm bé đang học' : '➕ Thêm học sinh')]); b.disabled = !(D.v >= 7); if (b.disabled) b.title = OLD;

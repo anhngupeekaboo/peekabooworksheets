@@ -4008,7 +4008,7 @@ function center_(d) {
     if (r[9]) vp.push({ ten: r[9], gio: admin ? money_(r[10]) : '' });
   });
   var vgk = {}; try { vgk = vgkMap_(); } catch (e) {}
-  var out = { ok: true, v: 10, vd: 1, vgk: vgk, xoa: 1, bt: btMap_(), role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
+  var out = { ok: true, v: 10, vd: 1, cl: 1, vgk: vgk, xoa: 1, bt: btMap_(), role: role, fin: admin, hs: hs, lop: lop, ct: ct, gv: gvs, vp: vp };
   if (admin) {
     var from = new Date(); from.setMonth(from.getMonth() - 13); from = Utilities.formatDate(from, TZ, 'yyyy-MM');
     /* Chấm công giáo viên: CHAM_CONG_LOG (13 tháng gần nhất) */
@@ -4454,25 +4454,35 @@ function paidFormula_(cur, row, from, to) {
   var one = function (crit) { return "SUMIFS('KHOAN THU'!F:F;'KHOAN THU'!C:C;C" + row + ";'KHOAN THU'!D:D;" + crit + ')'; };
   return '=' + [one('H' + row)].concat(prev.map(function (x) { return one('"' + x.replace(/"/g, '""') + '"'); })).join('+');
 }
+/* d.vao (chuyển giữa khoá): học phí lớp mới, buổi trừ, sách và học phí dư lớp cũ do bảng tính gửi lên. Học phí dư vào cột Giảm giá nên "Đã thu" chỉ còn tính tiền đóng cho lớp mới,
+   không cộng tiền lớp cũ nữa (tránh tính hai lần). KHOAN THU giữ nguyên. Không có d.vao thì chạy như trước. */
 function hsMove_(d) {
-  var to = String(d.to || '').trim();
-  return hsWrite_(d, 'Chuyển lớp', function (sh, row, old, st) {
+  var to = String(d.to || '').trim(), vao = d.vao ? vgkO_(d.vao) : null;
+  if (vao && vao.error) return { ok: false, error: vao.error }; if (d.vao && !vao.cl) return { ok: false, error: 'Thiếu số buổi của lớp cũ.' };
+  var ra = hsWrite_(d, 'Chuyển lớp', function (sh, row, old, st) {
     var from = old.lop.trim();
     if (old.off) return { error: 'Bé đang nghỉ học. Bấm Học lại trước khi chuyển lớp.' };
     if (!to || to === from) return { error: 'Chưa chọn lớp mới.' };
     if (String(st[to] || '').toUpperCase() !== 'NOT') return { error: 'Lớp mới không còn mở trong DS CHUONG TRINH.' };
     var a = sh.getRange(2, 3, sh.getLastRow() - 1, 6).getDisplayValues(), me = vnKey_(old.ten);
     if (a.some(function (r) { return r[5].trim() === to && vnKey_(r[0]) === me; })) return { error: 'Bé đã có tên trong lớp này rồi.' };
+    if (vao && vao.cl.no !== old.con) return { error: 'Học phí lớp cũ của bé vừa thay đổi. Tải lại trang rồi thử lại nhé.' };
     var paid = sh.getRange(row, 14).getFormula();
-    if (/KHOAN THU/.test(paid)) sh.getRange(row, 14).setFormula(paidFormula_(paid, row, from, to));
+    if (vao) {   /* bé từng đóng tiền ở chính lớp này rồi quay lại: khoản cũ đã nằm trong học phí dư */
+      var daCu = thuRows_(sh.getParent()).reduce(function (t, r) { return hsKk_(r[2]) === hsKk_(old.ten) && r[3].trim() === to ? t + money_(r[5]) : t; }, 0);
+      sh.getRange(row, 14).setFormula(feeFormula_(row)[14] + (daCu ? '-' + daCu : ''));
+    } else if (/KHOAN THU/.test(paid)) sh.getRange(row, 14).setFormula(paidFormula_(paid, row, from, to));
     sh.getRange(row, 8).setValue(to);
     /* cột tra theo lớp (giáo viên, tình trạng, chương trình) đang trống hoặc gõ tay thì đặt lại công thức cho khỏi còn thông tin lớp cũ */
     [[9, 9], [16, 10], [17, 2]].forEach(function (c) {
       var r = sh.getRange(row, c[0]); if (!r.getFormula()) r.setFormula("=IFERROR(VLOOKUP(H" + row + ";'DS CHUONG TRINH'!A:K;" + c[1] + ';0);"")');
     });
-    try { var che = cheMap_()[clean_(old.ten, 120) + '|' + clean_(from, 80)]; if (che) cheAdd_(clean_(d.gv, 60), clean_(old.ten, 120), to, che); } catch (e) {}   /* đang thu theo tháng thì sang lớp mới vẫn thu theo tháng */
+    try { var che = cheMap_()[clean_(old.ten, 120) + '|' + clean_(from, 80)]; if (che) cheAdd_(clean_(d.gv, 60), clean_(old.ten, 120), to, vao ? { n: che.n, tu: vao.ngay } : che); } catch (e) {}   /* đang thu theo tháng thì sang lớp mới vẫn thu theo tháng */
+    if (vao) { vgkPhi_(sh, row, vao); vgkLuu_(clean_(d.gv, 60), old.ten, to, vao); }
     return { from: from, to: to };
   });
+  if (ra.ok && vao) ra.vgk = vao;
+  return ra;
 }
 /* Lý do nghỉ học: mỗi lần cho nghỉ ghi 1 dòng ở tab riêng của file kết quả, dòng dưới cùng của bé trong lớp đó là lý do đang hiện trên web */
 var NGHI_TAB = '⏸️ Lý do nghỉ học', NGHI_HEAD = ['Lúc', 'Tài khoản', 'Họ tên', 'Mã lớp', 'Lý do'];
@@ -4600,14 +4610,15 @@ function thuMoi_(ss) {
 /* ===== 📥 Bé vào lớp giữa khoá =====
    vgk_dem: đếm trên lịch dạy số buổi lớp đã học trước ngày bé vào. hs_vgk (và hs_new kèm vao): trừ học phí các buổi đó vào cột Giảm giá của DS HS,
    lưu ngày vào, số buổi trừ và chữ của phiếu thông báo vào tab VGK_TAB; mỗi lần lưu thêm một dòng, dòng cuối là bản đang dùng. */
-var VGK_TAB = '📥 Vào giữa khoá', VGK_HEAD = ['Lúc', 'Tài khoản', 'Họ tên', 'Mã lớp', 'Ngày vào', 'Số buổi trừ', 'Tổng buổi', 'Học phí', 'Trừ học phí', 'Tài liệu', 'Phiếu đã sửa'];
+var VGK_TAB = '📥 Vào giữa khoá', VGK_HEAD = ['Lúc', 'Tài khoản', 'Họ tên', 'Mã lớp', 'Ngày vào', 'Số buổi trừ', 'Tổng buổi', 'Học phí', 'Trừ học phí', 'Tài liệu', 'Phiếu đã sửa', 'Lớp cũ', 'Tổng buổi lớp cũ', 'Vào lớp cũ sau buổi', 'Lớp cũ đã học', 'Học phí lớp cũ', 'Còn nợ lớp cũ', 'Học phí dư'];
 function vgkDem_(d) {
   var err = thuStaff_(d); if (err) return { ok: false, error: err };
   var ma = String(d.lop || '').trim(), ngay = day_(d.ngay), ten = dsLop_(ma); if (!ma || !ngay) return { ok: false, error: 'Chọn lớp và ngày vào trước nhé.' };
   var book = SpreadsheetApp.openById(SCHED_ID), t0 = ngay.getFullYear() * 12 + ngay.getMonth(), D = []; BS_ = [];
   try {
     for (var k = -7; k <= 1; k++) { var y = Math.floor((t0 + k) / 12), m = (t0 + k) % 12 + 1, sh = book.getSheetByName(lichTabName_(y, m)); if (sh) parseSchedule_(sh.getDataRange().getDisplayValues(), y, m, {}); }
-    D = BS_.filter(function (x) { return sameClass_(x[0], ten); }).sort(function (a, b) { return a[1] - b[1]; });
+    D = BS_.filter(function (x) { return fbKey_(x[0]) === fbKey_(ten); }); if (!D.length) D = BS_.filter(function (x) { return sameClass_(x[0], ten); });
+    D.sort(function (a, b) { return a[1] - b[1]; });
   } finally { BS_ = null; }
   if (!D.length) return { ok: true, tru: null };
   var sau = D.filter(function (x) { return x[1] >= +ngay; })[0], truoc = D.filter(function (x) { return x[1] < +ngay; }).pop(), kg = D.filter(function (x) { return x[2] === 1 && x[1] <= +ngay; }).pop();
@@ -4618,7 +4629,14 @@ function vgkO_(v) {
   if (!day_(o.ngay)) return { error: 'Ngày vào học chưa đúng.' };
   if (!(o.tong > 0 && o.tong <= 200) || !(o.tru >= 0 && o.tru < o.tong)) return { error: 'Số buổi trừ chưa đúng.' };
   if (!(o.hp >= 0 && o.hp <= 50000000) || !(o.giam >= 0 && o.giam <= o.hp) || !(o.tl >= 0 && o.tl <= 50000000)) return { error: 'Học phí, tiền trừ hoặc tài liệu chưa đúng.' };
+  if (v.cl) { o.cl = vgkCl_(v.cl); if (!o.cl) return { error: 'Số buổi hoặc học phí dư của lớp cũ chưa đúng.' }; }
   return o;
+}
+/* phần lớp cũ của bé chuyển lớp giữa khoá (office/phieu-hp.js): hp = học phí bé phải đóng ở lớp cũ, không tính sách; no, du âm được (đóng thừa, còn thiếu) */
+function vgkCl_(c) {
+  var so = function (x, am) { return /^-?\d{1,9}$/.test(String(x == null ? '' : x).trim()) && Math.abs(+x) <= 50000000 && (am || +x >= 0) ? +x : NaN; };
+  var o = { lop: clean_(c.lop, 80), tong: so(c.tong), tru: so(c.tru), hoc: so(c.hoc), hp: Math.round(+c.hp), no: so(c.no, 1), du: so(c.du, 1) };
+  return o.lop && o.tong > 0 && o.tong <= 200 && o.tru >= 0 && o.hoc >= 0 && o.hoc <= o.tong && Math.abs(o.hp) <= 50000000 && o.no === o.no && o.du === o.du ? o : null;
 }
 function vgkLuu_(gv, ten, lop, o) {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(VGK_TAB);
@@ -4626,10 +4644,14 @@ function vgkLuu_(gv, ten, lop, o) {
     sh = ss.insertSheet(VGK_TAB, ss.getNumSheets()); ['A:A', 'E:E', 'K:K'].forEach(function (c) { sh.getRange(c).setNumberFormat('@'); });
     sh.getRange(1, 1, 1, VGK_HEAD.length).setValues([VGK_HEAD]).setFontWeight('bold').setBackground('#FFDF5A'); sh.setFrozenRows(1);
   }
-  sh.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), gv, clean_(ten, 120), clean_(lop, 80), o.ngay, o.tru, o.tong, o.hp, o.giam, o.tl, /^[=+@-]/.test(o.nd) ? ' ' + o.nd : o.nd]);
+  if (!sh.getRange(1, 12).getDisplayValue()) sh.getRange(1, 1, 1, VGK_HEAD.length).setValues([VGK_HEAD]).setFontWeight('bold').setBackground('#FFDF5A');   /* tab tạo trước khi có phần lớp cũ */
+  var c = o.cl;
+  sh.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm'), gv, clean_(ten, 120), clean_(lop, 80), o.ngay, o.tru, o.tong, o.hp, o.giam, o.tl, /^[=+@-]/.test(o.nd) ? ' ' + o.nd : o.nd].concat(c ? [c.lop, c.tong, c.tru, c.hoc, c.hp, c.no, c.du] : ['', '', '', '', '', '', '']));
 }
 function vgkMap_() {
-  var m = {}; rowsOf_(SpreadsheetApp.getActiveSpreadsheet(), VGK_TAB, 11, 2).forEach(function (r) { if (r[2]) m[r[2] + '|' + r[3]] = { ngay: r[4], tru: +r[5], tong: +r[6], hp: money_(r[7]), giam: money_(r[8]), tl: money_(r[9]), nd: r[10] }; });
+  var m = {}; rowsOf_(SpreadsheetApp.getActiveSpreadsheet(), VGK_TAB, 18, 2).forEach(function (r) {
+    if (r[2]) m[r[2] + '|' + r[3]] = { ngay: r[4], tru: +r[5], tong: +r[6], hp: money_(r[7]), giam: money_(r[8]), tl: money_(r[9]), nd: r[10], cl: r[11] ? { lop: r[11], tong: +r[12], tru: +r[13], hoc: +r[14], hp: money_(r[15]), no: money_(r[16]), du: money_(r[17]) } : undefined };
+  });
   return m;
 }
 /* phi: ghi số tiền trừ và tài liệu vào DS HS; không có phi thì chỉ lưu phiếu */
@@ -4643,7 +4665,8 @@ function hsVgk_(d) {
   if (r.ok) r.vgk = o; return r;
 }
 function vgkPhi_(sh, row, o) {
-  var F = feeFormula_(row); sh.getRange(row, 11).setValue(o.giam); sh.getRange(row, 12).setValue(o.tl);
+  var F = feeFormula_(row); if (o.cl) sh.getRange(row, 10).setValue(o.hp);
+  sh.getRange(row, 11).setValue(o.giam + (o.cl ? o.cl.du : 0)); sh.getRange(row, 12).setValue(o.tl);
   [13, 15].forEach(function (c) { var r = sh.getRange(row, c); if (!r.getFormula()) r.setFormula(F[c]); });
 }
 function thuHp_(d) {
