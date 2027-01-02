@@ -25,15 +25,17 @@ CHARTS = {
             T('Average time with a screen in bed (minutes per night)', ['2010', '2025'], ['Teenagers', 15, 70], ['Students', 30, 65], ['Parents', 10, 35], ['Pensioners', 5, 15])),
  'clinic': M(G('How patients in Holmby contacted their doctor (%)', ['In person', 'By phone', 'Online'], ('2010', [74, 24, 2]), ('2025', [41, 28, 31])),
              T('Average waiting time for an appointment (days)', ['2010', '2025'], ['In person', 6, 9], ['By phone', 3, 4], ['Online', 2, 1])),
+ 'lunch': M(G('Employees in Holmby who go for a walk in their lunch break (%)', ['Office workers', 'Teachers', 'Shop staff', 'Drivers'], ('2005', [12, 20, 15, 30]), ('2025', [38, 24, 33, 11])),
+             T('Average length of the lunch break (minutes)', ['2005', '2025'], ['Office workers', 30, 45], ['Teachers', 35, 36], ['Shop staff', 25, 40], ['Drivers', 50, 20])),
  'cars': L('The most popular colours of new cars in Norland, 1995–2025 (%)', [1995, 2005, 2015, 2025],
            ('White', [12, 10, 28, 36]), ('Silver or grey', [20, 42, 33, 30]), ('Red', [30, 16, 10, 8]), ('Blue', [24, 18, 14, 11])),
 }
 UNITS = {1: (25, 'Getting higher qualifications'), 6: (26, 'Colour my world'), 11: ('25 + 26', 'Review'), 13: (27, 'A healthy life'), 18: (28, 'Art and the artist'), 23: ('27 + 28', 'Review'), 25: (29, 'Cities on the move'), 30: (30, 'Law and order'), 35: ('25 – 30', 'Final test')}
-LABEL = {25: 'Task 1 · Line graphs over time', 26: 'Task 2 · How true is this statement?', 27: 'Task 1 · A chart and a table together'}
+LABEL = {25: 'Task 1 · Line graphs over time', 26: 'Task 2 · How true is this statement?', 27: 'Task 1 · A chart and a table together', 28: 'Task 2 · To what extent do you agree?'}
 SKIP = set()
 _l = lambda d, n: f'/ielts-listening-dang-{d}/bai-{n}/'
 _r = lambda n: f'/ielts-reading/bai-{n}/'
 _c = lambda s: f'/ielts-cambridge/{s}/'
 F = '/ielts-listening-full/'
 EXTRA = {1: [_l(2, 20)], 2: [_l(2, 31)], 3: [_c('c10t2p2')], 4: [_c('c13t1p2')], 5: [_l(6, 4)],
-         6: [_l(4, 11)], 7: [_l(2, 9)], 8: [_c('c10t3p2')], 9: [_r(39)], 10: [_l(3, 17)], 11: [_c('c14t3p1')], 12: [_l(2, 21)], 13: [_r(5)], 14: [_l(2, 24)], 15: [_c('c14t4p1')], 16: [_r(31)], 17: [_l(2, 3)]}
+         6: [_l(4, 11)], 7: [_l(2, 9)], 8: [_c('c10t3p2')], 9: [_r(39)], 10: [_l(3, 17)], 11: [_c('c14t3p1')], 12: [_l(2, 21)], 13: [_r(5)], 14: [_l(2, 24)], 15: [_c('c14t4p1')], 16: [_r(31)], 17: [_l(2, 3)], 18: [_c('c11t2p3')], 19: [_l(4, 5)], 20: [_c('c13t1p3')], 21: [_r(47)], 22: [_l(4, 10)], 23: [_c('c10t2p3')], 24: [_l(4, 8)]}

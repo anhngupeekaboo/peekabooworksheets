@@ -90,6 +90,7 @@ def _block(head, lines, C, w):
         b.update(title=a[0], points=[]); x = {}
         for l in lines:
             q, _, v = l.partition(' ')
+            if 'sample' in b and q not in ('S', 'P', 'L') or q not in ('S', 'P', 'L', *'AIME'): b['sample'] += '\n' + l; continue   # đoạn 2, 3… của bài mẫu
             if q == 'P': p, _, i = v.partition(' :: '); b['points'].append((p, IDEA(i)))
             elif q == 'L': b['last'] = v
             elif q == 'S': b['sample'] = b['sample'] + '\n' + v if 'sample' in b else v

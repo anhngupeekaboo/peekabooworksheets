@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IPA = json.load(open(os.path.join(HERE, '..', '..', 'theme', 'fc', 'ipa.json'), encoding='utf-8')); IPA.setdefault('council', '/ˈkaʊnsl/')
 for _l in open(os.path.join(HERE, 'bvn_ipa.txt'), encoding='utf-8'):   # phiên âm thêm cho từ chưa có trong kho thẻ từ
     _w, _i = _l.split(None, 1); IPA.setdefault(_w, '/' + _i.strip() + '/')
-for _w, _i in {'cut down': 'kʌt ˈdaʊn', 'for good': 'fə ˈɡʊd', 'stretch out': 'ˌstretʃ ˈaʊt', 'on board': 'ɒn ˈbɔːd', 'walking stick': 'ˈwɔːkɪŋ stɪk', 'in charge': 'ɪn ˈtʃɑːdʒ', 'on strike': 'ɒn ˈstraɪk', 'take apart': 'teɪk əˈpɑːt', 'fill in': 'fɪl ˈɪn', 'split up': 'splɪt ˈʌp', 'knock off': 'nɒk ˈɒf', 'inside out': 'ˌɪnsaɪd ˈaʊt', 'mix up': 'mɪks ˈʌp', 'turn out': 'tɜːn ˈaʊt', 'out of date': 'aʊt əv ˈdeɪt', 'in theory': 'ɪn ˈθɪəri', 'fairy tale': 'ˈfeəri teɪl', 'switch on': 'swɪtʃ ˈɒn', 'short cut': 'ˈʃɔːt kʌt', 'belong to': 'bɪˈlɒŋ tə', 'shake hands': 'ʃeɪk ˈhændz', 'by heart': 'baɪ ˈhɑːt', 'vacuum cleaner': 'ˈvækjuəm kliːnə', 'share out':'ʃeər ˈaʊt','worn out':'wɔːn ˈaʊt','hardly ever': 'ˌhɑːdli ˈevə', 'run out': 'rʌn ˈaʊt', 'apart from': 'əˈpɑːt frəm'}.items(): IPA.setdefault(_w, '/' + _i + '/')
+for _w, _i in {'come off': 'ˌkʌm ˈɒf', 'flea market': 'ˈfliː mɑːkɪt', 'turn down': 'ˌtɜːn ˈdaʊn', 'have no intention of': 'hæv ˌnəʊ ɪnˈtenʃn əv', 'spread out': 'ˌspred ˈaʊt', 'fall in love with': 'ˌfɔːl ɪn ˈlʌv wɪð', 'out of fashion': 'ˌaʊt əv ˈfæʃn', 'keep your word': 'ˌkiːp jɔː ˈwɜːd', 'cut down': 'kʌt ˈdaʊn', 'for good': 'fə ˈɡʊd', 'stretch out': 'ˌstretʃ ˈaʊt', 'on board': 'ɒn ˈbɔːd', 'walking stick': 'ˈwɔːkɪŋ stɪk', 'in charge': 'ɪn ˈtʃɑːdʒ', 'on strike': 'ɒn ˈstraɪk', 'take apart': 'teɪk əˈpɑːt', 'fill in': 'fɪl ˈɪn', 'split up': 'splɪt ˈʌp', 'knock off': 'nɒk ˈɒf', 'inside out': 'ˌɪnsaɪd ˈaʊt', 'mix up': 'mɪks ˈʌp', 'turn out': 'tɜːn ˈaʊt', 'out of date': 'aʊt əv ˈdeɪt', 'in theory': 'ɪn ˈθɪəri', 'fairy tale': 'ˈfeəri teɪl', 'switch on': 'swɪtʃ ˈɒn', 'short cut': 'ˈʃɔːt kʌt', 'belong to': 'bɪˈlɒŋ tə', 'shake hands': 'ʃeɪk ˈhændz', 'by heart': 'baɪ ˈhɑːt', 'vacuum cleaner': 'ˈvækjuəm kliːnə', 'share out':'ʃeər ˈaʊt','worn out':'wɔːn ˈaʊt','hardly ever': 'ˌhɑːdli ˈevə', 'run out': 'rʌn ˈaʊt', 'apart from': 'əˈpɑːt frəm'}.items(): IPA.setdefault(_w, '/' + _i + '/')
 e, J = html.escape, lambda x: json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 rub = lambda t: f'<div class="rub"><p>{t}</p></div>'
 
@@ -128,7 +128,9 @@ DE = {4: {1: ('R', 'How baby talk gives infant brains a boost', 'cambridge/c13t3
           6: ('L', 'Air conditioning', 'listening-dang-4/bai-11'), 7: ('L', 'Apartments', 'listening-dang-2/bai-9'), 8: ('R', 'Autumn leaves', 'cambridge/c10t3p2'), 9: ('R', 'Light exposure', 'reading/bai-39'), 10: ('L', 'Linguistic studies', 'listening-dang-3/bai-17'),
           11: ('R', 'The concept of intelligence', 'cambridge/c14t3p1'), 12: ('L', 'The history of the pencil', 'listening-dang-2/bai-21'),
           13: ('R', 'Aspirin', 'reading/bai-5'), 14: ('L', 'Mindfulness', 'listening-dang-2/bai-24'), 15: ('R', 'The secret of staying young', 'cambridge/c14t4p1'),
-          16: ('R', 'Mental health', 'reading/bai-31'), 17: ('L', 'Health club customer research', 'listening-dang-2/bai-3')}}
+          16: ('R', 'Mental health', 'reading/bai-31'), 17: ('L', 'Health club customer research', 'listening-dang-2/bai-3'),
+          18: ('R', 'Neuroaesthetics', 'cambridge/c11t2p3'), 19: ('L', 'Children’s literature', 'listening-dang-4/bai-5'), 20: ('R', 'Artificial artists', 'cambridge/c13t1p3'),
+          21: ('R', 'Prehistoric cave art', 'reading/bai-47'), 22: ('L', 'An advertising conference', 'listening-dang-4/bai-10')}}
 _kho = {x['p'].replace('/ielts-', '', 1).strip('/'): x for x in json.load(open(os.path.join(HERE, 'kho.json'), encoding='utf-8'))}
 for _k in DE:
     for _n, (_c, _t, _u) in DE[_k].items(): assert _kho[_u]['k'] == _c, (_k, _n, _u)
