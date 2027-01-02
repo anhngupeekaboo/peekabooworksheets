@@ -1,0 +1,190 @@
+=== 23
+--- gram The observatory toolbox | Predictions, spotlights and short clauses · 12 questions | There’s every chance that you’ll enjoy this page. In all likelihood, you’ll make two mistakes. Prove me wrong!
+R How sure are you? | **bound to** 95% · **likely to** 75% · **may well** 60% · **unlikely to** 20% | The birds **are bound to** return in spring.
+R Look back from the future | **By 2050**, … **will have** + V3 | By 2050, the lake **will have disappeared**.
+R Turn the spotlight on | **What** … **is** … · **It was** … **who / that** … · **do / did** + V | **What** I miss **is** the silence.
+R Short clauses | **V-ing** (active) · **V3** (passive) · **Having** + V3 (earlier) | **Seen** from above, the island is tiny.
+The ice is ___ to melt if it gets any warmer. :: bound|unlike|probable :: <b>bound to</b>: chắc chắn sẽ.
+By the end of May, the whales will have [[left]] the bay. (leave) :: By …: <b>will have + V3</b>.
+It [[may]] well rain tonight, so take the small tent. (possible, 60%) :: <b>may well</b>: rất có thể.
+___ the scientists need is more time. :: What|That|It :: <b>What</b> … is: nhấn mạnh.
+It was a schoolboy [[who|that]] found the meteorite. :: It was … <b>who</b>.
+She [[does]] know the answer. She’s just shy. (emphasis) :: <b>does</b> + V: nhấn mạnh.
+___ by the noise, the deer ran away. :: Startled|Startling|Startle :: Con nai bị giật mình: <b>V3</b>.
+Having [[waited]] for nine hours, he finally saw the eagle. (wait) :: <b>Having + V3</b>.
+Find the mistake: “Looking through the telescope, the Moon seemed huge.” :: Looking|seemed|huge :: Mặt trăng không nhìn: sai chủ ngữ của <b>Looking</b>.
+Find the mistake: “There’s little prospect from finding life there.” :: from|little|life :: prospect <b>of</b>.
+~It was the silence that surprised her most. :: It was … that.
+~Not knowing the way, they followed the stars. :: Not + V-ing.
+--- build Build your writing – What’s that bird called? | Step 2: sentences · Step 3: two short paragraphs | 📝 “Many people today cannot name the birds and trees around them. Why is this the case? Does it matter?” You only write the two body paragraphs. And no, “bird” isn’t the name of a bird!
+Which sentence opens the first body paragraph? :: One reason is that few of us grow up close to fields and forests.|Birds have names, and so do trees, flowers and people.|Yes, it matters a lot, and here are my reasons. :: Thân bài 1 trả lời câu hỏi Why.
+Children know the names of things [[that|which]] are useful in their daily life. :: Mệnh đề quan hệ chỉ vật: that, which.
+Which sentence holds hands with this one? “Many parents don’t know the names, either.” :: As a result, there’s nobody at home who could teach them.|Secondly, there are many trees in the park near my school.|I have two parents. :: As a result nối ý cha mẹ không biết.
+An app can name a flower in a second, [[which]] makes it unnecessary to remember anything. :: Thay cho cả câu: <b>which</b>.
+Which sentence leads to the second question? :: Whether this matters is another question.|That was the first question, and now I’m tired.|In conclusion, names are important. :: Whether … is another question.
+In my view, it matters a great [[deal]]. (d…) :: a great deal: rất nhiều.
+We rarely protect ___ we can’t name. :: what|that|whose :: what: điều mà.
+Opponents argue that names are only words. This overlooks the [[fact]] that a name makes us look more closely. (f…) :: This overlooks the fact that.
+Find the mistake: “Having learned the name of a tree, it becomes a friend.” :: Having learned|name|friend :: Cái cây không học: sai chủ ngữ.
+~What we can name, we are more likely to protect. :: be likely to.
+~It is curiosity that makes the difference. :: It is … that.
+--- cloze Step 3 | Put the two paragraphs together · 12 gaps
+One [[reason]] is that few of us grow up close to fields and forests. We learn the names of the things [[that|which]] we use every day, such as apps and snacks. My cousin can tell fourteen kinds of crisps apart, but to him, every tree is “a tree”. [[Another]] reason is that many parents don’t know the names, [[either]]. As a [[result]], there’s nobody at home who could teach them. [[Whether]] this matters is another question.
+In my [[view]], it matters a great deal. [[What]] we can’t name, we hardly notice, and what we don’t notice, we won’t miss. When the old lime tree in our street was cut down, nobody protested except my neighbour, who’d known its name for sixty years. Opponents [[argue]] that names are only words and that an app can find them within seconds. This [[overlooks]] the fact that an app only answers if somebody asks. It is [[curiosity]] that makes us look up, and a name is often where it [[begins]].
+--- lnew The post office at the end of the world | Note completion · 10 questions | One thousand penguins, five colleagues and no shower. Nina has spent five months in the strangest post office on Earth. Listen once!
+rub Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post Would you like to work there for five months? What would you miss most?
+---
+H Nina’s job in Antarctica
+N Before that, she used to work in a [[bank]]. :: trước đó chị làm ở <b>bank</b>, ngân hàng.
+N The five members of the team share one [[bedroom]]. :: cả năm người ngủ chung một <b>bedroom</b>.
+N They can only have a shower on a [[ship]]. :: chỉ được tắm khi có <b>ship</b> ghé qua.
+N What she missed most was fresh [[salad]]. :: đồ ăn toàn đồ hộp nên chị thèm <b>salad</b> tươi.
+H The penguins
+N The first thing that new arrivals notice is the [[smell]]. :: ấn tượng đầu tiên là <b>smell</b>, mùi.
+N They steal [[stones|stone]] from each other’s nests. :: chim cánh cụt ăn trộm <b>stones</b> của nhau.
+N Part of her job was to count the [[eggs|egg]]. :: một phần việc là đếm <b>eggs</b>, trứng.
+H The post
+N number of postcards in one season: up to [[80,000|80000|eighty thousand]] :: một mùa có tới <b>80.000</b> bưu thiếp.
+N The postcards take several [[weeks|week]] to arrive. :: bưu thiếp đi mất nhiều <b>weeks</b>, tuần.
+N Nina’s favourite postcard was addressed to a [[cat]]. :: tấm chị thích nhất gửi cho một con <b>cat</b>.
+---
+Oliver: Good evening, and welcome to “Jobs You’ve Never Dreamed Of”. My guest tonight has just come back from a very small island in Antarctica. Nina, you look wonderful.
+Nina: Thank you, Oliver. I’ve had nine showers since Monday.
+Oliver: We’ll come to that. You’ve been working in a post office down there. Have you always been a postwoman?
+Nina: Oh no. I used to sit in a bank, behind thick glass. One day, I read that they were looking for people who could sell stamps, repair a roof and live with penguins. I thought, well, I can count.
+Oliver: And off you went, for five months. Who else was there?
+Nina: There are five of us in the team, and there’s one bedroom. So you’d better like each other. By Christmas, I knew who talked in their sleep, and about what.
+Oliver: Is it as cold as I imagine?
+Nina: It’s summer when we’re there, so most days are around zero. But then there’s a blizzard, and you can’t see your own boots. What’s harder is that there’s no running water. We melt snow for the tea, and that’s it.
+Oliver: So how do you wash?
+Nina: You wait for a ship. When the tourists come to visit us, the captain sometimes invites us on board, and then we’re allowed to use the showers. I’ve never seen grown men run so fast.
+Oliver: What did you miss most? Your friends? The Internet?
+Nina: To be honest, it was salad. Everything we eat is canned or dried. Once, a cook from one of the ships gave me a cucumber, and I nearly cried.
+Oliver: Now, tell us about your neighbours. I’m told there are more than a thousand of them.
+Nina: And you smell them before you see them. In the pictures, they’re always so clean and elegant. Nobody tells you how smelly they are. After a week, you don’t notice it any more, but the people on the ships do.
+Oliver: Are they friendly?
+Nina: They’re not interested in us at all. They’re busy stealing. They build their nests out of stones, you see, and a good pebble is worth a lot. So one of them goes shopping, and while he’s away, his neighbour helps himself. It goes on like that all day.
+Oliver: It sounds like my office. Are you allowed to touch them?
+Nina: Never. We have to keep our distance, and if one of them sits down on the doorstep, we wait. But scientists want to know how they’re doing, so once a season, we walk around and count the eggs, and later the chicks. It’s the nicest chore in the world, unless one of them decides to peck your knee.
+Oliver: And what about the post? Who on earth sends a letter from there?
+Nina: Every single visitor! We get up to eighty thousand postcards in one season. Each of them needs a stamp, and then it gets our postmark, by hand. At night, I heard the noise in my dreams: bang, bang, bang.
+Oliver: How long does it take until they arrive?
+Nina: Several weeks. They travel on a ship first, and then by plane to England, and from there, they go out into the world. Most people are back home long before their own postcards.
+Oliver: I suppose you’re not allowed to read them.
+Nina: Of course not. But if you’ve got eighty thousand of them in your hands, you can’t help seeing a word or two. My favourite one was addressed to a cat in Scotland. It said, “They’re all wearing suits. You’d hate it here.”
+Oliver: Would you do it again?
+Nina: Tomorrow! But this time, I’ll take some seeds with me, for the windowsill.
+Oliver: Nina, thank you very much. And please help yourself to the salad.
+--- lex
+blizzard | noun | a storm with a lot of snow and strong wind | bão tuyết | a heavy snowstorm | The [[blizzard]] lasted for two days, and so did our card game.
+canned | adjective | sold in a closed metal container | (đồ ăn) đóng hộp | food in a metal box is like this | We had [[canned]] beans for breakfast, lunch and dinner.
+pebble | noun | a small, smooth, round stone | viên sỏi | a small round stone | There’s a [[pebble]] in my shoe.
+smelly | adjective | having a bad smell | có mùi hôi | it isn’t nice for your nose | Who has left these [[smelly]] socks on the sofa?
+peck | verb | (of birds) to bite or hit something with the beak | mổ | birds do it with their beaks | The goose tried to [[peck]] the postman again.
+chore | noun | a small, regular job that you have to do, often in the house | việc vặt phải làm đều đặn | washing up is one | Cleaning the fish tank is my least favourite [[chore]].
+postmark | noun | the mark on a letter that shows where and when it was sent | dấu bưu điện | it’s printed over a stamp | The [[postmark]] shows that the letter is from 1932.
+postcard | noun | a card with a picture that you send from your holidays | bưu thiếp | you write it on holiday | He sent me a [[postcard]] with a picture of his hotel bed.
+windowsill | noun | the narrow shelf below a window | bậu cửa sổ | flower pots stand on it | Our cat spends the whole day on the [[windowsill]].
+cucumber | noun | a long green vegetable that you eat in a salad | quả dưa leo | a long green vegetable | Put some [[cucumber]] into the salad, please.
+--- lmiss
+Gap 1 – “she used to work in a ___” :: a place where people work|a kind of animal|a number of years :: work in a + nơi chốn.
+Gap 2 – “share one ___”. “One” tells you that the word is ___. :: singular|plural|an adjective :: one + danh từ số ít.
+Gap 3 – You hear “You wait for a ship.” What was the question before it? :: How do you wash?|How do you travel?|What do you miss? :: Câu hỏi dẫn tới đáp án.
+Gap 4 – The presenter says, “Your friends? The Internet?” These words are ___. :: only guesses|the correct answers|places :: Người dẫn chỉ đoán.
+Gap 5 – “The first thing that new arrivals notice is the ___” :: a noun|a past verb|an adverb :: the + danh từ.
+Gap 7 – She counts two things: first the eggs, and later the chicks. The notes want ___. :: the word that fits ONE gap, and the first one is fine|both words with “and”|a third word :: Chỉ viết một từ.
+Gap 8 – You hear “more than a thousand” and “eighty thousand”. Which one belongs to the postcards? :: eighty thousand|more than a thousand|neither of them :: Một nghìn là số chim.
+Gap 10 – “addressed to a ___” :: a person or an animal|a colour|a country :: address to + người nhận.
+--- lseg
+2 :: Why does Oliver ask about her earlier life? :: He wonders how she got this job.|He’d like to buy some stamps from her.|He’s looking for a new job himself. :: Have you always been a postwoman?
+5 :: What does she know about her colleagues? :: what they say at night|how much money they earn|who stole her food :: I knew who talked in their sleep.
+7 :: What is worse than the cold? :: There’s hardly any water.|There are no boots.|There’s no tea. :: there’s no running water.
+9 :: Why did the men run so fast? :: They wanted a shower.|They were afraid of the captain.|The ship was leaving. :: we’re allowed to use the showers.
+11 :: How did she feel about the cucumber? :: It made her very happy.|It tasted of old fish.|It made her feel ill. :: I nearly cried.
+15 :: What happens while a penguin is looking for stones? :: Another one takes some of his.|Somebody eats one of his eggs.|The tourists take photos. :: his neighbour helps himself.
+17 :: What do they do if a penguin blocks the door? :: They’re patient.|They carry it away.|They climb through the window. :: we wait.
+23 :: What did the sender think about the penguins? :: They’re dressed for the office.|They look like cats in the snow.|They hate visitors. :: They’re all wearing suits.
+--- ldic
+Nina :: I’ve had nine [[showers]] since Monday.
+Nina :: So you’d better [[like]] each other.
+Nina :: We melt [[snow]] for the tea, and that’s it.
+Nina :: I’ve never seen grown men run so [[fast]].
+Nina :: And you smell them [[before]] you see them.
+Nina :: They’re not [[interested]] in us at all.
+Nina :: Each of them needs a [[stamp]], and then it gets our postmark, by hand.
+Nina :: Most people are back [[home]] long before their own postcards.
+
+=== 24
+--- gram Ten mistakes in the dark | Groups, figures and clauses · 12 questions | The test is over, and it’s dark outside. But twelve little mistakes are sitting in the bushes, and their eyes are glowing!
+R Who belongs together? | **all of which** · **both of which** · **with the exception of** · **the same was true of** | Three sports, **all of which** are cheap, became popular.
+R Round it, but say so | **just under** · **just over** · **nearly** · **roughly** · **well over** | **Just under** half of them came by bus.
+R Verbs and their friends | result **in** · result **from** · prevent … **from** · provide … **with** · contribute **to** | Bright lamps **contribute to** the problem.
+R Words for a good argument | **allocate** funds **to** · **vital** · **beneficial** · **overlook the fact that** | Dark skies are **vital** to many animals.
+Three hobbies, all of [[which]] need patience, have become popular. :: all of <b>which</b>.
+47% is ___ half. :: just under|just over|well over :: 47 nhỏ hơn 50 một chút: <b>just under</b>.
+The figure for picnics fell ___ 27 percentage points. :: by|to|at :: fall <b>by</b>: mức giảm.
+The same was true ___ fishing. :: of|for|with :: The same was true <b>of</b>.
+All the figures rose, with the [[exception]] of camping. (EXCEPT) :: with the <b>exception</b> of.
+Too much light can [[prevent]] birds from sleeping. (p…) :: <b>prevent</b> … from.
+The storm resulted ___ a loss of power. :: in|from|of :: result <b>in</b>: dẫn tới.
+The city should allocate more money ___ its parks. :: to|for to|at :: allocate … <b>to</b>.
+Find the mistake: “The number of stars that we can see are falling.” :: are|stars|falling :: The number … <b>is</b>.
+Find the mistake: “The museum provides visitors for free tea.” :: for|visitors|free :: provide … <b>with</b>.
+~The figures for walking remained almost unchanged. :: remain unchanged.
+~Darkness is beneficial to both people and animals. :: beneficial to.
+--- build Build your writing – Where do you watch the stars? | Step 2: sentences · Step 3: a short report | Your Writing test is over, so relax and lie down on the grass. Here’s one more chart, and this time, nobody’s looking at the clock!
+C {"kind": "gbar", "title": "Where people in Fenwick watch the stars, 2005 and 2025 (% of those who watch them)", "x": ["Garden", "Park", "Roof", "Beach", "Planetarium", "Window", "On a screen"], "series": [["2005", [61, 34, 12, 30, 9, 45, 3]], ["2025", [32, 11, 28, 31, 27, 18, 52]]], "unit": "%"}
+Which introduction uses its own words? :: The bar chart compares the places from which the people of Fenwick looked at the stars in 2005 and two decades later.|The bar chart shows where people in Fenwick watch the stars in 2005 and 2025.|The people of Fenwick like stars. :: Viết lại bằng từ của mình.
+Which is the best overview? :: Overall, traditional places at home and in the park became less popular, while screens took the lead.|Overall, the garden fell from 61% to 32%, and the park fell from 34% to 11%, and the roof rose.|Overall, people have forgotten the stars. :: Tổng quan: xu hướng chung, ít số.
+Gardens, parks and windows, all of [[which]] had been popular in 2005, attracted far fewer people twenty years later. :: all of <b>which</b>.
+The figure for gardens almost ___. :: halved|doubled|trebled :: 61 còn 32: gần giảm một nửa.
+Watching the stars on a screen rose ___ 3% to 52%. :: from|by|with :: from … to.
+The opposite [[was]] true of roofs and planetariums. (be) :: The opposite <b>was</b> true of.
+Only the figure for the beach remained [[stable]], at around 30%. (s…) :: remain <b>stable</b>.
+Find the mistake: “The planetarium was three times as popular than in 2005.” :: than|three|popular :: three times as popular <b>as</b>.
+~By 2025, more than half of them were using a screen. :: more than half of.
+~The steepest fall was recorded for gardens. :: the steepest fall.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The bar chart [[compares]] the places from [[which]] the people of Fenwick watched the stars in 2005 and two [[decades]] later.
+[[Overall]], traditional places became less popular, [[whereas]] screens took the lead. Only the figure for the beach remained [[stable]].
+In 2005, most people went out into the garden, but by 2025, this figure had almost [[halved]], from 61% to 32%. The [[same]] was true of parks and windows, both of which lost more than half of their fans.
+The [[opposite]] can be said of screens, which [[rose]] from just 3% to 52%, and were therefore the most common choice in 2025. Roofs and planetariums also gained ground, and each of them was mentioned by [[roughly]] 28% of the star watchers. The beach, by [[contrast]], stayed at around 30% in both years.
+--- lex
+log | noun | a thick piece of wood from a tree that has fallen or been cut down | khúc gỗ | a thick piece of a tree | We sat on an old [[log]] and ate our sandwiches.
+volcano | noun | a mountain with a hole at the top from which hot rock may come out | núi lửa | a mountain that can explode | The [[volcano]] has been quiet for three hundred years.
+trunk | noun | the thick middle part of a tree | thân cây | the thick part of a tree | Somebody has cut a heart into the [[trunk]] of the oak.
+moss | noun | a small, soft green plant that grows on wet stones and trees | rêu | a soft green plant | The stones were covered with [[moss]], and I slipped.
+geologist | noun | a scientist who studies rocks and the earth | nhà địa chất | a scientist who loves stones | The [[geologist]] came home with a bag full of stones.
+bleach | verb | to make something lighter or white | làm bạc màu, tẩy trắng | make something white | The sun will [[bleach]] your red curtains.
+tie | verb | to fasten something with a string or a rope | buộc | use a rope to do this | Please [[tie]] the boat to the tree, or we’ll have to swim.
+superstitious | adjective | believing in good luck and bad luck | mê tín | afraid of black cats and the number 13 | I’m not [[superstitious]], but I’d rather not open an umbrella in here.
+root | noun | the part of a plant that grows under the ground | rễ cây | the part of a tree that you can’t see | The old tree has a [[root]] as thick as my leg.
+theory | noun | an idea that explains something but hasn’t been proved | giả thuyết, lý thuyết | an idea that still needs proof | My [[theory]] is that the cat has learned to open the fridge.
+--- lmiss
+Gap 1 – “lies inside an old ___” :: something large with a hole in it|a person’s name|a colour :: inside an old + nơi chốn.
+Gap 2 – “comes from rain and ___” :: another kind of weather|another river|a number :: rain and + thời tiết.
+Gap 4 – “so stable that a person can ___ on it”. You need ___. :: a verb|a noun|an adjective :: can + V.
+Gap 5 – “described in 1896 by a ___”. The name will be mentioned, too, but you need his ___. :: job|age|address :: by a + nghề nghiệp.
+Gap 6 – “tied a ___ around it” :: something long and thin|something heavy and round|somebody :: Vật dài và mảnh để buộc.
+Gap 8 – You will hear three numbers: a year, a distance and “six”. Which one do you need? :: the distance for all three months|the distance for one windy day|the year :: in three months: tổng quãng đường.
+Gap 9 – “dangerous for their ___” :: something that they use in the water|their families|the weather :: their + phương tiện.
+Gap 10 – “it snowed in ___”. Why is this surprising? :: It was a summer month.|It was Christmas.|It never snows in America. :: Tuyết rơi giữa mùa hè.
+--- lseg
+1 :: Why is the water so blue? :: It’s nothing but rain and snow.|There are blue stones at the bottom.|A river brings it from the mountains. :: Every drop of water has come from above.
+2 :: What makes this log so unusual? :: It’s in a vertical position.|It’s the longest log in the world.|It’s growing. :: this one stands.
+2 :: What do the rangers think about climbing onto it? :: They don’t like it.|They do it every day.|They sell tickets for it. :: the rangers would rather you didn’t.
+3 :: What did the geologist find out? :: The log wasn’t fixed to the ground.|The log was made of stone.|The log had been put there by someone. :: It moved.
+4 :: What moves the log? :: the wind|the fish|a river :: it’s the wind that pushes it.
+5 :: Why did the scientists catch the log? :: They were afraid of hitting it.|They wanted to sell it.|They wanted to know its age. :: You don’t want to meet nine metres of wood.
+5 :: What happened after the log had been set free? :: The weather got better.|The submarine sank.|It snowed for a week. :: the sky cleared up soon afterwards.
+6 :: What does the presenter say about the theories? :: Nobody knows which one is right.|All of them are silly.|One has been proved. :: none of them has been proved.
+--- ldic
+Presenter :: And it’s so [[stable]] that you can climb up and stand on it.
+Presenter :: The sun has [[bleached]] it over the years, so it’s as white as a bone.
+Presenter :: When he came back [[five]] years later, it was four hundred metres away.
+Presenter :: The Old Man had gone for a [[walk]].
+Presenter :: The [[result]] surprised everyone.
+Presenter :: As soon as they’d done that, the [[weather]] changed.
+Presenter :: There was a [[storm]], and then it began to snow.
+Presenter :: At that age, I think, you’re [[allowed]] to stand wherever you like.

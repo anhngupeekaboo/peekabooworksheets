@@ -1,0 +1,177 @@
+# 17 | Unit 33 Challenge: Our relationship with nature | wow | Writing Task 1 (full report, two charts) · Use of English, Unit 33 · Workbook Unit 7 · Destination B2 pages 128–129
+nomatch 1
+mins 5 5 15 50 15
+path Everything from Day 13 to Day 16 | Formula challenge · a full report on two charts in 20 minutes · Speaking Part 2 and a short Part 3 · better words, higher band | Unit 34
+book Check Workbook Unit 7 (pages 42–47) · Destination B2 pages 128–129 · Copy your three best sentences of today into your notebook
+app Speaking app: Part 2, one full card, and Part 3, Patience and time (4 questions)
+@flash key words of Unit 33
+old elusive, camouflage, roam, offspring, abundant, scarce, dwindle, vulnerable, glimpse, patience, nocturnal, pest, beneficial, pollinate, reintroduce, native
+@use stamp out | to put an end to something bad | They want to stamp out poaching by 2030. | dập tắt, xóa bỏ (điều xấu)
+The government has promised to stamp ___ illegal hunting. :: out|off|down of|away :: Phrasal verb <b>stamp out</b>: xóa bỏ.
+Clean water has become [[scarce]] in the region. (s…) :: <b>scarce</b>: khan hiếm.
+The number of visitors has ___ to a handful. :: dwindled|roamed|pollinated|grazed :: <b>dwindle</b>: giảm dần.
+Polar bears are ___ to changes in the climate. :: vulnerable|native|nocturnal|abundant :: <b>vulnerable to</b>: dễ bị ảnh hưởng.
+An elephant and her [[offspring]] crossed the river. (o…) :: <b>offspring</b>: con.
+The [[abundance]] of fish attracted thousands of birds. (ABUNDANT) :: Sau The cần danh từ: đuôi <b>-ance</b>.
+Worms are extremely [[beneficial]] to the soil. (BENEFIT) :: Sau extremely cần tính từ: đuôi <b>-ial</b>.
+The [[reintroduction]] of beavers was a success. (REINTRODUCE) :: Sau The cần danh từ: đuôi <b>-tion</b>.
+We waited [[patiently]] until the otter appeared. (PATIENCE) :: Bổ nghĩa cho waited cần trạng từ.
+I’ve only ever caught a ___ of a kingfisher. :: glimpse|glance at|scent|herd :: <b>catch a glimpse of</b>: thoáng thấy.
+@page 123 | Writing Task 1 | Formula challenge – Ten bins, three groups | 15 questions against the clock | Two teams, ten kinds of rubbish and one golden bin. May the cleaner team win!
++ chart chart=waste
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula.
+The ten materials [[fall]] into three groups. (f…) :: fall into.
+Paper, glass and metal, all of ___ were already popular, stayed in front. :: which|them|what :: all of which.
+Glass and metal reached 78% and 70% [[respectively]]. (r…) :: respectively: lần lượt.
+The figure for bottles rose ___, from 12% to 48%. :: fourfold|four|by four per cent :: gấp bốn.
+48% is just [[under]] half. :: just under.
+Which sentence belongs in the overview? :: Recycling became more common for all ten materials.|Paper stood at 55%.|Film is light. :: Xu hướng chung.
+A similar pattern can be [[seen]] for metal. (SEE) :: can be + V3.
+The ___ is quite different for clothes, phones and film. :: picture|photo|drawing :: The picture is different for.
+Food rose [[by]] 21 points, from 4% to 25%. :: rise by.
+Find the mistake: “In 2005 only 4%, of all food was recycled.” :: the comma after “4%”|only|recycled :: Dấu phẩy phải đứng sau 2005.
+None of the remaining three [[reached]] 15%. (REACH) :: Quá khứ đơn.
+It was a period of twenty years: a ___ period. :: twenty-year|twenty-years|twenty years’s :: Trước danh từ: twenty-year.
+The size of the increase varied [[considerably]]. (CONSIDERABLE) :: Trạng từ.
+~The same was true of garden waste. :: The same was true of.
+~Plastic film came last in both years. :: come last.
+@page write | Writing test | Writing test – Two charts in 20 minutes | 20 minutes to write, then work with a partner | Three minutes to look, fifteen to write, two to check. One chart shows who came in, and the other one tells you why!
++ timer 20
++ write Test | Your report | 160 | chart=rescue
+<p>The first chart shows how many animals of four kinds were brought to Fenwick Rescue Centre in 2010 and 2025. The second chart shows the reasons in 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction | | 30
+STEP Overview | | 40
+STEP Body 1 | | 50
+STEP Body 2 | | 40
+CHECK Both charts in the introduction and in the overview | Exact and rounded figures | The past simple | A comma after every opening phrase | No opinion, no extra reasons
+MODEL
+The two charts give information about the animals that were taken to Fenwick Rescue Centre. The first compares the numbers of four kinds of animal in 2010 and 2025, while the second shows why they needed help in 2025.
+Overall, the centre was far busier at the end of the period, and hedgehogs replaced birds as the most frequent patients. Most of the animals had been injured by traffic or by pets.
+In 2010, just over 600 animals were brought in, about half of which were birds. Fifteen years later, the total had almost doubled. The number of hedgehogs more than doubled, from 240 to 590, and bats rose more than fourfold, although they remained far less common. The increase in birds was smaller, and the figure for foxes hardly changed, at around 70.
+Turning to the reasons, traffic was responsible for about a third of all cases, followed by pets, at 27%. Bad weather and garden machines accounted for 18% and 14% respectively, whereas other causes made up only 7%.
+@page speak | Speaking Part 2 and 3 | Speaking – Better words, higher band | One full card and a short Part 3 | The idea is the same. The words are not. Can you hear the difference?
++ upgrade From band 6.5 to band 7
+There are not many tigers. => Tigers have become **extremely scarce**.
+I saw it for a second. => I **caught a glimpse of** it.
+It’ll probably rain. => It’s **bound to** rain.
+One person can’t do much. => It’s only **a drop in the ocean**.
+The number went down. => The numbers have **dwindled**.
+Nature gets better again. => Nature can **bounce back**.
++ cue Describe a time when you had to wait for something for a long time
+P what you were waiting for :: I’d like to tell you about the time| when I waited four hours for a bear. // What I was waiting for was a letter,| a real one, with a stamp.
+P how long you had to wait :: We arrived at the hut at four in the afternoon,| and it was almost dark when something finally happened. // It took eleven weeks,| which is longer than some marriages.
+P what you did while you were waiting :: We weren’t allowed to talk or to eat anything noisy. // I counted the stones in the wall,| and there were two hundred and six.
+L explain how you felt about it
+A At first, I was bored to tears,| and then something strange happened. // I learned that waiting is a skill,| and that I hadn’t got it.
+I When there’s nothing to do, you begin to notice things:| the wind, a beetle, your own breathing.
+M These days, we hardly ever have to wait for anything,| so we’ve forgotten how to do it. // I think that the waiting is what made the moment so precious.
+E The guide hadn’t moved for two hours,| and I was beginning to wonder if he was all right. // When the bear finally came,| I was so startled that I forgot to take a picture.
+S **I’d like to tell you about the time when** I waited four hours for a bear. It was in Finland, two years ago. We sat in a tiny wooden hut in the forest, six strangers and a guide, and we looked through a hole in the wall.
+We weren’t allowed to talk or to eat anything noisy. **At first, I was bored to tears.** I counted the stones, and then I counted the mosquitoes. The guide hadn’t moved for two hours, and I was beginning to wonder if he was all right.
+**And then something strange happened.** When there’s nothing to do, you begin to notice things: the wind, a beetle, your own breathing. I think that I was the calmest person in the country. Just before dusk, a branch cracked, and there she was, with two cubs behind her.
+I was so startled that I forgot to take a picture. She looked at the hut, and I’m sure that she knew exactly who was sitting inside. Then they vanished. **We hardly ever have to wait for anything these days, so** we’ve forgotten how to do it. **But I think that the waiting is what made** those two minutes so precious.
++ aime Part 3: Patience and time
+Q Are people less patient today than they used to be?
+A I’m fairly sure that they are,| and technology has a lot to do with it. // I doubt it, actually.| People have always complained about waiting.
+I If a film starts after one click,| ten seconds can feel like an hour. // The difference is that we don’t get any practice any more.
+M Patience is a bit like a muscle:| you lose it if you don’t use it. // That said, people are perfectly patient| when they really want something.
+E My neighbour can’t wait for a lift,| but he’s spent nine years growing one enormous pumpkin. // Look at the queue in front of any shop| when a new phone comes out.
+S **I’m fairly sure that they are, and** technology has a lot to do with it. If a film starts after one click, ten seconds can feel like an hour. **Patience is a bit like a muscle:** you lose it if you don’t use it. **That said,** people are perfectly patient when they really want something. My neighbour can’t wait for a lift, but he’s spent nine years growing one enormous pumpkin.
+Q How can children learn to be patient?
+A Probably by watching adults who are,| so that’s the first problem. // By doing things that can’t be hurried.
+I A seed doesn’t grow any faster if you shout at it. // If we hand them a screen every time they’re bored,| they never find out what comes after boredom.
+M What comes after boredom is usually an idea. // So I’d say that waiting isn’t lost time.| It’s where children learn to think.
+E My niece planted a bean| and sat in front of it for a whole afternoon with a book. // “I’m reading to it,” she said,| “so it won’t give up.”
+S **By doing things that can’t be** hurried, **I’d say.** A seed doesn’t grow any faster if you shout at it. **If we hand them a screen every time they’re bored, they never find out what** comes after boredom, **and that’s** usually an idea. My niece planted a bean and sat in front of it for a whole afternoon with a book. “I’m reading to it,” she said, “so it won’t give up.”
+@hw
+@page quiz | Vocabulary | Unit 33 Test | Words, grammar and report sentences · 20 questions | Twenty questions are hiding in the grass. Move slowly, and don’t step on a branch!
++ set Test | Unit 33
+Something that is difficult to find or catch is [[elusive]]. (e…) :: khó bắt gặp.
+Its brown feathers are perfect ___ in the forest. :: camouflage|offspring|livestock :: lớp ngụy trang.
+Young animals are [[vulnerable]] to cold weather. (v…) :: vulnerable to.
+The number of frogs has ___ from thousands to a few dozen. :: dwindled|roamed|grazed :: giảm dần.
+We caught a [[glimpse]] of a whale. (g…) :: catch a glimpse of.
+Owls and bats are ___ animals. :: nocturnal|beneficial|scarce of :: hoạt động về đêm.
+Without bees, nobody would [[pollinate]] the cherry trees. (p…) :: thụ phấn.
+The barn was infested ___ rats. :: with|of|by of :: be infested with.
+The [[restoration]] of the wetlands has begun. (RESTORE) :: Sau The cần danh từ.
+Kiwis are native ___ New Zealand. :: to|of|from :: native to.
+The [[scarcity]] of food made the bears brave. (SCARCE) :: Sau The cần danh từ.
+If we don’t act, the species is ___ to die out. :: bound|able|probable :: be bound to.
+In all [[likelihood]], the lake will dry up. (LIKELY) :: In all likelihood.
+The chances of ___ a snow leopard are slim. :: seeing|see|to see :: the chances of + V-ing.
+By 2060, the glacier will have [[disappeared]]. (APPEAR) :: will have + V3; dis-.
+One bag less is only a drop in the ___. :: ocean|bucket list|iceberg :: muối bỏ biển.
+One disease could [[wipe]] out the whole herd. (w…) :: wipe out.
+78% is ___ four fifths. :: nearly|just over|well over :: 80% là bốn phần năm.
+~The fish population has bounced back. :: bounce back.
+~Ants and owls reached 40% and 12% respectively. :: respectively cuối câu.
+@page spell | Vocabulary | Use of English – Unit 33 | Collocations and word families from Day 13 to Day 16 · 20 questions | A goose has moved into the bank, and nobody knows her number. Look at the words around each gap!
++ mcz The goose in the bank
+It happened on a Monday, at the crack of {1}. The caretaker opened the door of the bank and was {2} by a loud hiss. A goose had crept in {3} the weekend, and she was sitting on four eggs, right in front of the cash machine.
+“She’s a wild animal,” said the manager. “She has to go.” But the nest {4} out to be protected by law. Nobody was allowed to move it, and nobody was allowed to come {5} than three metres.
+So the customers had to stand in a long curve. Nobody lost their {6}. People brought salad, and a boy read to her. The bank had never been so quiet, and never so full. “We’re not out of the {7} yet,” said the manager every evening, and he switched off the alarm himself, so that she could sleep.
+After four weeks, the first egg cracked. By lunchtime, there were four {8}, and the whole street had stopped. The goose stood up, looked at the queue and walked out of the door in a straight line. The chances {9} seeing her again were slim, everybody said.
+She came back in the following spring. This time, she’d brought two friends. In all {10}, they’re planning to open an account.
+- dawn|dusk|day up|morning :: <b>at the crack of dawn</b>: lúc tờ mờ sáng.
+- startled|roamed|grazed|dwindled :: <b>startle</b>: làm giật mình.
+- over|since|until|between :: <b>over the weekend</b>: trong dịp cuối tuần.
+- turned|came|went|got :: <b>turn out to be</b>: hóa ra là.
+- closer|closely|close|closest :: So sánh hơn: <b>closer than</b>.
+- patience|glimpse|scent|herd :: <b>lose patience</b>: mất kiên nhẫn.
+- woods|bushes|trees|ocean :: <b>not out of the woods yet</b>.
+- offspring|burrows|dens|poachers :: <b>offspring</b>: con.
+- of|to|for|in :: <b>the chances of</b> + V-ing.
+- likelihood|likely|likeness|unlike :: <b>In all likelihood</b>.
++ wform The garden that nobody tidied
+For twenty years, Mrs Finch had the tidiest garden in the street. Then she broke her leg, and from May to October, nobody cut the [[GROW>growth]] behind the house. Her neighbours were shocked. Mrs Finch was, too, until she looked out of the window more [[CARE>carefully]].
+There were butterflies in [[SURPRISE>surprising]] numbers. A hedgehog had moved in under the dead branches, and wild flowers of great [[BEAUTIFUL>beauty]] were standing where the grass had been. She’d always been proud of her [[TIDY>tidiness]]. Now it seemed to her that it had been rather [[HARM>harmful]].
+She threw away the [[PEST>pesticides]] and wrote a letter to the newspaper. “If you want to do something for the [[ENVIRONMENTAL>environment]],” it said, “sit down.” The letter was printed, and it was more [[SUCCEED>successful]] than any of her roses had ever been.
+Today, there are eleven untidy gardens in the street. The neighbours meet on the terrace at dusk and count the bats. It’s a scientific [[OBSERVE>observation]], they say. They take it very seriously, and somebody always brings a cake.
+- Sau the cần danh từ: đuôi <b>-th</b>.
+- Bổ nghĩa cho looked cần trạng từ.
+- Trước danh từ numbers cần tính từ: đuôi <b>-ing</b>.
+- Sau great cần danh từ: <b>beauty</b>.
+- Sau her cần danh từ: đuôi <b>-ness</b>.
+- Sau rather cần tính từ, nghĩa là có hại: đuôi <b>-ful</b>.
+- Thuốc trừ sâu, số nhiều: đuôi <b>-icides</b>.
+- Sau the cần danh từ.
+- Sau more cần tính từ: đuôi <b>-ful</b>.
+- Sau scientific cần danh từ: đuôi <b>-ation</b>.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write the report again | The hedgehog was sent home after a week with a clean bandage. Your report would like one, too!
++ set Step 1 | Check your report | ✅ What would you do? | chart=rescue
+Your introduction mentions only the first chart. ___ :: Add a few words about the second one.|Delete the first one.|It’s fine. :: Mở bài phải nhắc cả hai hình.
+Your overview says, “Overall, the charts are different.” ___ :: Give one main feature of each chart.|Add “very”.|Leave it. :: Overview cần nét chính của từng hình.
+You wrote, “Hedgehogs rose from 240 by 590.” Write the correct preposition: from 240 [[to]] 590. :: from … to.
+You wrote, “The total almost doubled.” Is that right? (635 and 1,255) :: Yes.|No, it tripled.|No, it fell. :: Gần gấp đôi.
+You wrote, “34% of hedgehogs were hit by cars.” What’s wrong? :: The second chart is about all the animals, not just hedgehogs.|The number is 27%.|Nothing. :: Không gán số liệu chung cho một loài.
+How do you start Body 2? [[Turning]] to the reasons, … (TURN) :: Turning to: chuyển sang.
+You wrote, “Traffic was the more common reason of all.” ___ :: the most common reason|the commoner reason|most common reason :: So sánh nhất: the most.
+Bats rose more than [[fourfold]], from 25 to 110. (f…) :: gấp hơn bốn lần.
+You wrote, “Cats should stay indoors.” ___ :: Delete it.|Add a reason.|Move it to the overview. :: Không nêu ý kiến.
+Weather and machines accounted for 18% and 14% [[respectively]]. (r…) :: lần lượt.
+~Traffic accounted for about a third of all cases. :: account for.
+~The figure for foxes hardly changed. :: hardly change.
++ write Step 2 | Write the report again | 160 | chart=rescue
+<p>The first chart shows how many animals of four kinds were brought to Fenwick Rescue Centre in 2010 and 2025. The second chart shows the reasons in 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write a better version of your own report. Do not copy the model.</p>
+STEP Introduction | **The first chart compares** … **, while the second one** … | 30
+STEP Overview | **Overall,** … **As for the reasons,** … | 40
+STEP Body 1 | **The number of** … **more than doubled** … **By contrast,** … | 50
+STEP Body 2 | **Turning to the reasons,** … **accounted for** … | 40
+CHECK Every correction from your teacher | Both charts | Exact and rounded figures | At least 160 words
+MODEL
+The first chart compares the numbers of birds, hedgehogs, foxes and bats that were treated at Fenwick Rescue Centre in 2010 and 2025, while the second one illustrates why animals were brought there in the latter year.
+Overall, the centre had nearly twice as many patients in 2025 as fifteen years earlier, mainly because of a sharp rise in hedgehogs. As for the reasons, well over half of all cases were due to traffic and pets.
+Birds had been the largest group in 2010, with 310 animals. Although their number grew to 480, they were overtaken by hedgehogs, which rose from 240 to 590. Bats saw the greatest relative change, increasing from just 25 to 110. By contrast, there were only slightly more foxes than before.
+Turning to the reasons, traffic accounted for 34% and pets for just over a quarter of all cases. Almost a third of the animals had suffered from bad weather or garden machines. The remaining 7% were brought in for other reasons.
+@dict The snail who was late
+Woman: You’re [[late]]. // Man: I’m a snail.
+Woman: The party was on [[Saturday]]. // Man: What’s today?
+Woman: [[Wednesday]]. // Man: Of which month?
+Woman: It’s [[October]]. // Man: Oh. I left in June.
+Woman: Did you bring a [[present]]? // Man: I brought you a leaf.
+Woman: There’s a big [[hole]] in it. // Man: It was a long journey.
+Woman: Well, come in. There’s some [[salad]] left. // Man: You’re very kind.
+Woman: You can stay for the [[night]]. // Man: I’ll have to. The door is four metres away.
+Woman: Shall I [[carry]] you? // Man: No, thank you. I need the exercise.
+Woman: Then see you at [[breakfast]]. // Man: I’ll set off at once.

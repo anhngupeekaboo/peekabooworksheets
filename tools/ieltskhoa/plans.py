@@ -423,3 +423,15 @@ def rock_wall():   # Day 2 (Listening): vách đá trong bảo tàng, năm lớp
         + '<g fill="#222">' + T(200, 32, 'soil', 16, M) + T(222, 80, 'sand', 17, M) + T(222, 110, '', 12) + T(222, 164, 'clay', 17, M) + T(222, 292, 'chalk', 17, M) + T(222, 344, 'dark rock', 17, M)
         + T(300, 138, '▲ ash', 14, M) + T(442, 394, 'ladder', 15, M)
         + N(60, 80, 'A') + N(396, 80, 'B') + N(60, 152, 'C') + N(396, 166, 'D') + N(60, 252, 'E') + N(368, 252, 'F') + N(60, 344, 'G') + N(396, 344, 'H') + '</g>')
+
+def nature_reserve():   # Day 14 (Listening): khu bảo tồn, đứng ở bãi đỗ xe phía dưới nhìn lên hồ
+    N = lambda x, y, t: f'<circle cx="{x}" cy="{y}" r="18" fill="#fff" stroke="#444" stroke-width="2"/>' + T(x, y + 8, t, 22, M + ' font-weight="900"')
+    tree = lambda x, y: f'<path d="M{x} {y}l-11 22h22z" fill="#8fbf7f" stroke="#4f7f45" stroke-width="1.5"/><path d="M{x} {y+22}v7" stroke="#7a5a3a" stroke-width="3"/>'
+    forest = ''.join(tree(x, y) for x, y in ((40, 28), (72, 22), (104, 28), (136, 22), (34, 72), (146, 68), (40, 120), (74, 128), (108, 128), (142, 118)))
+    return _svg('Plan of a nature reserve with places A to G', 480, 450,
+        '<rect x="0" y="0" width="480" height="450" fill="#eef6e2"/><rect x="14" y="14" width="156" height="150" rx="26" fill="#d5e8c5"/>' + forest
+        + '<path d="M0 214q120 -24 240 0t240 0v28q-120 24 -240 0t-240 0z" fill="#d9ecfb"/><ellipse cx="342" cy="100" rx="76" ry="46" fill="#d9ecfb" stroke="#8ab8dc" stroke-width="2"/>'
+        + '<path d="M240 398V120q0 -40 10 -62" fill="none" stroke="#c9a56b" stroke-width="7" stroke-dasharray="10 5"/><rect x="222" y="200" width="36" height="58" fill="#c9a56b" stroke="#444" stroke-width="2"/>'
+        + '<rect x="372" y="268" width="72" height="44" fill="#fff" stroke="#444" stroke-width="2.5"/><rect x="176" y="398" width="128" height="34" fill="#e2e2e2" stroke="#444" stroke-width="2.5"/>'
+        + '<g fill="#222">' + T(92, 74, 'forest', 16, M) + T(342, 106, 'lake', 17, M) + T(60, 232, 'river', 16, M) + T(212, 196, 'bridge', 15, ' text-anchor="end"') + T(408, 295, 'mill', 16, M) + T(240, 420, '★ car park', 16, M) + T(122, 330, 'meadow', 16, M)
+        + N(92, 102, 'A') + N(252, 38, 'B') + N(446, 100, 'C') + N(178, 232, 'D') + N(292, 274, 'E') + N(38, 400, 'F') + N(430, 346, 'G') + '</g>')

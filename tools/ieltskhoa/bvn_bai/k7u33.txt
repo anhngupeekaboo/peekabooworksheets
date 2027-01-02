@@ -1,0 +1,497 @@
+=== 13
+--- use
+The snow leopard is so [[elusive]] that it’s called “the ghost of the mountains”. (e…) :: <b>elusive</b>: khó bắt gặp.
+Thousands of buffalo used to ___ across these plains. :: roam|vanish|dwindle :: <b>roam</b>: đi lang thang, rong ruổi.
+A zebra’s stripes may be a kind of [[camouflage]]. (c…) :: <b>camouflage</b>: lớp ngụy trang.
+Dogs can follow a ___ that is several days old. :: scent|offspring|poacher :: <b>follow a scent</b>: lần theo mùi.
+Young birds are [[vulnerable]] to attacks by cats. (v…) :: <b>vulnerable to</b>: dễ bị.
+Parking spaces are [[scarce]] in our street, and so is patience. (s…) :: <b>scarce</b>: khan hiếm.
+Fish were once ___ in this river. Today, there are hardly any. :: abundant|elusive|undisturbed :: <b>abundant</b>: dồi dào.
+The number of bees has [[dwindled]] in recent years. (d…) :: <b>dwindle</b>: giảm dần.
+He put the biscuits on the table, and ten seconds later, they had [[vanished]]. (v…) :: <b>vanish</b>: biến mất.
+The island has remained ___ because no ship can land there. :: undisturbed|scarce|vulnerable :: <b>undisturbed</b>: không bị quấy rầy.
+An elephant protects its [[offspring]] from lions. (o…) :: <b>offspring</b>: con của loài vật.
+~A single disease could wipe out the whole colony. :: wipe out: xóa sổ.
+--- gram Speculating about the future | bound to, likely to, may well, in all likelihood · 12 questions | Will the bear come back tonight? It’s bound to. You’ve left the cheese outside!
+R Almost certain | **be bound to** + V · **In all likelihood,** … | The eggs **are bound to** hatch soon.
+R Probable | **be likely to** + V · **may well** + V · **There’s every chance that** … | The birds **may well** return next year.
+R Not probable | **be unlikely to** + V · **The chances of** V-ing **are slim** | **The chances of** seeing one **are slim**.
+R Looking back from the future | **By** + time, … **will have** V3 · **unless** … | **By 2050,** the ice **will have melted**.
+It’s raining, and you’ve washed your car. It’s ___ to happen. :: bound|able|may :: be <b>bound to</b>: thế nào cũng.
+The herd is [[likely]] to move north in the spring. (LIKE) :: be <b>likely to</b> + V.
+The wolf may ___ have left the valley already. :: well|good|better :: <b>may well</b>: rất có thể.
+The chances of [[finding]] water here are slim. (FIND) :: the chances of + <b>V-ing</b>.
+In all [[likelihood]], the rare frog has died out. (LIKELY) :: <b>In all likelihood</b>.
+By the end of the year, they ___ five thousand trees. :: will have planted|will planted|have plant :: By …: <b>will have + V3</b>.
+The forest won’t recover ___ hunting is controlled. :: unless|if|when that :: <b>unless</b>: trừ khi.
+Which one is the least certain? :: It could rain.|It’s bound to rain.|It’ll almost certainly rain. :: <b>could</b>: có thể, ít chắc nhất.
+Find the mistake: “The fish are probably to die.” :: are probably to|fish|die :: <b>will probably</b> die.
+Find the mistake: “By 2040, the lake will have dry up.” :: dry|lake|will :: will have + V3: <b>dried</b> up.
+~There is every chance that they will come back. :: There is every chance that.
+~It is highly unlikely that the plan will succeed. :: It is highly unlikely that.
+--- build Build your writing – What people in Holmby do for nature (three groups) | Step 2: sentences · Step 3: two groups | Nine good habits, and some people have all of them. Most of us have two and a half!
+C {"kind": "gbar", "title": "What people in Holmby do to protect nature, 2010 and 2025 (%)", "x": ["Switch off lights", "Save water", "Sort rubbish", "Buy local food", "Repair things", "Cycle to work", "Eat less meat", "Plant trees", "Clean beaches"], "series": [["2010", [71, 62, 58, 14, 11, 9, 7, 6, 4]], ["2025", [88, 84, 81, 42, 38, 31, 29, 8, 5]]]}
+What does the chart show? :: the percentage of people who did these things|how many trees there are in Holmby|the price of local food :: Tỉ lệ người dân làm từng việc.
+Which three habits were already common in 2010? :: switching off lights, saving water and sorting rubbish|planting trees, cycling and cleaning beaches|eating less meat, repairing things and saving water :: Nhóm trên 50% ngay từ đầu.
+Four habits became far more popular, although they [[started]] from a low base. (start) :: Quá khứ đơn: <b>started</b>.
+Which two habits remained rare? :: planting trees and cleaning beaches|cycling and buying local food|saving water and eating less meat :: 8% và 5%.
+Only one person in [[twenty]] cleaned a beach in 2025. (number) :: 5% = một trên hai mươi.
+The figure for buying local food tripled, ___ from 14% to 42%. :: rising|rose|risen :: , + <b>V-ing</b>.
+These three habits, all of [[which]] were already common, spread even further. :: all of <b>which</b>.
+Find the mistake: “People in Holmby save more waters today.” :: waters|People|today :: water: không đếm được.
+~A similar pattern can be seen for repairing things. :: can be seen for.
+~The remaining two habits hardly spread at all. :: the remaining two; hardly … at all.
+--- cloze Step 3 | Put the groups together · 12 gaps
+Three habits were already [[common]] in 2010. Switching off the lights [[rose]] from 71% to 88%, and the same was [[true]] of saving water and sorting rubbish. All three [[figures]] were above 80% by the [[end]] of the period.
+The second group made the [[greatest]] progress. Buying local food, [[for]] example, tripled, and a [[similar]] pattern can be [[seen]] for repairing things, cycling and eating less meat.
+By [[contrast]], the figures for planting trees and cleaning beaches [[hardly]] changed. Fewer [[than]] one in ten people did either of these things in 2025.
+--- para Your turn: eight national parks (three groups) | 90
+C {"kind": "gbar", "title": "Visitors to eight national parks in Norland, 2005 and 2025 (thousands)", "unit": "", "x": ["Blue Lakes", "High Moor", "Bear Rock", "Old Forest", "Windy Hill", "Fox Valley", "Long Beach", "Silver Falls"], "series": [["2005", [410, 380, 200, 150, 120, 90, 60, 45]], ["2025", [620, 590, 80, 155, 118, 310, 280, 190]]]}
+T Put the eight parks into groups, and write one or two sentences for each group. Use only the figures that matter.
+S Group 1: always popular | **Blue Lakes and High Moor** … **in both years** … | 30
+S Group 2: the newcomers | **The greatest increase was seen in** … | 30
+S Group 3: no growth | **The picture is quite different for** … | 30
+K Three groups, and a name for each one
+K Two or three figures in each group
+K The past simple, and no reasons
+M Blue Lakes and High Moor were the most popular parks in both years. They received 620,000 and 590,000 visitors respectively in 2025, about 200,000 more than in 2005. / Three smaller parks caught up quickly. Fox Valley, Long Beach and Silver Falls had all had fewer than 100,000 visitors in 2005, but their figures more than tripled. Long Beach, for example, rose from 60,000 to 280,000. / The picture is quite different for the other three. Old Forest and Windy Hill hardly changed at all, while Bear Rock lost more than half of its visitors.
+--- rnew The photograph that took eleven months | True / False / Not Given, Sentence completion, Multiple choice · 12 questions · 20 minutes | One tree, one camera and one very elusive cat. For months, the camera photographed branches, birds and snow. Then somebody gave the tree a hug!
+rub Questions 1–5: TRUE, FALSE or NOT GIVEN? Questions 6–9: complete the sentences. Write ONE WORD ONLY from the passage for each answer. Questions 10–12: choose the correct letter, A, B, C or D.
+post The photographer wasn’t there when the picture was taken. Is it still his photograph? Give two reasons.
+---
+H Questions 1–5
+T The forest in this story is close to the coast. :: TRUE :: Rừng nằm <b>giữa biển và biên giới</b>.
+T Gorshkov had photographed tigers in zoos before he came to the park. :: NOT GIVEN :: Bài chỉ nói ông <b>thử máy với hải cẩu</b>.
+T He chose the tree because other animals had left signs on it. :: TRUE :: Có <b>vết cào, lông và mùi</b>.
+T After the first two months, the camera had taken one good picture of a leopard. :: FALSE :: Hai ngàn rưỡi tấm, <b>không có con báo nào</b>.
+T Gorshkov was in London when his prize was announced. :: FALSE :: Ông <b>xem trực tuyến</b>.
+H Questions 6–9
+N The trunk of the tree smelled [[strongly]], so he knew that cats had been there. :: Thân cây có mùi <b>strongly</b>, nồng nặc.
+N The camera was hidden in a [[box]] beside the tree. :: Máy được giấu trong một cái <b>box</b>, hộp.
+N To save space on the card, he told the camera to work only in the [[daytime]]. :: Máy chỉ chạy vào <b>daytime</b>, ban ngày.
+N In November, he followed a fresh trail in the [[snow]]. :: Dấu chân mới trên <b>snow</b>, tuyết.
+H Questions 10–12
+C Why were there so many useless pictures at first? | The camera had been damaged by a tiger. | Moving branches and shadows started the camera. | The photographer had chosen the wrong tree. | Somebody had moved the camera. :: B :: <b>Cành cây và bóng nắng</b> làm máy tự chụp.
+C What had Gorshkov been worried about? | that the tigress was no longer alive | that the tree would fall in a storm | that the prize would go to a friend | that the seals would eat his camera :: A :: Ông sợ con hổ cái <b>đã bị giết</b>.
+C What does the writer want to say at the end? | Cameras will soon replace photographers. | Tigers should be kept in zoos. | Patience is part of the picture. | Prizes are not important. :: C :: Bức ảnh gồm cả <b>sự kiên nhẫn</b>.
+---
+[A] {{1 In the far east of Russia, between the sea and the Chinese border, there’s a forest that is home to two of the most elusive cats in the world.}} One is the Amur leopard. The other is the Amur tiger, which is also called the Siberian tiger. There are only about five hundred of them left in the wild. They’re enormous, they’re orange, and hardly anybody ever sees one.
+[B] In January 2019, the photographer Sergey Gorshkov began to look for them. He walked through the forest for days and studied every sign: footprints, hairs, droppings. Then he came to a huge old fir tree. {{3 There were deep marks of claws on its bark, and hairs were sticking to it.}} {{6 The trunk smelled so strongly that even a human nose couldn’t miss it.}} For big cats, a tree like this is a notice board. They rub their cheeks against it, they scratch it, and they leave their scent. “I was here,” it says, “and this is my forest.”
+[C] Gorshkov had tested his equipment on seals, in a temperature of twenty-five degrees below zero, so he knew that it could survive the winter. {{7 He put a camera into a strong box opposite the tree}}, together with a sensor that would react to any movement. A second camera stood nearby, just in case. Then he did the most difficult thing that a photographer can do. He went home.
+[D] Two months later, he came back, full of hope. {{4 There were about two and a half thousand pictures on the card, and there wasn’t a single leopard among them.}} {{10 The camera had photographed swinging branches, moving shadows and a number of small birds.}} After only two weeks, the card had been full. So he made the sensor less sensitive, {{8 and he told the camera to work only in the daytime}}. When he returned in June, the card was full again. “The chances are slim,” anybody else would have said. Gorshkov cleaned the glass and went home again.
+[E] {{11 In the meantime, he was worried. A tigress that had often been seen in the area had vanished in April, and he was afraid that she’d been killed.}} Poachers are still a danger there, and so are the people who cut down the trees.
+[F] {{9 In November, there was snow on the ground. On the way to his camera, Gorshkov noticed a fresh trail of large paws. It led straight to the tree.}} This time, there were animals in almost every picture. He sat down and looked at them, one after the other, until he came to the one that he’d been dreaming of. The sun is low, and the whole forest is glowing. A tigress is standing on her back legs. She’s got both arms around the old tree, her cheek is pressed against the bark, and her eyes are closed. It looks as if she were hugging a friend.
+[G] On 13 October 2020, the picture was named the best wildlife photograph of the year. Because of the pandemic, there was no party. {{5 The prize was announced online from the Natural History Museum in London, and Gorshkov watched it on a screen in Russia.}} At first, he didn’t believe it. He enjoyed it for a few hours, and then he went back to work.
+[H] More than 49,000 pictures had been sent in, and some of the other photographers had been lying in the mud for days. Was it fair that the winner had been at home? {{12 The judges didn’t ask how long he’d held the camera. They saw a picture that had needed eleven months, several long journeys and somebody who didn’t give up. A camera can wait, but it can’t be patient.}}
+--- rlex
+border | noun | the line between two countries | biên giới | where one country ends | The [[border]] runs through the restaurant, so the soup is foreign.
+droppings | noun | solid waste from animals or birds | phân (thú, chim) | an animal has left them behind | There were [[droppings]] on the car, the hat and the cake.
+claw | noun | a sharp, curved nail on an animal’s foot | móng vuốt | a cat scratches with it | The kitten tested its [[claws]] on my new trousers.
+bark | noun | the outer covering of a tree | vỏ cây | the skin of a tree | The [[bark]] of this tree looks like an old man’s face.
+sensor | noun | a small device that reacts to light, heat or movement | cảm biến | it notices when something moves | The [[sensor]] turns on the light whenever a moth goes for a walk.
+swing | verb | to move from side to side | đung đưa | move from side to side | The monkey [[swung]] on the lamp and sang.
+trail | noun | a line of marks that somebody leaves behind | dấu vết (kéo dài) | you can follow it | A [[trail]] of crumbs led from the kitchen to his bed.
+paw | noun | the foot of an animal | bàn chân (thú) | a dog’s foot | The bear put one [[paw]] into the honey and smiled.
+glow | verb | to shine with a warm, soft light | tỏa sáng ấm áp | shine softly | The whole village was [[glowing]] in the evening sun.
+cheek | noun | the side of your face below the eye | má | part of your face | She kissed the frog on the [[cheek]]. Nothing happened.
+--- rtrans
+They’re enormous, they’re orange, and hardly anybody ever sees one. :: Chúng to lớn, chúng màu cam, vậy mà gần như chẳng ai từng thấy một con.|Chúng to lớn và màu cam nên ai cũng dễ thấy.|Chúng to lớn, và người ta khó nhận ra chúng màu gì. :: hardly anybody: gần như không ai.
+For big cats, a tree like this is a notice board. :: Với các loài mèo lớn, một cái cây như thế là bảng thông báo.|Người ta treo bảng báo có mèo lớn lên cái cây như thế.|Các loài mèo lớn không để ý tới cái cây như thế. :: notice board: bảng thông báo.
+Then he did the most difficult thing that a photographer can do. He went home. :: Rồi ông làm điều khó nhất đối với một nhiếp ảnh gia: ông về nhà.|Rồi ông chụp tấm ảnh khó nhất và mang về nhà.|Ông thấy việc quá khó nên bỏ nghề về nhà. :: Ý nói: phải rời máy và chờ.
+After only two weeks, the card had been full. :: Chỉ sau hai tuần, thẻ nhớ đã đầy.|Chỉ còn hai tuần nữa thì thẻ nhớ đầy.|Hai tuần sau ông mới mua được thẻ nhớ. :: had been full: đã đầy từ trước đó.
+“The chances are slim,” anybody else would have said. :: Người khác hẳn đã nói: “Cơ hội mong manh lắm.”|Ai cũng nói với ông rằng cơ hội rất lớn.|Có người đã nói rằng ông hơi gầy. :: The chances are slim: cơ hội mong manh.
+He was afraid that she’d been killed. :: Ông sợ rằng nó đã bị giết.|Ông sợ nó sẽ giết mình.|Ông sợ nên đã giết nó. :: she’d been killed: bị động.
+It led straight to the tree. :: Dấu vết dẫn thẳng tới cái cây.|Cái cây mọc rất thẳng.|Con hổ được dắt tới cái cây. :: lead to: dẫn tới.
+It looks as if she were hugging a friend. :: Trông như thể nó đang ôm một người bạn.|Nó nhìn theo một người bạn đang ôm cây.|Nó trông chừng một người bạn. :: look as if: trông như thể.
+Because of the pandemic, there was no party. :: Vì đại dịch nên không có buổi tiệc nào.|Dù có đại dịch, người ta vẫn mở tiệc.|Buổi tiệc gây ra dịch bệnh. :: because of: vì.
+He enjoyed it for a few hours, and then he went back to work. :: Ông vui với điều đó vài tiếng rồi quay lại làm việc.|Ông thích làm việc vài tiếng mỗi ngày.|Vài tiếng sau ông mới vui và nghỉ làm. :: go back to work: quay lại làm việc.
+Some of the other photographers had been lying in the mud for days. :: Vài nhiếp ảnh gia khác đã nằm trong bùn suốt nhiều ngày.|Vài nhiếp ảnh gia khác đã nói dối suốt nhiều ngày.|Vài nhiếp ảnh gia khác bị mắc kẹt trong bùn một ngày. :: lying: nằm, không phải nói dối.
+A camera can wait, but it can’t be patient. :: Máy ảnh có thể chờ, nhưng nó không thể kiên nhẫn.|Máy ảnh không chờ được nên bệnh nhân phải đi.|Máy ảnh kiên nhẫn hơn con người. :: patient (tính từ): kiên nhẫn.
+=== 14
+--- use
+I caught a [[glimpse]] of the cake before my brother closed the door. (g…) :: <b>catch a glimpse of</b>: thoáng thấy.
+Farmers get up at [[dawn]], and bakers have been up for hours by then. (d…) :: <b>at dawn</b>: lúc rạng đông.
+Bats leave the cave ___ dusk. :: at|on|in the :: <b>at dusk</b>: lúc chạng vạng.
+Teaching a parrot good manners takes [[patience]]. (PATIENT) :: <b>patience</b>: sự kiên nhẫn.
+The balloon burst and ___ the baby. :: startled|crept|burrowed :: <b>startle</b>: làm giật mình.
+The bear was asleep in its [[den]]. (d…) :: <b>den</b>: hang, ổ thú.
+The rabbit vanished into its ___. :: burrow|bark|dusk :: <b>burrow</b>: hang đào.
+Hamsters are [[nocturnal]], as every parent finds out in the first night. (n…) :: <b>nocturnal</b>: hoạt động về đêm.
+My little sister loves to [[creep]] up on people and shout, “Boo!” (c…) :: <b>creep up on</b>: rón rén lại gần.
+One small bag of rubbish is a ___ in the ocean. :: drop|glass|tip :: <b>a drop in the ocean</b>: muối bỏ biển.
+We looked for his glasses for an hour. It was a wild ___ chase. They were on his nose. :: goose|cat|horse :: <b>a wild goose chase</b>.
+~I only eat fast food once in a blue moon. :: once in a blue moon: họa hoằn.
+--- gram Expressions for how sure you are | bound to, may well, no doubt, for all I know … · 12 questions | Is that a wolf or your uncle? For all I know, it could be both!
+R Sure | **There’s no doubt that** … · **without doubt** · **be certain to** + V | The owl **is certain to** come back.
+R Half sure | **as far as I can tell** · **presumably** · **may / might well** | **Presumably**, it’s asleep.
+R Not sure at all | **for all I know** · **there’s no telling** + wh- · **I doubt whether** … | **There’s no telling** when it will wake up.
+R About the past | **must have** · **may have** · **can’t have** + V3 | It **must have** heard us.
+There’s no [[doubt]] that the climate is changing. (d…) :: <b>There’s no doubt that</b>.
+There’s no ___ what a hungry goat will eat. :: telling|saying it|speaking :: <b>There’s no telling</b>: không biết được.
+I doubt ___ the otter will come today. :: whether|that if|about :: <b>doubt whether</b>.
+The nest is empty, so the birds [[must]] have left. (almost sure) :: <b>must have</b> + V3.
+It can’t [[have]] been a tiger. There are no tigers in Wales. :: <b>can’t have</b> + V3.
+“___, they’ve gone south for the winter.” (= I suppose so) :: Presumably|Hardly|Otherwise :: <b>Presumably</b>: có lẽ là.
+As [[far]] as I can tell, nobody has been here for years. (f…) :: <b>as far as I can tell</b>.
+For all I ___, it may still be under the sofa. :: know|knew it|tell :: <b>for all I know</b>: biết đâu.
+The sun is [[certain]] to rise tomorrow. (CERTAINLY) :: be <b>certain to</b> + V.
+Find the mistake: “It may has seen us.” :: has|may|us :: may + <b>have</b> + V3.
+~It must have heard the camera. :: must have + V3.
+~There is no telling how long we will have to wait. :: There is no telling + câu hỏi gián tiếp.
+--- build Build your writing – What people in Holmby do for nature (introduction and overview) | Step 2: sentences · Step 3: introduction and overview | The reader is at the door. Say hello, and then tell them in two sentences what the party is about!
+C {"kind": "gbar", "title": "What people in Holmby do to protect nature, 2010 and 2025 (%)", "x": ["Switch off lights", "Save water", "Sort rubbish", "Buy local food", "Repair things", "Cycle to work", "Eat less meat", "Plant trees", "Clean beaches"], "series": [["2010", [71, 62, 58, 14, 11, 9, 7, 6, 4]], ["2025", [88, 84, 81, 42, 38, 31, 29, 8, 5]]]}
+“to protect nature” = “to protect the [[environment]]” (e…) :: <b>the environment</b>: môi trường.
+Which introduction is the best one? :: The bar chart compares how many people in Holmby took part in nine environmental activities in 2010 and 2025.|The chart is about people who are good.|There are nine activities, and I do two of them. :: Diễn đạt lại và đủ thông tin.
+“nine things that people do” = “nine ___” :: activities|action|doings :: <b>activities</b>.
+All nine activities became more [[widespread]], but not to the same extent. (w…, = common) :: <b>widespread</b>: phổ biến.
+Which contrast belongs in the overview? :: Activities at home were far more common than work outdoors.|Cycling stood at 31%.|The chart begins with lights. :: Tương phản lớn nhất.
+None of the nine figures ___. :: fell|fall down|was fallen :: fall: nội động từ, không bị động.
+The gap between the top three and the bottom two [[widened]]. (WIDE) :: <b>widen</b>: rộng ra, quá khứ.
+Find the mistake: “Overall, the people became more environmental friendly.” :: environmental|became|people :: <b>environmentally</b> friendly.
+~Simple habits at home were by far the most common. :: by far + so sánh nhất.
+~All nine activities became more widespread. :: become more widespread.
+--- cloze Step 3 | Put the introduction and the overview together · 12 gaps
+The bar chart [[compares]] the percentages of people in Holmby who took [[part]] in nine activities to protect the [[environment]] in 2010 and fifteen [[years]] later.
+[[Overall]], all nine activities became more [[common]], although the [[size]] of the increase varied [[considerably]]. Simple habits at home remained by [[far]] the most widespread. [[While]] greener ways of eating, shopping and travelling made [[great]] progress, hardly [[anybody]] worked outdoors for nature in either year.
+--- para Your turn: eight national parks (introduction and overview) | 70
+C {"kind": "gbar", "title": "Visitors to eight national parks in Norland, 2005 and 2025 (thousands)", "unit": "", "x": ["Blue Lakes", "High Moor", "Bear Rock", "Old Forest", "Windy Hill", "Fox Valley", "Long Beach", "Silver Falls"], "series": [["2005", [410, 380, 200, 150, 120, 90, 60, 45]], ["2025", [620, 590, 80, 155, 118, 310, 280, 190]]]}
+T Write the introduction and the overview for this chart.
+S Introduction | **The bar chart compares the number of** … | 25
+S Overview | **Overall,** … **While** … **,** … | 45
+K What, where and when
+K One general trend and one exception
+K No exact figures in the overview
+M The bar chart compares the number of people who visited eight national parks in Norland in 2005 and two decades later. / Overall, most of the parks attracted more visitors at the end of the period, and three of the smaller ones grew particularly fast. While the same two parks remained at the top throughout, a few others did not benefit from this trend, and one of them even lost the majority of its guests.
+--- rnew The whale that sings too high | Short answers, True / False / Not Given, Multiple choice · 12 questions · 20 minutes | Somewhere in the Pacific, a whale is singing a little too high. For more than thirty years, people have been worrying about its love life. Has anybody asked the whale?
+rub Questions 1–3: answer the questions. Choose ONE WORD ONLY from the passage for each answer. Questions 4–8: TRUE, FALSE or NOT GIVEN? Questions 9–12: choose the correct letter, A, B, C or D.
+post Why do you think so many people fell in love with a whale that nobody has ever seen?
+---
+H Questions 1–3
+N What had the underwater microphones originally been built to find? [[submarines]] :: Hệ thống để tìm <b>submarines</b>, tàu ngầm.
+N What kind of instrument does the writer compare the voice with? [[tuba]] :: So với kèn <b>tuba</b>.
+N What did people send to the scientists after the report was published? [[letters]] :: Người ta gửi <b>letters</b>, thư.
+H Questions 4–8
+T The song of the 52-hertz whale is too low for human ears. :: FALSE :: Con người <b>nghe được</b> dễ dàng.
+T The whale follows exactly the same route every year. :: FALSE :: Mỗi năm <b>một khác</b>, từ 700 tới 11.000 km.
+T William Watkins died before the famous report came out. :: TRUE :: Ông mất <b>vài tháng trước</b>.
+T The whale is smaller than other blue whales. :: NOT GIVEN :: Chưa ai <b>nhìn thấy</b> nó.
+T In 2010, sensors picked up similar calls in two different places. :: TRUE :: Nghe thấy ở <b>hai nơi cùng lúc</b>.
+H Questions 9–12
+C What is unusual about the whale’s voice? | It is much higher than that of related whales. | It is heard only in summer. | It is louder than a ship. | It changes from day to day. :: A :: <b>Cao hơn nhiều</b> so với 15–25 hertz.
+C How do the scientists explain the strange song? | The whale is very old. | The whale may have parents of two different species. | The whale has learned it from a submarine. | The microphones were broken. :: B :: Có thể là <b>con lai</b>.
+C What do some experts say about the whale’s loneliness? | It is the cause of the song. | It has been proved by photos. | It may exist only in our imagination. | It will soon be over. :: C :: Các con khác <b>có lẽ nghe được</b> nó.
+C What is the writer’s main point? | Scientists should find the whale as soon as possible. | The story tells us as much about ourselves as about the whale. | Newspapers should not write about animals. | Whales are more musical than humans. :: B :: Câu chuyện nói về <b>chính chúng ta</b>.
+---
+[A] In 1989, a group of scientists from Woods Hole, on the east coast of the United States, were listening to the Pacific. {{1 The American navy had laid microphones on the sea floor during the Cold War, in order to find Russian submarines}}, and now they were also being used to find whales. Most of what the scientists heard was familiar. And then there was a voice that didn’t belong to anybody.
+[B] Blue whales and fin whales sing extremely low notes, usually between fifteen and twenty-five hertz. We can hardly hear them. We feel them in our stomachs, if at all. {{9 This whale was singing at fifty-two hertz}}, more than twice as high. {{4 For us, that’s still a very deep note, and we can hear it easily.}} {{2 It sounds like somebody who is practising the tuba in a cellar.}} For a large whale, it’s as if a bus driver suddenly spoke with the voice of a mouse.
+[C] For twelve years, the team led by William Watkins followed the song. Every autumn, it appeared in the north of the Pacific. Every winter, usually in January or February, it faded away. {{5 The whale roamed between California and the islands of Alaska, and no two years were alike. In one season, it travelled only about seven hundred kilometres, and in another, more than eleven thousand.}} It was always alone, or at least nobody ever answered in the same voice.
+[D] {{10 Why does it sing like that? The scientists could only offer a guess. Its mother may have been a blue whale and its father a fin whale}}, or there may be something unusual about its body. Whatever it is, it doesn’t seem to be a serious problem. An animal that is ill doesn’t survive for decades in the open sea. And over the years, its voice has become a little deeper, just as ours do.
+[E] {{6 The report was published at the end of 2004. Watkins, who had listened to whales since the 1950s, had died a few months earlier, so he never learned what happened next.}} A newspaper wrote about the whale. {{3 Then the letters began to arrive.}} People who had lost a partner wrote, and people who were deaf, and people who simply felt that they’d been born with the wrong voice. They weren’t asking about biology. They wanted to know if the whale was all right.
+[F] Since then, “the loneliest whale in the world” has become a star. There are songs about it, including one by a famous Korean band, and there are novels and a picture on thousands of arms and shoulders. In 2021, a film told the story of a crew that went out to look for it. There’s just one small detail that fans don’t like to hear. {{11 Several experts doubt that the whale is lonely at all. Other whales aren’t deaf, they say. In all likelihood, they can hear it perfectly well. They may simply think that it’s got a funny accent.}}
+[G] {{8 And then, in 2010, sensors off the coast of California picked up something strange. The same kind of call was coming from two places at once}}, too far apart to be made by one animal. So there may well be a second whale with a voice like that, or even a whole family.
+[H] Nobody has ever knowingly seen the 52-hertz whale. We don’t know how big it is, if it’s male or female, or if it’s still alive. All that we have is a song, and we’ve filled the rest with our own fears. {{12 When we say, “It’s calling, and nobody’s answering,” we aren’t describing a whale. We’re describing a Sunday evening.}} Perhaps it’s perfectly happy down there. Perhaps it’s just singing in the bath.
+--- rlex
+navy | noun | the part of the army that fights at sea | hải quân | soldiers on ships | He joined the [[navy]] and found out that he couldn’t swim.
+submarine | noun | a ship that can travel under water | tàu ngầm | a ship under the sea | The [[submarine]] has no windows, so you can’t wave.
+familiar | adjective | well known to you | quen thuộc | you’ve met it before | There was a [[familiar]] smell in the kitchen: burnt toast.
+deep | adjective | low in sound | trầm (giọng) | not high | He’s got such a [[deep]] voice that the windows shake.
+fade | verb | to disappear slowly | mờ dần, nhỏ dần | become weaker and weaker | The music [[faded]], and so did his smile.
+decade | noun | a period of ten years | thập kỷ | ten years | They’ve been arguing about the fence for a [[decade]].
+deaf | adjective | not able to hear | điếc | he can’t hear | My grandfather isn’t [[deaf]]. He’s just stopped listening.
+crew | noun | the people who work on a ship or a plane | thủy thủ đoàn, phi hành đoàn | the people who work on board | The [[crew]] ate all the biscuits on the first day.
+accent | noun | a way of speaking that shows where you come from | giọng (vùng miền) | how people from your region speak | Our parrot has a Scottish [[accent]], and nobody knows why.
+fear | noun | the feeling that you have when you’re afraid | nỗi sợ | what you feel in the dark | She’s got a [[fear]] of buttons, so she wears jumpers.
+--- rtrans
+And then there was a voice that didn’t belong to anybody. :: Và rồi có một giọng hát không thuộc về ai cả.|Và rồi không ai còn nghe thấy giọng hát nữa.|Và rồi ai đó bị mất giọng. :: belong to: thuộc về.
+We feel them in our stomachs, if at all. :: Nếu có cảm nhận được thì ta cảm thấy chúng trong bụng.|Chúng làm ta đau bụng.|Tất cả chúng ta đều cảm thấy đói. :: if at all: nếu có.
+Every winter, usually in January or February, it faded away. :: Mỗi mùa đông, thường vào tháng Một hay tháng Hai, tiếng hát nhỏ dần rồi mất.|Mỗi mùa đông, thường vào tháng Một hay tháng Hai, tiếng hát lại to dần lên từng ngày.|Mỗi mùa đông, con cá voi bơi về phương nam trong tháng Một và tháng Hai. :: fade away: nhỏ dần rồi mất.
+No two years were alike. :: Không có hai năm nào giống nhau.|Hai năm đó hoàn toàn giống nhau.|Không ai thích hai năm đó. :: alike: giống nhau.
+The scientists could only offer a guess. :: Các nhà khoa học chỉ có thể đưa ra phỏng đoán.|Các nhà khoa học chỉ mời một vị khách.|Các nhà khoa học đoán đúng ngay lần đầu. :: offer a guess: đưa ra phỏng đoán.
+Whatever it is, it doesn’t seem to be a serious problem. :: Dù là gì đi nữa, có vẻ đó không phải vấn đề nghiêm trọng.|Dù sao thì đó cũng là vấn đề rất nghiêm trọng.|Không ai biết nó có vấn đề gì. :: Whatever it is: dù là gì.
+They wanted to know if the whale was all right. :: Họ muốn biết con cá voi có ổn không.|Họ muốn biết con cá voi ở bên phải hay bên trái.|Họ biết chắc con cá voi vẫn khỏe. :: all right: ổn.
+There’s just one small detail that fans don’t like to hear. :: Chỉ có một chi tiết nhỏ mà người hâm mộ không thích nghe.|Người hâm mộ chỉ thích nghe một chi tiết nhỏ.|Người hâm mộ không nghe được tiếng nhỏ. :: that … don’t like to hear: mệnh đề quan hệ.
+They may simply think that it’s got a funny accent. :: Có khi chúng chỉ nghĩ rằng nó nói giọng hơi buồn cười.|Chúng nghĩ nó là con cá voi vui tính nhất.|Có lẽ chúng không nghe ra nó hát gì. :: accent: giọng vùng miền.
+Nobody has ever knowingly seen the 52-hertz whale. :: Theo những gì ta biết, chưa ai từng thấy con cá voi 52 hertz.|Ai cũng biết con cá voi 52 hertz vì đã từng thấy nó.|Chưa ai biết con cá voi 52 hertz từng nhìn thấy người. :: knowingly: biết rõ mình đang thấy gì.
+We’ve filled the rest with our own fears. :: Phần còn lại, ta đã lấp đầy bằng nỗi sợ của chính mình.|Ta đã nghỉ ngơi để bớt sợ.|Phần còn lại làm ta không sợ nữa. :: the rest: phần còn lại.
+Perhaps it’s perfectly happy down there. :: Có lẽ dưới đó nó hoàn toàn hạnh phúc.|Có lẽ nó không thể hạnh phúc dưới đó.|Có lẽ nó vui vì sắp được lên bờ. :: perfectly happy: hoàn toàn hạnh phúc.
+=== 15
+--- use
+We picked cherries in my uncle’s [[orchard]] and ate more than we picked. (o…) :: <b>orchard</b>: vườn cây ăn quả.
+The basement was infested ___ cockroaches, so we slept in the car. :: with|of|from :: <b>be infested with</b>.
+Ladybirds are ___ insects, because they eat greenfly. :: beneficial|harmful|infested :: <b>beneficial</b>: có lợi.
+Without bees to [[pollinate]] the flowers, we’d have no strawberries. (p…) :: <b>pollinate</b>: thụ phấn.
+Potato beetles are a serious ___. :: pest|orchard|pesticide :: <b>a serious pest</b>: loài gây hại nghiêm trọng.
+The farmer sprayed [[pesticides]], and even the scarecrow coughed. (PEST) :: <b>pesticides</b>: thuốc trừ sâu.
+Penguins live in a large [[colony]] and never find the right egg at once. (c…) :: <b>colony</b>: bầy đàn.
+Wolves sometimes attack ___. :: livestock|pesticides|dawns :: <b>livestock</b>: gia súc.
+Giant pandas feed [[on]] bamboo for up to fourteen hours a day. :: <b>feed on</b>: ăn.
+The whole town [[benefited|benefitted]] from the new park. (BENEFICIAL) :: <b>benefit from</b>: được lợi từ.
+It was the worst [[infestation]] of moths that anybody could remember. (INFEST) :: <b>infestation</b>: đợt phá hoại.
+~These insects are beneficial to farmers. :: beneficial to.
+--- gram Word families from nature | nouns, adjectives, adverbs, verbs · 12 questions | Pollute, pollution, polluted, unpolluted: a family of four, and only one of them is invited to dinner!
+R A noun | after **the, a, his, of** · **-tion, -ment, -th, -ity, -age** | the **pollution** of the sea · the **shortage** of water
+R An adjective | before a noun or after **be, become** · **-al, -ful, -able, -ous** | It’s **dangerous**.
+R An adverb | before an adjective or with a verb · **-ly** | **extremely** rare
+R A verb | after **to, can, will** · **-en, en-, -ise** | to **widen** the road
+The [[pollution]] of our rivers is a crime. (POLLUTE) :: Sau The cần danh từ: đuôi <b>-ion</b>.
+There’s a [[shortage]] of clean water. (SHORT) :: Sau a cần danh từ: đuôi <b>-age</b>.
+Wind is a ___ source of energy. :: renewable|renewal|renewed by :: <b>renewable</b>: tái tạo được.
+The new dam will [[endanger]] the salmon. (DANGER) :: Sau will cần động từ: tiền tố <b>en-</b>.
+This is an [[environmentally]] friendly way to travel. (ENVIRONMENT) :: Bổ nghĩa cho friendly cần <b>trạng từ</b>.
+The storm caused great ___ on the coast. :: destruction|destroy|destructive :: Sau great cần <b>danh từ</b>.
+Many wild plants are [[poisonous]], so ask before you cook. (POISON) :: Sau are cần tính từ: đuôi <b>-ous</b>.
+The city wants to [[widen]] the cycle path. (WIDE) :: Cần động từ: đuôi <b>-en</b>.
+We were surprised by the [[warmth]] of the cave. (WARM) :: Sau the cần danh từ: đuôi <b>-th</b>.
+Find the mistake: “The sea is becoming increasing warm.” :: increasing|sea|warm :: Cần trạng từ: <b>increasingly</b> warm.
+~The destruction of the forest must be stopped. :: must be + V3.
+~This method is harmless and sustainable. :: harmless, sustainable: tính từ sau be.
+--- build Build your writing – What people in Holmby do for nature (two body paragraphs) | Step 2: sentences · Step 3: two bodies | 88% is a star. 29% and 31% are “around 30%”. Your numbers have just lost a lot of weight!
+C {"kind": "gbar", "title": "What people in Holmby do to protect nature, 2010 and 2025 (%)", "x": ["Switch off lights", "Save water", "Sort rubbish", "Buy local food", "Repair things", "Cycle to work", "Eat less meat", "Plant trees", "Clean beaches"], "series": [["2010", [71, 62, 58, 14, 11, 9, 7, 6, 4]], ["2025", [88, 84, 81, 42, 38, 31, 29, 8, 5]]]}
+Switching off the lights came [[first]] in both years. (ONE) :: <b>come first</b>: đứng đầu.
+Saving water and sorting rubbish followed, at 84% and 81% ___. :: respectively|in respect|respectful :: <b>respectively</b>: lần lượt.
+Cycling and eating less meat both reached [[roughly]] 30%. (r…) :: <b>roughly</b>: khoảng.
+The figure for eating less meat rose more than ___, from 7% to 29%. :: fourfold|four times more|fourth :: <b>fourfold</b>: gấp bốn.
+Buying local food stood at 42%, which is just [[over]] two fifths. :: 42% hơn 40% một chút.
+Repairing things reached 38%, ___ under two fifths. :: just|well|far :: <b>just under</b>: hơi dưới.
+Fewer than one [[in]] ten people planted a tree. :: one <b>in</b> ten: một trên mười.
+Find the mistake: “Sorting rubbish increased to 23 points.” :: to|rubbish|points :: increase <b>by</b> 23 points.
+~None of the other habits reached ten per cent. :: None of the other.
+~The figure for buying local food exactly tripled. :: 14% lên 42%: gấp đúng ba.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+Simple habits at home remained at the [[top]]. Switching off the lights came first, [[with]] 88% in 2025, [[followed]] by saving water and sorting rubbish, both of [[which]] were above 80%.
+Even [[greater]] progress was made by four other habits. Buying local food [[tripled]], from 14% to 42%, while cycling and eating less meat both [[reached]] around 30%, although they had started from a very low [[base]].
+The picture is quite [[different]] for work outdoors. In 2025, [[only]] 8% planted trees, and a [[mere]] 5% cleaned beaches, which is hardly [[more]] than fifteen years earlier.
+--- para Your turn: eight national parks (two body paragraphs) | 110
+C {"kind": "gbar", "title": "Visitors to eight national parks in Norland, 2005 and 2025 (thousands)", "unit": "", "x": ["Blue Lakes", "High Moor", "Bear Rock", "Old Forest", "Windy Hill", "Fox Valley", "Long Beach", "Silver Falls"], "series": [["2005", [410, 380, 200, 150, 120, 90, 60, 45]], ["2025", [620, 590, 80, 155, 118, 310, 280, 190]]]}
+T Write the two body paragraphs. Use exact figures for the most important data and rounded figures for the rest.
+S Body 1: the parks that grew | **Blue Lakes** … **closely followed by** … **The greatest progress** … | 65
+S Body 2: the parks that did not | **The picture is quite different for** … **, whereas** … | 45
+K One exact figure for the highest and the lowest
+K Two rounded figures with a signpost
+K One fraction, “-fold” or “respectively”
+M Blue Lakes was the most popular park in both years, closely followed by High Moor. Each of them gained about 210,000 visitors, reaching 620,000 and 590,000 respectively. The greatest progress, however, was made by three smaller parks. The number of visitors to Fox Valley and Long Beach rose to around 300,000, and Silver Falls saw a fourfold increase, from 45,000 to 190,000. / The picture is quite different for the remaining parks. Old Forest and Windy Hill hardly changed, at roughly 150,000 and 120,000, whereas Bear Rock, which had been in third place in 2005, lost well over half of its visitors. With a mere 80,000 in 2025, it came last.
+--- lex
+hive | noun | a box in which bees live | tổ ong (nuôi) | a home for bees | There’s a [[hive]] on our roof, so we never have guests in summer.
+sting | verb | to hurt somebody with a small sharp point | chích, đốt | what an angry bee does | A bee [[stung]] him on the nose, and now he looks important.
+brush | verb | to clean something with a brush | chải, đánh (răng) | clean your teeth | He [[brushes]] his hair once a year, at Christmas.
+starve | verb | to suffer or die because there’s nothing to eat | chết đói | have nothing to eat | “I’m [[starving]],” he said, ten minutes after lunch.
+concrete | noun | a hard grey building material | bê tông | grey and very hard | The cake was as hard as [[concrete]], but he smiled politely.
+jar | noun | a glass container with a lid | hũ thủy tinh | honey comes in it | The bear got its head stuck in a honey [[jar]].
+scale | noun | an instrument that shows how heavy something is | cái cân | you stand on it | The cat sat on the [[scale]] and refused to believe it.
+caretaker | noun | a person who looks after a building | người trông coi tòa nhà | he has all the keys | The [[caretaker]] knows everything, except where the spare key is.
+bother | verb | to annoy somebody | làm phiền | disturb | Does the trumpet [[bother]] you? I can play the drums instead.
+collar | noun | the part of a shirt that goes round your neck | cổ áo | the part round your neck | There was jam on his [[collar]], so we knew who the thief was.
+--- lmiss
+Question 1 – Why did Zoe choose the topic? The newspaper is mentioned, but she says, “I must have missed it.” So ___. :: option C is wrong|option C is right|there’s no answer :: Cô ấy không đọc bài báo: <b>loại C</b>.
+Question 2 – “They can find more kinds of food” might be expressed as “___”. :: something different in bloom from March to October|one huge field of the same crop|they’re always hungry :: Nhiều loại hoa nở quanh năm.
+Question 3 – “next to nothing” means ___. :: almost nothing|something nearby|a lot :: <b>next to nothing</b>: hầu như không có gì.
+Question 4 – What kind of word can introduce a problem? :: “Careful. There’s another side to it.”|“That’s clever.”|“Come in.” :: Báo hiệu mặt trái.
+Question 5 – They mention noise, temperature and weight. Why is only one right? :: They give a reason against the other two.|The first one is always right.|The others are too long. :: Hai ý kia bị <b>loại kèm lý do</b>.
+Question 6 – Option G is “do it at a different time”. The professor might say, “___” :: Try again after lunch.|Ask for permission.|Draw it. :: Đổi giờ.
+Question 9 – “ask for permission first” could be ___. :: “Write to the office and wait for an answer.”|“Ring at their doors tonight.”|“One page is enough.” :: Xin phép văn phòng trước.
+Questions 6–10 – How many letters will you not use? :: two|five|none :: Bảy chữ, năm câu: thừa <b>hai</b>.
+--- lseg
+3 :: Where are the hives? :: outside Zoe’s window|in the park|next to the library :: the hives are right outside my window.
+5 :: Why did Daniel feel sorry for the bees at first? :: He thought that they couldn’t find any food.|He thought that they were too old.|He’d been stung. :: I thought that they must be starving.
+8 :: What does the professor say about the honey? :: There was hardly any dirt in it.|It was full of dirt.|It tasted of petrol. :: They found next to nothing.
+10 :: What does the professor compare honey bees with? :: cows|cars|birds :: like cows with wings.
+14 :: How warm is it in the hive? :: 35 degrees|25 degrees|53 degrees :: They keep it at thirty-five degrees.
+18 :: When are the bees nervous? :: in the morning|after lunch|at night :: The bees are nervous in the morning.
+24 :: How did the Egyptians move their bees? :: by boat|on foot|by camel :: They took their bees up and down the Nile by boat.
+30 :: Who’s going to do the second half of the talk? :: Daniel|Zoe|the professor :: I’ll do the first half, and you’ll do the second.
+--- ldic
+Zoe :: I watch them while I’m brushing my [[teeth]].
+Daniel :: There are parks, [[balconies]] and old gardens.
+Zoe :: Is it full of [[dirt]]?
+Professor :: If there’s a hive on every [[roof]], there may not be enough for them.
+Daniel :: So we thought about putting the hives on a [[scale]].
+Zoe :: It’s dark in there, and every time you open it, you let out the [[heat]].
+Professor :: Keep the [[Egyptians]].
+Professor :: There’s a bee on your [[collar]].
+=== 16
+--- use
+The sheep were ___ peacefully until the drone arrived. :: grazing|cascading|bouncing :: <b>graze</b>: gặm cỏ.
+A [[herd]] of buffalo crossed the road and took its time. (h…) :: <b>herd</b>: bầy, đàn.
+Storks have been [[reintroduced]] to the south of England. (INTRODUCE) :: <b>reintroduce</b>: đưa trở lại.
+This flower is ___ to the Alps. :: native|naive|natural from :: <b>native to</b>: bản địa của.
+The [[restoration]] of the lake took twelve years. (RESTORE) :: <b>restoration</b>: sự phục hồi.
+The [[rancher]] rode a horse, and his grandchildren rode the cows. (r…) :: <b>rancher</b>: chủ trại gia súc.
+Crows gathered around the ___ of a deer. :: carcass|cascade|ranch :: <b>carcass</b>: xác thú vật.
+His sneeze triggered a whole [[cascade]] of accidents in the china shop. (c…) :: <b>a cascade of</b>: chuỗi tác động.
+After the drought, the plants bounced ___ within a month. :: back|down|off :: <b>bounce back</b>: phục hồi nhanh.
+There is good [[grazing]] land near the river. (GRAZE) :: <b>grazing land</b>: đất chăn thả.
+Volunteers are helping to [[restore]] the old path. (RESTORATION) :: Sau help to cần động từ: <b>restore</b>.
+~Nature can bounce back surprisingly quickly. :: bounce back.
+--- gram Small marks, big difference | commas, hyphens, apostrophes, full stops · 12 questions | A panda eats shoots and leaves. Put a comma in the wrong place, and you’ve got a crime story!
+R Comma | after an opening phrase · before **whereas / which** · around **however** | **In 2010,** few people cycled.
+R No comma | between subject and verb · before **that** | The chart shows **that** the rate rose.
+R Hyphen | number + noun before a noun, without -s | a **ten-minute** walk
+R Apostrophe | **’s** one owner · **s’** several owners · **its** without one | the **birds’** nests · **its** nest
+Which sentence is correct? :: By 2025, the rate had doubled.|By 2025 the rate, had doubled.|By, 2025 the rate had doubled. :: Dấu phẩy sau <b>cụm mở đầu</b>.
+It was a walk of ten minutes. = It was a [[ten-minute|10-minute]] walk. :: Trước danh từ: <b>ten-minute</b>, không -s.
+The fox took care of ___ cubs. :: its|it’s|its’ :: <b>its</b>: của nó.
+Several birds had built nests here. The [[birds’|birds']] nests were empty. (possession) :: Nhiều chủ sở hữu: <b>s’</b>.
+Which sentence is correct? :: The report shows that fewer bees survived.|The report shows, that fewer bees survived.|The report, shows that fewer bees survived. :: Không phẩy trước <b>that</b>.
+Which mark is missing? “The park___ which opened in 1950, is free.” :: a comma|a hyphen|an apostrophe :: Mệnh đề chen vào cần <b>hai dấu phẩy</b>.
+[[It’s|It's]] clear that the forest is growing. (it is) :: <b>It’s</b> = it is.
+Which one is correct? :: in the 1990s|in the 1990’s|in the 1990s’ :: Số nhiều không có dấu lược.
+Which word must have a capital letter? :: danish|scientist|river :: Tên quốc tịch viết hoa: <b>Danish</b>.
+Find the mistake: “Foxes moved in, hedgehogs disappeared.” :: the comma|Foxes|moved :: Hai câu cần <b>dấu chấm</b>, and hoặc whereas.
+~However, the number of frogs fell. :: However, có dấu phẩy.
+~It was a 20-year project. :: 20-year không có -s.
+--- build Build your writing – What people in Holmby do for nature (proofread it) | Step 2: sentences · Step 3: the links of a whole report | Somebody has written a report with muddy boots. Get a cloth!
+C {"kind": "gbar", "title": "What people in Holmby do to protect nature, 2010 and 2025 (%)", "x": ["Switch off lights", "Save water", "Sort rubbish", "Buy local food", "Repair things", "Cycle to work", "Eat less meat", "Plant trees", "Clean beaches"], "series": [["2010", [71, 62, 58, 14, 11, 9, 7, 6, 4]], ["2025", [88, 84, 81, 42, 38, 31, 29, 8, 5]]]}
+“Saving water rose by 84%.” Repair it: rose [[to]] 84%. :: rise <b>to</b>: tăng lên mức.
+“In 2010 only 9%, cycled to work.” Where should the comma go? :: after “2010”|after “only”|nowhere :: In 2010, only 9% cycled.
+“The number of people which …” Repair it: people [[who]] … :: Chỉ người: <b>who</b>.
+“People is greener today.” ___ :: Cross out the opinion and use the figures.|Add “very”.|Change “today” to “now”. :: Sai ngữ pháp và là ý kiến chung chung.
+“Planting trees rised slightly.” Repair it: [[rose]] slightly. (RISE) :: rise, <b>rose</b>, risen.
+Which sentence is correct? :: Cleaning beaches, at 5%, came last.|Cleaning beaches, at 5% came last.|Cleaning, beaches at 5%, came last. :: Cụm chen giữa cần hai dấu phẩy.
+“a fifteen years period” → “a [[fifteen-year|15-year]] period” :: Trước danh từ: <b>fifteen-year</b>.
+Which word can replace the third “rose”? :: climbed|jumped up|grew up :: <b>climb</b>: tăng lên.
+~Cycling, which had been rare in 2010, became popular. :: Hai dấu phẩy quanh mệnh đề which.
+~Repairing things rose from 11% to 38%. :: from … to.
+--- cloze Step 3 | Put the links of a whole report together · 12 gaps
+The bar chart [[compares]] the percentages of people in Holmby who took part in nine activities to protect nature in 2010 and 2025.
+[[Overall]], all nine activities became more widespread, [[although]] simple habits at home remained by [[far]] the most common.
+Switching off the lights was in first [[place]] in both years, [[followed]] by saving water and sorting rubbish. Even [[greater]] progress was made by four other habits. Buying local food, for [[instance]], tripled, while cycling and eating less meat rose to [[around]] 30%.
+The [[picture]] is quite different for the [[remaining]] two activities. [[Neither]] planting trees nor cleaning beaches reached ten per cent in either year.
+--- para Your turn: eight national parks (the whole report) | 170
+C {"kind": "gbar", "title": "Visitors to eight national parks in Norland, 2005 and 2025 (thousands)", "unit": "", "x": ["Blue Lakes", "High Moor", "Bear Rock", "Old Forest", "Windy Hill", "Fox Valley", "Long Beach", "Silver Falls"], "series": [["2005", [410, 380, 200, 150, 120, 90, 60, 45]], ["2025", [620, 590, 80, 155, 118, 310, 280, 190]]]}
+T Write the whole report. Use your sentences from Day 13 to Day 15, and proofread them first.
+S Introduction | **The bar chart compares the number of** … | 25
+S Overview | **Overall,** … **While** … **,** … | 45
+S Body 1 | **Blue Lakes** … **, closely followed by** … | 60
+S Body 2 | **The picture is quite different for** … | 40
+K Every number, and “thousands”
+K “to” or “by”, singular or plural
+K A comma after every opening phrase
+K At least 170 words and no reasons
+M The bar chart compares the number of people who visited eight national parks in Norland in 2005 and two decades later. / Overall, most of the parks attracted more visitors at the end of the period, and three of the smaller ones grew particularly fast. While the same two parks remained at the top throughout, a few others did not benefit from this trend, and one of them even lost the majority of its guests. / Blue Lakes was the most popular park in both years, closely followed by High Moor. Each of them gained about 210,000 visitors, reaching 620,000 and 590,000 respectively. The greatest progress, however, was made by three smaller parks. The number of visitors to Fox Valley and Long Beach rose to around 300,000, and Silver Falls saw a fourfold increase, from 45,000 to 190,000. / The picture is quite different for the remaining parks. Old Forest and Windy Hill hardly changed, at roughly 150,000 and 120,000, whereas Bear Rock, which had been the third most popular park in 2005, lost well over half of its visitors. With a mere 80,000 in 2025, it came last.
+--- lex
+staff | noun | the people who work for a company or a school | nhân viên | the people who work there | The whole [[staff]] came to the party, and the boss did the dishes.
+flood | verb | to cover an area with water | làm ngập, dâng ngập | cover with water | The washing machine [[flooded]] the kitchen and the neighbour’s dreams.
+drown | verb | to die under water because you can’t breathe | chết đuối | die under water | The phone fell into the soup and [[drowned]].
+drip | verb | to fall in small drops | nhỏ giọt | fall drop by drop | The tap [[dripped]] all night, and by the morning, I knew the rhythm.
+soil | noun | the earth in which plants grow | đất trồng | plants grow in it | This [[soil]] is so good that my walking stick has got leaves.
+salary | noun | the money that you’re paid for your work every month | tiền lương | the money that you earn | He spent his first [[salary]] on cheese.
+row | verb | to move a boat with oars | chèo thuyền | move a boat with your arms | They [[rowed]] for an hour. Then somebody untied the boat.
+dense | adjective | with trees or people very close together | rậm, dày đặc | very thick | The fog was so [[dense]] that he shook hands with a tree.
+honour | noun | something that shows great respect | vinh dự, danh hiệu | a sign of respect | It’s a great [[honour]] to hold your umbrella, Your Majesty.
+seed | noun | the small hard part from which a new plant grows | hạt giống | a plant begins as one | He swallowed a melon [[seed]] and worried for a week.
+--- lmiss
+Gap 1 – “a flood leaves many dead ___ on an island”. Which kind of word is missing? :: a plural noun|an adverb|a verb :: Sau many dead cần <b>danh từ số nhiều</b>.
+Gap 2 – “because there was no ___”. The island was hot and empty. Which word is likely? :: shade|snow|music :: Không có <b>bóng râm</b>.
+Gap 4 – “Water came slowly out of ___ with a small hole.” You should listen for ___. :: a kind of container|a kind of animal|a place :: Một vật đựng nước.
+Gap 5 – “to improve the soil” could be expressed as ___. :: “the sand turned into earth”|“the sand was hot”|“the soil was sold” :: Cát biến thành đất trồng.
+Gap 6 – “He lived on the money that he earned with ___.” He may have ___. :: sold something|written something|lost something :: Ông <b>bán</b> thứ gì đó.
+Gap 7 – “Larger than a famous ___ in New York”. Which word fits? :: park|taxi|bagel :: Rừng so với <b>công viên</b>.
+Gap 8 – “officials were looking for a herd of ___”. Which animals live in herds? :: elephants|ants|snakes :: <b>herd</b> đi với voi, bò.
+Gap 10 – “The wind, the birds and the ___” is a list. What should you listen for? :: a third thing that carries seeds|a verb|a year :: Thứ <b>thứ ba</b> mang hạt đi.
+--- lseg
+1 :: How old was Payeng when he found the snakes? :: He was a teenager.|He was a child of six.|He was over forty. :: Payeng was still a teenager.
+2 :: What killed the snakes? :: the sun|the water|other animals :: They’d simply been burned by the sun.
+3 :: How many plants did he start with? :: twenty|two hundred|twelve :: twenty small plants.
+4 :: What was the advantage of the pots? :: He didn’t have to come every morning.|They were free.|They kept the ants away. :: so he didn’t have to come back every morning.
+5 :: Why are ants useful? :: They dig tunnels and bring in air.|They eat the sand.|They carry water. :: ants dig tunnels, and they bring air and dead leaves into the ground.
+7 :: Which animals are mentioned? :: deer, monkeys and a tiger|bears and wolves|snakes and lions :: There are deer in it, and monkeys, and … a tiger.
+8 :: What had the officials expected to find? :: sand|a village|a map :: They’d expected sand.
+10 :: Why does he plant less today? :: Nature does most of the work itself.|He’s too tired.|He isn’t allowed to. :: because he doesn’t need to.
+--- ldic
+Lecturer :: I’d like to tell you about a project with one member of [[staff]].
+Lecturer :: The river [[floods]] every year.
+Lecturer :: If snakes can [[die]] like that, so can we.
+Lecturer :: He built a little [[platform]] above each plant.
+Lecturer :: He had them in a [[bag]], and they bit him all the way.
+Lecturer :: He [[rowed]] across the water, he cycled, and he planted.
+Lecturer :: They walked into a dense forest that wasn’t on any of their [[maps]].
+Lecturer :: Elephants are heavy [[neighbours|neighbors]].
+=== 17
+--- gram The report grammar of Unit 33 | Predictions, word families, rounded figures, punctuation · 14 questions | Fourteen animals are waiting at the edge of the forest. Don’t startle them!
+R Predictions | **be bound to** · **be likely to** · **may well** · **the chances of** V-ing | Bees **are likely to** suffer.
+R By then | **By 2050,** … **will have** V3 · **unless** | The ice **will have melted**.
+R Figures | **just under / over** · **nearly** · **respectively** · **rise to / by** | It rose **by** 21 points **to** 25%.
+R Small marks | a **20-year** period · **its** · comma after the opening phrase | **In 2025,** …
+The water level is [[bound]] to rise after this rain. (b…) :: be <b>bound to</b>.
+By 2040, the herd will have ___ in size. :: doubled|double|doubling :: will have + <b>V3</b>.
+The chances of ___ the species are slim. :: saving|to save|save :: the chances of + <b>V-ing</b>.
+The trees may [[well]] recover without any help. (w…) :: <b>may well</b>.
+In all [[likelihood]], the birds have already left. (LIKELY) :: <b>In all likelihood</b>.
+49% is ___ half. :: just under|just over|well over :: <b>just under</b>: hơi dưới.
+Foxes and owls were seen in 45% and 12% of the gardens [[respectively]]. (r…) :: <b>respectively</b>: lần lượt.
+The figure rose from 30% to 50%, that is, [[by]] twenty points. :: rise <b>by</b>.
+The [[destruction]] of the forest has slowed down. (DESTROY) :: Sau The cần danh từ.
+It was a ___ study. :: twenty-year|twenty-years|twenty year’s :: Trước danh từ: <b>twenty-year</b>.
+Find the mistake: “The park and it’s visitors are quiet.” :: it’s|park|are :: <b>its</b>: của nó.
+Find the mistake: “They are probably to come back.” :: are probably to|come|back :: <b>will probably</b> hoặc are likely to.
+~The forest will not survive unless it is protected. :: unless + khẳng định.
+~A similar pattern can be seen for birds. :: can be seen for.
+--- build Build your writing – The swans of Lake Ostra | Step 2: sentences · Step 3: a very short report | Two charts, one lake and a great many wet feet. What do the two pictures have to do with each other?
+C {"kind": "multi", "charts": [{"kind": "gbar", "title": "Birds counted on Lake Ostra, 2005 and 2025", "unit": "", "x": ["Swans", "Ducks", "Geese", "Herons"], "series": [["2005", [120, 900, 300, 15]], ["2025", [40, 450, 620, 60]]]}, {"kind": "gbar", "title": "What visitors to Lake Ostra do, 2025 (%)", "x": ["Walk", "Swim", "Sail", "Watch birds", "Fish"], "series": [["2025", [64, 38, 27, 12, 6]]]}]}
+What does the second chart show? :: what visitors do at the lake|how many birds there are|the price of a boat :: Hoạt động của du khách.
+Which birds became more common? :: geese and herons|swans and ducks|ducks and geese :: 300 lên 620; 15 lên 60.
+The number of ducks exactly [[halved]], from 900 to 450. (HALF) :: <b>halve</b>: giảm một nửa.
+The number of herons rose ___, from 15 to 60. :: fourfold|four|fourth :: <b>fourfold</b>: gấp bốn.
+In 2025, only one swan in [[three]] was left. :: 120 còn 40: một phần ba.
+Which sentence is the best overview? :: The birds on the lake changed considerably, while only a minority of visitors came to watch them.|There are two charts about a lake.|Swans are white, and ducks aren’t. :: Gộp nét chính của cả hai hình.
+Nearly two [[thirds]] of all visitors went for a walk. (64%) :: <b>two thirds</b>.
+Does the first chart say WHY the swans disappeared? :: No, so I don’t guess.|Yes, because of the boats.|Yes, because of the geese. :: Biểu đồ không nêu lý do.
+~Walking was by far the most popular activity. :: by far + so sánh nhất.
+~Geese overtook ducks as the most common birds. :: overtake, overtook.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The two charts [[show]] which birds were counted on Lake Ostra in 2005 and 2025, and what visitors [[did]] there in 2025.
+[[Overall]], the bird population changed considerably. Geese replaced ducks as the [[most]] common birds. As for the visitors, only a small [[minority]] came to watch them.
+The number of ducks [[halved]], and only a [[third]] of the swans were left. Geese, by [[contrast]], more than doubled, from 300 [[to]] 620, and herons rose [[fourfold]].
+Turning to the [[second]] chart, almost two thirds of all visitors went for a walk, [[whereas]] a mere 12% watched birds.
+--- rnew A present from Hawaii | Matching information, Yes / No / Not Given, Summary completion · 12 questions · 20 minutes | They were invited to eat a beetle. They ate everything else instead, and they never went home. Meet the worst guests in the history of Australia!
+rub Questions 1–4: the passage has eight paragraphs, A–H. Which paragraph contains the following information? Questions 5–8: do the statements agree with the views of the writer? Write YES, NO or NOT GIVEN. Questions 9–12: complete the summary. Write ONE WORD ONLY from the passage for each answer.
+post Have people learned from the story of the toads? Which “good idea” of today could be a mistake?
+---
+H Questions 1–4 · Write the correct letter, A–H
+M a description of how some animals deal with the poison :: F :: Các con vật <b>học cách ăn cóc</b>.
+M the reason why the beetles were safe from the toads :: C :: Bọ ở <b>ngọn mía</b>, ấu trùng ở dưới đất.
+M an idea that has not had the effect that people hoped for :: G :: Xúc xích thịt cóc <b>không giúp được nhiều</b>.
+M a physical problem of the fastest toads :: E :: Cóc ở tuyến đầu bị <b>viêm khớp</b>.
+H Questions 5–8
+Y The scientists should have tested the toads before they set them free. :: YES :: Tác giả chê họ <b>không thử trước</b>.
+Y Froggatt’s warning was exaggerated. :: NO :: Tác giả cho rằng ông <b>đã đúng</b>.
+Y Australia should use more chemicals against the toads. :: NOT GIVEN :: Tác giả <b>không bàn</b> về hóa chất diệt cóc.
+Y The toads are to blame for the disaster. :: NO :: Lỗi là ở <b>người mời chúng tới</b>.
+H Questions 9–12 · The journey of the toads
+N In 1935, farmers were losing a great part of their [[sugar]] because of a beetle. :: Mất mùa <b>sugar</b>, đường mía.
+N A scientist brought about a hundred toads from Hawaii, and their young were set free near the town of [[Gordonvale]]. :: Thả gần <b>Gordonvale</b>.
+N The toads did not touch the beetles, but they killed the animals that ate them, because of the [[poison]] in their skin. :: Trong da cóc có <b>poison</b>, chất độc.
+N On their way to the west, the toads have developed longer [[legs]]. :: Cóc có <b>legs</b>, chân, dài hơn.
+---
+[A] In the 1930s, the farmers in the north-east of Australia had a serious problem, and it was the size of a thumbnail. {{9 A native beetle had discovered that sugar cane was delicious. Its young, which live in the ground, ate the roots, and whole fields fell over. The farmers were losing a large part of their sugar.}} They’d tried to collect the beetles by hand. They’d tried poison. Then, in 1932, one of their experts came back from a conference in Puerto Rico with exciting news. Over there, he’d heard, somebody had solved the problem with a toad.
+[B] {{10 So in June 1935, a scientist called Reginald Mungomery travelled to Hawaii and collected about a hundred cane toads, which aren’t native to Hawaii, either. They survived the journey in excellent health, and they multiplied at once. By August, 2,400 young toads were hopping into the fields near the town of Gordonvale.}} {{5 Had anybody checked if these animals would actually eat this beetle? Nobody had. You’d think that it would have been the first question.}}
+[C] {{2 They didn’t eat it. The adult beetles sat at the top of the cane, out of reach, and toads can’t climb. The young ones were under the ground.}} The toads looked around and ate everything else: ants, spiders, mice and dog food.
+[D] One man had seen it coming. {{6 Walter Froggatt, who had spent his life studying insects, warned that the toad might become as great a pest as the rabbit, which Australians knew only too well. For a short time, he was successful, and no more toads were allowed to be set free.}} But the farmers and the newspapers were furious, and in 1936, the prime minister gave in. Froggatt was called an old fool. He wasn’t one.
+[E] By March 1937, sixty-two thousand toads had been released, and nobody has been able to count them since. They crossed the state, then the north, and then they set off for the west. Today, they move forward by forty to sixty kilometres a year. {{12 Scientists found out why: the toads at the front have longer legs than the ones that stayed behind. The fastest meet the fastest, and their young are faster still.}} {{4 They pay a price for it, though. About one in ten of these champions suffers from arthritis.}}
+[F] {{11 The real disaster is the poison in their skin. Lizards, snakes and quolls, which are small native hunters, had never met a toad before. They took one bite, and it was their last.}} In some places, nine out of ten of the large lizards vanished. {{1 But nature isn’t stupid. Crows have learned to throw the toads onto their backs and to start with the stomach, which is harmless. Water rats cut them open, as if they’d been to medical school, and eat only the heart and the liver. Some birds even wash their toad before dinner.}}
+[G] What can people do? Volunteers go out at night and fill buckets. {{3 One team made little sausages out of toad meat and added something that makes an animal feel sick, in the hope that quolls would never touch a toad again. In the laboratory, it worked beautifully. In the wild, it doesn’t seem to have saved many of them.}} Others are working on tadpoles that never grow up and eat their brothers and sisters. Having read this far, you may feel a little nervous about that idea. So do I.
+[H] It’s easy to hate the cane toad. It isn’t pretty, it snores, and it sits in the dog’s bowl. {{8 But it never asked to come. We carried it across the ocean, we put it into a field, and we didn’t ask the one person who knew better. The toad has done nothing wrong. It’s simply been a toad.}}
+--- rlex
+thumbnail | noun | the nail on your thumb | móng tay cái | a very small part of your hand | He drew a whole castle on his [[thumbnail]].
+root | noun | the part of a plant that grows under the ground | rễ | a plant drinks with them | The tree has such strong [[roots]] that the garage is leaning.
+conference | noun | a large meeting where people discuss a subject | hội nghị | a large meeting of experts | At the [[conference]], everybody talked about sleep and nobody got any.
+multiply | verb | to increase quickly in number | sinh sôi nảy nở | become more and more | My socks don’t [[multiply]]. They only get divorced.
+hop | verb | to jump on one leg or, like a frog, with all its legs | nhảy lò cò, nhảy | move like a frog | He [[hopped]] to the door with one shoe on.
+furious | adjective | extremely angry | giận dữ | very, very angry | The cook was [[furious]] because somebody had asked for ketchup.
+fool | noun | a silly person | kẻ ngốc | a person who isn’t clever | Only a [[fool]] would play chess against a pigeon.
+liver | noun | a large organ that cleans your blood | gan | a part inside your body | My aunt’s dog gets fresh [[liver]], and we get soup.
+bucket | noun | an open container with a handle | cái xô | you carry water in it | The roof leaks, so we eat around a [[bucket]].
+snore | verb | to breathe noisily while you’re sleeping | ngáy | make a noise in your sleep | He [[snores]] so loudly that the alarm clock gave up.
+--- rtrans
+They’d tried to collect the beetles by hand. :: Họ đã thử bắt bọ bằng tay.|Họ đã bị bọ cắn vào tay.|Họ đang định bắt tay nhau. :: by hand: bằng tay.
+Somebody had solved the problem with a toad. :: Ai đó đã giải quyết vấn đề này nhờ một con cóc.|Ai đó gặp rắc rối với một con cóc.|Ai đó đã chữa bệnh cho con cóc. :: with a toad: bằng cách dùng cóc.
+They survived the journey in excellent health. :: Chúng sống sót qua chuyến đi và rất khỏe mạnh.|Chúng bị ốm nặng trên đường đi.|Chúng đi xa để chữa bệnh. :: in excellent health: rất khỏe.
+You’d think that it would have been the first question. :: Ai cũng nghĩ đó đáng lẽ phải là câu hỏi đầu tiên.|Bạn đã nghĩ ra câu hỏi đầu tiên.|Đó đúng là câu hỏi đầu tiên họ đặt ra. :: would have been: đáng lẽ đã là.
+Toads can’t climb. :: Cóc không leo trèo được.|Cóc không bơi được.|Cóc leo rất giỏi. :: climb: leo.
+One man had seen it coming. :: Có một người đã lường trước chuyện này.|Có một người nhìn thấy con cóc đi tới.|Có một người tới xem chuyện này. :: see it coming: lường trước.
+In 1936, the prime minister gave in. :: Năm 1936, thủ tướng nhượng bộ.|Năm 1936, thủ tướng từ chức.|Năm 1936, thủ tướng tặng quà. :: give in: nhượng bộ.
+Nobody has been able to count them since. :: Từ đó tới nay, chưa ai đếm nổi chúng.|Từ đó, không ai được phép đếm chúng.|Không ai biết đếm từ bao giờ. :: since: từ đó tới nay.
+They took one bite, and it was their last. :: Chúng cắn một miếng, và đó là miếng cuối cùng.|Chúng ăn tới miếng cuối cùng mới no.|Chúng cắn nhau tới con cuối cùng. :: their last (bite): miếng cuối của đời chúng.
+Some birds even wash their toad before dinner. :: Vài con chim còn rửa con cóc trước khi ăn.|Vài con chim tắm cùng cóc trước bữa tối.|Vài con chim rửa bát trước bữa tối. :: even: thậm chí.
+Having read this far, you may feel a little nervous about that idea. :: Đọc tới đây, có lẽ bạn hơi lo về ý tưởng đó.|Đọc xa quá nên bạn thấy mỏi mắt.|Bạn lo vì chưa đọc ý tưởng đó. :: Having read: sau khi đã đọc.
+It’s simply been a toad. :: Nó chỉ đơn giản sống đúng kiếp cóc.|Nó đã trở thành một con cóc bình thường.|Nó dễ dàng bắt được một con cóc. :: Ý nói: nó không có lỗi.

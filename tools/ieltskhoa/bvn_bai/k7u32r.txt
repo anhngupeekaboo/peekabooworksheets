@@ -1,0 +1,186 @@
+=== 11
+--- gram The examiner’s toolbox | If it hadn’t been for, -ing results, referencing and two sides in one sentence · 12 questions | If it hadn’t been for Units 31 and 32, this page would be empty. Say thank you, and then begin!
+R If things had been different | **If it hadn’t been for** / **But for** / **Without** + noun, … **would have** + V3 | **But for** the fire, the tablets **would have been** lost.
+R Show the result | sentence, **-ing** … · sentence, **which** … | The ash cooled, **forming** a hard layer.
+R Point back | **this** + noun · **that of** / **those of** · **the former** / **the latter** | The price of a screen is higher than **that of** a book.
+R Two sides in one sentence | **for all** + noun · **much as** + clause · **given that** + clause | **For all** its charm, the old system was slow.
+___ for the noise, we would never have noticed the burglar. :: If it hadn’t been|If it wouldn’t have been|If there hadn’t been :: <b>If it hadn’t been for</b> + danh từ.
+But for her map, we [[would have got]] lost. (get) :: But for … : <b>would have + V3</b>.
+The glass fell off the table, ___ the dog. :: waking|woke|to wake :: Kết quả: <b>V-ing</b>.
+Nobody answered, [[which]] made her nervous. :: Thay cho cả câu: <b>which</b>.
+The streets of the old town are narrower than ___ of the new one. :: those|that|these ones :: Thay cho the streets: <b>those</b>.
+We can go by bus or by boat. The [[latter]] is slower, but it’s more fun. (the second one) :: Cái thứ hai: <b>the latter</b>.
+___ all its faults, this camera takes wonderful pictures. :: For|Much|Despite of :: <b>For all</b> + danh từ.
+Much [[as]] I like museums, two hours are enough. :: <b>Much as</b> + câu.
+Find the mistake: “Prior to open the box, she put on gloves.” :: open|gloves|put :: prior to + danh từ hoặc V-ing: <b>opening</b>.
+Find the mistake: “This methods save a lot of time.” :: This|save|time :: methods số nhiều: <b>These</b>.
+~Given that it’s free, we can’t complain. :: Given that.
+~Without the boys, the cave would have stayed a secret. :: Without … would have + V3.
+--- build Build your writing – A guide in your pocket? | Step 2: sentences · Step 3: two short paragraphs | 📝 “In many museums, visitors use an app instead of a human guide. Do the advantages of this development outweigh the disadvantages?” You only write the two body paragraphs. Please don’t touch the pictures!
+Which sentence opens the weaker side? :: Admittedly, an app can’t answer a question that nobody expected.|In conclusion, apps are useful and human guides are friendly.|An app is an app, and a museum is a museum. :: Mở vế yếu: Admittedly.
+An app can’t tell [[whether]] you’re bored. (w…) :: can’t tell whether: không biết liệu.
+Which example shows the drawback? :: My niece asked why the king had no nose, and the app told her about the weather in 1510.|My niece downloaded the app in the entrance hall, and then she visited all the rooms.|My niece is nine. :: Ví dụ có hệ quả rõ.
+That said, this problem can easily be [[solved]]. (solve) :: can be + V3.
+___ this weakness, the benefits are considerable. :: Despite|Although|However :: <b>Despite</b> + cụm danh từ.
+The main advantage is that it ___ visitors to go at their own pace. :: enables|makes|lets to :: <b>enable</b> + O + to V.
+Somebody who loves ships can spend an hour in one room, [[rather]] than running after a group. (r…) :: rather than + V-ing.
+Find the mistake: “The cost of an app is lower than those of a guide.” :: those|lower|cost :: cost số ít: <b>that of</b>.
+~This freedom is what most visitors are looking for. :: This + danh từ tóm ý.
+~The benefits clearly outweigh the drawbacks. :: outweigh.
+--- cloze Step 3 | Put the two paragraphs together · 12 gaps
+[[Admittedly]], an app is not without its [[problems]]. The main [[drawback]] is that it can’t answer a question that nobody expected. My niece, who is nine, once wanted to know why a stone king had no nose, and the app told her about the weather in 1510. That [[said]], this can easily be [[solved]] if there is at least one member of staff in every room [[whom|who|that]] visitors can ask.
+[[Despite]] this weakness, the benefits are considerable. An app [[enables]] people to go at their own pace, which a group can never do. A man who loves ships can spend an hour in front of a single model [[instead]] of running after a red umbrella. What is [[more]], the texts are available in many languages. A tourist from Hanoi no longer has to [[rely]] on a friend who translates every second word. This [[freedom]] is exactly what most visitors are looking for.
+--- lnew The woman who reads the river | Note completion · 10 questions | Twice a day, the river Thames goes down, and Rosa climbs into the mud. What on earth is she looking for? Listen once!
+rub Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post What would people find in the river near your home in 400 years?
+---
+H Rosa, the treasure hunter on the river Thames
+N Rosa’s job: [[nurse]] :: nghề của chị: <b>nurse</b>, y tá.
+N She started when she was looking for a lost [[earring]]. :: bắt đầu vì đánh rơi một chiếc <b>earring</b>.
+N Her most common finds are old clay [[pipes|pipe]]. :: hay gặp nhất là <b>pipes</b>, tẩu đất sét.
+H In the mud
+N She can search for about [[3|three]] hours at a time. :: nước ròng chỉ cho chị khoảng <b>three</b> giờ.
+N Her most useful tool is an old [[spoon]]. :: dụng cụ tốt nhất: một chiếc <b>spoon</b>.
+N Leather survives because there’s no [[oxygen]] in the mud. :: bùn không có <b>oxygen</b>, nên da không mục.
+H Best finds
+N Her favourite is a child’s [[shoe]]. :: món chị quý nhất: chiếc <b>shoe</b> của một đứa trẻ.
+N The strangest one was a set of [[teeth]]. :: lạ nhất là một hàm <b>teeth</b> giả.
+H Rules and plans
+N Very old objects have to be shown to an [[expert]]. :: vật trên 300 năm phải đưa cho <b>expert</b> xem.
+N She’d like to have a small exhibition in her [[garage]]. :: muốn mở triển lãm trong <b>garage</b>.
+---
+Oliver: Good evening, and welcome back to “Strange Hobbies”. My guest tonight has asked for a towel, and now I understand why. Rosa, you’re covered in mud.
+Rosa: I’m sorry, Oliver. I’ve come straight from the river. The water was so low today that I couldn’t resist.
+Oliver: Is that how you earn your living?
+Rosa: Oh no. Nobody gets rich in the mud. I’m a nurse, and I work at night. In the morning, other people go to bed, and I go to the Thames.
+Oliver: How did it all begin?
+Rosa: With an earring. It was a present from my grandmother, and it fell off a bridge. I climbed down and searched for two hours. I didn’t find it, but I found a coin with the head of a queen on it, and she’d been dead for four hundred years.
+Oliver: And what do you find most often? Coins?
+Rosa: I wish I did. No, pipes. Little white ones, made of clay. People used to smoke them once or twice and then throw them into the water, just like cigarettes today. I’ve got eleven boxes of them under my bed.
+Oliver: I suppose you can’t just go there whenever you like.
+Rosa: No, the river decides. It goes down twice a day, and then I’ve got about three hours. After that, it comes back, and it comes back fast. You should always know where the nearest stairs are.
+Oliver: Do you use one of those machines that go “beep”?
+Rosa: A detector? I’ve tried one, but there’s so much old iron down there that it never stopped screaming. I prefer to use my eyes and an old spoon. It used to belong to the hospital canteen, but please don’t tell anyone.
+Oliver: I won’t, and neither will our two million listeners. How can things survive in the water for so long?
+Rosa: It’s the mud. It’s thick and black, and it contains no oxygen, so nothing rots. Even leather looks as if somebody had lost it last week.
+Oliver: Which of your finds do you love most?
+Rosa: That’s easy. It’s a child’s shoe from the sixteenth century. You can still see the shape of the toes. I often wonder what happened to the other one, and how angry the mother was.
+Oliver: And the strangest thing?
+Rosa: I saw something smiling at me from between two stones. It was a set of false teeth! I took them to the police, just in case. They’re still waiting for somebody to pick them up.
+Oliver: Are you allowed to keep everything?
+Rosa: There are rules. You need a licence, to begin with. And if something is more than three hundred years old, you have to show it to an expert, who writes it down. Most of the time, you get it back.
+Oliver: So what’s next? A museum?
+Rosa: A very small one. My husband has agreed to park in the street, so I can use our garage for an exhibition. Two hundred pipes, one shoe and plenty of tea.
+Oliver: We’ll all be there. Thank you, Rosa. And you can keep the towel.
+--- lex
+towel | noun | a piece of cloth that you use to dry yourself | khăn lau, khăn tắm | you dry yourself with it | The [[towel]] is still wet from this morning.
+resist | verb | to stop yourself from doing something that you would like to do | cưỡng lại, kìm lại | stop yourself | I can’t [[resist]] the smell of fresh bread.
+clay | noun | a kind of heavy, sticky earth that becomes hard in the fire | đất sét | pots are made of it | She made a little horse out of [[clay]].
+iron | noun | a hard, heavy metal | sắt | a heavy metal | The old bridge is made of [[iron]].
+leather | noun | animal skin that is used for shoes and bags | da thuộc | shoes are made of it | He was wearing a brown [[leather]] jacket.
+toe | noun | one of the five small parts at the end of your foot | ngón chân | part of your foot | I can’t feel my left [[toe]] any more. It’s so cold!
+false | adjective | not real, or not true | giả; sai | not real | He put on a [[false]] moustache, but his dog still knew him.
+licence | noun | a paper that allows you to do something | giấy phép | an official permission | You need a [[licence]] to catch fish here.
+thick | adjective | not thin, or not easy to see or move through | dày, đặc | the opposite of thin | The soup was so [[thick]] that the spoon stood up.
+exhibition | noun | a show of pictures or other objects | buổi triển lãm | a public show | The [[exhibition]] is open until the end of March.
+--- lmiss
+Gap 1 – “Rosa’s job: ___”. What may be the trap? :: The presenter talks about earning money in the river.|Rosa has no job at all.|The job is spelled. :: Người dẫn hỏi có phải chị sống nhờ nghề này.
+Gap 2 – “looking for a lost ___” :: a small thing that you can wear|a large animal|a number :: lost + đồ vật nhỏ.
+Gap 3 – “old clay ___”. You will hear “coins” first. Why? :: The presenter guesses wrong.|Coins are made of clay.|Rosa has changed her mind. :: Người dẫn đoán sai.
+Gap 4 – “about ___ hours at a time”. You’ll also hear “twice a day”. Which one do you need? :: the number before “hours”|the number before “a day”|both of them :: Đơn vị là hours.
+Gap 5 – “Her most useful tool is an old ___.” A machine is mentioned, too. It’s ___. :: what she doesn’t like|what she uses every day|what she wants to buy :: Máy dò chỉ là bẫy.
+Gap 6 – “there’s no ___ in the mud” :: something that makes things rot|something to drink|a person :: no + danh từ.
+Gap 8 – “The strangest one was a set of ___.” The word must be ___. :: a plural noun|an adjective|a verb :: a set of + danh từ số nhiều.
+Gap 9 – “have to be shown to an ___”. The word begins with ___. :: a vowel sound|the letter b|a capital letter :: an + nguyên âm.
+--- lseg
+0-1 :: Why has Rosa asked for a towel? :: She’s dirty.|She’s been swimming.|It’s raining in the studio. :: You’re covered in mud.
+3 :: When does she usually go to the river? :: after work|before dinner|during her lunch break :: I work at night. In the morning …
+5 :: What happened when she looked for her earring? :: She found something much older.|She found it after two hours.|She fell off the bridge. :: a coin with the head of a queen.
+7 :: What does she compare the pipes with? :: cigarettes|coins|boxes :: just like cigarettes today.
+9 :: Why should you know where the stairs are? :: The water returns quickly.|The mud is very deep.|The police may come. :: it comes back fast.
+11 :: Why doesn’t she use a detector? :: It makes a noise all the time.|It’s too expensive.|It’s forbidden. :: it never stopped screaming.
+17 :: What did she do with the false teeth? :: She took them to the police.|She gave them to a dentist.|She sold them. :: I took them to the police.
+21 :: Where is her husband going to put the car? :: in the street|in the garage|at the river :: My husband has agreed to park in the street.
+--- ldic
+Rosa :: I’ve come [[straight]] from the river.
+Rosa :: Nobody gets [[rich]] in the mud.
+Rosa :: It was a present from my grandmother, and it fell off a [[bridge]].
+Rosa :: I’ve got eleven [[boxes]] of them under my bed.
+Rosa :: You should always know where the nearest [[stairs]] are.
+Rosa :: You can still see the [[shape]] of the toes.
+Rosa :: They’re still waiting for somebody to [[pick]] them up.
+Oliver :: And you can [[keep]] the towel.
+
+=== 12
+--- gram Ten mistakes that cost points | Diagrams, decisions, little words · 12 questions | The test is over, and your pen needs a holiday. But twelve small mistakes are still hiding in this room!
+R By which, until, prior to | the process **by which** · **It was not until** … **that** · **prior to** + noun | **It was not until** 1998 **that** the book was found.
+R Passive for the work of people | is **made**, was **written**, has been **found**, was being **built** | The pages **were sewn** together.
+R Say no with one syllable | **il**legal · **im**possible · **ir**regular · **in**complete · **mis**understand · **dis**appear | The writing is almost **illegible**.
+R Favourite partners | **heavy** traffic · **strong** influence · **wide** range · **close** contact | There’s a **wide range** of apps.
+The diagram illustrates the stages ___ which paper is made. :: through|until|at :: the stages <b>through</b> which.
+It was not until midnight [[that]] the rain stopped. :: It was not until … <b>that</b>.
+The skins were [[soaked]] in water for several days. (SOAK) :: Bị động: were + V3.
+Prior ___ the fire, the palace had 1,300 rooms. :: to|of|than :: prior <b>to</b>.
+Her handwriting is completely ___. I can’t read a word. :: illegible|unlegible|dislegible :: Tiền tố <b>il-</b>.
+The book [[disappeared]] for more than four centuries. (APPEAR) :: Tiền tố <b>dis-</b>, quá khứ.
+Grandparents often have a ___ influence on children. :: strong|heavy|high :: a <b>strong</b> influence.
+The shop offers a wide [[range]] of old phones. (r…) :: a wide <b>range</b> of.
+Find the mistake: “The pages were cutted by hand.” :: cutted|pages|by :: cut, cut, <b>cut</b>.
+Find the mistake: “Despite the book was old, it looked new.” :: Despite|old|looked :: + câu: <b>Although</b>.
+~Having been cleaned, the pages were scanned. :: Having been + V3.
+~The first phase took far longer than the second one. :: far + so sánh hơn.
+--- build Build your writing – A mammoth in the freezer | Step 2: sentences · Step 3: a short report | Your Writing test is still fresh in your head, and so is this mammoth. Do a small report slowly, with all the time in the world!
+C {"kind": "flow", "title": "How a mammoth was preserved in ice and found again", "steps": [["🦣", "a young mammoth falls into a muddy river"], ["🌫️", "mud covers its body and keeps out the air"], ["❄️", "the ground freezes, and the body stays frozen for 40,000 years"], ["☀️", "the ice begins to melt"], ["🦌", "a farmer discovers the body on the bank of a river"], ["🚁", "it is flown to a laboratory and kept at −15 °C"]]}
+Which introduction uses its own words? :: The diagram illustrates how the body of a mammoth survived in frozen ground until it came to light.|The diagram shows how a mammoth was preserved in ice and found again.|This is a mammoth. :: Viết lại bằng từ của mình.
+Which is the best overview? :: Overall, there are six stages, most of which are natural, with people playing a part only at the end.|Overall, a mammoth falls into a river, and then mud covers it, and then it’s frozen.|Overall, I feel sorry for the mammoth. :: Tổng quan: số giai đoạn và điểm chung.
+The process begins when a young mammoth ___ into a river. :: falls|falling|has fall :: begins when + câu.
+The mud covers its body, [[keeping]] out the air. (keep) :: Kết quả: <b>V-ing</b>.
+Once the ground has [[frozen]], nothing changes for 40,000 years. (freeze) :: Once … has + V3.
+It is not ___ the ice melts that the body comes to light. :: until|before|since :: It is not <b>until</b> … that.
+The body is discovered [[by]] a farmer on the bank of a river. :: Bị động + <b>by</b>.
+Find the mistake: “It is then flew to a laboratory.” :: flew|then|to :: fly, flew, <b>flown</b>.
+~In contrast to the first stages, the last one involves people. :: In contrast to.
+~It is kept at a temperature of minus fifteen degrees. :: at a temperature of.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The diagram [[illustrates]] the process by [[which]] the body of a young mammoth was preserved in frozen ground and finally discovered.
+Overall, the process [[consists]] of six stages. Nature is responsible for most of them, [[whereas]] people only play a [[part]] at the very end.
+At the [[beginning]], a young mammoth falls into a muddy river. Its body is soon [[covered]] by mud, which keeps [[out]] the air. Once the ground has [[frozen]], the animal remains in the ice for about 40,000 years.
+It is not [[until]] the ice begins to melt that the body comes to [[light]] and is noticed by a farmer. In [[contrast]] to the earlier stages, what follows is a matter of hours: the mammoth is flown to a laboratory, where it is kept at −15 °C.
+--- lex
+observatory | noun | a building from which scientists look at the stars | đài thiên văn | you can watch the stars there | The [[observatory]] stands on a hill outside the town.
+guess | verb | to give an answer without being sure | đoán | answer without knowing | [[Guess]] how many cakes I’ve eaten today!
+staff | noun | all the people who work for a company | nhân viên, đội ngũ nhân viên | the people who work there | The whole [[staff]] came to her farewell party.
+poet | noun | a person who writes poems | nhà thơ | somebody who writes poems | The [[poet]] read his shortest poem. It had one word.
+fortune | noun | a very large amount of money | một khoản tiền lớn, gia tài | a lot of money | That tiny painting must have cost a [[fortune]].
+record | verb | to store sounds or pictures so that you can play them again | thu âm, ghi hình | store sounds | They [[record]] every concert and put it online.
+separately | adverb | not together | riêng ra, tách riêng | one by one, not together | Please wash the red socks [[separately]].
+service | noun | something that a company or the state does for people | dịch vụ | something that is done for customers | The bus [[service]] in our village ends at six.
+dare | verb | to be brave enough to do something | dám | be brave enough | I didn’t [[dare]] to tell her that I’d eaten the cake.
+lonely | adjective | unhappy because you’re alone | cô đơn | sad and alone | The old lighthouse looks rather [[lonely]].
+--- lmiss
+Gap 1 – “could never use his own ___” :: an object|a place|a person :: use + đồ vật.
+Gap 2 – You will hear two large numbers. The notes ask for the callers who ___. :: really heard the time|tried to ring|worked there :: got through: gọi được.
+Gap 3 – “a man whom people knew from the ___” :: a place or a medium where you can hear voices|a year|an adjective :: known from the radio, the theatre …
+Gap 4 – “won a ___ for telephonists” :: something that you can take part in|somebody who works there|a colour :: win a + cuộc thi, giải thưởng.
+Gap 5 – “called her voice ‘___’” :: an adjective|a number|a plural noun :: Miêu tả giọng nói: tính từ.
+Gap 6 – You will hear “not of metal or plastic, but of …”. Write ___. :: the last material|the first material|all three :: not … but: chọn vế sau but.
+Gap 8 – “Londoners called the clock ‘___’” :: a name|a time|a street :: call + tên.
+Gap 10 – “was switched off in ___” :: a year|a city|a reason :: in + năm.
+--- lseg
+1 :: Why did so many people ring the observatory? :: They wanted to know the time.|They’d seen a strange star.|They were looking for the radio. :: astronomers always have the exact time.
+1 :: What happened to most of the callers on the first day? :: They didn’t get an answer.|They heard the wrong time.|They had to pay twice. :: There were only twenty lines.
+2 :: Where did the Post Office look for the voice? :: among the people who worked for it|in the theatres of London|at a radio station :: among its own staff.
+2 :: What does the speaker say about the prize? :: It was nice, but it didn’t make her rich.|It was never paid.|It was a golden clock. :: not a fortune.
+3 :: How was the time put together? :: from short pieces that had been recorded|by Miss Cain, minute by minute|by twelve telephonists :: a machine put the pieces together.
+4 :: Why does the speaker find the name “Tim” strange? :: The voice was a woman’s.|Nobody in London was called Tim.|It had only three letters. :: a little strange for Miss Cain.
+4 :: What did Ethel Cain do later? :: She acted.|She stayed at the exchange.|She built clocks. :: She became an actress.
+5 :: Why was the French clock switched off? :: It was hardly used.|It had broken down.|The voice had died. :: hardly anybody was calling any more.
+--- ldic
+Presenter :: You’ve just looked at your [[phone]], haven’t you?
+Presenter :: So they rang him up, from [[morning]] to night.
+Presenter :: The others had to go on [[guessing]].
+Presenter :: The newspapers [[loved]] it, and from then on, she was the Golden Voice Girl.
+Presenter :: It’s not so [[different]] from what we do today.
+Presenter :: She became an [[actress]], and her voice went on without her until 1963.
+Presenter :: She was twelve years old, and nobody dared to be [[late]].
+Presenter :: It’s always awake, it’s always [[polite]], and it never asks you how you are.

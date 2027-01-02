@@ -1,0 +1,333 @@
+# 11 | Review of Units 31 and 32 | plan | Complete 6.5–7.5 SB pages 72–73 (Vocabulary and grammar review, Units 5 and 6)
+nomatch 1
+mins 6 4 20 7 33 20
+path A diagram in stages · a full “Do the advantages outweigh the disadvantages?” essay in 40 minutes | A reading with note completion, TWO letters and short answers · Formula bank · repair a weak report with the four criteria · Speaking Part 1 and Part 2 | Mock test 16: Listening, Task 2 and Speaking in class · Reading and Task 1 at home
+book Complete 6.5–7.5 SB pages 72–73 · Read your corrected report (Day 5) and essay (Day 10) again
+app Speaking app: Part 2, a place where you can learn about the past
+@flash words that get lost
+old decipher, sediment, intact, plausible, tentative, conclusive, misconception, ingenuity, painstaking, viable, seamless, undermine, retain, obsolete, glitch, convincing
+@use figure out | to understand or solve something by thinking about it | It took me an hour to figure out the coffee machine. It took the coffee machine a second to figure out me. | tìm ra, hiểu ra
+I can’t figure ___ how this door opens. :: out|up|over|off :: Phrasal verb <b>figure out</b>: tìm ra, hiểu ra.
+The town dates ___ to the twelfth century. :: back|down|up|off :: <b>date back to</b>: có từ thời.
+Too many special effects undermine the ___ of the film. :: credibility|credible|credibly|creditable :: undermine the + danh từ: <b>credibility</b>.
+His explanation sounds ___, but where’s the evidence? :: plausible|intact|obsolete|tentative of :: nghe hợp lý: <b>plausible</b>.
+It’s a common ___ that bats are blind. :: misconception|ingenuity|sediment|glitch :: <b>a common misconception</b>: quan niệm sai phổ biến.
+The vase fell down the stairs and remained ___. :: intact|conclusive|viable|seamless :: <b>remain intact</b>: còn nguyên vẹn.
+It took years of ___ work to read the letters. :: painstaking|obsolete|plausible|user-friendly :: <b>painstaking work</b>: công việc tỉ mỉ.
+The results are ___, so please don’t call the newspapers yet. :: tentative|conclusive|intact|seamless :: chưa chắc chắn: <b>tentative</b>.
+I admired the [[ingenuity]] of the old builders. (INGENIOUS) :: Sau the cần danh từ: <b>ingenuity</b>.
+She argued her case so [[convincingly]] that even the cat nodded. (CONVINCING) :: Bổ nghĩa cho argued cần trạng từ: đuôi <b>-ly</b>.
+@read Reading | Reading – The chess player made of wood | Note completion, Choose TWO letters, Short-answer questions · 11 questions | In 1770, a machine sat down in Vienna and beat half the court at chess. There was only one small problem with it!
+qtitle Questions 1–4
+ptitle The chess player made of wood
+rub Complete the notes. Choose ONE WORD ONLY from the passage for each answer.
+post Would you have liked to know the secret, or would you rather have enjoyed the show? Why?
+pre A “cabinet” is ___. :: a piece of furniture with doors|a wooden chair with a high back|a chess piece :: Cái tủ có cửa.
+pre If a move is “illegal”, it ___. :: is against the rules|is surprisingly clever|takes too long :: Nước đi sai luật.
+pre For “Choose TWO letters”, you should ___. :: cross out the three wrong ones, too|take the first two that look nice|read only the last paragraph :: Loại trừ ba phương án sai.
+---
+H The birth of the machine
+N Kempelen made his promise after a magician had shown some [[tricks]] at court. :: Ông hứa sau buổi diễn <b>tricks</b>, tức là ảo thuật.
+N With the doors open, the audience could see wheels and the light of a [[candle]]. :: Ông cầm một cây <b>candle</b> phía sau bánh xe.
+H How it worked
+N The operator could move out of sight on a [[seat]]. :: Người điều khiển ngồi trên <b>seat</b> trượt được.
+N A strong [[magnet]] in each chess piece showed what was happening above. :: Mỗi quân cờ có một <b>magnet</b>, nam châm.
+H Questions 5–8
+P Which TWO statements about Kempelen are true? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;He wanted to become rich with the Turk.
+N B. &nbsp;He made excuses so that he didn’t have to show the Turk.
+N C. &nbsp;He explained the secret shortly before his death.
+N D. &nbsp;He valued one of his other inventions more highly.
+N E. &nbsp;He was the best chess player in Vienna.
+P Answers: [[B]] and [[D]] :: Ông hay nói là <b>máy bị hỏng</b>. ;; Ông tự hào về chiếc <b>máy bắt chước giọng người</b> hơn.
+P Which TWO statements about the people who met the Turk are true? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;Napoleon broke the rules of the game.
+N B. &nbsp;Babbage believed that the machine could think.
+N C. &nbsp;The Turk gave Cartwright an idea for a different machine.
+N D. &nbsp;Franklin found out how the trick worked.
+N E. &nbsp;Two boys were paid to keep a secret.
+P Answers: [[A]] and [[C]] :: Napoleon cố tình đi <b>nước sai luật</b>. ;; Cartwright nghĩ tới <b>máy dệt</b> sau khi xem.
+H Questions 9–11
+P Answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer.
+P What made the operator leave the cabinet in Baltimore? [[the heat|heat]] :: Anh ta gần như ngất vì <b>the heat</b>.
+P What destroyed the Turk in 1854? [[a fire|fire|the fire]] :: Bảo tàng bị <b>a fire</b> thiêu rụi.
+P Which company has named a website after the machine? [[Amazon]] :: Trang web của <b>Amazon</b>.
+---
+In the spring of 1770, a man with a black beard sat down at the court in Vienna and beat one guest after another at chess. He wore a turban, he rolled his grey eyes when somebody made a foolish move, and he never said a word. Nobody thought this was rude, for he was made of wood.
+His creator was Wolfgang von Kempelen, an official at the court of Empress Maria Theresa. {{1 The year before, she had invited him to watch a French magician and to explain his tricks to her.}} Kempelen wasn’t impressed. He could build something far more surprising, he told her, and he’d do it within a year. She took him at his word. He went home, and six months later, he was back with a wooden cabinet on wheels, a chessboard and a life-sized figure that everybody soon called “the Turk”.
+Every performance began in the same way. Kempelen opened the doors of the cabinet, one after another, and invited the audience to come closer. {{2 Inside, there were wheels and cylinders, and he held a burning candle behind them so that people could see right through the machine.}} There was plainly no room for a human being. Then he shut the doors and turned a large key. The wheels began to rattle, and slowly, the Turk lifted his left arm.
+It was, of course, a lie, but a brilliant one. There was indeed somebody in the cabinet, and he was an excellent chess player. {{3 He sat on a seat that ran on rails, and as the doors were opened and closed, he slid quietly from one side to the other.}} Once the last door was shut, he lit his own candle, and the smoke escaped through the Turk’s turban. But how did he know what was going on above his head? {{4 Every chess piece had a strong magnet in its base, and under each square, a small piece of metal hung on a thread.}} Whenever a piece was lifted, its thread fell. He copied the move on a little board of his own, and then he moved the wooden arm with a set of levers.
+The success was enormous, and it didn’t make Kempelen happy. {{5 Whenever he was asked for another performance, he regretted to say that the machine had been damaged on a journey.}} He called it a mere toy. {{6 What he was really proud of was a machine that could imitate the human voice}}, and nobody ever asked about that. In the end, however, an emperor insisted, and in 1783, the Turk set off on a tour of Europe. In Paris, he played against Benjamin Franklin. {{8 In London, a clergyman called Edmund Cartwright was in the audience. If a machine could play chess, he argued, it couldn’t be impossible to build one that made cloth. Soon afterwards, he patented one of the first power looms.}}
+After Kempelen’s death, the Turk was sold to a showman called Johann Mälzel. {{7 In 1809, according to the best-known version of the story, Napoleon tested the machine with an illegal move.}} The Turk politely put the piece back. Napoleon tried it again, and the piece was removed from the board. After the third attempt, the wooden arm swept all the pieces to the floor. Ten years later, in England, it beat a young mathematician, Charles Babbage, twice. Babbage suspected that a person was hiding somewhere. But the question of what a machine might be able to do stayed with him, and three years later, he began to design one that could calculate.
+The secret was kept for decades, which is a small miracle, since quite a few people must have known it. {{9 In 1827, on a hot day in Baltimore, two boys were sitting on a roof when the lid of the cabinet was opened in the yard below, and a man climbed out, almost fainting from the heat.}} A newspaper printed the story. Hardly anybody believed it. People preferred the machine. {{10 It ended up in a museum in Philadelphia, where a fire destroyed it in 1854.}}
+Its name has survived, though. {{11 On a website which Amazon calls “Mechanical Turk”, thousands of people do tiny tasks that computers find difficult}}, such as describing what can be seen in a photo. So the next time a machine seems surprisingly clever, you might want to open all the doors. There may still be somebody inside.
+@bank All the Writing formulas of this course live here. Choose one, say your own sentence, then tap to check.
+You want to begin a report about a diagram. :: The diagram illustrates the process by which …|The diagram is about a diagram|I can see many pictures :: Unit 31: the process by which.
+You want to tell the reader how the stages are grouped. :: … which fall into three phases|… which are eight pictures|… and then, and then, and then :: Unit 31: nhóm thành các giai đoạn.
+Formula: It was not [[until]] 1990 that the walls appeared. (u…) :: Unit 31: It was not until … that.
+You want to show the result of a stage. :: …, leaving only the bones behind|…, and it left, and it was bones|…, because the bones :: Unit 31: kết quả với V-ing.
+You want to compare two phases. :: In contrast to the first stages, which take weeks, …|The first stages are nice, …|By the way, … :: Unit 31: In contrast to.
+Formula: [[Having]] sunk in the harbour, the ship filled with mud. (have) :: Unit 31: Having + V3.
+You want to introduce a modern trend. :: It has become increasingly common for people to …|People are very modern now …|Once upon a time, … :: Unit 32: It has become common for … to.
+You want to decide in the introduction. :: I believe that these drawbacks are outweighed by …|There are good and bad things|I’ll tell you later :: Unit 32: quyết định ngay từ mở bài.
+You want to admit a weak point of your side. :: Admittedly, this is not without its problems|This is a catastrophe, sorry|Nobody can say anything against it :: Unit 32: Admittedly.
+Formula: It is a question of money rather [[than]] of the idea itself. (t…) :: Unit 32: rather than.
+You want to weigh the two sides in one sentence. :: The former can be solved, whereas the latter …|Both sides are sides|One, two, three, … :: Unit 32: the former, the latter.
+You want to finish with a condition. :: …, provided that nobody is left behind|…, if you know what I mean|…, and that’s all :: Unit 32: provided that.
+@page tick | Writing Task 1 + 2 | Writing – From band 7 to band 7.5 | The four criteria again · a weak report becomes a strong one | At band 7, the reader understands you. At band 7.5, the reader enjoys it. Take out your red pen and be kind!
++ text
+<h3>What changes between 7 and 7.5?</h3><ul class="cues"><li><b>Task:</b> every paragraph is developed to the end. No idea is left standing in the rain.</li><li><b>Order:</b> the links are almost invisible. “This development” does more work than “Furthermore”.</li><li><b>Words:</b> you use exact partners, for example “a viable alternative” or “painstaking work”.</li><li><b>Grammar:</b> most of your sentences have no mistake at all, and you vary them without showing off.</li></ul>
++ drill
+* Task: develop, don’t collect | Task 1: name the phases and compare them · Task 2: benefit → reason → person → result | Weak: “Then ash came. Then it was hard. Then farmers came.” Strong: “**Within hours**, the town lay under five metres of ash, **which slowly hardened into** rock.” | One idea with four sentences beats four ideas with one sentence!
+Which sentence gives a comparison? :: The town was buried within hours, but its recovery took decades.|The volcano erupted in 1342, and hot ash fell on the houses and the streets.|There are eight pictures in the diagram. :: So sánh tốc độ.
+Which one belongs in an overview of a diagram? :: number of stages and the main change|every date and every number in the diagram|your opinion of volcanoes :: Tổng quan: số giai đoạn và thay đổi chính.
+“Computers save time.” Which question develops this idea? :: Whose time, and what do they do with it?|What time is it, and why am I still writing?|Do computers have a watch? :: Hỏi “ai” và “rồi sao”.
+Eight stages, two body paragraphs. The stages have to be [[grouped]]. (GROUP) :: Bị động: have to be + V3.
+Which is a fully developed point? :: Results come faster, so pupils can correct a mistake while they still remember it.|Results come faster, and they are also cheaper, easier and more modern.|Results come faster than before in many schools. :: Có lý do và hệ quả.
+Write the word: a good overview contains no small [[details]]. (d…) :: Tổng quan không có chi tiết nhỏ.
+“Do the advantages outweigh the disadvantages?” An essay that never decides ___. :: can’t reach band 7|is very polite to both sides|gets an extra point :: Không có lập trường rõ thì khó đạt 7.
+The ash protected the walls [[rather]] than destroying them. (r…) :: rather than + V-ing.
+Which sentence is NOT allowed in Task 1? :: This must have been terrible for the families.|The town was covered by ash.|The site was later opened to visitors. :: Task 1: không thêm cảm xúc.
+~The process can be divided into two main phases. :: be divided into.
+* Order: links you can’t hear | this + noun · **such** + noun · the former / the latter · *-ing* and *which* | “Programs never get tired. **This consistency** is their greatest strength.” · “The ash cooled, **forming** a hard layer.” | If three sentences begin with “Furthermore”, two of them are crying!
+Programs mark every essay in the same way. This [[consistency]] is a great advantage. (CONSISTENT) :: This + danh từ tóm ý: consistency.
+A village or a town: I prefer the ___. :: latter|later|lately :: the latter: cái thứ hai.
+The roofs collapsed, [[leaving]] only the walls. (leave) :: Kết quả: V-ing.
+Which link shows a result? :: As a consequence,|Nevertheless,|By contrast, :: As a consequence: do đó.
+Many pupils are afraid of red ink. ___ worries should be taken seriously. :: Such|So|Much :: Such + danh từ số nhiều.
+The cost of a program is lower than ___ of ten teachers. :: that|those|it :: that of: số ít, thay cho the cost.
+Nobody lived there for centuries, [[which]] explains why the walls are in such good condition. :: Thay cho cả câu: which.
+The ash fell for two days. ___, the sea began to rise. :: Meanwhile|Whereas|Despite :: Meanwhile: trong khi đó.
+Which opening is the smoothest? After “… and pupils get their results at once.” :: This speed, however, has its price.|Furthermore, moreover, in addition, …|Now I will write about the disadvantages. :: This speed nối với ý trước.
+~Having been buried for centuries, the town was forgotten. :: Having been + V3.
+* Words and grammar: exact and clean | Exact partners: a **viable** alternative · **undermine** confidence · **remain** intact | “If it **hadn’t been for** the well, the town **would** still **be** hidden.” · “**But for** the well, …” | Read your text aloud in your head. Your ears find more mistakes than your eyes!
+Find the mistake: “If it wouldn’t have been for the well, nobody had known.” :: wouldn’t have been|well|nobody :: If it <b>hadn’t been</b> for.
+Which one is the exact word? “Constant criticism can ___ a child’s confidence.” :: undermine|underline|understand :: undermine confidence: làm suy yếu.
+A human opinion is still [[irreplaceable]]. (REPLACE) :: Tiền tố ir- và đuôi -able.
+Find the mistake: “The ash was hardened slowly into the rock.” (in general) :: the rock|slowly|into :: harden into rock, không có the.
+But [[for]] the workers, the town would never have been found. :: But for + danh từ: nếu không nhờ.
+Programs are far from ___. They make strange mistakes. :: perfect|perfection of|perfectly :: far from + tính từ.
+Much as I [[admire]] the program, I wouldn’t show it my poems. (admiration) :: Much as + câu: cần động từ.
+Find the mistake: “Prior the eruption, 4,000 people lived there.” :: Prior|lived|people :: prior <b>to</b>.
+It’s a cheap and [[viable]] alternative to private lessons. (v…) :: a viable alternative to.
+~There is no conclusive evidence for this claim. :: no conclusive evidence for.
+* MIX
+“The ash hardened, ___ a layer that kept out the air.” :: forming|formed|form :: Kết quả: V-ing.
+Find the mistake: “Programs save time. These benefit is important.” :: These|time|important :: this benefit: số ít.
+Nobody noticed the wall until the workers began [[to dig|digging]]. (dig) :: begin + to V hoặc V-ing.
+Which one belongs in Task 2? :: On balance, I am convinced that …|The process begins when …|The figure stood at 40%. :: Task 2: quan điểm.
+For all its speed, the program can’t ___ irony. :: recognise|recognising|to recognise :: can’t + V.
+The [[excavation]] of the town began in 1905. (EXCAVATE) :: Sau The cần danh từ: đuôi -ion.
+“Admittedly, some children need more help.” What should come next? :: an answer to this problem|a second conclusion for your essay|the title again :: Sau Admittedly cần lời đáp.
+The theory is [[plausible]], but nobody has proved it. (p…) :: plausible: hợp lý.
+Find the mistake: “The town was discovered in 1905, prior to it had been forgotten.” :: prior to|discovered|forgotten :: prior to + danh từ; ở đây: before that, it …
+What should you check in the last two minutes? :: your own three favourite mistakes|the name and address of the examiner|the colour of your pen :: Soát lỗi mình hay mắc.
+~The drawbacks are temporary, whereas the benefits are lasting. :: whereas.
+~It was not until 1905 that the town was rediscovered. :: It was not until … that.
++ write Step 3 | Repair a band 5.5 report | 90 | chart=ash
+<p>The diagram shows what happened to the town of Marento between 1200 and today. Rewrite the main part of this report so that it is stronger.</p><p><i>“In 1200 there is a town. Then the volcano is erupting in 1342 and it was very sad. Then hot ash comes, it is 5 metres. Then it get hard like a rock. Then the farmers plant grapes, they didn’t know. Then the workers find a wall because they dig a well. Then archaeologists remove the ash. Then visitors are 2,000.”</i></p>
+STEP An overview with two phases | **Overall,** … **can be divided into** … | 20
+STEP Phase 1: the town disappears | **Having grown** … · **, which** … · **, leaving** … | 35
+STEP Phase 2: the town comes back | **It was not until 1905 that** … · **In contrast to** … | 35
+CHECK No feelings in Task 1 | Past simple for the past, present simple for today | Two phases, not eight sentences | No “then … then … then”
+MODEL
+Overall, the history of the town can be divided into two phases: its sudden disappearance and its slow return.
+The town had been growing at the foot of the volcano for well over a century when an eruption buried it under five metres of hot ash in 1342. As the ash cooled, it hardened into rock, leaving no trace of the streets. By 1700, farmers were growing grapes above them.
+It was not until 1905 that a painted wall came to light, when workers were digging a well. In contrast to the eruption, which had taken place within hours, the excavation had to be done house by house. Today, around 2,000 people a day walk through the town.
+@page speak | Speaking Part 1 and 2 | Speaking – Short answers, long stories | Part 1 in thirty seconds, Part 2 in two minutes | Small questions want small answers with a big smile. Big questions want a story. Don’t mix them up!
++ aime Part 1: Old things and new machines
+Q Do you prefer old things or new things?
+A It depends on whether I have to sit on them. // Old things, without a doubt,| as long as they still work.
+I New things are practical,| but old things have a story. // I like furniture with a few scratches,| because I don’t have to be careful.
+M That said, I wouldn’t want an old toothbrush. // Mind you, my brother sees it differently. // He’d throw away the pyramids| if he could get a newer model.
+E I’ve got a lamp that my grandmother bought in 1968. // It buzzes like a bee,| and I can’t sleep without it any more.
+S **It depends on whether** I have to sit on them. New things are practical, but old things have a story. I’ve got a lamp that my grandmother bought in 1968, and it buzzes like a bee. **Mind you,** I can’t sleep without it any more.
+Q How long do you usually keep a phone?
+A Until it gives up. // Far longer than the company would like me to.
+I I don’t see the point in replacing something| that isn’t broken. // The new ones look exactly the same to me.
+M Admittedly, the battery only lasts for about an hour. // My friends laugh at it,| but it’s survived three swimming pools.
+E It can’t take photos any more,| so people think I’m mysterious. // I only got this one| because my nephew fed the last one to a goat.
+S **Until it gives up.** I don’t see the point in replacing something that isn’t broken. **Admittedly,** the battery only lasts for about an hour, and it can’t take photos any more. But that just makes me look mysterious.
++ cue Describe a place where you can learn about the past
+P where it is :: The place I’d like to talk about| is a tiny museum in a former railway station. // It’s on the edge of our town,| between a bakery and a car wash.
+P what you can see there :: There are only three rooms,| and they’re full of things that people were about to throw away. // You can see hundreds of ordinary objects:| keys, school books, one single ski.
+P how often you go there :: I first went there on a school trip,| and I’ve been back at least ten times since. // I go there whenever it rains| and I feel like being somewhere quiet.
+L explain why it is a good place to learn about the past
+A What makes it special is| that you’re allowed to touch everything. // You don’t learn about kings there.| You learn about people like us.
+I It’s one thing to read about a war,| and it’s quite another to hold a child’s ration card. // Nothing is behind glass,| so you can smell the past, and it smells of soap.
+M Had it not been for one stubborn woman,| all of it would have ended up on a rubbish tip. // I used to think that history was a list of dates.| This place cured me.
+E The owner once asked me to wind up an old clock. // It hadn’t worked for forty years,| and it’s been ten minutes late ever since.
+S **The place I’d like to talk about** is a tiny museum in a former railway station. It’s on the edge of our town, between a bakery and a car wash, and most people drive past it without noticing.
+There are only three rooms, and they’re full of things that somebody was about to throw away: keys, school books, suitcases, one single ski. **Had it not been for one stubborn woman,** all of it would have ended up on a rubbish tip. She used to be the station master, and now she’s the director, the guide and the cleaner.
+**What makes it special is that** you’re allowed to touch everything. **It’s one thing** to read about a war in a book, **and it’s quite another** to hold a ration card with the name of a four-year-old on it. I stood there for a long time that day.
+I first went there on a school trip, and I’ve been back at least ten times since. I used to think that history was a list of dates. This place cured me. Last year, she even let me wind up the old station clock. It hadn’t worked for forty years, and it’s been ten minutes late ever since. She says that’s exactly how the trains used to be.
+@hw
+@page spell | Vocabulary + Grammar | Review – The robot and the relic | 12 key words · grammar of Units 31 and 32 | The university has bought a robot that can dig. It never complains, it never eats, and it has never seen a lunch box before!
++ cloze Part A | Complete the text
+In spring, the professor’s team got a new member. It was the most [[sophisticated]] robot in the country, and its job was to [[excavate]] a Roman kitchen without breaking anything. “It’s completely [[user-friendly]],” said the man who delivered it. Then he drove away very fast.
+For two weeks, it worked beautifully. It took photos, it removed the [[sediment]] with a tiny brush, and it put every [[specimen]] into a numbered box. Then, on a Friday, it stopped and began to flash. It had found something [[embedded]] in the ground, and it was still [[intact]].
+“Blue material, unknown to science,” the robot announced. “Probably a holy [[relic]].” Forty journalists came. One newspaper even [[speculated]] about visitors from another star. The professor looked at the object through his glasses, and his face turned red.
+It was his own lunch box, which he’d lost in 2009. A small [[glitch]], the company explained. Since then, the robot has had an [[upgrade]]. It now recognises lunch boxes, umbrellas and sleeping students. And the sandwich? There was hardly a [[trace]] of it left.
++ set Part B | Old words and grammar, new sentences
+If it ___ for the robot, he’d never have seen it again. :: hadn’t been|wasn’t|wouldn’t be :: If it hadn’t been for.
+But [[for]] your map, we’d still be in the forest. :: But for: nếu không nhờ.
+He left the door open, ___ in three cats and a goat. :: letting|let|to let :: Kết quả: V-ing.
+It is [[illegal]] to dig here without permission. (LEGAL) :: Tiền tố il-.
+Please switch off your phones prior ___ the landing. :: to|of|from :: prior to.
+The traffic is ___ in the evening. :: heavy|strong|high :: heavy traffic.
+For all [[its]] faults, I love this old car. (it) :: For all + its + danh từ.
+Much ___ I love my sister, I can’t live with her. :: as|so|like :: Much as.
+Our teacher has a ___ influence on the class. :: strong|heavy|wide :: a strong influence.
+The price of gold is higher than [[that]] of silver. :: that of: số ít.
+~Given that it’s raining, we should stay here. :: Given that.
+~It was not until Monday that we noticed the mistake. :: It was not until … that.
+@partc
+The glass hall is a [[masterpiece]] of modern design. (MASTER) :: Danh từ ghép: <b>masterpiece</b>, kiệt tác.
+His [[disappearance]] has never been explained. (DISAPPEAR) :: Sau His cần danh từ: đuôi <b>-ance</b>.
+We need a more [[reliable]] source than your cousin’s neighbour. (RELY) :: Trước danh từ source cần tính từ: đuôi <b>-able</b>.
+The film is [[historically]] correct, apart from the helicopter. (HISTORY) :: Bổ nghĩa cho correct cần trạng từ: <b>historically</b>.
+Her [[explanation]] was longer than the film. (EXPLAIN) :: Sau Her cần danh từ: đuôi <b>-ation</b>.
+The new software is ___ with my old computer. :: incompatible|incomparable|incomplete|inconsiderate :: <b>incompatible with</b>: không tương thích.
+The two inventions were made ___ of each other. :: independently|independent|independence|dependently :: <b>independently of</b>: độc lập với.
+You can’t judge the past ___ today’s standards. :: by|on|at|after :: judge … <b>by</b> … standards.
+The discovery ___ light on life in the Stone Age. :: shed|gave off|made|put :: <b>shed light on</b>: làm sáng tỏ.
+After forty years, the secret finally ___ out. :: came|went|got up|made :: <b>come out</b>: lộ ra.
+@page write | Writing | Writing – Repair an essay | From a band 5.5 essay to a strong one · 220 words | The writer had good ideas and no time. You’ve got time. Find the mistakes, and then build the essay again!
++ text
+<h3>The task</h3><p>In some schools, computer programs now mark the pupils’ essays. Do the advantages of this development outweigh the disadvantages?</p><h3>The essay</h3><p>Nowadays computers are everywhere and they mark essays. There are advantages and disadvantages.</p><p>The advantages is that it is fast. Teachers has more time. Also it is cheap. Also it is fair. Also pupils can write more. Programs doesn’t get tired and they have no favourite pupil.</p><p>But the programs don’t understand the jokes. My friend wrote a funny essay and the program gave him 3 points. Despite it was very good. A human feedback is better because the teacher knows you.</p><p>In conclusion, there are good sides and bad sides, and it depends of the school.</p>
++ set Step 1 | Find what’s wrong | 🔍 Be the examiner! Read the essay again and check it line by line.
+“There are advantages and disadvantages.” What is missing? :: the writer’s decision|an exact date and a place|another “nowadays” :: Mở bài thiếu quan điểm.
+Which opening sentence is better? :: It has become increasingly common for schools to let a program mark essays.|Nowadays computers are everywhere and they mark essays.|Since the beginning of time, people have written essays. :: It has become common for … to.
+“The advantages <u>is</u> that it is fast.” Correct: The main [[advantage]] is that it is fast. :: is đi với số ít: advantage.
+“Teachers <u>has</u> more time.” Correct: Teachers [[have]] more time. :: Số nhiều: have.
+“Programs <u>doesn’t</u> get tired.” Correct: Programs ___ get tired. :: don’t|isn’t|hasn’t :: Số nhiều: don’t.
+“<u>Despite</u> it was very good.” Correct: … although it was very good, or: … despite [[being]] very good. (be) :: despite + V-ing.
+“A human <u>feedback</u> is better.” Correct: ___ :: Human feedback is better.|A human feedbacks is better.|The feedback of a human are better. :: feedback không đếm được.
+“it depends <u>of</u> the school” Correct: it depends [[on]] the school :: depend on.
+Body 1 has five advantages in six short sentences. What should it do? :: explain two of them properly|add five more advantages to them|put them in a list :: Phát triển sâu hai ý.
+Which example shows a real drawback? :: A pupil who uses irony may get a low mark, and nobody notices.|Some programs have a blue button.|My friend has written many essays. :: Ví dụ có người và hệ quả.
+~This gives teachers more time for individual pupils. :: give somebody time for.
+~A program cannot tell a joke from a mistake. :: tell A from B.
++ write Step 2 | Write the essay again | 220
+<p>In some schools, computer programs now mark the pupils’ essays. Do the advantages of this development outweigh the disadvantages?</p><p>Keep the good ideas, but finish them. Write about 220 words.</p>
+STEP Introduction: the trend and your decision | **It has become increasingly common for** … · **While this** … **, I believe that** … | 40
+STEP Body 1: the weaker side and your answer | **Admittedly,** … · **That said,** … | 70
+STEP Body 2: the stronger side | **Despite** … · **The main** … **is that** … **. This is because** … | 75
+STEP Conclusion | **On balance,** … **, provided that** … | 35
+CHECK A clear decision, twice | One side is heavier | The friend with the funny essay has a purpose | Two ideas in detail, not five in a list
+MODEL
+It has become increasingly common for schools to let a computer program mark their pupils’ essays. While this may seem cold, I believe that the advantages outweigh the disadvantages.
+Admittedly, a program has no sense of humour. A friend of mine once wrote a wonderful essay from the point of view of a tired umbrella, and the program gave him three points out of ten, since it could not tell a joke from a mistake. Pupils who write in an unusual way may therefore lose their courage. That said, this is a question of how such programs are used rather than of the idea itself. If a teacher has the last word, no umbrella needs to suffer.
+Despite this weakness, the benefits are considerable. The main one is speed. A teacher with a hundred and twenty essays on her desk needs two weeks, and by then, nobody remembers what they wrote. A program answers within seconds, which allows pupils to correct their sentences while the topic is still fresh in their minds. What is more, they can write five drafts instead of one, and the teacher, who no longer has to count commas, can talk to them about their ideas.
+On balance, I am convinced that these programs are useful helpers, provided that the final mark is always given by a human being.
+@dict The chess machine
+Man: Good evening. I’d like to play against the [[machine]]. // Woman: Certainly, sir. Please sit down.
+Man: Does it ever [[lose]]? // Woman: Only on Sundays.
+Man: It has just [[sneezed]]! // Woman: That’s the wheels, sir.
+Man: Wheels don’t sneeze. // Woman: These do. They’re very [[old]].
+Man: May I look [[inside]]? // Woman: I’m afraid I’ve lost the key.
+Man: Now it’s saying something. // Woman: What does it say?
+Man: “I need a [[sandwich]].” // Woman: How strange. It had [[lunch]] at two.
+Man: Madam, there’s a [[man]] in there! // Woman: Shh! Not so loud, please.
+Man: Why not? // Woman: Or the other [[guests]] will want one, too. And I’ve only got one [[brother]].
+@read 20 | Reading 1 | Test – Reading Passage 1 | True / False / Not Given, Note completion · 13 questions · 20 minutes | This is the Reading part of Mock test 16. Do the three passages one after the other: 60 minutes, no dictionary.
+qtitle Questions 1–6
+ptitle The soldiers under the field
+rub Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.
+post Did you finish Passage 1 in 20 minutes? Which question took too long?
+pre If the passage says “only thirty” and the statement says “all”, the answer is ___. :: FALSE|NOT GIVEN|TRUE :: Trái với thông tin trong bài.
+---
+T The men who found the first clay figure were looking for water. :: TRUE :: Họ đang <b>đào giếng</b>. {1}
+T Ancient writers had described the clay soldiers in detail. :: FALSE :: Sử sách có tả lăng mộ nhưng <b>không hề nhắc tới</b> đội quân. {2}
+T It took the workshops more than thirty years to make the soldiers. :: NOT GIVEN :: Bài <b>không nói</b> mất bao lâu. {3}
+T Officers are usually taller than ordinary soldiers. :: TRUE :: Sĩ quan thường <b>cao hơn</b>. {4}
+T Scientists have compared the ears of all the soldiers. :: FALSE :: Họ chỉ đo <b>ba mươi</b> bức tượng. {5}
+T The soldiers are copies of real men whose names are known. :: NOT GIVEN :: Bài chỉ nói <b>có thể</b> là chân dung người thật, không nói biết tên. {6}
+H Questions 7–13
+P Complete the notes. Choose ONE WORD ONLY from the passage for each answer.
+H How the figures were made
+N The legs may have been produced in the same way as [[pipes]]. :: Chân làm giống như làm <b>pipes</b>, ống thoát nước.
+N Some makers left their names in the [[armpits|armpit]] of the figures. :: Họ ký tên ở <b>armpits</b>, nách.
+H The colours
+N The paint was put on a layer of [[lacquer]], which curls up in dry air. :: Lớp <b>lacquer</b>, sơn mài, cong lên khi khô.
+N New finds are sprayed and then wrapped in [[plastic]]. :: Xịt rồi bọc bằng <b>plastic</b> để giữ ẩm.
+H The weapons
+N Most of the bronze objects are [[arrowheads|arrowhead]]. :: Phần lớn là <b>arrowheads</b>, đầu mũi tên.
+N They’re in such good condition because of the [[soil]]. :: Nhờ <b>soil</b>, không phải nhờ crôm.
+H The emperor’s tomb
+N Tests have shown that there is [[mercury]] in the hill above it. :: Đất trên gò có <b>mercury</b>, thủy ngân.
+---
+The spring of 1974 was dry, and the fields near the Chinese city of Xi’an needed water. {{1 So on a day at the end of March, a farmer called Yang Zhifa, his five brothers and a neighbour picked up their tools and began to dig a well.}} A few days later, they hit something hard. It was a head, and it was looking at them. The men had opened the door to the largest underground army in the world. If they’d started a few metres further away, they would have missed it.
+The army belonged to Qin Shi Huang, the man who united China in 221 BC and became its first emperor. That he had been buried in the area was no secret. {{2 A historian who lived a century later described the tomb, its treasures and even its ceiling, which was covered with stars. But neither he nor anybody else had written a word about the thousands of clay soldiers who were standing on guard about a mile to the east.}} Either nobody knew about them, or nobody had thought them worth mentioning.
+Archaeologists now estimate that there are more than 8,000 figures, in addition to hundreds of horses. Only a part of them has been excavated, and hardly any were found intact, for the wooden roofs above them burned and collapsed a long time ago. Every soldier you see in a photo is a puzzle that somebody has put together.
+{{3 How do you make an army? You use the methods of a factory and the eyes of an artist.}} {{7 The legs, it seems, were produced in much the same way as the clay pipes that carried away the city’s waste water.}} Arms, bodies and heads were made separately and joined later. About ten basic shapes were used for the faces, and then clay was added by hand: a beard here, a wrinkle there. {{4 The size depends on the rank, with officers usually standing a little above their men.}} {{8 Some of the craftsmen scratched their names into the clay, but modestly, in the armpits, where no emperor would ever look.}} The purpose was probably not pride but control: if a soldier broke, one knew whom to blame.
+Was each figure meant to be a particular person? {{5 In 2014, a British and Chinese team took photos of thirty soldiers, turned them into computer models and measured their left ears.}} Ears are almost as individual as fingerprints, and no two of these were the same. {{6 The variety was similar to that in a group of living people, which suggests, although it doesn’t prove, that the artists had real faces in mind.}}
+We imagine the army in grey and brown. In fact, it was as colourful as a fairground, with red coats, green trousers and pink faces. {{9 The paint had been applied to a layer of lacquer, and this is where the trouble starts.}} After two thousand years in damp ground, the lacquer meets the dry air of Xi’an, and after fifteen seconds, it begins to curl. Within four minutes, it falls off and takes the colour with it. Many of the first finds lost their faces in this way before anybody had understood what was happening. {{10 Today, conservators stand ready with a spray, and each piece is wrapped in plastic at once so that it stays damp.}}
+The weapons tell a different story. {{11 More than 40,000 bronze objects have been collected, the vast majority of them arrowheads, and some are still sharp enough to cut your finger.}} For a long time, guidebooks claimed that the ancient Chinese had invented a secret coating against rust, because traces of the metal chromium had been found on the surface. It was a wonderful story, but a tentative one. In 2019, a new study showed that the chromium came from the lacquer on the wooden parts. {{12 What had kept the bronze so shiny was nothing but the soil in which it lay.}}
+And the emperor himself? He’s still in there. His tomb has never been opened, and the reason isn’t only respect. Nobody can promise that its contents would survive the first four minutes. {{13 According to the old historian, rivers of mercury flow through it, and indeed, tests have found unusual amounts of this poisonous metal in the earth of the hill.}} So the archaeologists are waiting until they know more than we do now. After more than two thousand years, a few decades will hardly matter.
+@read 20 | Reading 2 | Test – Reading Passage 2 | Matching headings, Sentence completion, Multiple choice · 13 questions · 20 minutes | Passage 2: a young man invents the future, and his boss asks him not to talk about it.
+qtitle Questions 1–5
+ptitle The camera that nobody had asked for
+rub The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–F from the list. There are two headings that you do not need.
+post Which modern gadget do you think people will laugh at in fifty years?
+pre An “executive” is ___. :: an important manager in a company|a photographer who works for a newspaper|a customer :: Lãnh đạo công ty.
+---
+N i. &nbsp;Earning money from other people’s cameras
+N ii. &nbsp;Built from whatever was lying around
+N iii. &nbsp;Why customers sent their cameras back
+N iv. &nbsp;A threat to the company’s main business
+N v. &nbsp;A face that couldn’t be recognised
+N vi. &nbsp;How to take better pictures of people
+N vii. &nbsp;Interesting, but please keep it to yourself
+M Paragraph B :: ii :: Máy ráp từ <b>đồ có sẵn</b>.
+M Paragraph C :: v :: Khuôn mặt trong ảnh <b>không nhận ra</b> được.
+M Paragraph D :: vii :: Lãnh đạo tò mò nhưng <b>cấm nói ra ngoài</b>.
+M Paragraph E :: iv :: Máy không cần phim <b>đe dọa</b> việc kinh doanh chính.
+M Paragraph F :: i :: Hãng khác bán máy, Kodak <b>thu tiền bằng sáng chế</b>.
+H Questions 6–10
+P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+N Sasson found a suitable [[lens]] in a box of used parts. :: Ông tìm được <b>lens</b>, ống kính.
+N To look at a picture, you had to connect the recorder to a [[television]]. :: Ảnh xem trên <b>television</b>.
+N The executives said that people had been satisfied with [[prints|print]] for a century. :: Họ nói ảnh in, <b>prints</b>, đã dùng cả trăm năm.
+N Sasson needed two [[million]] dots for a picture of good quality. :: Cần hai <b>million</b> điểm ảnh.
+N Kodak’s income from the patent ended when it [[expired]] in 2007. :: Bằng sáng chế <b>expired</b>, hết hạn.
+H Questions 11–13
+C What did Joy Marshall think of her picture? | It was surprisingly good. | It was worth keeping. | It should be improved. | It made her look too old. :: C :: Cô nói “<b>Needs work</b>”, tức là cần sửa thêm.
+C How did Sasson estimate when the camera would be ready for the shops? | He asked other companies. | He knew how fast electronic parts were improving. | He counted the customers who were interested. | He repeated what his boss had said. :: B :: Ông dựa vào <b>tốc độ phát triển của linh kiện điện tử</b>.
+C What does the writer say in the last paragraph? | Kodak should have sold the first camera in 1975. | Inventors ought to leave large companies. | New ideas are often judged by what they can’t do yet. | Film was better than digital photos. :: C :: Ý tưởng mới hay bị chê vì <b>điều nó chưa làm được</b>.
+---
+[A] In January 2012, one of the most famous companies in the world went to court and declared that it could no longer pay its bills. For over a hundred years, Kodak had taught people to take photos. Then the world had gone digital, and Kodak had been too slow. That’s how the story is usually told. What is often left out is that the first digital camera had been sitting on a shelf at Kodak for thirty-six years.
+[B] It was built by Steven Sasson, an engineer who had joined the company in 1973, straight from university. His boss gave him a small job to begin with. There was a new kind of electronic chip that reacted to light. Was it good for anything? {{1 Sasson decided to find out by building a camera without film, and since nobody had given him any money for it, he went shopping in the building.}} {{6 In a box of used parts from the movie camera department, he found a lens.}} He added sixteen batteries, a cheap device for measuring electricity, a cassette recorder and half a dozen circuit boards. When he’d finished, the thing weighed 3.6 kilos and looked like a toaster.
+[C] In December 1975, it was ready for its first portrait. Sasson walked down the corridor and asked a young technician called Joy Marshall whether he could take her picture. The camera caught the light in a fraction of a second, but it needed another twenty-three seconds to write the image onto the cassette. {{7 Then the cassette was put into a second machine, which was connected to a television.}} {{2 After half a minute, a picture appeared. You could see her dark hair and the white wall behind her. Where her face should have been, there was only a storm of dots.}} {{11 “Needs work,” said Marshall, who had been watching over his shoulder, and she went back to her desk.}} A few wires had been connected in the wrong order. Once that had been put right, the storm disappeared, and there she was.
+[D] Over the following year, Sasson demonstrated his toaster to one group of executives after another. He called it “filmless photography”, which, he later admitted, wasn’t the best title for that audience. He took a picture of the people around the table and showed it to them on a screen in the same room. They were fascinated, and they were full of doubts. {{8 Why would anyone want to look at their photos on a television? Prints had been around for a hundred years, and nobody had ever complained about them.}} {{3 He was allowed to go on with his research. But he wasn’t allowed to speak about it in public, let alone to show the camera to anybody outside the company.}}
+[E] It’s easy to laugh at these people, and it isn’t quite fair. The picture was black and white, and it consisted of only ten thousand dots. {{9 To compete with an ordinary colour photo, Sasson estimated, he’d need two million.}} {{12 When they asked him how long that might take, he thought of the speed at which computer chips were getting better every year, and he answered, “Fifteen to twenty years.”}} {{4 But there was a more delicate point. Kodak didn’t live on cameras. It lived on film, on paper and on the chemicals that turned one into the other.}} A camera that needed none of them was about as welcome as a cow that gives no milk. Nobody in the room was going to lose his job in the next fifteen years, and so nobody was in a hurry.
+[F] The company did one sensible thing. In 1978, it patented the invention. In 1989, Sasson and a colleague built a far better camera, which already looked like those of today. It wasn’t sold either, since the marketing department was afraid that it might hurt the sale of film. {{5 By the time Kodak really entered the market, others were ahead. They had to pay for using Kodak’s idea, though, and the patent brought in billions of dollars.}} {{10 It was an odd situation: the better its competitors did, the more the company earned, until 2007, when the patent expired.}} Less than five years later, the money had run out.
+[G] The moral of this story isn’t that managers are stupid. They asked the right questions, and for the next ten years, their answers were even correct. {{13 The trouble is that a new idea nearly always looks poor beside the old one, because we compare its first day with the other one’s hundredth year.}} It’s slow, it’s ugly, and it shows a young woman without a face. It takes some imagination to see who’s there.
+@read 20 | Reading 3 | Test – Reading Passage 3 | Matching information, Yes / No / Not Given, Summary completion · 14 questions · 20 minutes | The last passage: somebody has called the writer a Luddite. The writer says thank you.
+qtitle Questions 1–5
+ptitle In defence of Ned Ludd
+rub The passage has seven paragraphs, A–G. Which paragraph contains the following information? You may use any letter more than once.
+post Is there a new machine that you wouldn’t want in your home? Why not?
+pre If a word is used “as an insult”, it is used ___. :: to hurt or laugh at somebody|to thank somebody very politely|in a dictionary :: Dùng để chê bai.
+---
+M a comparison between the soldiers used at home and those used abroad :: E :: So với <b>đội quân đưa sang Bồ Đào Nha</b>. {1}
+M how old a certain machine was at that time :: B :: Khung dệt đã có <b>hơn hai trăm năm</b>. {2}
+M the writer’s reason for not buying a product :: A :: Tác giả <b>không muốn tranh luận với cái tủ lạnh</b>. {3}
+M examples of the protesters’ sense of humour :: D :: Thư ký tên từ <b>rừng Sherwood</b>, đàn ông mặc váy. {4}
+M an admission that the protesters themselves did wrong :: F :: Tác giả nhận là họ <b>đốt phá, giết một chủ xưởng</b>. {5}
+H Questions 6–9 · YES, NO or NOT GIVEN
+Y The Luddites destroyed every machine that they could find. :: NO :: Họ <b>chừa lại</b> máy của chủ xưởng trả công tử tế. {6}
+Y Ned Ludd was cleverer than the men who owned the factories. :: NOT GIVEN :: Bài chỉ nói ông có lẽ <b>không có thật</b>. {7}
+Y The modern meaning of the word “Luddite” is useful to some people. :: YES :: Tác giả nói nghĩa mới này rất <b>tiện lợi</b> cho người bán máy. {8}
+Y Nobody can influence the way in which technology develops. :: NO :: Công nghệ <b>không phải thời tiết</b>, do con người quyết định. {9}
+H Questions 10–14
+P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+P The first Luddites made stockings near Nottingham. They weren’t afraid of machines. What made them angry was that some employers used the wide frames to produce goods of poor [[quality]], that they hired people who had no [[training]], and that they cut the [[wages]] of everybody else. First, the workers wrote [[letters]]. When nobody answered, they took up their hammers. Parliament reacted with a law that made the breaking of machines a crime punishable by [[death]]. :: hàng kém <b>quality</b> ;; người không có <b>training</b> ;; cắt <b>wages</b>, tiền công ;; trước tiên họ viết <b>letters</b> ;; bị phạt bằng <b>death</b>
+---
+[A] Last winter, my nephew called me a Luddite. {{3 I had told him that I didn’t want a refrigerator with a screen and a voice, since I have enough people in my life who comment on how much cheese I eat.}} In his eyes, I’d failed the test of modern life. I thanked him warmly, which confused him. He had meant to say that I was afraid of the future. What he’d really done was compare me to some of the most misunderstood people in English history.
+[B] The story begins in the villages around Nottingham in 1811. The people there made stockings, and they made them on a machine, the stocking frame. {{2 It wasn’t a new one. It had been invented more than two hundred years before.}} Many of the men who would later be known as the enemies of technology had worked with it since childhood. They could take it apart and put it together again, and they were proud of it. Calling them frightened of machines is like calling a pianist frightened of pianos.
+[C] So what were they angry about? Not the machine, but the use that was made of it. {{10 Some employers had begun to produce wide pieces of cloth, to cut them up and to sew them into stockings of such miserable quality that they fell apart after a few days.}} {{11 For this, no skill was needed, so they hired people without any training}}, and {{12 they cut the wages of all the others, in years in which the price of bread was rising.}} {{13 The workers wrote letters.}} They asked for decent pay, for proper training and for goods that one needn’t be ashamed of. Only when nobody listened did they pick up their hammers. {{6 And even then, they chose with care. In many a workshop, they broke the frames of an employer who paid badly and left those of his fair neighbour standing.}}
+[D] {{7 Their leader, “General” Ned Ludd, probably never existed.}} According to the legend, he was a boy who had smashed a frame in a fit of anger some thirty years earlier. That didn’t prevent him from signing a large number of threatening letters. {{4 Some of them came from “Ned Ludd’s Office, Sherwood Forest”, as if he shared a desk with Robin Hood. Men marched through the streets in dresses and introduced themselves as General Ludd’s wives.}} In Yorkshire, where a blacksmith called Enoch Taylor made both the new machines and the heaviest hammers, they had a slogan: “Enoch made them, and Enoch shall break them.” One may disapprove of such people, but one can’t call them dull.
+[E] The government didn’t laugh. {{1 It sent some 12,000 soldiers to the north, which, as one historian has pointed out, was a larger force than the one with which Wellington had sailed to Portugal to fight Napoleon’s army.}} {{14 In 1812, a new law made the breaking of machines punishable by death.}} Lord Byron, who was twenty-four, used his first speech in Parliament to attack it, without success. In January 1813, seventeen men were hanged in York within ten days. A few years later, the movement was over.
+[F] The word, however, had a long career in front of it. {{8 Somehow, “Luddite” came to mean a person who is too slow or too scared for anything new, and I can’t help noticing how convenient this is. Anybody who asks an uncomfortable question about a new product can be laughed out of the room by those who sell it.}} {{5 I don’t want to turn the real Luddites into saints. They burned buildings, and some of them murdered a mill owner on his way home.}} Nor do I deny that, in the long run, the machines have made clothes cheaper for all of us, including my own socks. But the long run is very long. It’s little comfort to a family that needs its supper tonight.
+[G] What I admire is the question that they asked. It wasn’t “Is this machine new?” but “Who is going to gain from it, and who will pay the price?” It’s a question that we might ask about the programs that now write our letters, choose our news and mark our children’s homework. {{9 We’re often told that such changes simply happen, like rain. They don’t. Every one of them has been planned, paid for and switched on by somebody, and it can be planned differently.}} As for my nephew, he’s bought the refrigerator. Last week, it informed him that he was out of milk. He was standing in front of it at the time, with a glass of milk in his hand.

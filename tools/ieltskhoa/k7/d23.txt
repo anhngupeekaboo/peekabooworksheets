@@ -1,0 +1,340 @@
+# 23 | Review of Units 33 and 34 | plan | Complete 6.5–7.5 SB pages 94–95 (Vocabulary and grammar review, Units 7 and 8)
+nomatch 1
+mins 6 4 20 7 33 20
+path Two questions in one task · a full Task 2 essay about young people and science | A reading with matching headings, True / False / Not Given and a summary with a list of words · Formula bank · repair a weak report on many categories · Speaking Part 1 and Part 2 | Mock test 17: Listening, Task 2 and Speaking in class · Reading and Task 1 at home
+book Complete 6.5–7.5 SB pages 94–95 · Read your corrected report (Day 17) and essay (Day 22) again
+app Speaking app: Part 2, a person who knows a lot about nature
+@flash words that run away
+old elusive, abundant, scarce, vulnerable, roam, glimpse, nocturnal, livestock, beneficial, restoration, faint, meticulous, hazardous, endure, pristine, interference
+@use bounce back | to recover quickly after something bad | My plants have bounced back. I’ve stopped watering them with coffee. | phục hồi nhanh
+The sequel didn’t ___ up to our expectations. :: live|lead|hold|get :: Phrasal verb <b>live up to</b>: xứng với, đáp ứng được.
+The fox crept ___ on the sleeping goose. :: up|out|off|down :: <b>creep up on</b>: rón rén lại gần.
+Without bees, apples would become ___. :: scarce|abundant|faint|nocturnal :: khan hiếm: <b>scarce</b>.
+I only caught a ___ of the whale before it dived. :: glimpse|view|look|scent :: <b>catch a glimpse of</b>: thoáng thấy.
+Young turtles are particularly vulnerable ___ attacks by birds. :: to|for|by|from :: <b>vulnerable to</b>: dễ bị.
+Owls are ___, so don’t expect a conversation at lunch. :: nocturnal|native|dormant|aerial :: hoạt động về đêm: <b>nocturnal</b>.
+Earthworms have a ___ effect on the soil. :: beneficial|hazardous|vain|barren :: <b>a beneficial effect on</b>: tác dụng có lợi.
+The beach was in ___ condition until we opened our picnic basket. :: pristine|dense|meticulous|elusive :: nguyên sơ, sạch đẹp: <b>pristine</b>.
+The [[restoration]] of the forest will take forty years. (RESTORE) :: Sau The cần danh từ: đuôi <b>-ation</b>.
+She kept her records [[meticulously]], down to the last ant. (METICULOUS) :: Bổ nghĩa cho kept cần trạng từ: đuôi <b>-ly</b>.
+@read Reading | Reading – The war against the birds | Matching headings, True / False / Not Given, Summary with a list of words · 12 questions | In 1932, Australia sent its army to fight some very large birds. Guess who went home first!
+qtitle Questions 1–4
+ptitle The war against the birds
+rub The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–E from the list. There are two headings that you do not need.
+post Which animal causes trouble where you live? What would be a clever and peaceful solution?
+pre “Ammunition” means ___. :: the bullets for a gun|the food for soldiers|a strong fence :: Đạn dược.
+pre In “matching headings”, a heading must fit ___. :: the main idea of the paragraph|one word in the paragraph|the first sentence only :: Tiêu đề phải khớp ý chính cả đoạn.
+pre In a summary with a list, you write ___. :: only the letter|the word and its meaning|your own word :: Chỉ viết chữ cái.
+---
+N i. &nbsp;More difficult to beat than expected
+N ii. &nbsp;A plan to protect the birds
+N iii. &nbsp;Good reasons for a visit
+N iv. &nbsp;A result that sounds too neat
+N v. &nbsp;How emus look after their young
+N vi. &nbsp;A solution that suited these farmers
+M Paragraph B :: iii :: Đoạn này giải thích <b>vì sao đà điểu kéo tới</b>: có lúa mì và có nước.
+M Paragraph C :: vi :: Nông dân từng là lính nên họ <b>xin súng máy</b>.
+M Paragraph D :: i :: Đà điểu chia nhỏ, chạy nhanh, có con canh gác: <b>khó thắng hơn tưởng tượng</b>.
+M Paragraph E :: iv :: Con số đúng mười viên một con <b>đẹp quá mức đáng tin</b>.
+H Questions 5–8 · TRUE, FALSE or NOT GIVEN
+T Much of the land that the soldiers had received was difficult to farm. :: TRUE :: Nhiều khu đất <b>quá khô</b> để trồng trọt.
+T The army paid for the ammunition. :: FALSE :: <b>Nông dân</b> phải trả tiền đạn.
+T Major Meredith had hunted birds before. :: NOT GIVEN :: Bài <b>không nói</b> ông từng đi săn chim hay chưa.
+T Putting a gun on a truck turned out to be helpful. :: FALSE :: Xe <b>không đuổi kịp</b> và xóc tới mức không bắn được.
+H Questions 9–12
+P Complete the summary using the list of words, A–H. Write the correct letter in each gap.
+N A. &nbsp;army &nbsp; B. &nbsp;fence &nbsp; C. &nbsp;rain &nbsp; D. &nbsp;reward
+N E. &nbsp;law &nbsp; F. &nbsp;wheat &nbsp; G. &nbsp;truck &nbsp; H. &nbsp;newspaper
+P <b>After the war</b> The farmers asked for the help of the [[A]] three more times, but the answer was always no. Instead, hunters were given a [[D]] for every bird that they killed. In the long run, a good [[B]] proved to be the best solution. Nowadays, the birds are protected by [[E]]. :: Xin <b>quân đội</b> giúp thêm ba lần. ;; Thợ săn được <b>thưởng tiền</b>. ;; Cách tốt nhất là <b>hàng rào</b>. ;; Ngày nay đà điểu được <b>luật</b> bảo vệ.
+---
+[A] In October 1932, the farmers around Campion, a small place in Western Australia, had every reason to be unhappy. Many of them had fought in the First World War, and when they came home, the government had given them land. {{5 It was a generous gift, but much of it was too dry for farming.}} Now the price of wheat was falling from month to month. And then, out of the barren country further inland, twenty thousand visitors arrived. They were almost two metres tall, and they were hungry.
+[B] The emu is a bird that can’t fly, but it can run at nearly fifty kilometres an hour, and it likes to roam. {{1 After the breeding season, emus leave the dry centre and walk towards the coast. In earlier times, there had been nothing to stop for. Now there were fields, and there was water, which had been provided for the livestock. From an emu’s point of view, somebody had opened a hotel.}} The birds ate the wheat and trampled on the rest. Worse still, they broke holes in the fences, and behind them came the rabbits.
+[C] Other people might have asked for advice. {{2 These men had been soldiers, and so they asked for machine guns, which they had seen at work in Europe.}} The minister of defence agreed. {{6 But he did so on one condition: the farmers had to pay for the ammunition, and they had to give the men food and a bed.}} At the beginning of November, after a delay caused by rain, Major Meredith arrived in Campion with two soldiers, two guns and ten thousand bullets. Against an enemy without weapons, that seemed more than enough.
+[D] It wasn’t. On the first day, about fifty birds were seen, but {{3 as soon as the guns began to rattle, they split up into small groups and ran off in all directions.}} Two days later, the soldiers hid near a dam and waited with great patience. More than a thousand emus came closer and closer. The gun fired, killed twelve of them, and jammed. By the time it worked again, there wasn’t a feather in sight. Next, one of the guns was put on a truck. {{8 The truck couldn’t keep up with the birds, and the ride was so rough that nobody was able to fire a shot.}} Observers noticed that each group now seemed to have a leader of its own, a tall bird that kept watch while the others were eating.
+[E] After less than a week, a quarter of the bullets had gone, the newspapers were making jokes, and the men were called back. The farmers protested, and a few days later, the soldiers returned. This time, they did better. {{4 When the operation ended on 10 December, Meredith reported that 9,860 bullets had killed exactly 986 birds. That’s ten bullets for each of them, not one more and not one less. It’s a beautiful sum, and historians find it hard to believe.}} Even if it’s correct, most of the emus had simply walked on.
+[F] {{9 The farmers asked for soldiers again in 1934, in 1943 and in 1948, and each time, the government refused.}} {{10 What it did instead was less exciting: it paid hunters a small sum of money for every dead bird.}} In six months of 1934 alone, it had to pay for more than 57,000. That hurt the emus far more than the guns had done. {{11 In the end, however, what really solved the problem was neither a bullet nor a coin, but a long, strong fence.}}
+[G] {{12 Today, it’s against the law to hurt an emu in the wild}}, and there are said to be more than 600,000 of them. One stands on Australia’s coat of arms, next to a kangaroo, and looks as if nothing had ever happened. The story is usually told as a joke, and it’s a good one. But it wasn’t the emus that had started the quarrel. They’d been walking that way long before anybody put a field in it.
+@bank All the Writing formulas of this course live here. Choose one, say your own sentence, then tap to check.
+You want to describe what a chart with ten categories measures. :: The bar chart compares the proportions of ten types of …|There are ten things and twenty numbers in it|I have counted the bars :: Unit 33: compares the proportions of.
+You want to say what is true for all the categories. :: Overall, … for all ten …, although the size of the change varied|Overall, paper, glass, metal, food and so on …|Overall, this is a nice chart :: Unit 33: câu tổng quan chung.
+Formula: A similar [[pattern]] can be seen for metal. (p…) :: Unit 33: A similar pattern can be seen for.
+You want to describe the group that didn’t change. :: The picture is quite different for …|The boring ones are …|Nothing, nothing and nothing for … :: Unit 33: The picture is quite different for.
+You want to round 48%. :: just under half|exactly half, more or less|half of it or so, I guess :: Unit 33: just under.
+Formula: Glass and metal [[followed]] at between 70% and 80%. (follow) :: Unit 33: followed at.
+You want to answer both questions in the introduction. :: They do so mainly because …, and I believe that …|The first question is difficult, and so is the second one|I’ll answer one of them now :: Unit 34: hai câu trả lời ngay mở bài.
+You want to link a sentence to the one before. :: This knowledge …|Furthermore, moreover, besides …|Secondly and a half, … :: Unit 34: this + danh từ.
+You want to close Body 1 and point at Body 2. :: Whether this is a good thing is another question.|That was Body 1, and here comes Body 2.|Now I am tired, but I will go on. :: Unit 34: câu nối sang thân bài 2.
+Formula: This overlooks the [[fact]] that jobs are created, too. (f…) :: Unit 34: This overlooks the fact that.
+You want to replace “spend money on”. :: allocate funds to|give many moneys for|throw it at :: Unit 34: allocate … to.
+You want to finish with the bigger picture. :: What is at stake is not only …, but also …|And they all lived happily ever after|That’s everything I know about it :: Unit 34: What is at stake is not only … but also.
+@page tick | Writing Task 1 + 2 | Writing – One red pen, two tasks | Groups, answers and exact words · a weak report becomes a strong one | A list isn’t a report, and one answer isn’t two. Sharpen your red pen, and off we go!
++ text
+<h3>What does the examiner look for?</h3><ul class="cues"><li><b>Task 1:</b> two or three families of data. Every family has a name, a star and one or two figures.</li><li><b>Task 2:</b> two questions, two full answers, and a position that stays the same from start to finish.</li><li><b>Words:</b> precise and natural partners, for example “allocate funds” or “a beneficial effect”.</li><li><b>Grammar:</b> rounded figures with a signpost, clauses with <i>-ing</i>, and a spotlight sentence now and then.</li></ul>
++ drill
+* Task 1: families, not lists | name the group → the star (exact) → the band (rounded) → the next group | Weak: “Paper was 81. Glass was 78. Metal was 70.” Strong: “**Paper remained at the top with 81%, followed by** glass and metal **at between 70% and 80%**.” | If your paragraph sounds like a shopping list, put things into bags!
+Ten categories, two body paragraphs. What do you do first? :: I put the categories into groups.|I describe them from left to right.|I choose the three that I like. :: Việc đầu tiên: chia nhóm.
+Which sentence describes a whole group? :: These three rooms, all of which had been popular in 2015, lost more than half of their visitors.|The first room had 52, the second room had 44 and the third room had 60.|There is a room with telescopes. :: all of which: nói chung cả nhóm.
+The figure went from 20 to 75. It almost [[quadrupled]]. (four times) :: quadruple: tăng gấp bốn.
+Which figures belong in the overview? :: none, or a rounded one|all of them|only the ones with a zero :: Tổng quan không cần số chi tiết.
+The same was [[true]] of the star maps. (t…) :: The same was true of.
+Star maps fell ___ 44 to 17. :: from|by|with :: from … to.
+Star maps fell ___ 27,000 visitors. :: by|from|to :: by: mức giảm.
+Which order is the best one? :: the winners, the losers, the ones that stayed the same|the order of the bars in the chart|the alphabet, from A to Z :: Xếp theo nhóm, không theo thứ tự cột.
+89,600 visitors were ___ 90,000. :: just under|well over|roughly above :: just under.
+~These rooms have one thing in common. :: have something in common.
+* Task 2: two questions, two answers | **Question 1** → Body 1 · **Question 2** → Body 2 · both in the introduction **and** in the conclusion | “Why do animals come into our cities? What should we do about it?” → “They come **mainly because** food is easy to find, **and what we need is** not more traps **but** better bins.” | Cover the task and read your introduction. Can you guess both questions? Then it’s good!
+Where do your two answers appear for the first time? :: in the introduction|in the conclusion|in the title :: Trả lời ngay mở bài.
+Body 1 explains why. What does its last sentence do? :: It leads to the second question.|It repeats the first sentence.|It begins a new reason. :: Câu cuối nối sang câu hỏi hai.
+“Animals come into the city to find food. They come to eat.” What’s wrong? :: It’s one reason, told twice.|There are two different reasons.|The grammar isn’t correct. :: Một lý do nói hai lần.
+___ we need is better rubbish bins, not more traps. :: What|That|Which :: What … is: nhấn mạnh.
+It is the food waste [[that|which]] attracts the foxes. (th…) :: It is … that: nhấn mạnh.
+Which conclusion answers both questions? :: Animals come because we feed them, and the solution lies in our own bins.|Animals come into cities for many reasons, and this is a problem.|In conclusion, I like foxes. :: Kết bài trả lời cả hai câu hỏi.
+The second question is “Is this a positive development?” Your answer should be ___. :: clear, with a reason|balanced, without an opinion|a list of both sides :: Quan điểm rõ, có lý do.
+Opponents argue [[that]] foxes carry diseases. :: argue that + câu.
+How many paragraphs does your essay need? :: four|two|nine :: Bốn đoạn.
+~Whether this is a good thing is another question. :: Whether … is another question.
+* Both tasks: exact words, clean grammar | cause + **to** + V · prevent … **from** + -ing · result **in** · contribute **to** + -ing | “**Having found** food once, a fox comes back.” · “**Built** in 1990, the bins are easy to open.” | Your eyes believe what they want to read. Point at every word with your pen!
+Strong bins prevent raccoons ___ opening them. :: from|of|to :: prevent … from + V-ing.
+Find the mistake: “Opening the door, a monkey was sitting there.” :: Opening|sitting|there :: Khỉ không mở cửa: sai chủ ngữ.
+Feeding them [[contributes]] to the problem. (contribute) :: Chủ ngữ là V-ing: động từ số ít.
+Less forest results ___ more visitors in our streets. :: in|from|to :: result in: dẫn tới.
+Having [[lost]] their home, the boars moved into the park. (lose) :: Having + V3.
+Which word is stronger than “important”? :: vital|nice|big :: vital: thiết yếu.
+Find the mistake: “The number of foxes have doubled.” :: have|foxes|number :: The number of … <b>has</b>.
+The city has allocated more money ___ the new bins. :: to|on|in :: allocate … to.
+Not [[knowing]] what to do, she offered the boar a biscuit. (know) :: Not + V-ing.
+~This measure would be beneficial to both sides. :: beneficial to.
+* MIX
+The report is about ten categories. How many figures do you need? :: about eight to ten|all twenty of them|none at all :: Chọn số quan trọng.
+Find the mistake: “The film room lost more visitors than any other rooms.” :: rooms|lost|more :: any other + số ít: <b>room</b>.
+All three rooms lost visitors, with the [[exception]] of none. (EXCEPT) :: with the exception of: ngoại trừ.
+What makes the city attractive ___ the food. :: is|are|be :: What … is.
+“This is stupid.” Say it like an adult. :: This overlooks the fact that …|This is very, very stupid.|This makes me laugh, because … :: This overlooks the fact that.
+The planetarium [[attracted]] 83,000 visitors, slightly more than in 2015. (attract) :: Quá khứ đơn.
+Which sentence belongs in Task 1? :: The kitchen saw the second-largest increase.|The kitchen must be great fun for children.|I would visit the kitchen first. :: Task 1 không có ý kiến.
+It was in 2020 [[that]] the first boar was seen in the park. (th…) :: It was … that.
+They are bound [[to]] come back. :: be bound to + V.
+In all ___, the number will continue to grow. :: likelihood|likely|likeness :: In all likelihood.
+~The figures for the other rooms remained stable. :: remain stable.
+~Both questions have to be answered. :: have to be + V3.
++ write Step 3 | Repair a band 5.5 report | 120 | chart=museum
+<p>The bar chart shows how many people visited eight rooms of the Fenwick Space Museum in 2015 and 2025. Rewrite the main part of this report so that it is stronger.</p><p><i>“The Moon rocks is 88 and 90. The planetarium is 80 and 83. The Mars robot is 20 and then 75, it is amazing. The space kitchen is 15 and then 62. The rocket simulator go up to 84. The old telescopes is 52 and then 21, because people are not interested. The star maps is 44 and then 17. The film room is 60 and then 25.”</i></p>
+STEP An overview with three families | **Overall,** … **, whereas** … · **Only** … **remained** … | 30
+STEP The winners | **The greatest gains were made by** … **, all of which** … · **more than tripled** … | 45
+STEP The losers and the two that stayed at the top | **The opposite was true of** … · **The figures for** … **hardly changed** … | 45
+CHECK Three families with a name | No reasons and no feelings | “From” and “to”, not “is and then” | Exact figures for the stars, rounded ones for the others
+MODEL
+Overall, visitors turned away from rooms in which they could only look at something, whereas the newer attractions became far more popular. Only the Moon rocks and the planetarium remained at the same high level.
+The greatest gains were made by the Mars robot, the rocket simulator and the space kitchen, all of which had been among the least visited rooms in 2015. The number of people who came to see the robot, for example, almost quadrupled, from 20,000 to 75,000, and the kitchen followed a similar pattern.
+The opposite was true of the film room, the telescopes and the star maps, each of which lost more than half of its visitors. The steepest fall was recorded in the film room, where the figure dropped by 35,000. The figures for the Moon rocks and the planetarium, by contrast, hardly changed. With 90,000 visitors, the Moon rocks were still the star of the museum in 2025.
+@page speak | Speaking Part 1 and 2 | Speaking – From ants to astronauts | Part 1 in thirty seconds, Part 2 in two minutes | Somebody in your family can name every bird. Somebody else calls them all “duck”. Who will you talk about?
++ aime Part 1: Animals and the sky
+Q Are you good at recognising animals or plants?
+A Not really. // To be honest, I’m better at recognising pizzas.
+I I can tell a crow from a chicken,| but that’s about it. // I know the big ones,| but every small brown bird looks the same to me.
+M Having said that, I’d love to know more. // Funnily enough, my little sister is an expert.
+E She’s seven, and she corrects our biology teacher. // She once stopped the car| because she’d seen a rare beetle.
+S **To be honest,** I’m better at recognising pizzas. I can tell a crow from a chicken, but that’s about it. **Funnily enough,** my little sister is an expert. She’s seven, and she once made my father stop the car because she’d seen a rare beetle.
+Q Do you ever look at the stars?
+A Whenever I can see them, which isn’t often. // Only when the lights go out.
+I Where I live, the streets are as bright as a supermarket,| so you see three stars and a lot of planes. // What I like about them is| that they make my homework look small.
+M Mind you, I can only name two of them. // In the countryside, it’s a different story.
+E Last summer, I lay on my uncle’s roof for two hours,| and I got forty mosquito bites and one shooting star.
+S **Whenever I can see them, which isn’t often.** Where I live, the streets are as bright as a supermarket. In the countryside, it’s a different story. Last summer, I lay on my uncle’s roof for two hours, and I got forty mosquito bites and one shooting star. It was worth it.
++ cue Describe a person you know who knows a lot about nature
+P who this person is :: The person I’d like to talk about| is our neighbour, Mr Bao, who’s seventy-four. // He used to drive a night bus,| and he’s never studied biology.
+P how you know him or her :: I’ve known him since I was five,| when I threw a ball into his garden. // He gave me the ball back| and a lecture about frogs.
+P what he or she knows about :: He knows every bird by its voice. // If you ask him about a tree,| bring a chair, because it’s going to take a while.
+L explain why this person knows so much about nature
+A What makes him special is| that he’s never in a hurry. // It isn’t books that have taught him all this.| It’s patience.
+I He notices things that the rest of us walk past. // He’s kept a notebook for forty years,| with the date of the first swallow in every spring.
+M Not that he’s always right, though. // He once told me that it was bound to rain,| and we sat under an umbrella for three hours in the sun.
+E Thanks to him, I’ve seen an owl from two metres away. // We had to sit still for an hour,| and then my phone rang.
+S **The person I’d like to talk about** is our neighbour, Mr Bao, who’s seventy-four. He used to drive a night bus, and he’s never studied biology, but he knows more about nature than anybody else I’ve met.
+I’ve known him since I was five, when I threw a ball into his garden. He gave me back the ball and a lecture about frogs. He can recognise every bird by its voice, and if you ask him about a tree, you’d better bring a chair, because it’s going to take a while.
+**It isn’t books that have taught him all this. It’s patience.** He’s kept a notebook for forty years, in which he writes down the date of the first swallow in every spring. He told me once that they now come almost two weeks earlier than when he was young. I’d never thought about that before.
+**Not that he’s always right, though.** He once told me that it was bound to rain, and we sat under an umbrella for three hours in bright sunshine. But thanks to him, I’ve seen an owl from two metres away. We’d been sitting still for an hour when my phone rang. He’s forgiven me. The owl hasn’t.
+@hw
+@page spell | Vocabulary + Grammar | Review – The fox who wanted to be famous | 12 key words · grammar of Units 33 and 34 | A photographer waits for a fox, and a fox waits for a photographer. Who’s going to be more patient?
++ cloze Part A | Complete the text
+For three weeks, Emma had been sitting behind a bush from [[dusk]] to dawn. She wore green [[camouflage]], she’d washed without soap so that she had no human [[scent]], and she’d counted the stars of every [[constellation]] twice. All she wanted was one photo of the most [[elusive]] fox in the region. There was a [[den]] under the old oak tree. But it remained as silent as a [[crater]] on the Moon.
+The fox, meanwhile, was sitting right behind her. He’d been watching her with great [[patience]] since the first evening. He liked her sandwiches, which were [[abundant]], and he liked the [[faint]] light of her camera. He only wondered why she always looked in the wrong direction.
+On the last night, Emma fell asleep, and the camera rolled into the grass. The fox stepped on it. In the morning, she found forty pictures: a nose, an ear, and one perfect portrait under a full Moon. She sent them to a magazine, and they won first prize. In her speech, Emma thanked her family, and she thanked a local [[pioneer]] of photography who didn’t wish to be named. His only [[recognition]] was a cheese sandwich.
++ set Part B | Old words and grammar, new sentences
+With so many clouds, we’re ___ to see the eclipse. :: unlikely|bound not|probably :: be unlikely to + V.
+By 2050, this glacier will have [[disappeared]]. (disappear) :: By … will have + V3.
+There’s little ___ of finding water there. :: prospect|likely|maybe :: There’s little prospect of.
+What surprised me most [[was]] the silence. (be) :: What … was.
+It was my grandmother ___ taught me the names of the stars. :: who|what|which one :: It was … who.
+I [[do]] like spiders, but not in my shoe. (emphasis) :: do + V: nhấn mạnh.
+The crater resulted ___ the impact of a meteorite. :: from|in|of :: result from: do … gây ra.
+The satellite provides farmers [[with]] useful data. :: provide … with.
+___ from the air, the field looks like a face. :: Seen|Seeing|Having seen :: Bị động: Seen.
+Having [[been]] repaired, the telescope works perfectly. (be) :: Having been + V3.
+~The chances of seeing a whale are slim. :: The chances of + V-ing.
+~There’s every chance that the birds will return. :: There’s every chance that.
+@partc
+The [[disappearance]] of the bees worries many farmers. (DISAPPEAR) :: Sau The cần danh từ: đuôi <b>-ance</b>.
+Some plants are surprisingly [[harmful]] to cats. (HARM) :: Sau are cần tính từ: đuôi <b>-ful</b>.
+We need a more [[sustainable]] way of farming. (SUSTAIN) :: Trước danh từ way cần tính từ: đuôi <b>-able</b>.
+Her [[curiosity]] took her to the bottom of the sea. (CURIOUS) :: Sau Her cần danh từ: <b>curiosity</b>.
+Spring came [[unexpectedly]] early this year. (EXPECT) :: Bổ nghĩa cho early cần trạng từ: <b>un-</b> và <b>-edly</b>.
+The rocket will be launched ___ dawn. :: at|in|on|by the :: <b>at dawn</b>: lúc bình minh.
+Scientists are ___ an eye on the volcano. :: keeping|making|holding|doing :: <b>keep an eye on</b>: theo dõi.
+The project has won international ___. :: recognition|recognise|recognisable|recognisably :: <b>win recognition</b>: được công nhận.
+The storm wiped ___ half of the harvest. :: out|off|up|down :: <b>wipe out</b>: quét sạch.
+He’s waiting for the discovery with his fingers ___. :: crossed|tied|broken|folded :: <b>keep your fingers crossed</b>: cầu mong may mắn.
+@page write | Writing | Writing – Repair an essay | From a band 5.5 essay to a strong one · 230 words | A wild boar is walking past the bakery, and this essay isn’t much better behaved. Find the mistakes, and then build it again!
++ text
+<h3>The task</h3><p>In many cities, wild animals such as foxes, monkeys and wild boars are becoming a common sight. Why is this happening? What should cities do about it?</p><h3>The essay</h3><p>Nowadays there are many wild animals in the city. I saw one last week. In this essay I will discuss this.</p><p>The animals come because they want food. Also they are hungry. Also they look for something to eat in the bins. Also people gives them bread. The number of foxes have grown a lot. Losing their forest, the city is their new home.</p><p>It is a big problem. The boars are destroying the gardens and the monkeys are stealing the phones. Some people like the animals and some people are not liking them. My aunt has a cat.</p><p>In conclusion, wild animals come to the city and it is an important problem for everybody.</p>
++ set Step 1 | Find what’s wrong | 🔍 Put on your boots, and read the essay again, line by line.
+Which question does the essay never answer? :: What should cities do about it?|Why is this happening?|Where does the aunt live? :: Thiếu hẳn câu hỏi thứ hai.
+Body 1 seems to have four reasons. How many are there really? :: one, about food, and half of another|four different ones|none at all :: Ba câu nói cùng một ý.
+“People <u>gives</u> them bread.” Correct: People [[give]] them bread. :: people: số nhiều.
+“The number of foxes <u>have</u> grown.” Correct: The number of foxes [[has]] grown. :: The number of: số ít.
+“<u>Losing their forest, the city</u> is their new home.” Correct: Having [[lost]] their forest, the animals see the city as their new home. (lose) :: Having + V3, chủ ngữ là the animals.
+“Some people <u>are not liking</u> them.” Correct: Some people ___ them. :: don’t like|aren’t like|not like :: like không dùng tiếp diễn.
+Which introduction answers both questions? :: They come mainly because food is easy to find, and I believe that cities should begin with their own rubbish.|In this essay, I will discuss why they come and what cities should do about it, and then I will give my opinion.|I saw a fox last week. :: Mở bài có hai câu trả lời.
+“an <u>important</u> problem” Which word is more natural? :: serious|vital|essential :: a serious problem.
+What should we do with “My aunt has a cat”? :: delete it|put it into the introduction|write about the cat’s name, too :: Câu lạc đề: bỏ.
+Which idea is a real solution? :: Cities could introduce bins that animals can’t open.|The animals should be less hungry.|Something should be done by someone. :: Giải pháp cụ thể.
+~Cities should prevent animals from finding food so easily. :: prevent … from.
+~It is our own behaviour that has to change. :: It is … that.
++ write Step 2 | Write the essay again | 230
+<p>In many cities, wild animals such as foxes, monkeys and wild boars are becoming a common sight. Why is this happening? What should cities do about it?</p><p>Keep one good idea, throw away the cat, and answer both questions. Write about 230 words.</p>
+STEP Introduction: the topic and two answers | **It is no longer unusual to** … **They come mainly because** … **, and I believe that** … | 45
+STEP Body 1: why? | **One reason is that** … **This** … **Another** … **. Having lost** … | 75
+STEP Body 2: what should cities do? | **What cities need is not** … **but** … **. This would prevent** … **from** … | 75
+STEP Conclusion: both answers again | **In conclusion,** … **. As long as** … | 35
+CHECK Two questions, two full answers | Two different reasons | One concrete solution with a result | No cat
+MODEL
+It is no longer unusual to meet a fox on the way to the bus stop. Wild animals come into our cities mainly because life is easier for them there, and I believe that cities should respond with better planning rather than with traps.
+One reason is that cities are growing. New houses and roads are built where there used to be forest, and having lost their home, many animals have nowhere else to go. Another is food, which is abundant in every street. Overflowing bins and friendly people with bread in their hands teach a monkey within days what it would take weeks to find in the wild. Whether we should welcome these visitors is another question.
+What cities need is not more hunters but fewer open restaurants. Bins that animals cannot open would be a simple first step. In my uncle’s town, where wild boars used to walk through the school yard, such bins were introduced two years ago, and since then, the boars have hardly been seen. Residents should also be told clearly that feeding wild animals does them no favour. At the same time, cities ought to protect the green areas around them, so that animals have a reason to stay where they belong.
+In conclusion, animals come to us because we have taken their space and left our food outside. As long as we change neither, no trap in the world will be big enough.
+@dict The telescope
+Woman: What are you looking at? // Man: The [[stars]]. It’s my new hobby.
+Woman: At three in the [[morning]]? // Man: They don’t come out at lunchtime.
+Man: Look, I’ve found a new [[planet]]! // Woman: Really? What does it look like?
+Man: It’s round, it’s yellow, and it’s very [[close]]. // Woman: How exciting!
+Man: There’s [[writing]] on it, too. // Woman: On a planet?
+Man: Yes. It says “Open from [[six]] to ten”. // Woman: Let me have a look.
+Woman: That’s the [[bakery]] across the road. // Man: Oh.
+Man: And those little green [[men]] in front of it? // Woman: They’re the [[dustmen]].
+Man: So I haven’t discovered anything. // Woman: Yes, you have. They’re [[open]].
+@read 20 | Reading 1 | Test – Reading Passage 1 | True / False / Not Given, Note completion · 13 questions · 20 minutes | This is the Reading part of Mock test 17. Do the three passages one after the other: 60 minutes, no dictionary.
+qtitle Questions 1–6
+ptitle The beavers that fell from the sky
+rub Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.
+post Did you finish Passage 1 in 20 minutes? Which question took too long?
+pre If you can’t find anything about a statement in the passage, the answer is ___. :: NOT GIVEN|FALSE|TRUE :: Bài không nhắc tới: NOT GIVEN.
+---
+T After the war, people moved into areas in which beavers were already living. :: TRUE :: Người dân chuyển tới nơi <b>hải ly sống từ nhiều đời</b>. {1}
+T The department wanted to get rid of the beavers because they were useless. :: FALSE :: Họ coi hải ly là <b>rất có ích</b>. {2}
+T The journey with horses and mules took several days. :: TRUE :: Đi bằng ngựa và la <b>mất nhiều ngày</b>. {3}
+T Heter had been a pilot during the war. :: NOT GIVEN :: Bài <b>không nói</b> trong chiến tranh ông làm gì. {4}
+T Geronimo was the youngest beaver in the experiment. :: FALSE :: Nó là một con hải ly đực <b>già</b>. {5}
+T One of the beavers died because its parachute failed to open. :: FALSE :: Nó <b>chui ra khỏi thùng</b> rồi rơi, không phải do dù. {6}
+H Questions 7–13
+P Complete the notes. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.
+H Transport by horse and mule
+N The beavers suffered from the heat and had to be cooled with [[water]]. :: Phải liên tục làm mát bằng <b>water</b>.
+H The boxes
+N Heter’s first idea was a box made of [[willow]]. :: Ý tưởng đầu tiên: thùng đan bằng cành <b>willow</b>, liễu.
+N The final version consisted of two halves, like a [[suitcase]]. :: Hai nửa mở ra như một chiếc <b>suitcase</b>.
+N It was tested with [[weights|weight]] before animals were used. :: Thử trước bằng <b>weights</b>, vật nặng.
+H Results
+N The operation was cheap: about [[30|thirty|$30]] dollars for four beavers. :: Bốn con chỉ tốn khoảng <b>30</b> đô la.
+N A year later, the animals had built [[dams]] and were raising young. :: Một năm sau, chúng đã xây <b>dams</b>, đập.
+H The film
+N It was hard to find because it had the wrong [[title]]. :: Phim bị thất lạc vì ghi sai <b>title</b>.
+---
+Beavers are excellent engineers and difficult neighbours. They cut down trees, they build dams, and if your orchard happens to stand where they’d like to have a lake, that’s bad luck for the orchard. In the 1940s, this was becoming a serious problem in the American state of Idaho. {{1 After the Second World War, more and more people built houses and farms in an area where beavers had been living for generations}}, and before long, the Department of Fish and Game was receiving one complaint after another.
+{{2 The department didn’t want to kill the animals, for it knew how valuable they were. Their dams keep water in the soil, and their ponds are a home for fish, frogs and birds.}} The obvious answer was to move them to a place without any orchards, and there was plenty of room in the Chamberlain Basin, a wild region in the middle of the state. The only trouble was that no road led there. {{3 So the beavers were put into boxes, carried part of the way by truck and then strapped to the backs of horses and mules, sometimes for days.}} Nobody enjoyed the trip. The horses were nervous because their load was alive, angry and smelly. {{7 The beavers, which are used to cold streams, suffered terribly from the heat and had to be cooled with water again and again.}} Some refused to eat, and many didn’t survive.
+Elmo Heter, who worked for the department, was looking for a better way. {{4 The war had left the army with far more parachutes than it needed. Why not let the beavers travel by air?}} What he needed was a box that would stay closed in the sky and open on the ground. {{8 His first thought was a box of woven willow.}} Beavers love willow, so after the landing, they’d simply eat their way out. But then it occurred to him that they might not wait for the landing. A hungry beaver falling out of the sky was bad enough. A hungry beaver walking around in a small plane was worse.
+{{9 So he designed a wooden box, which had two halves and opened like a suitcase.}} Strong elastic bands tried to pull it open all the time, but the ropes of the parachute held it shut. Only when the box had touched the ground and the ropes became loose did it spring open. {{10 Heter tested it with weights first, and then it was time for a passenger.}} {{5 He chose an old male, whom he called Geronimo.}}
+Poor Geronimo was dropped over an airfield again and again. Each time, the box opened, he crawled out, somebody caught him, and up he went. After a while, he seemed to accept that this was his life now. As soon as the men came near him, he climbed back into the box on his own. He was rewarded for his services, though. When the real operation began, he had a place on the first flight, together with three young females.
+That was on 14 August 1948. Over the next few days, seventy-six beavers were dropped over the meadows of the Chamberlain Basin, from a height of between 150 and 250 metres. They landed beside small streams, looked around and went to work. {{6 Only one of them was lost. A rope had broken, and the animal squeezed through the gap, climbed onto the top of its box and fell. If it had stayed where it was, it would have been perfectly safe.}}
+{{11 The whole thing was surprisingly cheap. To move four beavers cost about 30 dollars}}, and if the parachutes were collected and used again, it was even less. More important was what the officials saw when they visited the area the following year. {{12 The new inhabitants had built dams and houses, they had stored food for the winter, and there were young ones.}} A magazine called them “parabeavers”. Today, the Chamberlain Basin is part of one of the largest protected wilderness areas in the United States, and the great-great-grandchildren of Geronimo are probably still repairing their dams there.
+The story was nearly forgotten. It was known that the department had made a film about the operation, but nobody could find it. {{13 A historian who worked there had been looking for it for years when it finally turned up in 2015. It had been stored under the wrong title.}} She had it repaired and put it on the Internet, where it was watched by people all over the world. You can see the plane, the parachutes and a box that opens in the grass. A beaver sticks out its head, looks straight into the camera and decides to walk the other way.
+@read 20 | Reading 2 | Test – Reading Passage 2 | Matching headings, Sentence completion, Choose TWO letters · 13 questions · 20 minutes | Passage 2: a girl of eleven finishes her breakfast and names a planet.
+qtitle Questions 1–5
+ptitle A name at breakfast
+rub The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–F from the list. There are two headings that you do not need.
+post If you discovered a planet, what would you call it? Why?
+pre A “candidate” here is ___. :: a name that might be chosen|an astronomer who works at night|a politician :: Ứng viên: cái tên có thể được chọn.
+---
+N i. &nbsp;A message that crossed the ocean
+N ii. &nbsp;The advantages of two letters
+N iii. &nbsp;How to become a famous astronomer
+N iv. &nbsp;The right story for a dark place
+N v. &nbsp;A quiet life after a famous morning
+N vi. &nbsp;A present with the same name
+N vii. &nbsp;Why children know more than their teachers
+M Paragraph B :: iv :: Thần âm phủ hợp với nơi <b>xa và tối</b>.
+M Paragraph C :: i :: Tin được <b>đánh điện sang Mỹ</b>.
+M Paragraph D :: ii :: Hai chữ đầu <b>P và L</b> là một lợi thế.
+M Paragraph E :: vi :: Chiếc máy hát tặng cô giáo cũng tên <b>Pluto</b>.
+M Paragraph F :: v :: Sau đó bà sống một <b>đời bình thường</b>.
+H Questions 6–9
+P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+N Venetia’s grandfather had been the head of a [[library]]. :: Ông từng đứng đầu một <b>library</b>, thư viện.
+N Minerva couldn’t be used because it was the name of an [[asteroid]]. :: Minerva đã là tên một <b>asteroid</b>, tiểu hành tinh.
+N A cartoon [[dog]] was given the same name a year later. :: Chú <b>dog</b> hoạt hình được đặt tên theo.
+N Venetia Burney taught mathematics and [[economics]]. :: Bà dạy toán và <b>economics</b>, kinh tế học.
+H Questions 10–11
+P Which TWO statements about the search for a name are true? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;Only astronomers were allowed to make suggestions.
+N B. &nbsp;Venetia was not the only person who thought of Pluto.
+N C. &nbsp;The names of living people were never suggested.
+N D. &nbsp;Nobody at the observatory voted against the name.
+N E. &nbsp;It took the observatory more than a year to decide.
+P Answers: [[B]] and [[D]] :: Khoảng <b>150 lá thư</b> cũng đề nghị tên này. ;; Mọi người <b>đều đồng ý</b>, không ai phản đối.
+H Questions 12–13
+P Which TWO points does the writer make in the last paragraph? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;Pluto should never have lost its status.
+N B. &nbsp;A spacecraft carried Venetia’s name to Pluto.
+N C. &nbsp;Venetia flew to America to see the launch.
+N D. &nbsp;Names may last longer than categories.
+N E. &nbsp;New planets are going to be discovered soon.
+P Answers: [[B]] and [[D]] :: Một <b>thiết bị mang tên bà</b> đã bay tới đó. ;; Cách xếp loại thay đổi, <b>cái tên thì còn</b>.
+---
+[A] On the morning of 14 March 1930, Venetia Burney was having breakfast in Oxford with her mother and her grandfather. She was eleven. {{6 Her grandfather, Falconer Madan, had once been in charge of the university’s great library, and now that he was retired, he had time to read the whole newspaper.}} On page 14, he found a report about a new planet. It had been discovered by a young man at the Lowell Observatory in Arizona, and it didn’t have a name yet. He read it out. There was a short silence, and then Venetia said, “Why not call it Pluto?”
+[B] It was an excellent suggestion. The planets were called after the gods of ancient Rome, and Venetia, who loved the old legends, knew which ones had already been taken. Pluto was still free. {{1 He was the god of the underworld, he lived in a place that no sunlight ever reached, and he could make himself invisible. Nothing could have been more suitable for a faint little dot at the edge of the solar system}}, billions of kilometres away from the Sun. Many years later, she was asked whether she’d thought of all this at the breakfast table. She honestly couldn’t say.
+[C] In most families, that would have been the end of it. But Mr Madan was impressed, and he knew somebody who knew somebody. He wrote a note to his friend Herbert Turner, a professor of astronomy. {{2 Turner liked the idea so much that he sent a telegram to Arizona. It asked his colleagues to consider the name Pluto, which had been “suggested by small girl” for a “dark and gloomy planet”.}} If the family had written an ordinary letter, it would have spent a week or more on a ship, and the story might have ended differently.
+[D] Hundreds of other letters were already lying there. Everybody had an idea, and not only the experts: {{10 one person proposed the name of a famous baseball player, and about a hundred and fifty people wanted Pluto, too.}} The observatory made a short list. {{7 For a while, Minerva was the favourite, until somebody pointed out that there was already an asteroid of that name.}} {{3 Pluto had an extra advantage that the girl in Oxford couldn’t have known about. It began with P and L, the initials of Percival Lowell, the rich man who had founded the observatory and had spent his last years looking for exactly this planet.}} {{11 When it came to a vote, everyone was in favour.}} On 1 May, the name was announced.
+[E] Venetia had almost forgotten about it when her grandfather told her the news. He also gave her a five-pound note, which was a small fortune for a child. “As a grandfather, he liked to have an excuse for generosity,” she said with a smile when she was an old lady. {{4 He gave something to her school, too. For the music lessons, he bought a gramophone, a machine for playing records, and the pupils knew at once what to call it.}} {{8 In the following year, a cartoon dog in America, who had been called Rover until then, appeared under the name of Pluto as well.}} People often asked Venetia whether the planet had been named after the dog, and she made it very clear that it was the other way round.
+[F] {{5 One might expect that such a start would lead to a career among the stars. It didn’t. She studied in Cambridge, worked with numbers in an office, married and became a teacher.}} {{9 Generations of girls learned economics and mathematics from her}}, and hardly any of them had the slightest idea who was standing at the blackboard. It was not until the 1980s, when a magazine told her story, that she began to receive letters from all over the world. By then, she had retired. Nearly eighty years after that breakfast, she looked through a large telescope and saw her planet with her own eyes for the first time.
+[G] In 2006, astronomers decided that Pluto was too small to be a real planet, and since then, it has been called a dwarf planet. Venetia took it calmly, although she admitted that she’d have preferred it to remain one. {{12 In the same year, a spacecraft was launched, and one of the instruments on board, which counts the dust between the planets, was named after her.}} She died in 2009, at the age of ninety. Six years later, her instrument flew past Pluto, and the pictures showed mountains of ice and a huge bright plain in the shape of a heart. {{13 What we call a planet may change again. The name will stay.}} It takes a committee to make a definition. To find the right word, a piece of toast is sometimes enough.
+@read 20 | Reading 3 | Test – Reading Passage 3 | Multiple choice, Summary with a list of words, Yes / No / Not Given · 14 questions · 20 minutes | The last passage: a man in America wants to sell you a piece of the Moon. Should you buy it?
+qtitle Questions 1–4
+ptitle Who owns the Moon?
+rub Choose the correct letter, A, B, C or D.
+post Should anybody be allowed to earn money with the Moon? Why, or why not?
+pre A “treaty” is ___. :: an agreement between countries|a kind of spacecraft|a piece of land :: Hiệp ước giữa các quốc gia.
+---
+C Why does the writer mention the birthday present? | to show that the Moon is getting more expensive | to introduce the question of ownership | to recommend an unusual gift | to complain about an aunt :: B :: Món quà dẫn vào câu hỏi <b>mặt trăng thuộc về ai</b>. {1}
+C What does Dennis Hope believe? | The treaty is not valid any more. | The Moon was a gift to his family. | The treaty says nothing about private persons. | Governments should buy land from him. :: C :: Ông cho rằng hiệp ước <b>chỉ nói tới quốc gia</b>. {2}
+C What did the astronauts’ flag mean, according to the writer? | It was a sign that they had been there. | It gave their country the right to return. | It was against the treaty. | It was a present to all mankind. :: A :: Lá cờ <b>chỉ cho biết họ đã tới</b>. {3}
+C What does the comparison with fish show? | The sea is easier to control than space. | One can own a thing without owning the place that it comes from. | Fishermen need stricter laws. | Water on the Moon is as valuable as food. :: B :: Bắt được cá là của mình, nhưng <b>biển thì không</b>. {4}
+H Questions 5–9
+P Complete the summary using the list of words, A–I. Write the correct letter in each gap.
+N A. &nbsp;metal &nbsp; B. &nbsp;ice &nbsp; C. &nbsp;weapons
+N D. &nbsp;tourists &nbsp; E. &nbsp;south &nbsp; F. &nbsp;fuel
+N G. &nbsp;signatures &nbsp; H. &nbsp;oceans &nbsp; I. &nbsp;north
+P <b>Why the question has become urgent</b> The treaty of 1967 was written to keep [[C]] out of space, and it says little about business. A second agreement from 1979 tried to fill the gap, but it collected very few [[G]]. Meanwhile, scientists have found [[B]] in dark craters near the Moon’s [[E]] pole. It could be used for drinking, and it could be turned into [[F]] for journeys to other planets. :: Hiệp ước 1967 ra đời để chặn <b>vũ khí</b>. ;; Thỏa thuận 1979 có rất ít <b>chữ ký</b>. ;; Trong hố tối có <b>băng</b>. ;; Gần cực <b>Nam</b>. ;; Có thể làm <b>nhiên liệu</b>.
+H Questions 10–14 · YES, NO or NOT GIVEN
+Y Lunar Embassy has had very few customers. :: NO :: Họ khoe đã bán <b>hàng trăm triệu mẫu</b>. {10}
+Y The law that was passed in America in 2015 leaves important questions open. :: YES :: Ai tới trước, lấy bao nhiêu: <b>chưa ai trả lời</b>. {11}
+Y Luxembourg is going to send its own astronauts to the Moon. :: NOT GIVEN :: Bài <b>không nói</b> về phi hành gia Luxembourg. {12}
+Y Companies that explore space should be forbidden to make a profit. :: NO :: Tác giả <b>không phản đối</b> việc kiếm lời. {13}
+Y Rules should be agreed on before the mining begins. :: YES :: Luật chơi phải có <b>trước khi trận đấu bắt đầu</b>. {14}
+---
+[A] For my fortieth birthday, my aunt gave me a piece of land. It’s a little smaller than a football pitch, it’s very quiet, and the view of the Earth is said to be magnificent. Unfortunately, it’s on the Moon. She’d paid some thirty dollars for it, and she’d received a beautiful certificate with my name on it. I thanked her, I hung it up in the bathroom, and {{1 then I began to wonder whether she’d bought it from somebody who was allowed to sell it.}}
+[B] The company is called Lunar Embassy, and it belongs to an American, Dennis Hope. In 1980, he wrote to the United Nations and informed them that the Moon was his. He also asked them to let him know if they had any objections. He never got an answer, and he took the silence for a yes. Since then, {{10 he claims to have sold more than 600 million acres to people all over the world}}, and several competitors have sold the same land again. As a business idea, it’s brilliant: the goods never run out, and no customer has ever come back to complain about the neighbours.
+[C] But is it legal? The most important text on this subject is the Outer Space Treaty of 1967, which has been accepted by more than a hundred countries. It says that space is open to everybody and that no nation can claim the Moon or any other body as its own, no matter how it goes about it. {{2 Mr Hope has read it carefully, and he points out that it speaks of nations and not of Mr Hope.}} Most experts only smile at this. If a state can’t own the land, they say, it can’t give its citizens the right to own it, either. And without a state behind it, a certificate is just a piece of paper. Mine has a rather nice border.
+[D] {{3 What about the flag that the astronauts left behind in 1969? It proved that somebody had been there, as a postcard from Paris proves that you’ve been to Paris. Nobody would call it an attempt to buy the Eiffel Tower.}} The United States has never claimed the ground under it. The flag itself, by the way, is a different matter: whatever a country sends into space remains its property, even if it lies in the dust for a thousand years. So you can’t own a square metre of the Moon, but you can certainly steal a flag there.
+[E] So far, so good. The trouble is that the treaty is a child of its time. {{5 In 1967, two superpowers were afraid of each other’s weapons, and keeping bombs out of orbit was what mattered most.}} Nobody was thinking of business. In 1979, a second agreement was supposed to fill the gap, and it declared that the riches of the Moon belonged to mankind as a whole. It was a noble idea, but {{6 fewer than twenty countries have signed it, and none of those that were sending people into space was among them.}}
+[F] For decades, this didn’t matter, since there seemed to be nothing on the Moon but grey dust. {{7 Then scientists discovered ice, which lies hidden in craters that no sunlight ever reaches.}} {{8 Most of it is thought to be around the south pole.}} You can melt it and drink it. {{9 What’s more, you can split it into hydrogen and oxygen, and that’s rocket fuel.}} Suddenly, the Moon isn’t a desert any more but a petrol station on the road to Mars, and there aren’t many good parking spaces in front of it.
+[G] In 2015, the United States passed a law which allows its citizens to keep and sell what they dig up in space. Two years later, little Luxembourg followed. Neither of them claims the ground. {{4 Their supporters compare it with fishing: nobody owns the ocean, but the fish in your net is yours.}} It’s a clever comparison, and it makes me nervous. Anybody who has looked at the state of our oceans lately knows how that story may end. And {{11 what the lawyers haven’t told us is who may go first, how much one may take, and who will stop a company that leaves nothing for the next one.}}
+[H] {{13 I’m not against business in space. Exploration has always been paid for by people who hoped to gain something from it, and there’s nothing wrong with that.}} But it’s the order of events that worries me. {{14 In a football match, we agree on the rules before the ball is kicked, and not when one team is leading by five goals.}} The machines are almost ready. The rules are not. Until they are, I’ll keep my certificate in the bathroom. And should anyone ever find ice under my football pitch, I’d like them to know that I do have objections.
