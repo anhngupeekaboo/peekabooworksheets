@@ -2869,10 +2869,10 @@
 {
 "video": "FLYERS B1 - PART 1 FIND THE DIFFERENCES - SAMPLE VIDEO",
 "type": "role play",
-"video_url": "https://drive.google.com/file/d/1051CuszlOeRudNCrwiE4e1Q-QU_JmPTk/view",
+"video_url": "/peekabooworksheets/noidung/slides/flyers-b1/part-1.mp4",
 "lines": [
 {
-"text": "Hello! I'm Miss Lily.",
+"text": "Hello! I’m Miss Lily.",
 "speaker": "Miss Lily"
 },
 {
@@ -2880,7 +2880,11 @@
 "speaker": "Lucy"
 },
 {
-"text": "Look at the two pictures. What differences can you see?",
+"text": "Look at the two pictures. They look the same, but some things are different.",
+"speaker": "Miss Lily"
+},
+{
+"text": "What differences can you see?",
 "speaker": "Miss Lily"
 },
 {
@@ -2900,7 +2904,7 @@
 "speaker": "Lucy"
 },
 {
-"text": "In Picture A, there isn't a clock on the wall,",
+"text": "In Picture A, there isn’t a clock on the wall,",
 "speaker": "Lucy"
 },
 {
@@ -2940,15 +2944,15 @@
 "speaker": "Lucy"
 },
 {
-"text": "Finally, in Picture A, the girl is eating pizza,",
+"text": "In Picture A, there is a pizza in front of the girl,",
 "speaker": "Lucy"
 },
 {
-"text": "but in Picture B, she is eating a burger.",
+"text": "but in Picture B, there is a burger.",
 "speaker": "Lucy"
 },
 {
-"text": "Excellent, Lucy! Thank you. Goodbye!",
+"text": "Excellent! Thank you. Goodbye!",
 "speaker": "Miss Lily"
 },
 {
@@ -2961,7 +2965,7 @@
 {
 "video": "FLYERS B1 - PART 2 INFORMATION EXCHANGE - SAMPLE VIDEO",
 "type": "role play",
-"video_url": "https://drive.google.com/file/d/1YIKB82czKfjRDJtgGK-r6xEjPAugyrHP/view",
+"video_url": "/peekabooworksheets/noidung/slides/flyers-b1/part-2.mp4",
 "lines": [
 {
 "text": "Hi, Lucy!",
@@ -2972,11 +2976,11 @@
 "speaker": "Lucy"
 },
 {
-"text": "I don't know anything about Ben's shopping trip, but you do.",
+"text": "I don’t know anything about Ben’s shopping trip, but you do.",
 "speaker": "Tom"
 },
 {
-"text": "So I'm going to ask you some questions.",
+"text": "So I’m going to ask you some questions.",
 "speaker": "Tom"
 },
 {
@@ -2984,7 +2988,7 @@
 "speaker": "Tom"
 },
 {
-"text": "He's going to City Mall.",
+"text": "He’s going to City Mall.",
 "speaker": "Lucy"
 },
 {
@@ -2992,7 +2996,7 @@
 "speaker": "Tom"
 },
 {
-"text": "He's going on Saturday.",
+"text": "He’s going on Saturday.",
 "speaker": "Lucy"
 },
 {
@@ -3000,7 +3004,7 @@
 "speaker": "Tom"
 },
 {
-"text": "He's going at 10.30 a.m.",
+"text": "He’s going at half past ten in the morning.",
 "speaker": "Lucy"
 },
 {
@@ -3016,7 +3020,7 @@
 "speaker": "Tom"
 },
 {
-"text": "It's £35.",
+"text": "It’s thirty-five pounds.",
 "speaker": "Lucy"
 },
 {
@@ -3024,7 +3028,7 @@
 "speaker": "Tom"
 },
 {
-"text": "Yes, there's a 20% discount.",
+"text": "Yes, there’s a twenty percent discount.",
 "speaker": "Lucy"
 },
 {
@@ -3032,15 +3036,15 @@
 "speaker": "Tom"
 },
 {
-"text": "He's going to eat pizza.",
+"text": "He’s going to eat pizza.",
 "speaker": "Lucy"
 },
 {
-"text": "So now I know everything about Anna's shopping trip,",
+"text": "So now I know everything about Anna’s shopping trip, but you don’t.",
 "speaker": "Tom"
 },
 {
-"text": "but you don't. So you ask me some questions.",
+"text": "So you ask me some questions.",
 "speaker": "Tom"
 },
 {
@@ -3048,7 +3052,7 @@
 "speaker": "Lucy"
 },
 {
-"text": "She's going to the Shopping Centre.",
+"text": "She’s going to the Shopping Centre.",
 "speaker": "Tom"
 },
 {
@@ -3056,7 +3060,7 @@
 "speaker": "Lucy"
 },
 {
-"text": "She's going on Sunday.",
+"text": "She’s going on Sunday.",
 "speaker": "Tom"
 },
 {
@@ -3064,7 +3068,7 @@
 "speaker": "Lucy"
 },
 {
-"text": "She's going at 2.00 p.m.",
+"text": "She’s going at two o’clock in the afternoon.",
 "speaker": "Tom"
 },
 {
@@ -3080,7 +3084,7 @@
 "speaker": "Lucy"
 },
 {
-"text": "They're £45.",
+"text": "They’re forty-five pounds.",
 "speaker": "Tom"
 },
 {
@@ -3088,7 +3092,7 @@
 "speaker": "Lucy"
 },
 {
-"text": "Yes, there's a 30% discount.",
+"text": "Yes, there’s a thirty percent discount.",
 "speaker": "Tom"
 },
 {
@@ -3096,7 +3100,7 @@
 "speaker": "Lucy"
 },
 {
-"text": "She's going to eat burgers.",
+"text": "She’s going to eat burgers.",
 "speaker": "Tom"
 },
 {
@@ -3113,10 +3117,10 @@
 {
 "video": "FLYERS B1 - PART 3 STORY TELLING - SAMPLE VIDEO",
 "type": "role play",
-"video_url": "https://drive.google.com/file/d/16f70EJBnXp9vFEj_hL6u48xMgds1YCsP/view",
+"video_url": "/peekabooworksheets/noidung/slides/flyers-b1/part-3.mp4",
 "lines": [
 {
-"text": "Hello! I'm Miss Lily.",
+"text": "Hello! I’m Miss Lily.",
 "speaker": "Miss Lily"
 },
 {
@@ -3124,23 +3128,23 @@
 "speaker": "Lucy"
 },
 {
-"text": "Look at the pictures. Can you tell me the story?",
+"text": "These pictures tell a story. It’s called “A day at the City Mall”.",
 "speaker": "Miss Lily"
 },
 {
-"text": "A day at the City Mall.",
+"text": "Look at the pictures first. Can you tell me the story?",
+"speaker": "Miss Lily"
+},
+{
+"text": "Last Saturday, Ben and Anna went to the City Mall.",
 "speaker": "Lucy"
 },
 {
-"text": "Last Saturday, Ben and Anna went to the City Mall",
+"text": "They wanted new clothes. They were excited.",
 "speaker": "Lucy"
 },
 {
-"text": "to buy some new things. They were very excited.",
-"speaker": "Lucy"
-},
-{
-"text": "First, they went to the clothes shop.",
+"text": "First, they looked at the jumpers in the clothes shop.",
 "speaker": "Lucy"
 },
 {
@@ -3148,15 +3152,7 @@
 "speaker": "Lucy"
 },
 {
-"text": "They were happy because there was a discount.",
-"speaker": "Lucy"
-},
-{
 "text": "Then, they went to the shoe shop.",
-"speaker": "Lucy"
-},
-{
-"text": "They looked at lots of trainers.",
 "speaker": "Lucy"
 },
 {
@@ -3164,15 +3160,15 @@
 "speaker": "Lucy"
 },
 {
-"text": "Next, they paid for their things at the checkout.",
+"text": "Next, they paid at the cash desk.",
 "speaker": "Lucy"
 },
 {
-"text": "They were pleased because the clothes were cheap.",
+"text": "They said, “Thank you!”",
 "speaker": "Lucy"
 },
 {
-"text": "Finally, they were hungry, so they went to the food court.",
+"text": "Finally, they went to the food court.",
 "speaker": "Lucy"
 },
 {
@@ -3180,11 +3176,15 @@
 "speaker": "Lucy"
 },
 {
-"text": "They were very happy. It was a great day!",
+"text": "They drank juice and cola.",
 "speaker": "Lucy"
 },
 {
-"text": "Excellent, Lucy! Thank you. Goodbye!",
+"text": "They were very happy.",
+"speaker": "Lucy"
+},
+{
+"text": "Excellent! Thank you. Goodbye!",
 "speaker": "Miss Lily"
 },
 {
@@ -3197,10 +3197,10 @@
 {
 "video": "FLYERS B1 - PART 4 ASK AND ANSWER - SAMPLE VIDEO",
 "type": "role play",
-"video_url": "https://drive.google.com/file/d/10Z4TWgQoCmjwMzYoX9BSJH3lg7mITruA/view",
+"video_url": "/peekabooworksheets/noidung/slides/flyers-b1/part-4.mp4",
 "lines": [
 {
-"text": "Hello! I'm Miss Lily.",
+"text": "Hello! I’m Miss Lily.",
 "speaker": "Miss Lily"
 },
 {
@@ -3208,7 +3208,7 @@
 "speaker": "Lucy"
 },
 {
-"text": "I have some questions for you.",
+"text": "Now, let’s talk about you. I have some questions for you.",
 "speaker": "Miss Lily"
 },
 {
@@ -3216,15 +3216,19 @@
 "speaker": "Miss Lily"
 },
 {
-"text": "In summer, I like wearing T-shirts and shorts because they are light and comfortable.",
+"text": "I like wearing T-shirts in summer and jumpers in winter.",
 "speaker": "Lucy"
 },
 {
-"text": "In winter, I like wearing jumpers and coats because they are warm.",
+"text": "It is very hot in summer.",
 "speaker": "Lucy"
 },
 {
-"text": "I usually buy my clothes at the shopping centre with my family.",
+"text": "I love my yellow T-shirt.",
+"speaker": "Lucy"
+},
+{
+"text": "I wear my T-shirt with my brother at the park in summer.",
 "speaker": "Lucy"
 },
 {
@@ -3236,11 +3240,11 @@
 "speaker": "Lucy"
 },
 {
-"text": "I like them because they are comfortable and easy to wear.",
+"text": "They are comfortable. I like them because they are cool.",
 "speaker": "Lucy"
 },
 {
-"text": "I usually wear them at the weekend.",
+"text": "I wear them with my friends at parties at the weekend.",
 "speaker": "Lucy"
 },
 {
@@ -3248,15 +3252,15 @@
 "speaker": "Miss Lily"
 },
 {
-"text": "I prefer shopping in the shops because it is fun.",
+"text": "I prefer shopping in the shops.",
 "speaker": "Lucy"
 },
 {
-"text": "I can see and try things before I buy them.",
+"text": "It is fun. I like looking at the toys.",
 "speaker": "Lucy"
 },
 {
-"text": "I usually go shopping with my family at the weekend.",
+"text": "I go shopping with my family at the shopping centre on Sundays.",
 "speaker": "Lucy"
 },
 {
@@ -3264,11 +3268,19 @@
 "speaker": "Miss Lily"
 },
 {
-"text": "I buy books and toys online because it is easy and quick.",
+"text": "I buy books online, and I buy clothes in shops.",
 "speaker": "Lucy"
 },
 {
-"text": "I buy shoes and clothes in shops because I can try them.",
+"text": "It is easy to buy books online.",
+"speaker": "Lucy"
+},
+{
+"text": "I like buying new trainers.",
+"speaker": "Lucy"
+},
+{
+"text": "I buy clothes with my mum at City Mall on Saturdays.",
 "speaker": "Lucy"
 },
 {
@@ -3280,11 +3292,15 @@
 "speaker": "Lucy"
 },
 {
-"text": "I usually go to a restaurant with my family.",
+"text": "It is a small restaurant near my house.",
 "speaker": "Lucy"
 },
 {
-"text": "We often eat pizza, burgers or noodles.",
+"text": "I like eating pizza.",
+"speaker": "Lucy"
+},
+{
+"text": "I eat out with my family at a pizza restaurant on Saturdays.",
 "speaker": "Lucy"
 },
 {
@@ -3292,15 +3308,15 @@
 "speaker": "Miss Lily"
 },
 {
-"text": "I prefer home-cooked food because it is healthier and cheaper.",
+"text": "I prefer home-cooked food. It is healthy and cheap.",
 "speaker": "Lucy"
 },
 {
-"text": "We often eat rice, vegetables and chicken.",
+"text": "I love my mum’s soup.",
 "speaker": "Lucy"
 },
 {
-"text": "My mum usually cooks dinner.",
+"text": "I have dinner with my parents at home every evening.",
 "speaker": "Lucy"
 },
 {
@@ -3308,11 +3324,15 @@
 "speaker": "Miss Lily"
 },
 {
-"text": "I use a smartphone. It is small and useful.",
+"text": "I use a tablet. It is small and light.",
 "speaker": "Lucy"
 },
 {
-"text": "I use it to chat with my friends and do my homework.",
+"text": "I like watching cartoons on it.",
+"speaker": "Lucy"
+},
+{
+"text": "I use it with my brother in the living room after school.",
 "speaker": "Lucy"
 },
 {
@@ -3320,15 +3340,23 @@
 "speaker": "Miss Lily"
 },
 {
-"text": "I spend about two hours a day online.",
+"text": "I spend one hour a day online.",
 "speaker": "Lucy"
 },
 {
-"text": "I do my homework, watch videos and chat with my friends.",
+"text": "It is fun and useful.",
 "speaker": "Lucy"
 },
 {
-"text": "Excellent, Lucy! Thank you. Goodbye!",
+"text": "I like watching videos about animals.",
+"speaker": "Lucy"
+},
+{
+"text": "I go online with my sister at home after dinner.",
+"speaker": "Lucy"
+},
+{
+"text": "Excellent! Thank you. Goodbye!",
 "speaker": "Miss Lily"
 },
 {

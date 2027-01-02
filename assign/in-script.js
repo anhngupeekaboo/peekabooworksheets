@@ -97,11 +97,11 @@
     o.append(b, sp); dau.append(img, o); return dau;
   }
   function inRa(ds) {
-    var R = document.documentElement, m = xep(ds), img = m.querySelector('img');
+    var R = document.documentElement, m = xep(ds);
     document.body.appendChild(m); R.classList.add('pk-isp');
     addEventListener('afterprint', function () { m.remove(); R.classList.remove('pk-isp'); }, { once: true });
     var go = function () { window.print(); };
-    img.complete ? go() : (img.onload = img.onerror = go);
+    Promise.all([].map.call(m.querySelectorAll('img'), function (i) { return i.complete ? 0 : new Promise(function (x) { i.onload = i.onerror = x; }); })).then(go);   /* chờ đủ tranh rồi mới in */
   }
   /* In cả bộ: chọn script cần in, có ô Chọn hết, báo trước số trang */
   function chon(ds) {
