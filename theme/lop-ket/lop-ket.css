@@ -89,3 +89,12 @@ details>summary:before{content:"▸";margin-right:8px}details[open]>summary:befo
 @media(min-width:900px){.its.c3{grid-template-columns:repeat(3,1fr)}.its.c3 div.it+div.it{border-top:0}}
 
 div.it>div>.chs:has(img.op){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}.ch:has(img.op){justify-content:center;padding:8px}.ch:has(img.op) span{width:100%}
+/* PET: hàng có ảnh người, khung bài đọc A–H, bài đọc in trong handout */
+.pn{display:flex;gap:14px;align-items:center}.pn img{flex:none;width:84px;aspect-ratio:1;object-fit:cover;border-radius:14px}.pn p{margin:0}.itm .pn{font:700 clamp(18px,1.5vw,21px)/1.5 Nunito,sans-serif;color:var(--navy)}
+.ah p{display:grid;grid-template-columns:34px 1fr;gap:6px;margin:0 0 12px}.ah p>b:first-child{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);color:var(--navy);font:800 16px/1 "Baloo 2",sans-serif}
+.hand .pr{border:2px solid #9fbdf0;border-radius:12px;padding:10px 14px;margin:0 0 10px;background:#fbfdff}.hand .pr h3{text-align:center;margin:0 0 6px;color:var(--blue)}.hand .pr p{margin:0 0 8px}.hand .pr.c2{columns:2;column-gap:22px}.hand .pr.c2 p{break-inside:avoid}.hand .pn{margin:0 0 10px;gap:12px;break-inside:avoid}.hand .pn img{width:74px}.hand .pn p{flex:1}.hand .pn .bx{flex:none;width:44px;height:34px;border:2px solid #1d4f9c;border-radius:8px}
+@media print{.hand .big{font-size:14.5px;line-height:1.55}.hand .big .pr p{margin:0 0 9px}.hand .g94{zoom:.94}.hand .g90{zoom:.9}}
+.hand .pr p,.hand .pn p{font-weight:600}.hand .pr p b,.hand .pn p b{font-weight:800}
+/* thư đề thi có ghi chú đỏ bên cạnh */
+.em{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,30%);border:2px solid #9fbdf0;border-radius:16px;overflow:hidden;background:#fff;margin:0 0 12px;font:700 clamp(18px,1.55vw,22px)/1.6 Nunito,sans-serif;color:var(--navy)}.em>span{padding:5px 16px}.em>i{padding:5px 12px;font-style:normal;color:#c2262e;border-left:2px dashed #f0b7ba;background:#fffafa}.em>.eh{grid-column:1/-1;background:#e7f0ff;padding:7px 16px;font-weight:800}
+@media print{.em{font-size:14.5px;line-height:1.5}}
