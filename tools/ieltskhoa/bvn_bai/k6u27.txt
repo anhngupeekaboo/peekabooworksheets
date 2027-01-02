@@ -1,0 +1,493 @@
+=== 13
+--- use
+The doctor couldn’t find a single [[symptom]], only a bad mood. (S…) :: <b>symptom</b>: triệu chứng.
+Two days later, the vet made a [[diagnosis]]: the cat was in love. (DIAGNOSE) :: <b>make a diagnosis</b>: đưa ra chẩn đoán.
+You can only get these pills on ___. :: prescription|a remedy|diagnosis :: <b>on prescription</b>: theo đơn bác sĩ.
+He took a double ___ of cough syrup and slept until Tuesday. :: dose|effect|symptom :: <b>dose</b>: liều thuốc.
+It’s a ___: there’s nothing in it but sugar. :: placebo|side effect|remedy :: <b>placebo</b>: giả dược.
+One of the side [[effects]] of this hat is that people laugh. :: <b>side effect</b>: tác dụng phụ.
+My neighbour knows a home ___ for every illness, and all of them contain garlic. :: remedy|system|dose :: <b>a home remedy</b>: bài thuốc tại nhà.
+She has lived with [[chronic]] back pain since 2011. (c…) :: <b>chronic pain</b>: đau kéo dài.
+He’s [[recuperating]] from an operation and from his visitors. (RECUPERATION) :: <b>recuperate from</b>: hồi phục sau.
+Lack of sleep weakens your immune ___. :: system|wellbeing|lifestyle :: <b>immune system</b>: hệ miễn dịch.
+People with a ___ lifestyle should at least walk to the fridge. :: sedentary|chronic|weekly :: <b>a sedentary lifestyle</b>: lối sống ít vận động.
+Half of the office has come down [[with]] a cold. :: <b>come down with</b>: bị bệnh nhẹ.
+--- gram Large and small differences | far, slightly, nowhere near · 12 questions | “My soup is very hotter than yours.” Oh dear. Comparatives don’t like “very”. They love “far”, “much” and “a lot”!
+R Large | **far / much / considerably** + comparative · **by far the** + superlative | This chair is **far softer**.
+R Small | **slightly / marginally / a little** + comparative · **almost as … as** | It’s only **slightly cheaper**.
+R With as | **nowhere near as … as** · **not quite as … as** · **just as … as** · **twice as … as** | It’s **nowhere near as good as** it looks.
+R Two changes | **the more …, the less …** · **more and more** | **The more** he talks, **the less** I hear.
+Today’s lecture was ___ shorter than yesterday’s. Thank you! :: much|very|most :: much + so sánh hơn.
+This pillow is ___ far the softest in the shop. :: by|so|as :: <b>by far the</b> + so sánh nhất.
+Instant soup is nowhere [[near]] as good as my father’s. :: <b>nowhere near as … as</b>.
+20.1 and 20.0: today is ___ warmer than yesterday. :: marginally|considerably|by far :: Chênh rất ít.
+My new bed is twice as [[expensive]] as the old one. (expensive / more expensive) :: twice as + tính từ gốc + as.
+Find the mistake: “Her cold is more worse today.” :: more|cold|today :: worse đã là so sánh hơn.
+Find the mistake: “Walking is almost as healthier as swimming.” :: healthier|almost|swimming :: as + tính từ gốc: <b>healthy</b>.
+The less you sleep, the [[hungrier]] you get. (HUNGRY) :: the + so sánh hơn.
+There are ___ fewer patients in summer. :: far|very|too :: far fewer + danh từ số nhiều.
+The blue pills are [[just]] as useless as the red ones. (exactly) (j…) :: <b>just as … as</b>.
+~This year’s results are only slightly better. :: only slightly + so sánh hơn.
+~The more he practises, the worse it sounds. :: the more …, the worse ….
+--- build Build your writing – Lunch in Ardley (find the link) | Step 2: sentences · Step 3: join the chart and the table | One picture shows where people eat. The other one shows what it costs. Do you smell a story?
+C {"kind":"multi","charts":[{"kind":"gbar","title":"Where office workers in Ardley have lunch (%)","x":["Canteen","Brought from home","Fast food"],"series":[["2015",[45,35,20]],["2025",[30,50,20]]],"unit":"%"},{"kind":"table","title":"Average price of a lunch (euros)","cols":["2015","2025"],"rows":[["Canteen",5,8],["Brought from home",2,3],["Fast food",6,11]]}]}
+What does the table show? :: the average price of a lunch|the time of lunch|the best food :: Giá trung bình một bữa trưa.
+Both pictures compare the same two [[years]]: 2015 and 2025. :: Cùng hai mốc thời gian.
+Which lunch became more popular? The one that people [[brought]] from home. (bring) :: 35 lên 50.
+In 2025, fast food was ___ the most expensive lunch. :: by far|very|much more :: Trước the + so sánh nhất: <b>by far</b>.
+Which option stayed at 20%, although its price nearly doubled? :: fast food|the canteen|lunch from home :: 6 lên 11 euro.
+The canteen lost fifteen points, [[while]] its price rose by three euros. (w…) :: while nối hai hình.
+Which sentence joins the two pictures? :: The cheapest lunch was also the one that gained the most.|The canteen cost eight euros.|Half of the people brought food from home. :: Nối giá với tỷ lệ.
+Find the mistake: “Lunch from home was far more cheaper.” :: more|far|home :: far <b>cheaper</b>.
+~Lunch from home was by far the cheapest option. :: by far the + so sánh nhất.
+~The same pattern can be seen in the table. :: can be seen in.
+--- cloze Step 3 | Put the two pictures together · 12 gaps
+In 2015, the canteen was the [[most]] popular place for lunch, [[with]] 45% of all office workers. By 2025, this figure [[had]] fallen to 30%, [[while]] the price of a canteen meal [[rose]] from five to eight euros.
+The [[opposite]] was true [[of]] lunch from home. It was chosen by [[half]] of the workers in 2025, and at three euros, it was [[by]] far the cheapest option. Fast food was [[nowhere]] near as cheap, at eleven euros, [[but]] its share did [[not]] change.
+--- para Your turn: swimming in Tilburn (find the link) | 70
+C {"kind":"multi","charts":[{"kind":"gbar","title":"People in Tilburn who swim at least once a month, by age (%)","x":["Under 15","15–39","40–64","65 and over"],"series":[["2012",[64,38,22,9]],["2025",[45,36,30,27]]],"unit":"%"},{"kind":"table","title":"Swimming courses at the public pool (number per week)","cols":["2012","2025"],"rows":[["Under 15",12,6],["15–39",4,4],["40–64",2,5],["65 and over",1,8]]}]}
+T Write three sentences about swimming in Tilburn. Each sentence must use the chart and the table.
+S The children | **Among children under 15,** … **fell from** … **, while** … | 25
+S The oldest group | **The opposite was true of** … | 25
+S Somebody in the middle | **Among people aged 15 to 39,** … **hardly** … | 20
+K Both pictures in every sentence
+K You used “far”, “slightly” or “twice as”
+K You didn’t explain why it happened
+M Among children under 15, the proportion who swam at least once a month fell from 64% to 45%, while the number of courses for them was halved from twelve to six. / The opposite was true of people over 65: they were three times as likely to swim in 2025 as in 2012, and there were far more courses for them, eight instead of one. / Among people aged 15 to 39, the figure hardly changed, and the number of courses stayed exactly the same.
+--- rnew Ten thousand steps | Yes / No / Not Given, Sentence completion · 12 questions · 20 minutes | Your watch says 9,400 steps, and it’s half past eleven at night. Should you walk around the kitchen table? And who invented that number?
+rub Questions 1–6: do the statements agree with the claims of the writer? Write YES, NO or NOT GIVEN. Questions 7–12: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post How many steps do you think you walk on a normal day? How could you find out?
+---
+H Questions 1–6
+Y Scientists discovered in the 1960s that 10,000 is the perfect number of steps. :: NO :: Con số này là <b>quảng cáo</b>, không phải khoa học.
+Y The Japanese company sold more than a million of its machines. :: NOT GIVEN :: Bài <b>không nói</b> bán được bao nhiêu máy.
+Y The number is so successful partly because it’s easy to remember. :: YES :: Con số <b>tròn và dễ nhớ</b>.
+Y A person who walks 7,000 steps has failed. :: NO :: Tác giả thấy thật <b>vô lý</b> khi coi đó là thất bại.
+Y The American study proves that walking makes people live longer. :: NO :: Nghiên cứu này <b>không chứng minh</b> được nguyên nhân.
+Y The best goal is one that suits the person who has to reach it. :: YES :: Mục tiêu tốt là mục tiêu <b>vừa sức mình</b>.
+H Questions 7–12
+P The company that sold the machine in 1965 made [[clocks]]. :: Công ty làm <b>clocks</b>.
+P The Japanese sign for the number looks like a [[person]] who is walking. :: Chữ này giống một <b>person</b> đang đi.
+P The women in the study wore a small machine on the [[hip]] for a week. :: Đeo máy ở <b>hip</b>.
+P For the health of the women, their [[speed]] made no difference. :: <b>speed</b> không quan trọng.
+P Women who are already [[ill]] may walk less, so the figures have to be read with care. :: Người đang <b>ill</b> có thể đi ít hơn.
+P The writer’s grandmother used to walk to the [[market]] every morning. :: Bà của tác giả đi bộ ra <b>market</b>.
+---
+[A] It happens in the best families. It’s late, the house is quiet, and somebody is marching up and down the corridor in their socks. They aren’t ill. They’ve looked at their watch, and it says 9,400. Ten thousand is the number that stands between them and a good night’s sleep. But where does it come from? You might think of a laboratory, of professors in white coats and years of careful measuring. You’d be wrong.
+[B] {{7 In 1965, a Japanese company that made clocks brought out a little machine that counted steps.}} It needed a name that people wouldn’t forget, and so it was called “Manpo-kei”, which means “ten thousand steps meter”. {{1 It was a piece of advertising, and a brilliant one, but there was no science behind it.}} Some people believe that the designers simply liked the look of the number. {{8 In Japanese writing, there’s a single sign for ten thousand, and with a little imagination, you can see a person in it who is walking, with one leg in front of the other.}}
+[C] {{3 The idea has survived for more than sixty years, and it’s easy to see why. Ten thousand is round, it’s easy to remember, and it’s just difficult enough to make you feel proud.}} Today, it lives in millions of phones and watches, which clap their digital hands when you’ve reached it. And that’s where the trouble starts. {{4 If you’ve walked seven thousand steps, your watch doesn’t clap. It seems to say that you’ve failed, and that is nonsense.}}
+[D] A few years ago, the American researcher I-Min Lee wanted to know if there was any truth in the number. {{9 Her team asked thousands of older women to wear a small machine on the hip for seven days.}} In the end, they had good results from 16,741 of them. Their average age was seventy-two. Then the scientists waited. Over the next four years or so, 504 of the women died, and the researchers could compare the living and the dead with the number of steps that they used to take.
+[E] The results were published in 2019, and they were a relief for everybody with short legs. The least active women walked about 2,700 steps a day. Those who managed 4,400 were already 41 per cent less likely to die during the study. More steps were even better, but only up to a point: at around 7,500, the line became flat. After that, more steps didn’t make a difference. {{10 Another surprise was that their speed wasn’t important. It didn’t matter how fast the women walked.}} A step was a step, whether it was taken behind a bus or behind a slow dog.
+[F] {{5 Before you throw away your watch, a word of warning. A study like this can show that two things go together, but it can’t prove that one of them causes the other.}} {{11 Some of the women may have walked less because they were already ill.}} Also, the women weren’t young, and nobody knows if the same numbers are true for a postman of thirty. The researchers said so themselves, and they’re to be praised for it.
+[G] Nevertheless, there’s a message in it that I like. {{12 My grandmother never counted anything except her change. She walked to the market every morning, came back with a fish and a piece of news, and was never ill.}} I have no idea how many steps it was. Probably not ten thousand. {{6 A goal is a good thing if it gets you off the sofa. But it should be your own goal, and not the name of an old machine.}} So if your watch says 9,400 tonight, be kind to your neighbours downstairs. Take off your shoes, and go to bed.
+--- rlex
+corridor | noun | a long, narrow part of a building with doors on both sides | hành lang | a passage inside a building | The school [[corridor]] smells of wet coats.
+march | verb | to walk with strong, regular steps | bước đều, đi rầm rập | walk like a soldier | She [[marched]] into the kitchen and ate the last cake.
+measure | verb | to find out how big, long or fast something is | đo | find the size of | They [[measured]] the cucumber twice. It was a new record.
+round | adjective | (of a number) ending in zero and easy to remember | (số) tròn | ending in zero | Let’s say a hundred. It’s a nice, [[round]] number.
+survive | verb | to continue to live or exist | sống sót, tồn tại | continue to exist | Only one cup [[survived]] the party.
+nonsense | noun | ideas that are stupid or not true | điều vô lý | something stupid | He says that fish can’t swim backwards. What [[nonsense]]!
+relief | noun | the good feeling when something bad doesn’t happen | sự nhẹ nhõm | the feeling when you stop worrying | It was a [[relief]] to find the baby asleep in the wardrobe.
+warning | noun | words that tell you about a danger | lời cảnh báo | words about a danger | There’s a [[warning]] on the gate: “Angry goose”.
+downstairs | adverb | on or to a lower floor | ở tầng dưới | on the floor below | The man who lives [[downstairs]] plays the drums.
+goal | noun | something that you want to reach | mục tiêu | an aim | Her [[goal]] is to read one book a week.
+--- rtrans
+It happens in the best families. :: Chuyện này nhà nào cũng có thể gặp.|Nó chỉ xảy ra ở những gia đình giỏi nhất.|Gia đình tốt nhất là gia đình có nhiều chuyện. :: Thành ngữ: nhà nào cũng có lúc như vậy.
+Ten thousand is the number that stands between them and a good night’s sleep. :: Còn thiếu mười nghìn bước thì họ chưa yên tâm đi ngủ.|Họ phải đếm tới mười nghìn thì mới ngủ được.|Có mười nghìn người đứng chắn không cho họ ngủ. :: stand between: ngăn cách.
+It needed a name that people wouldn’t forget. :: Nó cần một cái tên mà người ta sẽ không quên.|Nó cần tên của những người không hay quên.|Người ta quên đặt cho nó một cái tên. :: a name that people wouldn’t forget.
+Some people believe that the designers simply liked the look of the number. :: Có người tin rằng các nhà thiết kế chỉ đơn giản là thích hình dáng con số đó.|Có người tin rằng các nhà thiết kế chỉ nhìn số rồi đoán.|Có người tin rằng những nhà thiết kế giản dị thì thích số. :: the look of: vẻ ngoài của.
+It’s just difficult enough to make you feel proud. :: Nó khó vừa đủ để bạn cảm thấy tự hào.|Nó quá khó nên bạn không thể tự hào được.|Nó chỉ khó với những ai kiêu hãnh. :: just … enough to: vừa đủ để.
+And that’s where the trouble starts. :: Và rắc rối bắt đầu từ chỗ đó.|Và đó là nơi bắt đầu của cuộc đua.|Và nơi đó không có gì rắc rối. :: That’s where: đó là chỗ.
+Then the scientists waited. :: Rồi các nhà khoa học chờ đợi.|Rồi người ta chờ các nhà khoa học.|Khi đó các nhà khoa học cân nặng. :: wait: chờ.
+They were a relief for everybody with short legs. :: Chúng làm những người chân ngắn nhẹ cả người.|Chúng làm chân mọi người bớt đau.|Ai có chân ngắn đều được giúp đỡ. :: a relief for: điều nhẹ nhõm cho.
+More steps were even better, but only up to a point. :: Đi nhiều hơn thì còn tốt hơn nữa, nhưng chỉ tới một mức nào đó.|Đi nhiều hơn thì tốt, nhưng chỉ được một điểm.|Đi nhiều hơn thì tốt, miễn là đi đúng hướng. :: up to a point: tới một mức nào đó.
+It didn’t matter how fast the women walked. :: Các bà đi nhanh hay chậm đều không quan trọng.|Các bà đi nhanh tới đâu cũng không kịp.|Vấn đề là các bà đi quá nhanh. :: it doesn’t matter how: không quan trọng.
+The researchers said so themselves, and they’re to be praised for it. :: Chính các nhà nghiên cứu đã nói vậy, và họ đáng được khen vì điều đó.|Các nhà nghiên cứu tự nói chuyện với mình và được khen.|Các nhà nghiên cứu tự khen mình vì đã nói như vậy. :: be to be praised: đáng khen.
+A goal is a good thing if it gets you off the sofa. :: Mục tiêu là điều tốt nếu nó làm bạn rời khỏi ghế sofa.|Mục tiêu là điều tốt nếu bạn đạt được khi ngồi trên sofa.|Bàn thắng đẹp sẽ làm bạn nhảy khỏi ghế sofa. :: get somebody off: làm ai rời khỏi.
+
+=== 14
+--- use
+The [[surgeon]] has small hands and nerves of steel. (SURGERY) :: <b>surgeon</b>: bác sĩ phẫu thuật.
+He missed the final because of a knee ___. :: injury|posture|setback :: <b>injury</b>: chấn thương.
+My feet were so [[swollen]] that I walked home in my socks. (SWELL) :: <b>swollen</b>: sưng.
+The ___ showed her three exercises and a picture of a happy spine. :: physiotherapist|rehabilitation|surgery :: <b>physiotherapist</b>: chuyên viên vật lý trị liệu.
+After a long ___, she could hold a cup again. :: rehabilitation|stamina|posture :: <b>rehabilitation</b>: sự phục hồi chức năng.
+Losing the map was only a minor [[setback]]. We had no idea where we were going anyway. (s…) :: <b>a minor setback</b>: trở ngại nhỏ.
+Swimming is a good way to build up your ___. :: stamina|injury|swelling :: <b>build up stamina</b>: rèn sức bền.
+She has the [[posture]] of a queen and the shoes of a clown. (p…) :: <b>posture</b>: tư thế.
+It took him weeks to get [[over]] the flu. :: <b>get over</b>: khỏi bệnh.
+Put some ice on it until the [[swelling]] goes down. (SWOLLEN) :: <b>swelling</b>: chỗ sưng.
+Two players were badly ___ in the match. :: injured|injury|injuring :: <b>injured</b>: bị thương.
+He’ll need [[physiotherapy]] for at least three months. (PHYSIOTHERAPIST) :: <b>physiotherapy</b>: vật lý trị liệu.
+--- gram Verb + noun couples | make, take, have, follow · 12 questions | You MAKE progress, you TAKE medicine, and you HAVE an operation. Please don’t mix them up, or the surgeon will be surprised!
+R make | **make** progress · **make** a recovery · **make** an effort · **make** an appointment | He’s **making** good **progress**.
+R take | **take** medicine · **take** exercise · **take** a break · **take** part in · **take** care of | **Take a break** from your screen.
+R have / do | **have** an operation · **have** a check-up · **do** sport · **do** yoga | She **had an operation** in May.
+R Others | **follow** advice · **relieve** pain · **suffer** an injury · **catch** a cold · **lose** weight | Ice **relieves the pain**.
+I’d like to ___ an appointment for my goldfish. :: make|do|take to :: <b>make an appointment</b>.
+You should [[take]] more exercise, my dear. (take / make) :: <b>take exercise</b>.
+He ___ an enormous effort to smile at the dentist. :: made|did|took :: <b>make an effort</b>.
+My mother [[does]] yoga on the balcony. (do / make) :: <b>do yoga</b>.
+If you don’t ___ my advice, don’t call me at midnight. :: follow|make|have :: <b>follow advice</b>.
+When are you going to [[have]] your operation? (have / make) :: <b>have an operation</b>.
+Find the mistake: “I did a lot of progress last month.” :: did|lot|month :: <b>make</b> progress.
+Find the mistake: “He made part in a race for grandfathers.” :: made|part|race :: <b>take</b> part in.
+This tea ___ the pain a little. :: relieves|loses|catches up :: <b>relieve pain</b>.
+She [[caught]] a cold at the ice-cream festival. (catch) :: <b>catch a cold</b>.
+~He made a full recovery within a few weeks. :: make a full recovery.
+~You should take a short break every hour. :: take a break.
+--- build Build your writing – Lunch in Ardley (one overview for two pictures) | Step 2: sentences · Step 3: introduction and overview | No figures allowed! Tell me the story as if I were sitting on the phone in a dark room.
+C {"kind":"multi","charts":[{"kind":"gbar","title":"Where office workers in Ardley have lunch (%)","x":["Canteen","Brought from home","Fast food"],"series":[["2015",[45,35,20]],["2025",[30,50,20]]],"unit":"%"},{"kind":"table","title":"Average price of a lunch (euros)","cols":["2015","2025"],"rows":[["Canteen",5,8],["Brought from home",2,3],["Fast food",6,11]]}]}
+What is the big story of the chart? :: More people brought their own lunch.|45% went to the canteen.|Fast food is popular. :: Xu hướng chính.
+What is the big story of the table? :: Every kind of lunch became more expensive.|Fast food cost eleven euros.|Lunch from home is healthy. :: Cả ba đều tăng giá.
+The overview has no [[figures|numbers]]. (f…) :: Không có con số.
+Which word begins the overview? [[Overall]], … (O…) :: Overall: nhìn chung.
+Which one joins both pictures? :: While all prices rose, lunch from home became the most common choice.|All prices rose.|Lunch from home became the most common choice. :: While nối hai hình.
+Not only did the canteen lose customers, ___ it also became more expensive. :: but|and so|or :: not only … but also.
+Find the mistake: “In overall, prices went up.” :: In|prices|up :: <b>Overall</b>, không có In.
+Is “people should bring their own lunch” a good last sentence? [[No]]. (yes / no) :: Task 1 không có lời khuyên.
+~All three kinds of lunch became more expensive. :: become + so sánh hơn.
+~With one exception, the habits changed considerably. :: with one exception.
+--- cloze Step 3 | Put the introduction and the overview together · 12 gaps
+The bar [[chart]] compares three kinds of lunch [[in]] terms of [[how]] popular they were with office workers in Ardley in 2015 and 2025, [[while]] the table gives their [[average]] price.
+[[Overall]], more and [[more]] people brought their own lunch to work, [[whereas]] the canteen became [[less]] popular. All three kinds of lunch became more [[expensive]] over the period, and fast food [[remained]] the most expensive [[one]].
+--- para Your turn: swimming in Tilburn (introduction and overview) | 80
+C {"kind":"multi","charts":[{"kind":"gbar","title":"People in Tilburn who swim at least once a month, by age (%)","x":["Under 15","15–39","40–64","65 and over"],"series":[["2012",[64,38,22,9]],["2025",[45,36,30,27]]],"unit":"%"},{"kind":"table","title":"Swimming courses at the public pool (number per week)","cols":["2012","2025"],"rows":[["Under 15",12,6],["15–39",4,4],["40–64",2,5],["65 and over",1,8]]}]}
+T Write the introduction for both pictures. Then write the overview in two different ways.
+S Introduction | **The bar chart compares** … **, while the table shows** … | 30
+S Overview 1 | **Overall,** … **, whereas** … | 25
+S Overview 2 | **In general,** … **not only** … **but also** … | 25
+K Both pictures in every part
+K No figures in the two overviews
+K No advice and no reasons
+M The bar chart compares four age groups in Tilburn in terms of how many people swam at least once a month in 2012 and 2025, while the table shows how many courses the public pool offered them. / Overall, swimming became less common among children and far more common among older people, whereas the 15–39 group hardly changed. The number of courses for each group followed the same pattern. / In general, people over 40 not only swam more often than before but also had a much larger choice of courses. The opposite was true of the youngest group.
+--- rnew The operation that never happened | Multiple choice, Summary with a box, Yes / No / Not Given · 12 questions · 20 minutes | The patient is asleep, the surgeon asks for a knife, and water splashes on the floor. Everything looks like an operation. But is it one?
+rub Questions 1–4: choose the correct letter, A, B, C or D. Questions 5–8: complete the summary using the list of words, A–G. Questions 9–12: do the statements agree with the claims of the writer? Write YES, NO or NOT GIVEN.
+post Would you have taken part in this trial? What would you have asked the doctor first?
+---
+H Questions 1–4
+C Why did the doctors want to test the operation? | It was very common, but nobody was sure why it helped. | It had become illegal. | Many patients had died. | A new machine had been invented. :: A :: Mổ rất nhiều mà <b>không ai chắc</b> vì sao có tác dụng.
+C When did the surgeon learn which kind of operation he had to do? | a week before | on the phone | at the very last moment, in the operating room | after the operation :: C :: Chỉ khi bệnh nhân <b>đã nằm trong phòng mổ</b> mới mở phong bì.
+C What happened to the patients in the third group? | They were sent home. | They got three small cuts and nothing else. | They received a new knee. | They watched a film about knees. :: B :: Chỉ rạch <b>ba đường nhỏ</b> rồi khâu lại.
+C What was the result after two years? | The first group had the best knees. | The second group could run again. | The third group was in great pain. | There was no real difference between the groups. :: D :: Ba nhóm <b>không khác nhau</b> đáng kể.
+H Questions 5–8
+P Complete the summary using the list of words, A–G. Write the correct letter in each gap.
+N A. &nbsp;paper &nbsp; B. &nbsp;water &nbsp; C. &nbsp;instruments &nbsp; D. &nbsp;secret
+N E. &nbsp;money &nbsp; F. &nbsp;warning &nbsp; G. &nbsp;music
+P <b>How do you pretend to operate?</b> The third group had to believe that they might have had a proper operation. So the surgeon asked for his [[C]] in the usual way, and somebody made the right noises with [[B]]. Before the trial, all the patients had written on a piece of [[A]] that they might get a placebo. Nearly half of the people who were asked said no after this [[F]]. :: Ông gọi lấy <b>instruments</b> như thật. ;; Người ta té <b>water</b> cho giống tiếng rửa khớp. ;; Bệnh nhân tự viết ra <b>paper</b> (hồ sơ). ;; Lời <b>warning</b> làm 44% từ chối.
+H Questions 9–12
+Y It was right to tell the patients about the placebo before the trial. :: YES :: Tác giả nói đây là cách <b>duy nhất</b> chấp nhận được.
+Y Bruce Moseley earned less money after the trial. :: NOT GIVEN :: Bài <b>không nói</b> gì về thu nhập của ông.
+Y The patients who felt better had only imagined their pain. :: NO :: Cơn đau là thật, và <b>sự nhẹ đi cũng thật</b>.
+Y Every operation should be tested against a placebo. :: NO :: Với ruột thừa hay tim thì làm vậy là <b>điên rồ</b>.
+---
+[A] An operating room in Houston, Texas, in the 1990s. A man is lying on the table, and he has been given something that makes him sleepy. The surgeon, Bruce Moseley, makes three small cuts in his knee. He asks for his instruments, one after the other. He bends the knee and moves it from side to side. Somebody splashes water. Then the cuts are closed, and the man is taken back to his bed. He’ll tell his family about his operation. There’s only one problem. There hasn’t been one.
+[B] At that time, hundreds of thousands of people with painful old knees had this kind of operation every year. {{1 In the United States alone, there were more than 650,000 a year, at a price of about 5,000 dollars each. Through a tiny hole, surgeons washed the knee, or they made rough parts smooth again. About half of the patients said that they felt better. Yet nobody could explain exactly why.}} Was it the washing? Was it the smoothing? Or was it something else altogether?
+[C] So a team of doctors decided to test the operation as if it were a pill, with a placebo. 180 patients were divided into three groups. The first had the full operation. In the second, the knee was only washed. {{3 The third group got three cuts in the skin, each of them one centimetre long, and not a single instrument ever went inside.}} {{2 Nobody knew in advance who would be in which group, not even the surgeon. He was handed a closed envelope when the patient was already in the operating room.}}
+[D] For the third group, it had to sound and feel like the real thing. {{5 So the surgeon asked for all his instruments, as he always did}}, {{6 and water was splashed around, because patients can hear a lot when they’re half asleep.}} It worked. Two weeks later, the patients were asked to guess what had been done to them. Those with the placebo were no better at guessing than the others.
+[E] You may find this cruel. {{9 But nobody had been tricked into it. Before they agreed, the patients were told everything, and that, in my opinion, is the only acceptable way to do it.}} {{7 They even had to write it down with their own hands: they understood that they might only receive a placebo, and that it wouldn’t help their knee.}} {{8 Faced with that sentence, 144 of the 324 people who had been asked, or 44 per cent, politely said no.}} I can’t blame them. I’m not sure what I would have done.
+[F] The patients were examined again and again. How much did it hurt? How fast could they climb a flight of stairs? {{4 The results were published in July 2002, and they were a shock. After two years, the people who had had the full operation weren’t any better off than those who’d had three scratches and a splash of water.}} At some points in between, the placebo group was even a little faster on the stairs.
+[G] What should we learn from that? {{11 Certainly not that the pain was imaginary. Their knees had hurt, and for some of them, the relief was perfectly real, too.}} A visit to a hospital is a powerful ritual: the lights, the masks, the serious faces, and weeks of rest afterwards. {{12 Nor does it mean that every operation should be tested in this way. If somebody’s appendix is about to burst, only a madman would reach for an envelope.}} But where an operation is done mainly against pain, it’s fair to ask for proof. In this case, one brave surgeon asked, and the answer saved a great many people three holes in the knee.
+--- rlex
+sleepy | adjective | almost asleep; wanting to sleep | buồn ngủ, lơ mơ | nearly asleep | The [[sleepy]] driver bought a coffee and a very loud CD.
+splash | verb | to make water fly in small drops | té nước, làm bắn nước | throw water around | The children [[splashed]] each other until the floor was a lake.
+smooth | adjective | without any rough parts | nhẵn, mịn | not rough | The stone was as [[smooth]] as an egg.
+rough | adjective | not smooth or even | xù xì, thô ráp | not smooth | His hands were [[rough]] from forty years in the garden.
+skin | noun | the outside of your body | da | it covers your body | Too much sun is bad for your [[skin]].
+envelope | noun | a paper cover for a letter | phong bì | you put a letter in it | The [[envelope]] was empty, and so was her face.
+guess | verb | to give an answer when you don’t know it | đoán | answer without knowing | [[Guess]] how old my car is!
+cruel | adjective | causing pain or sadness to others | tàn nhẫn | very unkind | It’s [[cruel]] to eat cake in front of somebody on a diet.
+scratch | noun | a thin cut on the skin or on a surface | vết xước | a small cut | There’s a [[scratch]] on the new piano, and the cat looks innocent.
+proof | noun | facts that show that something is true | bằng chứng | facts | Do you have any [[proof]] that the dog ate it?
+--- rtrans
+There’s only one problem. There hasn’t been one. :: Chỉ có một vấn đề. Chẳng hề có ca mổ nào.|Chỉ có một vấn đề. Chưa ai gặp phải nó.|Chỉ có một vấn đề. Nó đã được giải quyết xong. :: one: thay cho an operation.
+Yet nobody could explain exactly why. :: Thế nhưng không ai giải thích được chính xác vì sao.|Vẫn chưa ai hỏi chính xác vì sao.|Không ai chịu giải thích vì sao lại chính xác. :: Yet: thế nhưng.
+Or was it something else altogether? :: Hay đó là một thứ hoàn toàn khác?|Hay đó là thứ mà mọi người cùng làm?|Hay còn thiếu một thứ gì đó? :: altogether: hoàn toàn.
+So a team of doctors decided to test the operation as if it were a pill, with a placebo. :: Vì vậy một nhóm bác sĩ quyết định thử ca mổ như thử một viên thuốc, có giả dược đối chứng.|Vì vậy một nhóm bác sĩ quyết định cho uống thuốc thay vì mổ.|Vì vậy một nhóm bác sĩ quyết định mổ cho những ai đã uống giả dược. :: as if it were: như thể nó là.
+It had to sound and feel like the real thing. :: Nó phải nghe và cho cảm giác giống như thật.|Nó phải được nghe và sờ thử thật kỹ.|Thứ thật sự quan trọng là âm thanh. :: the real thing: cái thật.
+Those with the placebo were no better at guessing than the others. :: Những người nhận giả dược đoán cũng không giỏi hơn những người khác.|Những người nhận giả dược đoán rằng mình không khỏe hơn.|Những người nhận giả dược đoán đúng nhiều nhất. :: no better at: không giỏi hơn.
+You may find this cruel. :: Có thể bạn thấy điều này tàn nhẫn.|Bạn có thể tìm thấy kẻ tàn nhẫn ở đây.|Tháng Năm là lúc bạn thấy tàn nhẫn nhất. :: find something + tính từ: thấy điều gì thế nào.
+But nobody had been tricked into it. :: Nhưng không ai bị lừa để tham gia.|Nhưng không ai biết mẹo để vào được.|Nhưng không ai chịu lừa người khác. :: trick somebody into: lừa ai làm gì.
+I can’t blame them. :: Tôi không thể trách họ.|Tôi không thể cảm ơn họ.|Tôi không thể tin họ. :: blame: trách.
+Certainly not that the pain was imaginary. :: Chắc chắn không phải là cơn đau do tưởng tượng ra.|Chắc chắn là cơn đau không thể tưởng tượng nổi.|Không chắc là họ có đau hay không. :: imaginary: tưởng tượng.
+If somebody’s appendix is about to burst, only a madman would reach for an envelope. :: Nếu ruột thừa của ai đó sắp vỡ, chỉ kẻ điên mới với tay lấy phong bì.|Nếu ruột thừa của ai đó đã vỡ, bác sĩ phải gửi thư ngay.|Nếu ai đó sắp nổi điên, hãy đưa cho họ một phong bì. :: be about to: sắp.
+It’s fair to ask for proof. :: Đòi hỏi bằng chứng là điều hợp lý.|Ở hội chợ, người ta hay hỏi bằng chứng.|Hỏi xin bằng chứng là không công bằng. :: fair: hợp lý, công bằng.
+
+=== 15
+--- use
+Two hundred volunteers took part in the ___. They all got free socks. :: trial|ritual|outcome :: <b>take part in a trial</b>: tham gia thử nghiệm.
+The [[outcome]] of the match was never in doubt. (o…) :: <b>outcome</b>: kết quả.
+Is it [[ethical]] to test shampoo on rabbits? (ETHICS) :: <b>ethical</b>: đúng đạo đức.
+Our [[expectations]] were high, and so was the price. (EXPECT) :: <b>expectation</b>: sự mong đợi.
+He was ___ to leave the warm bus. :: reluctant|genuine|ethical :: <b>reluctant to do</b>: ngần ngại.
+Polishing his shoes on Sunday evening was a [[ritual]] for him. (r…) :: <b>ritual</b>: nghi thức.
+A joke can’t cure a broken leg, but it can ___ the pain. :: alleviate|expect|prescribe :: <b>alleviate the pain</b>: làm dịu cơn đau.
+Her surprise was [[genuine]]. She had really forgotten her own birthday. (GENUINELY) :: <b>genuine</b>: thật lòng.
+The students carried [[out]] the experiment in the dark. :: <b>carry out</b>: tiến hành.
+Against all ___, the cake was edible. :: expectations|outcomes|trials :: <b>against all expectations</b>: trái với mọi dự đoán.
+He shared his chocolate with visible [[reluctance]]. (RELUCTANT) :: <b>reluctance</b>: sự miễn cưỡng.
+The book didn’t ___ my expectations, but it kept the door open. :: meet|make|do :: <b>meet expectations</b>: đáp ứng mong đợi.
+--- gram Amount, extent, category | How much? How far? What kind? · 12 questions | “A large amount of cows.” Are they melted? Count the cows, please, and measure the milk!
+R Countable | a large **number of** · **many** · **fewer** · a **handful of** + plural | A large **number of cows**.
+R Uncountable | a large **amount of** · a **great deal of** · **less** + no plural | A large **amount of milk**.
+R Extent | **to a great extent** · **partly** · **entirely** · **to some extent** | It was **partly** my fault.
+R Category | **fall into** · **consist of** · **account for** · a **form of** | Cats **fall into two groups**.
+A huge ___ of rubbish was left in the park. :: amount|number|handful :: rubbish không đếm được.
+Only a [[handful]] of students stayed until the end. (HAND) :: <b>a handful of</b>: một nhúm, vài.
+There were ___ mistakes in your second report. :: fewer|less|little :: mistakes đếm được: <b>fewer</b>.
+The plan was to a great [[extent]] my sister’s idea. :: <b>to a great extent</b>.
+Students ___ for a third of all visitors. :: account|count|make up of :: <b>account for</b>: chiếm.
+The team consists ___ four nurses and a cook. :: of|from|by :: <b>consist of</b>.
+Find the mistake: “There were less people than last year.” :: less|people|last :: people đếm được: <b>fewer</b>.
+Find the mistake: “The course is consisting of ten lessons.” :: is consisting|course|lessons :: Động từ trạng thái: <b>consists</b>.
+He’s [[entirely]] right, and that’s very annoying. (ENTIRE) :: Bổ nghĩa cho right: trạng từ.
+Dancing is a ___ of exercise, even in the kitchen. :: form|number|deal :: <b>a form of</b>: một dạng.
+~The answers fall into three different groups. :: fall into.
+~A great deal of time was lost. :: a great deal of + không đếm được.
+--- build Build your writing – Lunch in Ardley (the body paragraphs) | Step 2: sentences · Step 3: two body paragraphs | Half, a third, one in five: sometimes a word is nicer than a number. Sometimes!
+C {"kind":"multi","charts":[{"kind":"gbar","title":"Where office workers in Ardley have lunch (%)","x":["Canteen","Brought from home","Fast food"],"series":[["2015",[45,35,20]],["2025",[30,50,20]]],"unit":"%"},{"kind":"table","title":"Average price of a lunch (euros)","cols":["2015","2025"],"rows":[["Canteen",5,8],["Brought from home",2,3],["Fast food",6,11]]}]}
+50% of the workers = ___ of the workers :: half|a third|one in five :: Một nửa.
+20% = one in [[five]] :: 1/5.
+45% is ___ half. :: just under|just over|exactly :: Nhỏ hơn 50 một chút.
+The price of a canteen meal rose [[by]] three euros. :: by + phần chênh.
+The price of a canteen meal rose ___ eight euros. :: to|by|at :: to + kết quả.
+Which two kinds of lunch belong in Body 1 and Body 2? :: the two that changed, and then the one that didn’t|the two with long names|all three in both :: Nhóm theo mức thay đổi.
+Find the mistake: “The amount of people in the canteen fell.” :: amount|canteen|fell :: people đếm được: <b>number</b>.
+Fast food was the only kind of lunch [[whose]] share stayed the same. (who / whose) :: whose + danh từ.
+~One in five workers still bought fast food. :: one in five + danh từ số nhiều.
+~Over the same period, the price nearly doubled. :: over the same period.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+In 2015, just [[under]] half of the office workers ate in the canteen. Ten years later, [[this]] figure had dropped [[to]] 30%, and a meal there cost three euros [[more]] than before. At the same [[time]], the proportion of people who brought their lunch from home rose [[by]] fifteen points to a [[half]]. It was also the cheapest option, [[at]] only three euros.
+Fast food was the only kind of lunch [[whose]] popularity did not change. In both years, one in [[five]] workers chose it, [[although]] its price nearly [[doubled]] from six to eleven euros.
+--- para Your turn: swimming in Tilburn (the body) | 90
+C {"kind":"multi","charts":[{"kind":"gbar","title":"People in Tilburn who swim at least once a month, by age (%)","x":["Under 15","15–39","40–64","65 and over"],"series":[["2012",[64,38,22,9]],["2025",[45,36,30,27]]],"unit":"%"},{"kind":"table","title":"Swimming courses at the public pool (number per week)","cols":["2012","2025"],"rows":[["Under 15",12,6],["15–39",4,4],["40–64",2,5],["65 and over",1,8]]}]}
+T Write two body paragraphs: the two younger groups, and the two older groups.
+S Body 1: under 40 | **In 2012, almost two thirds of** … · **By 2025,** … **had** … | 45
+S Body 2: over 40 | **By contrast,** … · … **, and at the same time,** … | 45
+K The first sentence of each paragraph names the group or the trend
+K Two amounts are in words, for example “over a quarter”
+K “by” for the difference, “to” for the result
+M In 2012, almost two thirds of the children in Tilburn swam at least once a month. By 2025, this figure had fallen by 19 points to 45%, and the number of courses for them had been halved. People aged 15 to 39 were far more consistent: just over a third of them went swimming in both years, and there were always four courses a week. / By contrast, older people became much more active. Among the over-65s, the proportion of swimmers tripled from 9% to 27%, and at the same time, the number of courses rose from one to eight. The 40–64 group saw a smaller rise, from 22% to 30%, with five courses instead of two.
+--- lex
+cut down | phrasal verb | to make something smaller or shorter | cắt giảm | reduce | We have to [[cut down]] the number of meetings.
+concentrate | verb | to think about one thing and nothing else | tập trung | focus | I can’t [[concentrate]] when you hum.
+prize | noun | something that you win | giải thưởng | the winner gets it | First [[prize]] is a week with my aunt.
+as usual | phrase | in the same way as always | như thường lệ | like always | [[As usual]], he had forgotten his own birthday.
+alarm | noun | a sound that wakes you up | chuông báo thức | it wakes you up | My [[alarm]] plays a song that I used to love.
+pillow | noun | something soft under your head in bed | gối | you put your head on it | She talks to her [[pillow]] when she’s angry.
+bell | noun | a metal object that makes a ringing sound | chuông | it rings | The cow with the big [[bell]] is the boss.
+sensible | adjective | showing good judgement | hợp lý, biết suy nghĩ | reasonable | Buy [[sensible]] shoes. It’s a mountain, not a party.
+compare | verb | to look at how two things are different | so sánh | look at the differences | Don’t [[compare]] yourself with your cousin.
+wise | adjective | clever because of experience | khôn ngoan | showing good judgement | It was [[wise]] to take the second umbrella.
+--- lmiss
+Question 1 – “You’ve written twelve. I’d like to see at least forty.” The group will be ___. :: larger|smaller|quieter :: Từ 12 lên 40.
+Question 2 – “cut it down to five” means that the list will be ___. :: shorter|longer|repeated :: cut down: giảm bớt.
+Question 3 – “at the beginning as well” tells you that they’ll do the test ___. :: twice|once|never :: as well: cũng, thêm một lần.
+Question 4 – “We’ll drop the prize.” What happens to the prize? :: It won’t exist.|It falls on the floor.|It gets bigger. :: drop: bỏ.
+Question 5 – “Don’t change a word.” So the letter ___. :: stays as it is|is too long|needs a picture :: Giữ nguyên.
+Gap 6 – “the kind with two bells on top” describes a ___. :: clock|bicycle|shop :: Đồng hồ báo thức cũ.
+Gap 7 – they talk about the bathroom first. Why isn’t it the answer? :: It’s too wet.|It’s too small.|It’s too far away. :: that’s a bit wet.
+Gap 9 – “those are the twenty people who keep their phones” is the ___ group. :: control|winning|sleepy :: Nhóm đối chứng.
+--- lseg
+3 :: Who are the twelve people? :: Oliver’s housemates|his professor’s children|members of a sports club :: everybody who lives in our house.
+4 :: Why does the professor want more people? :: A few ill people could spoil the result.|The students are too noisy.|The room is too large for only twelve people. :: if two of them catch a cold.
+9 :: What does Oliver think about questions at seven in the morning? :: He wouldn’t answer any.|He’d answer all twenty.|He’d prefer harder ones. :: I wouldn’t answer one.
+18 :: Why is the prize a bad idea? :: People might lie.|It costs too much money.|Nobody likes prizes. :: writing down that you’d slept like a baby.
+25 :: Who wrote most of the letter? :: Kate|Oliver|the professor :: I wrote the rest.
+28 :: What does Oliver say about his grandmother’s clock? :: It’s very loud.|It’s always late.|It’s worth a fortune. :: You can hear it in the next street.
+31 :: Why don’t they use an app for the diary? :: The students would need their phones.|It would be too expensive.|The professor doesn’t like technology very much. :: then they’d need their phones.
+35-37 :: What is funny about the last step? :: They’ll use the phone to ask about the phone.|They’ll ring at midnight.|They’ve lost all the numbers. :: To their phones.
+--- ldic
+Kate :: We can ask the people from the sports [[club]] as well.
+Professor :: Now, every morning, they have to [[answer]] some questions.
+Kate :: Yes, to see if they can [[concentrate]] better.
+Professor :: Fifty dollars for the [[person]] who sleeps best.
+Kate :: We’ll [[drop]] the prize, Oliver.
+Oliver :: You can hear it in the next [[street]].
+Kate :: We thought about the [[bathroom]] first, but that’s a bit wet.
+Oliver :: [[Everybody]] can be good for a week.
+
+=== 16
+--- use
+There was an ___ of hiccups during the concert. :: epidemic|incentive|outcome :: <b>epidemic</b>: nạn lan rộng.
+Since his illness, he has looked thin and [[frail]]. (FRAILTY) :: <b>frail</b>: yếu ớt.
+The average [[lifespan]] of an umbrella in my hands is one week. (l…) :: <b>lifespan</b>: tuổi thọ.
+It was the cook who ___ the initiative and opened a window. :: took|made|did :: <b>take the initiative</b>: chủ động.
+A free T-shirt isn’t a strong [[incentive]] to run ten miles. (i…) :: <b>incentive</b>: động lực.
+Mushrooms ___ in dark, wet places, and so does my brother. :: thrive|launch|prescribe :: <b>thrive</b>: phát triển tốt.
+She lost a [[substantial]] amount of money on a horse called Lucky. (SUBSTANCE) :: <b>substantial</b>: đáng kể.
+It’s ___ to keep this door closed. There’s a goat behind it. :: vital|frail|chronic :: <b>vital</b>: cực kỳ quan trọng.
+Could you look [[after]] my plants in August? :: <b>look after</b>: chăm sóc.
+The costs have risen [[substantially]] since last year. (SUBSTANTIAL) :: <b>substantially</b>: một cách đáng kể.
+The city has ___ an initiative against noise. It was announced by loudspeaker. :: launched|thrown|taken out :: <b>launch an initiative</b>: khởi động sáng kiến.
+Volunteers play a [[vital]] role in our town. (VITALITY) :: <b>play a vital role</b>: đóng vai trò sống còn.
+--- gram Words that point back | this, such, the former, whose, respectively · 12 questions | “He told him that his dog had eaten his lunch.” Whose dog? Whose lunch? Point back clearly, please!
+R this / these + noun | **this figure** · **these people** · **this trend** | It fell to 9%. **This figure** was the lowest.
+R two things | **the former** (= first) · **the latter** (= second) · **respectively** | Tea and coffee cost £2 and £3 **respectively**.
+R one / ones / that of | **the blue one** · **the older ones** · **that of** (= the … of) | My salary is lower than **that of** my boss.
+R whose / which | a group **whose** figure rose · …, **which** was a surprise | The boy **whose** shoes were wet went home.
+In 1990, it was 80%. By 2020, ___ figure had halved. :: this|it|these :: <b>this figure</b>.
+Anna and Ben are 20 and 25 years old ___. :: respectively|both|each other :: <b>respectively</b>: lần lượt.
+I like cats and dogs, but only the [[latter]] bring my shoes back. (the second of two) :: <b>the latter</b>: cái nhắc sau.
+That’s the man [[whose]] parrot sings opera. (who / whose) :: whose + danh từ.
+The price of tea is lower than ___ of coffee. :: that|this one|it :: <b>that of</b>.
+The big cups are broken, but the small [[ones]] are fine. :: Thay danh từ số nhiều: <b>ones</b>.
+Find the mistake: “Both the towns grew, and the last was richer.” :: last|grew|towns :: Trong hai: <b>the latter</b>.
+Find the mistake: “People, which live alone, often eat badly.” :: which|alone|badly :: Chỉ người: <b>who</b>.
+He sold the piano, ___ surprised his teacher very much. :: which|that|what :: Thay cả câu: <b>, which</b>.
+Sitting time rose. This [[trend]] was strongest among the young. (t…) :: this trend: xu hướng này.
+~These figures were far lower than those of 2015. :: those of: thay figures of.
+~The former is cheaper, but the latter lasts longer. :: the former, the latter.
+--- build Build your writing – Lunch in Ardley (polish the report) | Step 2: sentences · Step 3: the whole report in short | Your report is nearly ready. Comb its hair, tie its shoes and send it out!
+C {"kind":"multi","charts":[{"kind":"gbar","title":"Where office workers in Ardley have lunch (%)","x":["Canteen","Brought from home","Fast food"],"series":[["2015",[45,35,20]],["2025",[30,50,20]]],"unit":"%"},{"kind":"table","title":"Average price of a lunch (euros)","cols":["2015","2025"],"rows":[["Canteen",5,8],["Brought from home",2,3],["Fast food",6,11]]}]}
+“The percentage of people who ate in the canteen” = “the canteen’s ___” :: share|sugar|shape :: share: tỷ lệ phần.
+“The price rose” = “There was a [[rise|increase]] in the price”. (r…) :: a rise in.
+“It became more popular” = “It [[gained]] in popularity”. (gain) :: gain in popularity: được ưa chuộng hơn.
+Which one avoids a copy? :: The bar chart compares how office workers organise their lunch.|The chart shows where office workers in Ardley have lunch.|The chart shows the chart. :: Diễn đạt lại đề bài.
+Canteen meals and fast food cost 8 and 11 euros ___ in 2025. :: respectively|especially|separately :: lần lượt.
+In 2015, the canteen and lunch from home were at 45% and 35%. The [[former]] fell, and the latter rose. (the first of two) :: <b>the former</b>.
+Find the mistake: “This figures rose by 15 points.” :: This|rose|points :: figures số nhiều: <b>These</b>.
+Which sentence should be deleted? :: I think that sandwiches are boring.|The price of fast food nearly doubled.|Overall, habits changed. :: Task 1 không có ý kiến riêng.
+~This was the only price that nearly doubled. :: the only … that.
+~The former lost customers, while the latter gained them. :: the former, the latter.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The bar chart compares [[how]] office workers in Ardley organised their lunch in 2015 and 2025, and the table [[gives]] the average price of each option. [[Overall]], lunch from home overtook the canteen, and [[all]] three options became more expensive.
+In 2015, the canteen and lunch from home accounted [[for]] 45% and 35% [[respectively]]. Ten years later, the [[former]] had dropped to 30%, [[whereas]] the latter had reached 50%. [[Despite]] a small increase in price, it was still the cheapest lunch.
+Fast food, [[whose]] price rose [[from]] six to eleven euros, was chosen by one in five workers in [[both]] years.
+--- para Your turn: swimming in Tilburn (the whole report) | 150
+C {"kind":"multi","charts":[{"kind":"gbar","title":"People in Tilburn who swim at least once a month, by age (%)","x":["Under 15","15–39","40–64","65 and over"],"series":[["2012",[64,38,22,9]],["2025",[45,36,30,27]]],"unit":"%"},{"kind":"table","title":"Swimming courses at the public pool (number per week)","cols":["2012","2025"],"rows":[["Under 15",12,6],["15–39",4,4],["40–64",2,5],["65 and over",1,8]]}]}
+T Use your sentences from Day 13 to Day 15. Improve them, join them and write the whole report.
+S Introduction | **The bar chart compares** … **, while the table** … | 25
+S Overview | **Overall,** … **, whereas** … | 30
+S Body 1 | … **this figure** … **respectively** … | 45
+S Body 2 | **By contrast,** … **whose** … | 50
+K Four paragraphs with a blank line between them
+K At least three words that point back: this figure, the former, whose …
+K At least 150 words
+M The bar chart compares how many people of different ages in Tilburn went swimming regularly in 2012 and 2025, while the table gives the weekly number of courses at the public pool. / Overall, swimming lost ground among children but became far more common among people over 40, whereas the figure for young adults hardly changed. The number of courses followed the same pattern. / In 2012, almost two thirds of the children swam at least once a month. This figure had fallen to 45% by 2025, and over the same period, their courses were cut from twelve to six a week. Despite this, children were still the largest group of swimmers. Among people aged 15 to 39, the proportion was 38% in 2012 and 36% in 2025, and the number of courses was four in both years. / By contrast, the two older groups became much more active. The proportion of swimmers over 65, whose choice had been limited to a single course in 2012, tripled to 27%, and there were eight courses for them by the end of the period. The 40–64 group rose from 22% to 30%, with three more courses than before.
+--- lex
+traffic jam | noun | a long line of cars that can’t move | kẹt xe | too many cars on the road | We ate the birthday cake in a [[traffic jam]].
+timetable | noun | a list of times | thời gian biểu | a list of times | According to the [[timetable]], the bus left yesterday.
+involved | adjective | taking part in something | tham gia, có liên quan | taking part | Three people and a duck were [[involved]] in the accident.
+crossing | noun | a place where you can walk across a road | lối băng qua đường | you walk across the road there | Use the [[crossing]], please, even if you’re late.
+route | noun | the way from one place to another | tuyến đường | the way | This is the quickest [[route]] to the sea.
+pancake | noun | a thin, round cake made in a pan | bánh kếp | a flat cake | The first [[pancake]] always goes to the dog.
+replace | verb | to take the place of something | thay thế | take the place of | Nobody can [[replace]] my old teapot.
+jacket | noun | a short coat | áo khoác | a short coat | His [[jacket]] has eleven pockets, and they’re all full.
+ghost | noun | the spirit of a dead person | con ma | a dead person who walks around | The [[ghost]] in our house closes the doors politely.
+council | noun | the people who run a town | hội đồng thành phố | the people who run a town | The [[council]] has voted against the giant carrot.
+--- lmiss
+Question 1 – “Not at all! Most of them said no at the first meeting.” The parents were ___. :: against it|very delighted|late for the meeting :: said no: phản đối.
+Question 2 – “much more awake in the first lesson” describes a change in ___. :: class|the weather|the traffic :: Thay đổi trong giờ học.
+Question 3 – “They simply hadn’t got the time.” The shopkeepers were too ___. :: busy|old|angry :: Không có thời gian.
+Question 4 – who told the children about a ghost? :: the pensioners|the teachers|the shopkeepers :: They know where the ghost is.
+Question 5 – “It’s still waiting for an answer.” So the council hasn’t ___. :: replied|moved|paid :: Chưa trả lời.
+Gap 7 – Why do you need a watch? :: to time the walk|to look very rich|to buy a ticket :: Đo thời gian đi.
+Gap 9 – “You need two of them every ___.” :: a time word|a person|a colour :: every + từ chỉ thời gian.
+Gap 10 – pancakes are mentioned. Which meal is it? :: breakfast|dinner|lunch :: a big breakfast.
+--- lseg
+1 :: What happens if a child is late? :: The bus has gone.|The bus waits for five minutes.|The teacher calls the parents. :: If you’re late, you’ve missed it.
+4 :: Which of these were the parents worried about? :: a dog|a goose|a ghost :: the big dog at number nine.
+6 :: Who looked half asleep? :: the children who came by car|the children who walked|the teachers in the first lesson :: still looked half asleep.
+9 :: Why don’t the children want to go by car? :: They’d miss the story.|They’d miss breakfast.|They’d feel ill. :: they’d miss the next part of the story.
+11 :: What did the school ask for? :: a safer place to cross the road|a bigger car park|a new bus :: a safer crossing.
+15 :: How long did the walk take in the end? :: twenty-six minutes|fifteen minutes|an hour and a half :: It took twenty-six.
+18 :: How often does each adult have to help? :: once a week at the most|every day|twice a month :: nobody has to do it more than once a week.
+22-23 :: What do we learn at the end? :: The dog has joined the bus.|The dog has been sold.|The dog drives a car. :: the big dog at number nine comes along, too.
+--- ldic
+Lucy :: It has a route, a [[timetable]] and proper stops.
+Jack :: We talked to everybody who was [[involved]].
+Lucy :: They were worried about the rain, the [[traffic]] and the big dog at number nine.
+Jack :: Two of them come along [[nearly]] every day.
+Lucy :: The school wrote to them three times and asked for a safer [[crossing]].
+Jack :: It took [[twenty-six]].
+Lucy :: You don’t need [[expensive]] signs.
+Lucy :: And they wear [[bright]] jackets, so that the drivers can see them.
+
+=== 17
+--- gram The report grammar of Unit 27 | Comparing, verb + noun, amounts, pointing back · 14 questions | Fourteen questions for a healthy brain. Side effects: you may start to correct your friends!
+R Comparing | **far / slightly** + comparative · **nowhere near as … as** · **the more …, the …** | It’s **nowhere near as** far **as** you think.
+R Verb + noun | **make** progress · **take** exercise · **have** an operation · **follow** advice | She’s **making progress**.
+R Amounts | **number** + plural · **amount** + uncountable · **one in five** · **just over half** | **One in five** patients came late.
+R Pointing back | **this figure** · **the former / the latter** · **whose** · **respectively** | **This figure** had doubled.
+Carrots are ___ healthier than crisps. Sorry. :: far|very|by far :: far + so sánh hơn.
+My handwriting is nowhere near as [[clear]] as yours. (clear / clearer) :: as + tính từ gốc + as.
+The longer we waited, the [[angrier]] the goose got. (ANGRY) :: the + so sánh hơn.
+It’s only ___ colder today: one degree. :: slightly|considerably|far :: Chênh ít.
+Are you making any [[progress]] with your Greek? (p…) :: <b>make progress</b>: tiến bộ.
+He ___ an operation on his nose last spring. :: had|made|did :: <b>have an operation</b>.
+I followed her [[advice]] and went to bed. (ADVISE) :: <b>follow advice</b>: làm theo lời khuyên.
+A large ___ of sugar is hidden in this sauce. :: amount|number|deal :: sugar không đếm được.
+Just over [[half]] of the voters said yes: 51%. :: 51%: hơn một nửa một chút.
+In 2000, the figure was 10%. Twenty years later, ___ figure had tripled. :: this|these|it :: <b>this figure</b>.
+Find the mistake: “There are less cars in the city centre now.” :: less|cars|now :: cars đếm được: <b>fewer</b>.
+Find the mistake: “She’s the woman which dog won the prize.” :: which|won|prize :: Chỉ sở hữu: <b>whose</b>.
+~The former is healthy, and the latter is delicious. :: the former, the latter.
+~The opposite was true of the oldest patients. :: be true of.
+--- build Build your writing – How do people get to work? | Step 2: sentences · Step 3: a very short report | Cars, buses and bicycles. One of them got faster. Guess which one!
+C {"kind":"multi","charts":[{"kind":"gbar","title":"How people in Denby get to work (%)","x":["Car","Bus","Bicycle"],"series":[["2015",[62,24,14]],["2025",[44,26,30]]],"unit":"%"},{"kind":"table","title":"Average journey to work (minutes)","cols":["2015","2025"],"rows":[["Car",22,31],["Bus",30,29],["Bicycle",25,19]]}]}
+What do both pictures compare? :: three ways of getting to work|three cities|three kinds of bicycle :: Ba phương tiện đi làm.
+The chart gives percentages, and the table gives [[minutes]]. :: Đơn vị của bảng.
+In 2025, cycling was more than ___ as common as in 2015. :: twice|half|three times :: 14 lên 30.
+Driving to work took nine minutes [[longer]] in 2025. (LONG) :: 31 − 22 = 9.
+Which one belongs in the overview? :: Cycling became more popular and faster, while the opposite was true of driving.|In 2015, 62% drove to work.|The bus took 29 minutes. :: Xu hướng chung của cả hai hình.
+The bus hardly changed: its share rose by only two ___. :: points|minutes|buses :: percentage points.
+Find the mistake: “The journey by bicycle became very shorter.” :: very|by|became :: <b>far / much</b> shorter.
+By 2025, the car had become the [[slowest]] way to work. (SLOW) :: 31 phút, lâu nhất.
+~Cycling was the only option that became much faster. :: the only … that.
+~Nowhere near as many people drove to work. :: nowhere near as many.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The chart compares three ways of [[getting]] to work in Denby in 2015 and 2025, and the table shows how [[long]] each of them took [[on]] average.
+Overall, cycling became [[both]] more popular and faster, while the [[opposite]] was true of driving.
+In 2015, over 60% of people drove to work. By 2025, this [[figure]] had dropped [[to]] 44%, and their journey took nine minutes [[longer]] than before. [[By]] contrast, the proportion of cyclists more than [[doubled]], and with an average of 19 minutes, they were [[by]] far the quickest. The bus was [[slightly]] more popular than in 2015, and its time hardly changed.
+--- rnew The doctor who drank his own experiment | True / False / Not Given, Note completion, Multiple choice · 12 questions · 20 minutes | One morning in 1984, a young doctor in Australia drank a glass of brown liquid. It was full of bacteria, and he knew it!
+rub Questions 1–5: TRUE, FALSE or NOT GIVEN. Questions 6–9: complete the notes. Choose ONE WORD ONLY from the passage for each answer. Questions 10–12: choose the correct letter, A, B, C or D.
+post Was it right of Marshall to test the bacteria on himself? Why, or why not?
+---
+H Questions 1–5
+T In the early 1980s, most doctors thought that ulcers had something to do with stress. :: TRUE :: Khi đó người ta tin loét dạ dày do <b>căng thẳng</b> và a-xít.
+T Warren and Marshall had been friends since their school days. :: NOT GIVEN :: Bài <b>không nói</b> họ quen nhau từ nhỏ.
+T The laboratory kept all the samples for a week. :: FALSE :: Bình thường mẫu bị <b>vứt sau hai ngày</b>.
+T Marshall asked the ethics committee of his hospital for permission. :: FALSE :: Ông <b>không hỏi</b> hội đồng đạo đức.
+T Marshall had healthy stomach walls before he drank the liquid. :: TRUE :: Ông đã cho <b>soi dạ dày trước</b>, và mọi thứ bình thường.
+H Questions 6–9 · How they found the bacteria
+N The bacteria look like a small [[spiral]] :: Vi khuẩn có hình <b>spiral</b>.
+N The first thirty [[samples]] showed nothing :: Ba mươi <b>samples</b> đầu không có gì.
+N During a long [[weekend]], nobody threw away the dishes :: Kỳ nghỉ cuối tuần dài, <b>weekend</b>.
+N Tests on pigs, mice and [[rats]] didn’t work :: Thử trên heo, chuột nhắt và <b>rats</b> đều hỏng.
+H Questions 10–12
+C How did other experts react to Marshall’s paper in 1983? | They asked for more pictures. | They thought that it was one of the worst. | They gave it a prize. | They didn’t read it. :: B :: Bị xếp vào <b>nhóm 10% kém nhất</b>.
+C What was the first sign that something was wrong, according to his wife? | his bad breath | his bad temper | his appetite | his red face :: A :: Vợ ông nhận ra <b>hơi thở hôi</b>.
+C What does the writer want to show with the last paragraph? | that all doctors should drink bacteria | that prizes are unfair | that stress is harmless | that a good idea can need a long time to be accepted :: D :: Ý tưởng đúng vẫn phải <b>chờ rất lâu</b> mới được công nhận.
+---
+[A] If you had a hole in the wall of your stomach in the early 1980s, a so-called ulcer, your doctor would probably have looked at you with pity. {{1 “Too much stress,” he would have said, and too much acid.}} You’d have been told to drink milk, avoid your boss and take pills, perhaps for the rest of your life. The pills helped. As soon as you stopped taking them, the pain came back. That was how things were, and hardly anybody asked why.
+[B] In a hospital in Perth, in the west of Australia, a quiet man called Robin Warren had been asking for about two years. He spent his days at a microscope, and he looked at tiny pieces of stomach. {{6 Again and again, he saw something that wasn’t supposed to be there: bacteria in the shape of a little spiral.}} Everybody knew that nothing can live in the acid of a stomach. In 1981, he met a young doctor who was looking for a project. Barry Marshall was full of energy, and he was willing to believe his own eyes.
+[C] The two of them started a study with a hundred patients. To prove that the bacteria were alive, they had to make them grow in a dish. {{7 The first thirty samples showed nothing at all.}} {{3 In the laboratory, it was the rule to throw everything away after two days.}} {{8 Then came Easter 1982. Because of the long weekend, some dishes were forgotten, and nobody touched them until Tuesday.}} When somebody finally looked, there they were. The bacteria were simply slow. They’d only needed a holiday.
+[D] When the results came in, there was a clear pattern. All thirteen patients with a certain kind of ulcer had the spiral bacteria. Marshall was convinced that he’d found the cause, and that a cheap medicine against bacteria could cure it for good. Nobody wanted to hear it. {{10 In 1983, he sent a paper to a meeting of Australian experts, and they put it among the worst ten per cent of all the papers that they had received.}} What he needed was an experiment. {{9 But pigs didn’t get ill from the bacteria, and neither did mice or rats.}} There was only one animal left that he could ask.
+[E] {{5 In 1984, Marshall had a camera put down into his stomach. Everything looked pink and perfectly healthy.}} Then he mixed the bacteria with a brown liquid, and he drank it. {{4 He hadn’t told the ethics committee of his hospital, because he was sure that they would say no.}} He hadn’t told his wife, Adrienne, very much about it, either. For a few days, nothing happened. Around the fifth day, he began to feel sick in the mornings. He couldn’t sleep. {{11 And Adrienne noticed that his breath smelled terrible.}}
+[F] During the second week, he went back for another look with the camera. The pink walls were red and swollen, and the spirals were everywhere. Marshall was delighted. Adrienne wasn’t. She was worried that she and the children would catch it, and she wanted him to take something against it at once. He asked for a few more days, but in the end, he had to give in. Soon afterwards, he was well again, and the newspapers had a wonderful story.
+[G] {{12 You’d think that this was the end of the argument. It wasn’t. In the United States, it took until the middle of the 1990s before doctors really began to treat ulcers in the new way.}} In 2005, Warren and Marshall received the Nobel Prize for medicine. By then, millions of people had already thrown away their pills and their milk. They’d got rid of their ulcers in a week or two, and they could be angry with their boss again without any fear.
+--- rlex
+pity | noun | a feeling of sadness for somebody | sự thương hại | feeling sorry for somebody | She looked at my haircut with [[pity]].
+acid | noun | a chemical that can burn holes in things | a-xít | a strong chemical | The [[acid]] made a hole in his lab coat.
+microscope | noun | an instrument that makes tiny things look big | kính hiển vi | it makes tiny things look big | Under the [[microscope]], the flea looked like a dragon.
+be willing to | phrase | to be ready to do something | sẵn lòng | ready to do | Nobody [[was willing to]] wash the camel.
+cure | verb | to make an ill person healthy again | chữa khỏi | make healthy again | Nobody can [[cure]] hiccups, but everybody has a trick.
+for good | phrase | for ever | vĩnh viễn | for ever | He has left the circus [[for good]].
+liquid | noun | something that flows, like water | chất lỏng | water is one | There was a strange blue [[liquid]] in the teapot.
+committee | noun | a group of people who make decisions | hội đồng, ủy ban | a group that decides | The [[committee]] needed four hours to choose the biscuits.
+smell | verb | to have a particular smell | có mùi | have an odour | The whole house [[smells]] of onions.
+give in | phrasal verb | to finally agree to something that you didn’t want | nhượng bộ, chịu thua | say yes in the end | After two hours, I [[gave in]] and bought the puppy.
+--- rtrans
+That was how things were, and hardly anybody asked why. :: Mọi chuyện vốn là như vậy, và hầu như không ai hỏi vì sao.|Mọi thứ nằm ở đó, và ai cũng hỏi vì sao.|Đồ đạc trông như vậy, và khó có ai trả lời được. :: hardly anybody: hầu như không ai.
+He was willing to believe his own eyes. :: Anh sẵn lòng tin vào mắt mình.|Anh không dám tin vào mắt mình.|Anh tin rằng mắt mình rất tốt. :: be willing to: sẵn lòng.
+They had to make them grow in a dish. :: Họ phải làm cho chúng sinh sôi trong một chiếc đĩa.|Họ phải trồng rau để nấu một món ăn.|Họ phải làm ra những chiếc đĩa lớn hơn. :: make … grow: làm cho lớn lên.
+In the laboratory, it was the rule to throw everything away after two days. :: Trong phòng thí nghiệm, quy định là vứt hết mọi thứ sau hai ngày.|Trong phòng thí nghiệm, không được vứt gì trong hai ngày.|Trong phòng thí nghiệm, người ta vứt bỏ quy định sau hai ngày. :: throw away: vứt đi.
+When somebody finally looked, there they were. :: Khi cuối cùng có người nhìn vào, chúng đã ở đó.|Khi có người nhìn vào lần cuối, họ đang đứng đó.|Cuối cùng cũng có người đi tìm họ ở đó. :: there they were: chúng ở ngay đó.
+Nobody wanted to hear it. :: Không ai muốn nghe điều đó.|Không ai nghe được gì cả.|Không ai muốn ở lại đây. :: hear it: nghe chuyện đó.
+What he needed was an experiment. :: Điều ông cần là một cuộc thí nghiệm.|Ông cần biết thí nghiệm là gì.|Ông cần thêm kinh nghiệm. :: What he needed was: cái ông cần là.
+There was only one animal left that he could ask. :: Chỉ còn lại một con vật mà ông có thể hỏi ý kiến.|Chỉ còn một con vật rời đi khi ông hỏi.|Ông chỉ hỏi con vật ở bên trái. :: left: còn lại. Con vật đó chính là ông.
+He hadn’t told his wife, Adrienne, very much about it, either. :: Ông cũng không kể gì nhiều cho vợ mình, Adrienne.|Ông đã kể rất nhiều cho vợ mình, Adrienne.|Vợ ông, Adrienne, cũng không kể gì cho ông. :: not … either: cũng không.
+She was worried that she and the children would catch it. :: Bà lo rằng mình và các con sẽ bị lây.|Bà lo rằng mình và các con sẽ bị bắt.|Bà lo rằng các con sẽ không bắt được nó. :: catch: bị lây bệnh.
+You’d think that this was the end of the argument. :: Bạn hẳn nghĩ rằng cuộc tranh cãi đã kết thúc ở đây.|Bạn nên nghĩ ra một kết thúc cho cuộc tranh cãi.|Bạn đã tranh cãi với họ tới cùng. :: You’d think: hẳn bạn sẽ nghĩ.
+They could be angry with their boss again without any fear. :: Họ lại có thể giận sếp mà không phải sợ gì.|Họ giận sếp vì sếp không biết sợ.|Họ không dám giận sếp thêm lần nào nữa. :: without any fear: không sợ hãi.

@@ -18,15 +18,22 @@ CHARTS = {
  # Ôn 25 + 26, Mock 13
  'evening': L('Adults in evening classes at Norbury College, 1995–2025 (number of people)', [1995, 2005, 2015, 2025],
               ('Languages', [320, 340, 310, 300]), ('Computing', [180, 450, 300, 150]), ('Painting', [90, 110, 210, 330]), unit=''),
+ # Unit 27
+ 'active': M(G('Adults in Norland who exercise at least three times a week, by age (%)', ['18–29', '30–44', '45–59', '60 and over'], ('2005', [52, 41, 30, 18]), ('2025', [43, 40, 38, 36])),
+             T('Average time spent sitting (hours per day)', ['2005', '2025'], ['18–29', 6, 10], ['30–44', 7, 9], ['45–59', 7, 8], ['60 and over', 8, 7])),
+ 'sleep': M(G('People in Holmby who sleep at least seven hours a night (%)', ['Teenagers', 'Students', 'Parents', 'Pensioners'], ('2010', [68, 55, 38, 61]), ('2025', [44, 47, 42, 63])),
+            T('Average time with a screen in bed (minutes per night)', ['2010', '2025'], ['Teenagers', 15, 70], ['Students', 30, 65], ['Parents', 10, 35], ['Pensioners', 5, 15])),
+ 'clinic': M(G('How patients in Holmby contacted their doctor (%)', ['In person', 'By phone', 'Online'], ('2010', [74, 24, 2]), ('2025', [41, 28, 31])),
+             T('Average waiting time for an appointment (days)', ['2010', '2025'], ['In person', 6, 9], ['By phone', 3, 4], ['Online', 2, 1])),
  'cars': L('The most popular colours of new cars in Norland, 1995–2025 (%)', [1995, 2005, 2015, 2025],
            ('White', [12, 10, 28, 36]), ('Silver or grey', [20, 42, 33, 30]), ('Red', [30, 16, 10, 8]), ('Blue', [24, 18, 14, 11])),
 }
 UNITS = {1: (25, 'Getting higher qualifications'), 6: (26, 'Colour my world'), 11: ('25 + 26', 'Review'), 13: (27, 'A healthy life'), 18: (28, 'Art and the artist'), 23: ('27 + 28', 'Review'), 25: (29, 'Cities on the move'), 30: (30, 'Law and order'), 35: ('25 – 30', 'Final test')}
-LABEL = {25: 'Task 1 · Line graphs over time', 26: 'Task 2 · How true is this statement?'}
+LABEL = {25: 'Task 1 · Line graphs over time', 26: 'Task 2 · How true is this statement?', 27: 'Task 1 · A chart and a table together'}
 SKIP = set()
 _l = lambda d, n: f'/ielts-listening-dang-{d}/bai-{n}/'
 _r = lambda n: f'/ielts-reading/bai-{n}/'
 _c = lambda s: f'/ielts-cambridge/{s}/'
 F = '/ielts-listening-full/'
 EXTRA = {1: [_l(2, 20)], 2: [_l(2, 31)], 3: [_c('c10t2p2')], 4: [_c('c13t1p2')], 5: [_l(6, 4)],
-         6: [_l(4, 11)], 7: [_l(2, 9)], 8: [_c('c10t3p2')], 9: [_r(39)], 10: [_l(3, 17)], 11: [_c('c14t3p1')], 12: [_l(2, 21)]}
+         6: [_l(4, 11)], 7: [_l(2, 9)], 8: [_c('c10t3p2')], 9: [_r(39)], 10: [_l(3, 17)], 11: [_c('c14t3p1')], 12: [_l(2, 21)], 13: [_r(5)], 14: [_l(2, 24)], 15: [_c('c14t4p1')], 16: [_r(31)], 17: [_l(2, 3)]}

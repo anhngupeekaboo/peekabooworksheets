@@ -1,0 +1,301 @@
+# 15 | Honest medicine with nothing inside | thinking | Complete 6.5–7.5 SB pages 32–34 (Reading Section 3; Key vocabulary)
+mins 8 7 20 17 23 15
+path Matching and flow-chart completion · verb + noun collocations · one overview for two pictures | 8 new words · Reading Passage 3: Yes/No/Not Given, summary with a box, multiple choice · amount, extent and category · body paragraphs that use the chart and the table · Speaking Part 2: a healthy habit | Reading in 20 minutes · linking and pausing · paraphrase and paragraphs
+book Complete 6.5–7.5 SB pages 32–34 (Reading Section 3, Questions 1–14)
+app Speaking app: Part 2, A healthy habit (1 minute to prepare, 2 minutes to speak)
+@flash testing a treatment
+trial | noun | a test to find out whether a medicine or an idea really works | cuộc thử nghiệm | The trial of the new ice cream was stopped. There was none left. | In the laboratory | 🧪 | try v = thử | a clinical trial = thử nghiệm lâm sàng · take part in a trial = tham gia thử nghiệm
+ethical | adjective | morally right | đúng đạo đức | Is it ethical to eat your flatmate’s birthday cake? Just the edge? | In the laboratory | ⚖️ | ethics n = đạo đức · unethical adj = trái đạo đức | an ethical question = vấn đề đạo đức · medical ethics = y đức
+outcome | noun | the final result of something | kết quả, kết cục | The outcome of the meeting was another meeting. | In the laboratory | 🏁 | - | a positive outcome = kết quả tốt · the outcome of a trial = kết quả của thử nghiệm
+expectation | noun | the belief that something will happen, or that it should happen | sự mong đợi, kỳ vọng | My expectations were low, and the film was still a shock. | In the patient’s head | 🔮 | expect v = mong đợi · unexpected adj = bất ngờ | meet somebody’s expectations = đáp ứng mong đợi · against all expectations = trái với mọi dự đoán
+reluctant | adjective | not really wanting to do something | miễn cưỡng, ngần ngại | The cat was reluctant to share the sofa, and it’s my sofa. | In the patient’s head | 😒 | reluctance n = sự miễn cưỡng · reluctantly adv = một cách miễn cưỡng | be reluctant to do something = ngần ngại làm gì · a reluctant hero = người hùng bất đắc dĩ
+ritual | noun | something that people always do in the same way and in the same order | nghi thức, thói quen cố định | Her morning ritual is tea, silence and one angry look at the radio. | In the patient’s head | 🕯️ | - | a daily ritual = nghi thức hằng ngày · a bedtime ritual = thói quen trước giờ ngủ
+alleviate | verb | to make pain or a problem less serious | làm dịu, làm giảm bớt | Chocolate doesn’t solve problems, but it alleviates Mondays. | What it does | 🍫 | alleviation n = sự làm dịu | alleviate pain = làm dịu cơn đau · alleviate the symptoms = giảm triệu chứng
+genuine | adjective | real; exactly what it seems to be | thật, chân thật | The painting is genuine. The moustache on it is mine. | What it does | 💎 | genuinely adv = thật sự | a genuine effect = tác dụng thật · a genuine smile = nụ cười chân thật
+old placebo, symptom, chronic, prescribe
+@use carry out | to do something that has been planned, such as a test or a piece of work | They carried out the experiment in the kitchen, and now we need a kitchen. | tiến hành, thực hiện
+The team carried ___ a trial with eighty patients. :: out|off|on with|up :: Phrasal verb <b>carry out</b>: tiến hành.
+He was reluctant ___ the truth. :: to tell|telling|tell|for telling :: <b>be reluctant to</b> + V.
+More than two hundred people ___ part in the trial. :: took|made|had|did :: <b>take part in</b>: tham gia.
+Sadly, the hotel didn’t ___ our expectations. :: meet|make|reach to|do :: <b>meet somebody’s expectations</b>.
+This cream will ___ the pain, but it won’t cure you. :: alleviate|alleviation|expect|outcome :: Cần động từ: <b>alleviate the pain</b>.
+Is she ___ sorry, or is she only hungry? :: genuinely|genuine|genuineness|reluctant :: Bổ nghĩa cho sorry cần trạng từ.
+Nobody could predict the ___ of the election. :: outcome|trial|ritual|ethics :: <b>the outcome of</b>: kết quả của.
+Testing it on people without telling them would be ___. :: unethical|ethics|ethically|ethical of :: Trái đạo đức: tiền tố <b>un-</b>.
+He handed over the last biscuit with great [[reluctance]]. (RELUCTANT) :: Sau great cần danh từ: đuôi <b>-ance</b>.
+The [[unexpected]] visitor was a goose. (EXPECT) :: Trước danh từ visitor cần tính từ, nghĩa là bất ngờ: tiền tố <b>un-</b>.
+@read Reading | Reading – Honest medicine with nothing inside | Yes/No/Not Given, Summary with a box, Multiple choice · 13 questions | The doctor gives you a bottle. On the bottle, there’s one word: placebo. Would you take two a day?
+qtitle Questions 1–13
+ptitle Honest medicine with nothing inside
+rub Questions 1–4: do the statements agree with the claims of the writer? Write YES, NO or NOT GIVEN. Questions 5–9: complete the summary using the list of words, A–I. Questions 10–13: choose the correct letter, A, B, C or D.
+post Would you take a pill if you knew that there was nothing in it? Why, or why not?
+pre In a Yes/No/Not Given task, you’re looking for ___. :: the writer’s opinion|your own opinion|the title :: Quan điểm của tác giả.
+pre The words in the box are usually ___ in the passage. :: not the same as the words|exactly the same as the words|longer than the words :: Hộp từ thường dùng từ đồng nghĩa.
+pre In multiple choice, the wrong options often contain ___. :: words from the passage|no verbs|the writer’s name :: Bẫy lặp từ trong bài.
+---
+Y Doctors who lie to their patients for a good reason should be forgiven. :: NO :: Tác giả nói cái giá là <b>lòng tin</b>, và cái giá đó quá đắt. {1}
+Y The patients in the first trial had been treated by Anthony Lembo for years. :: NOT GIVEN :: Bài <b>không nói</b> trước đó ai điều trị cho họ. {2}
+Y The first trial alone was too small to settle the question. :: YES :: Tám mươi người trong ba tuần <b>không đủ</b> để kết luận. {3}
+Y It would be wrong to treat every illness with honest placebos. :: YES :: Với khối u hay xương gãy thì <b>vô ích, thậm chí nguy hiểm</b>. {4}
+H Questions 5–9
+P Complete the summary using the list of words, A–I. Write the correct letter in each gap.
+N A. &nbsp;belief &nbsp; B. &nbsp;attention &nbsp; C. &nbsp;money
+N D. &nbsp;chance &nbsp; E. &nbsp;habit &nbsp; F. &nbsp;sugar
+N G. &nbsp;quantity &nbsp; H. &nbsp;brain &nbsp; I. &nbsp;silence
+P <b>Why might an honest placebo work?</b> One possible reason is the daily [[E]]: patients do the same small thing at the same time every day. Another is the [[B]] that they receive from a doctor who listens to them. Some patients also get better simply by [[D]], because many illnesses come and go. What doesn’t seem to be necessary is [[A]], since the patients were told that they could have doubts. Pain and tiredness respond best, as they are produced with the help of the [[H]]. :: Uống thuốc đều đặn như một nghi thức: <b>habit</b>. {5} ;; Có người lắng nghe và quan tâm: <b>attention</b>. {6} ;; Bệnh tự lên xuống, khỏi do <b>chance</b>. {7} ;; Không cần tin vào viên thuốc: <b>belief</b>. {8} ;; Đau và mệt được tạo ra với sự góp phần của <b>brain</b>. {9}
+H Questions 10–13
+C Why did doctors think that a placebo has to be a secret? | It is cheaper that way. | They thought it only works if the patient believes in it. | The law requires it. | Patients had asked for it. :: B :: Họ cho rằng giả dược chỉ có tác dụng khi bệnh nhân <b>tin đó là thuốc thật</b>. {10}
+C How did Anthony Lembo feel before the first trial? | sure that it would succeed | angry with his colleague | uncomfortable about what he had to say | bored by the topic :: C :: Ông thấy <b>ngượng</b> khi phải nói với bệnh nhân như vậy. {11}
+C What was new about the trial of 2021? | It compared honest placebos with secret ones. | It tested healthy people. | It lasted for several years. | It was carried out without doctors. :: A :: Lần này so sánh giả dược <b>nói thật</b> với giả dược <b>giấu kín</b>. {12}
+C What is the writer’s main point in the last paragraph? | Medicine without active ingredients should be sold everywhere. | The pills should be a different colour. | Patients should stop asking questions. | The way in which we are treated is part of the treatment. :: D :: <b>Cách được chăm sóc</b> cũng là một phần của việc chữa bệnh. {13}
+---
+[A] Imagine that you’ve had stomach pains for years. At last, you meet a friendly doctor who listens to you, nods and puts a small bottle on the table. On the bottle, in clear letters, it says “placebo”. “There’s nothing in these,” the doctor explains. “They’re like sugar pills. Take two a day.” Most of us would say thank you and look for another doctor. And most of us might be making a mistake.
+[B] A placebo looks like medicine and contains none. That people can feel better after taking one is not news at all; every new drug has to show in a trial that it can do more than a pill without anything in it. But there was always a problem. {{10 Doctors were convinced that the trick depends on the patient’s trust in the pill. If you know that it’s empty, they said, it can’t help you.}} So in order to use one, a doctor would have to tell a lie. {{1 Some people find such a lie forgivable, because it’s meant kindly. I don’t. The price of it is the patient’s trust, and no headache is worth that much.}}
+[C] Then somebody asked a question that was so simple that it was almost rude: has anyone ever tried it without the lie? Ted Kaptchuk of Harvard Medical School and his colleague Anthony Lembo decided to find out. {{2 They invited eighty patients with a chronic illness of the stomach and bowels, one that is painful, annoying and hard to treat.}} Half of them received no pills. The others got a bottle with the word “placebo” on it, and they were told exactly what was, or wasn’t, inside. {{8 They didn’t even have to believe in it, the researchers said. They only had to take it.}}
+[D] {{11 Lembo later admitted that he had felt awkward when he asked people to swallow nothing, and that he hadn’t expected it to work.}} The outcome, which was published in 2010, surprised everybody. After three weeks, 35 per cent of the patients without pills reported that their symptoms had been alleviated. Among those with the honest bottle, it was 59 per cent. One patient, Linda Buonanno, had been ill for sixteen years. She felt better within days. When the trial was over and the bottle was empty, the pain came back.
+[E] {{3 Eighty people and three weeks don’t prove very much, and anyone who says so after a single small trial is selling something.}} So the team did it again. {{12 This time, 262 adults took part for six weeks, and the honest pill had a rival: another group received pills without knowing whether these contained peppermint oil or nothing at all.}} The result appeared in 2021. Both groups did better than the patients without pills, and there was no real difference between them. The secret had made no difference at all.
+[F] How can nothing do something? Nobody knows for certain, but there are some clues. {{5 Opening a bottle twice a day, at the same hour, with a glass of water, is a ritual, and the body seems to remember what usually follows.}} {{6 The patients had also spent time with a doctor who took their pain seriously, and for some of them, this may have been a new experience.}} {{7 We shouldn’t forget, either, that many illnesses go up and down by themselves, as the 35 per cent without pills remind us.}} {{9 And it’s hardly surprising that pain and tiredness react most strongly, since the brain has a hand in making both of them.}}
+[G] There are limits, and they’re important. {{4 No placebo has ever made a tumour shrink or a broken bone grow together. To offer one instead of a treatment that is known to work would be useless at best and dangerous at worst.}} But millions of people live with pain for which there is no good medicine, or only medicine with unpleasant side effects. For them, an honest empty pill is at least a fair offer.
+[H] {{13 Still, I don’t think that the pill is the real hero of this story. What the bottle on the table teaches us is that care isn’t just the wrapping paper around the medicine. The time, the small daily ritual and the person who looks at us instead of at the screen all belong to what makes us feel better.}} And unlike the pill, they have something inside.
+@page 123 | Vocabulary + Grammar | Vocabulary – How much, how far and what kind? | amount, extent and category | “Lots of people were kind of ill and stuff.” Your doctor would like to know how many, how ill, and what stuff!
++ gram Three questions, three groups of words | Good reports answer: How much? How far? What kind?
+r amount: how much, how many? | a **considerable amount** of + uncountable · a **large number** of + plural · **the majority** of · a **handful** of | **A large number of** patients came, but only **a handful of** them stayed.
+r extent: how far is it true? | **to a great extent** · **partly** · **entirely** · **by and large** | The plan was **entirely** my idea, and it was **partly** good.
+r category: what kind? | **fall into** two **groups** · a **type / kind / form** of · **consist of** · **account for** | Our patients **fall into three groups**: the ill, the worried and the lost.
+A large ___ of nurses work at night. :: number|amount|deal :: nurses đếm được: a large number of.
+A considerable [[amount]] of money was spent on carpets. (a…) :: money không đếm được: amount.
+The [[majority]] of the patients felt better. (MAJOR) :: the majority of: đa số.
+The answers ___ into three groups. :: fall|make|drop out :: fall into: chia thành.
+Find the mistake: “A large amount of people took part.” :: amount|people|took :: people đếm được: number.
+Women ___ for 60% of the patients. :: accounted|counted to|consisted :: account for: chiếm.
+The team consists [[of]] two doctors and a dog. :: consist of: gồm có.
+Only a ___ of people knew the secret. Three, to be exact. :: handful|majority|great deal :: a handful of: một vài.
+This is true to a great [[extent]]. (EXTEND) :: to a great extent: phần lớn.
+Which one means “completely”? :: entirely|partly|by and large :: entirely: hoàn toàn.
+Yoga is a [[form]] of exercise that you can do in your pyjamas. (f…) :: a form of: một dạng.
+Find the mistake: “The group is consisting of four adults.” :: is consisting|group|four :: consist of không dùng thì tiếp diễn.
+There’s a great ___ of truth in what she says. :: deal|number|majority :: a great deal of + không đếm được.
+~The majority of them felt better after a week. :: the majority of.
+~The patients can be divided into two groups. :: be divided into.
+@page idea | Writing Task 1 | Writing Task 1 – Body paragraphs that use both pictures | One group of people, two sources, three figures | The chart says “exercise”. The table says “sofa”. Put them in the same paragraph, and let them argue!
++ text
+<div class="pv"><b>📝 The question for this Unit</b><p>The chart shows the percentage of adults in Norland who exercised at least three times a week in 2005 and 2025, by age group. The table gives the average number of hours per day that they spent sitting.</p></div>
++ chart chart=active
++ drill
+* Begin with the group, not with the chart | **People under 30** exercised less … · **The opposite was true of** the oldest group … · not: “The chart shows that …” | **Older adults,** by contrast, became considerably more active. | If a paragraph begins with “The chart”, it usually ends without the table
+Which one is the best first sentence? :: The youngest group became less active over the period.|The chart shows a chart.|In the table, there are numbers. :: Câu chủ đề nêu nhóm và xu hướng.
+People under 30 [[were]] the most active group in 2005. (be) :: Quá khứ đơn, số nhiều.
+The opposite was true ___ the oldest group. :: of|by|with :: be true of.
+Older adults, by [[contrast]], moved more. (c…) :: by contrast: ngược lại.
+Find the mistake: “The youngest group were becoming less active in 2025 than 2005.” :: than 2005|youngest|less :: than in 2005: đủ giới từ.
+What should come next after the first sentence? :: the figures that prove it|a new group|the overview :: Số liệu chứng minh.
+The middle groups [[showed]] much smaller changes. (show) :: Quá khứ đơn.
+Which paragraph plan is the clearest? :: the two younger groups, then the two older groups|2005, then the weather|all the high numbers, then all the low ones :: Gộp theo nhóm tuổi.
+In 2005, over half of the under-30s exercised regularly, ___ only 18% of the over-60s. :: compared with|comparing|compare to only of :: compared with.
+~The youngest group became less active over the period. :: over the period.
+* Choose the right words for the amount | 52% = **just over half** · 18% = **fewer than one in five** · 36% = **more than a third** · 43% and 41% = **about four in ten** | **Just over half of** the under-30s exercised regularly in 2005. | Two figures in words, the rest in numbers. That’s a good mixture!
+52% is ___ half. :: just over|just under|far below :: 52 lớn hơn 50 một chút.
+18% is fewer than one in [[five]]. (number) :: 1/5 = 20%.
+36% is more than a [[third]]. (THREE) :: 1/3 = 33%.
+40% is exactly two ___. :: fifths|fives|fifth :: 2/5: two fifths.
+Which one fits 38%? :: nearly two fifths|nearly half|a quarter :: 2/5 = 40%.
+The hours of sitting are an amount of [[time]]. (t…) :: amount of time.
+Find the mistake: “The half of them exercised.” :: The half|them|exercised :: Half of them: không có the.
+10 hours is ___ than 6 hours: an increase of two thirds. :: far more|slightly more|no more :: 4/6 = hai phần ba.
+One in ten means [[10|ten]] per cent. :: 1/10.
+~More than a third of them exercised regularly. :: more than a third of.
+* Say how far it changed | **to a great extent** the same · changed **only marginally** · **doubled** · **by** + difference, **to** + result | The figure rose **by** 18 points **to** 36%. | “By” is the jump. “To” is the place where you land
+From 18% to 36%: the figure rose ___ 18 points. :: by|to|at :: by + phần chênh.
+From 18% to 36%: the figure rose [[to]] 36%. :: to + kết quả.
+41% and 40%: the figure changed only ___. :: marginally|dramatically|entirely :: Thay đổi rất ít.
+Sitting time among the under-30s rose by [[four|4]] hours. (6 → 10) :: 10 − 6 = 4.
+The over-60s exercised twice as [[often]] as before. Is this true? The chart only shows how many of them exercised, not how ___. :: often|many|old :: Cẩn thận: tỷ lệ người, không phải số lần.
+Which sentence is correct? :: The proportion of active over-60s doubled.|The over-60s exercised for twice as long.|All over-60s exercised twice. :: Tỷ lệ gấp đôi.
+This is ___ explained by the chart. :: not|partly|entirely :: Biểu đồ không giải thích lý do.
+Find the mistake: “Sitting time fell by 8 to 7 hours.” :: by|fell|hours :: from 8 to 7.
+The gap between the youngest and the oldest [[narrowed]] to seven points. (NARROW) :: Quá khứ đơn: narrowed.
+~Sitting time rose by four hours to ten. :: rise by … to ….
+* MIX
+“The under-30s accounted for 43%.” What’s wrong? :: 43% is a part of the under-30s, not of all active people.|“accounted” needs “to”.|Nothing at all. :: account for: chiếm phần trong tổng.
+In both years, the 30–44 group [[remained]] almost unchanged. (remain) :: Quá khứ đơn.
+Which one is the best link to the table? :: Over the same period, their sitting time rose by four hours.|Now look at the table.|The table is on the right. :: Nối tự nhiên.
+The over-60s were the only group ___ sitting time fell. :: whose|which|who :: whose + danh từ.
+___ of the four groups sat for longer. :: Three quarters|Two thirds|Half :: Ba trên bốn nhóm: three quarters.
+Find the mistake: “A large amount of adults exercised.” :: amount|adults|exercised :: adults đếm được: number.
+Body 1 has five figures and Body 2 has none. What do you do? :: Share them more fairly.|Add five more to Body 1.|Delete Body 2. :: Cân bằng số liệu.
+By 2025, older adults had almost [[caught]] up with the young. (catch) :: had + V3.
+Which word fits? “The two younger groups sat for 9 and 10 hours, ___.” :: respectively|especially|regularly :: respectively: lần lượt.
+~Only one group spent less time sitting. :: spend time + V-ing.
+~Over the same period, they also sat for less time. :: over the same period.
++ write Step 3 | Write two body paragraphs for the Unit question | 110 | chart=active
+<p>The chart shows the percentage of adults in Norland who exercised at least three times a week in 2005 and 2025. The table gives the average number of hours per day that they spent sitting.</p><p>Write Body 1 (the two younger groups) and Body 2 (the two older groups). Use both pictures in each paragraph.</p>
+STEP Body 1: the two younger groups | **In 2005, just over half of** … · **By 2025,** … · **Over the same period,** … | 55
+STEP Body 2: the two older groups | **The opposite was true of** … · … **doubled from** … **to** … · **Despite this,** … | 55
+CHECK The first sentence names the group and the trend | Two amounts in words | Both pictures in both paragraphs | “by” and “to” in the right place
+MODEL
+The two younger groups became less active, or stayed the same. In 2005, just over half of the under-30s exercised regularly, but this figure had fallen to 43% by 2025. Over the same period, the time that they spent sitting rose by four hours to ten. The 30–44 group hardly changed in terms of exercise, at about four in ten, although their sitting time went up to nine hours.
+The opposite was true of older adults. Among the over-60s, the proportion of active people doubled from 18% to 36%, and they were the only group whose sitting time fell, if only by an hour. The figure for the 45–59 group rose by eight points to 38%. Despite this, they sat slightly longer than before, at eight hours a day.
+@page speak | Speaking Part 2 | Speaking Part 2 – Ten minutes that changed my day | A healthy habit: small, real and yours | “I go to the gym every day.” Do you? Really? A small true story is much healthier than a big lie!
++ ways
+o “I do sport.”
+Say exactly what :: I [[go]] for a walk around the block after dinner. (go) :: go for a walk.
+Say how often :: I do it three times a week, come rain or [[shine]]. (s…) :: come rain or shine: dù mưa hay nắng.
+o “I started last year.”
+Say how it began :: It all [[began]] when the lift in our building broke down. (begin) :: Quá khứ đơn: began.
+Say what you thought at first :: At first, I was rather [[reluctant]] to do it. (r…) :: reluctant to: ngần ngại.
+o “It’s healthy.”
+Say what has changed :: Since then, I’ve been sleeping far [[better]]. (WELL) :: far + so sánh hơn.
+Say how you feel :: I feel much more [[energetic]] in the mornings. (ENERGY) :: feel + tính từ.
+o “It’s not easy.”
+Be honest :: I don’t [[always]] manage it, I have to admit. (a…) :: I don’t always manage it.
+Name your trick :: The trick is to put my shoes [[next]] to the door. (n…) :: next to: bên cạnh.
+o “Everybody should do it.”
+Recommend it politely :: I’d [[recommend]] it to anyone who sits all day. (RECOMMENDATION) :: recommend something to somebody.
+Give the reason :: It doesn’t cost a penny, and it [[clears]] your head. (clear) :: clear your head: đầu óc thư thái.
++ cue Describe a healthy habit that you have or would like to have
+P what the habit is :: I’d like to talk about a very small habit:| taking the stairs. // The habit that I’d like to have| is turning off my phone at nine.
+P when you started or would like to start :: It all began| when the lift in our building broke down. // I’ve been meaning to do it| since last January.
+P what you do exactly :: I live on the seventh floor,| so it’s a hundred and twelve steps. // I’d put it into a box in the kitchen,| together with the charger.
+L explain how this habit changes your life
+A At first, I was rather reluctant,| but it’s become a ritual.
+I I used to arrive at the top like a dying fish,| and now I can even talk. // I wouldn’t say that I’m an athlete.
+M The funny thing is| that it isn’t only about my legs. // I’ve got to know people| whom I’d never spoken to in ten years.
+E The lady on the third floor| always has a biscuit for me, which is probably not part of the plan. // The lift was repaired ages ago,| but I still walk.
+S **I’d like to talk about a very small habit:** taking the stairs. **It all began when** the lift in our building broke down two years ago. I live on the seventh floor, so it’s a hundred and twelve steps. I’ve counted them many times.
+**At first, I was rather reluctant.** I used to arrive at the top like a dying fish, and I needed five minutes before I could find my keys. After about a month, I noticed that I could walk and talk at the same time.
+**The funny thing is** that it isn’t only about my legs. I’ve got to know people whom I’d never spoken to in ten years. The lady on the third floor always has a biscuit for me, which is probably not part of the plan, but it’s very good for my mood.
+The lift was repaired ages ago, **but** I still walk. I don’t always manage it, I have to admit, especially with six bottles of water. **I’d recommend it to anyone** who sits all day. It doesn’t cost a penny, and there are biscuits.
+@hw
+@page spell | Vocabulary | Vocabulary review – The machine with the green light | 8 new words and 4 words from before | The hospital bought a new machine. Everybody loved it. There was only one small problem!
++ cloze Part A | Complete the text
+The new machine arrived on a Monday. It hummed softly, it had a green light, and it was supposed to [[alleviate]] back pain. The hospital decided to carry out a small [[trial]] with forty patients.
+Mr Okoro was [[reluctant]] to take part. His back had been a [[chronic]] problem for eleven years, and his [[expectations]] were low. “I’ve tried everything,” he said, “even a magnet in my trousers.” But the nurse was kind, and there was coffee.
+Three times a week, the same little [[ritual]] took place. He took off his shoes, lay down on the blue bed and closed his eyes. The nurse asked about his tomatoes. The machine hummed. After two weeks, his worst [[symptoms]] had gone. The other thirty-nine were happy, too.
+Then the engineer came. “Has anybody told you that this isn’t plugged in?” he asked. “Only the light works. It’s got a battery.” The machine was nothing but an expensive [[placebo]].
+Now they had an [[ethical]] problem. Should they tell the patients? The head doctor thought about it for a night, and then she told them everything. Nobody was angry. “So the [[outcome]] was fine, and the machine wasn’t?” said Mr Okoro. “Then it must have been the tomatoes.”
+He may be right. His relief was [[genuine]]; the machine wasn’t. The hospital has sold it, and doctors now [[prescribe]] twenty minutes on the blue bed, with a nurse who asks questions. There’s a waiting list.
++ set Part B | Choose or write
+A test with real patients is a clinical ___. :: trial|ritual|outcome :: thử nghiệm lâm sàng.
+He didn’t really want to help. He was [[reluctant]]. (RELUCTANCE) :: Sau was cần tính từ.
+Something that you always do in the same way is a [[ritual]]. (r…) :: nghi thức.
+To make pain less serious is to ___ it. :: alleviate|prescribe|trial :: làm dịu.
+It isn’t a copy. It’s a [[genuine]] antique. (g…) :: thật.
+The scientists carried ___ three experiments. :: out|off|up :: carry out.
+Against all [[expectations]], our team won. (EXPECT) :: Sau all cần danh từ số nhiều.
+A large ___ of visitors came by bicycle. :: number|amount|deal :: visitors đếm được.
+The class can be divided ___ four teams. :: into|for|of :: divide into.
+The figure rose [[by]] ten points to 60%. :: by + phần chênh.
+~The majority of the patients felt better. :: the majority of.
+~She was reluctant to take part in the trial. :: be reluctant to.
+@partc
+He agreed [[reluctantly]] to wear the chicken costume. (RELUCTANT) :: Bổ nghĩa cho agreed cần trạng từ.
+It’s [[unethical]] to read other people’s letters. (ETHICAL) :: Nghĩa phủ định: tiền tố <b>un-</b>.
+She seemed [[genuinely]] pleased to see us. (GENUINE) :: Bổ nghĩa cho pleased cần trạng từ.
+The [[alleviation]] of pain is a doctor’s first duty. (ALLEVIATE) :: Sau The cần danh từ: đuôi <b>-ation</b>.
+The party ended in an [[unexpected]] way. (EXPECT) :: Trước danh từ way cần tính từ: tiền tố <b>un-</b>.
+Fifty students took ___ in the trial. :: part|place|care|share :: <b>take part in</b>.
+Nobody knows what the final ___ will be. :: outcome|trial|expectation of|ritual :: <b>the final outcome</b>.
+The film didn’t ___ my expectations. :: meet|make|do|see :: <b>meet expectations</b>.
+Warm milk was part of our bedtime ___. :: ritual|outcome|trial|ethics :: <b>a bedtime ritual</b>.
+The police carried ___ a search of the garden. :: out|on|off|up :: <b>carry out a search</b>.
+@page write | Writing | Writing – Who sleeps, and who scrolls? The body paragraphs | Amounts in words, figures in the right place | The young are awake, and grandma is asleep. Now prove it!
++ set Step 1 | Choose the right amount | 📊 Read both pictures again. | chart=sleep
+In 2010, 68% of teenagers slept long enough. That’s just over two ___. :: thirds|three|third :: 2/3 = 67%.
+In 2025, the figure for teenagers was [[under]] a half. (over / under) :: 44% nhỏ hơn 50%.
+Teenagers’ sleep fell [[by]] 24 points. :: by + phần chênh.
+The time with a screen rose ___ 70 minutes among teenagers. :: to|by|at :: to + kết quả.
+Students and teenagers can be treated as ___ group in Body 1. :: one|no|every :: Gộp hai nhóm trẻ.
+Pensioners spent only a quarter of an [[hour]] with a screen in 2025. (15 minutes) :: 15 phút = a quarter of an hour.
+Which first sentence is the best for Body 1? :: The two younger groups slept less and used a screen for longer.|There is a chart and a table.|Students are interesting. :: Nêu nhóm và xu hướng.
+Parents were the group with the ___ figure for sleep in 2010. :: lowest|highest|latest :: 38% thấp nhất.
+Find the mistake: “A large number of time was spent with a screen.” :: number|time|screen :: time không đếm được: amount.
+Parents’ sleep improved only [[slightly]]. (SLIGHT) :: Bổ nghĩa động từ: trạng từ.
+~By 2025, this figure had fallen to under a half. :: By + năm: had + V3.
+~Parents used a screen for over half an hour. :: over half an hour.
++ write Step 2 | Write Body 1 and Body 2 | 110 | chart=sleep
+<p>The chart shows the percentage of people in Holmby who slept at least seven hours a night in 2010 and 2025. The table gives the average number of minutes that they spent with a screen in bed.</p><p>Write Body 1 (teenagers and students) and Body 2 (parents and pensioners).</p>
+STEP Body 1: teenagers and students | **The two younger groups** … · **In 2010, just over two thirds of** … · **Over the same period,** … | 55
+STEP Body 2: parents and pensioners | **By contrast,** … **improved slightly** · … **whose** … | 55
+CHECK A topic sentence in each paragraph | At least two amounts in words | “by” for the difference, “to” for the result | No reasons
+MODEL
+The two younger groups slept less and used a screen for longer. In 2010, just over two thirds of teenagers slept for at least seven hours, but by 2025, this figure had fallen to 44%. Over the same period, their screen time rose by 55 minutes to 70. Students lost eight points, from 55% to 47%, and they spent more than an hour with a screen at the end of the period.
+By contrast, sleep improved slightly among the two older groups. The proportion of parents who slept long enough rose by four points to 42%, although they used a screen for 35 minutes instead of 10. Pensioners remained the best sleepers, at 63%, and they were the only group whose screen time was still no more than a quarter of an hour.
+@dict A strong pill
+Woman: What’s in these [[pills]]? // Clerk: Nothing at all, madam.
+Woman: [[Nothing]]? // Clerk: Sugar. It says so on the bottle.
+Woman: And do they [[work]]? // Clerk: For some people, yes.
+Woman: How [[much]] are they? // Clerk: Nine dollars.
+Woman: For a bottle of [[sugar]]? // Clerk: The big bottle is fifteen.
+Woman: What’s the [[difference]]? // Clerk: It works even better.
+Woman: My head [[hurts]]. // Clerk: Sit down for a moment. Would you like some water?
+Woman: That’s very [[kind]] of you. // Clerk: Bad day?
+Woman: [[Terrible]]. My boss shouted at me. // Clerk: Mine shouts as well.
+Woman: How strange. It’s [[better]] now. // Clerk: You haven’t taken one yet.
+Woman: I’ll buy the [[small]] bottle, please. Just in case.
+@listen Extra practice | Extra listening – One week without a phone in the bedroom | Matching, Flow-chart completion · 10 questions | Kate and Oliver are planning an experiment, and their professor has a few questions. A Part 3 conversation: listen once!
+rub Questions 1–5: what do the speakers decide about each part of the experiment? Choose from the list A–G. Questions 6–10: complete the flow-chart. Write ONE WORD ONLY for each answer.
+post Would you take part in this experiment? What would be the hardest part for you?
+pre “We were going to … but …” The decision comes ___. :: after “but”|before “but”|at the very beginning :: Quyết định nằm sau but.
+pre In the matching task, the questions are in the ___ of the conversation. :: same order as the parts|opposite order|alphabetical order :: Theo thứ tự bài nghe.
+pre “ask them to keep a ___” needs ___. :: a noun|an adverb|a number :: Sau a: danh từ.
+---
+H Questions 1–5 · Decisions
+P What do the speakers decide about each part? Choose the correct letter, A–G.
+N A. &nbsp;make it shorter
+N B. &nbsp;leave it out
+N C. &nbsp;keep it as it is
+N D. &nbsp;ask an expert first
+N E. &nbsp;do it twice
+N F. &nbsp;make the group larger
+N G. &nbsp;change the order
+M The number of people :: F :: Mười hai người <b>quá ít</b>, tăng lên bốn mươi.
+M The questions in the morning :: A :: Hai mươi câu quá dài, <b>rút còn năm câu</b>.
+M The memory test :: E :: Làm <b>hai lần</b>: trước và sau.
+M The prize :: B :: <b>Bỏ</b> giải thưởng.
+M The letter to the parents :: C :: <b>Giữ nguyên</b>, rất rõ ràng.
+H Questions 6–10 · The plan
+N Day 1: give everybody an old-fashioned alarm [[clock]] :: Phát <b>clock</b> kiểu cũ.
+N ⬇ Days 2–8: phones sleep in the [[kitchen]] :: Điện thoại để ở <b>kitchen</b>.
+N ⬇ every morning: write a few lines in a sleep [[diary]] :: Viết <b>diary</b> giấc ngủ.
+N ⬇ Day 9: collect the results and compare them with the [[control]] group :: So với nhóm <b>control</b>.
+N ⬇ Day 30: send everybody a [[message]] to see who is still doing it :: Gửi <b>message</b> sau một tháng.
+---
+Professor: Kate, Oliver, come in. So, you want to find out if students sleep better without a phone in the bedroom. I’ve read your plan, and I like it. But I’ve got a few questions.
+Kate: We thought you might.
+Professor: Let’s start with the number of people. You’ve written twelve.
+Oliver: That’s everybody who lives in our house.
+Professor: I see. The trouble is that if two of them catch a cold, your whole result is a cold. I’d like to see at least forty.
+Kate: Forty? All right. We can ask the people from the sports club as well. So, forty.
+Professor: Good. Now, every morning, they have to answer some questions. How many?
+Oliver: Twenty. We wanted to know everything.
+Professor: At seven o’clock in the morning? Would you answer twenty questions before breakfast?
+Oliver: I wouldn’t answer one.
+Kate: Let’s cut it down to five, then. How long, how well, how often they woke up, and so on.
+Professor: Much better. What about the memory test? You’re planning to do that at the end.
+Kate: Yes, to see if they can concentrate better.
+Professor: Better than what?
+Kate: Oh. Better than before. So we need to do the same kind of test at the beginning as well.
+Oliver: We could do it on the first evening and then again on the last one.
+Professor: Exactly. Then there’s this prize. Fifty dollars for the person who sleeps best.
+Oliver: That was my idea. People love prizes.
+Professor: They do. And what would you do if you could win fifty dollars by writing down that you’d slept like a baby?
+Oliver: I’d sleep like a baby. On paper.
+Kate: We’ll drop the prize, Oliver.
+Professor: I think that’s wise. And the last thing, the letter to the parents. Some of your students are only seventeen.
+Kate: We weren’t sure about it. Is it too long?
+Professor: No, it’s very clear, and it says what will happen with the answers. Don’t change a word.
+Oliver: Great. I wrote that.
+Kate: You wrote “Dear Parents”. I wrote the rest.
+Professor: Fine. Take me through the plan, then, step by step.
+Kate: On day one, we meet everybody in the library. Half of the students can’t wake up without their phone, because it’s their alarm. So we’ll give them all an old-fashioned clock, the kind with two bells on top.
+Oliver: My grandmother has got one of those. You can hear it in the next street.
+Kate: From day two to day eight, the phones aren’t allowed in the bedroom. We thought about the bathroom first, but that’s a bit wet. So every phone has to sleep in the kitchen.
+Professor: Next to the biscuits. Very sensible. And the five questions?
+Oliver: They’ll write the answers down in a little book, a sort of sleep diary. We thought of an app, but then they’d need their phones.
+Professor: I’m glad you noticed. And at the end of the week?
+Kate: On day nine, we’ll collect everything, and we’ll compare it with our control group. Those are the twenty people who keep their phones next to the pillow, as usual.
+Professor: Excellent. Is that the end of it?
+Oliver: Not quite. Everybody can be good for a week. So on day thirty, we’ll send them all a message and ask who’s still doing it.
+Professor: That’s the most interesting question of all. Where will you send it?
+Oliver: To their phones.
+Professor: Well, let’s hope that they’re in the kitchen.

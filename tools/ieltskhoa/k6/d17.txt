@@ -1,0 +1,179 @@
+# 17 | Unit 27 Challenge: A healthy life | fighting | Writing Task 1 (full report, chart and table) · Use of English, Unit 27 · Destination B2 pages 88–89
+nomatch 1
+mins 5 5 15 50 15
+path Everything from Day 13 to Day 16 | Formula challenge · a full report on a chart and a table in 20 minutes · Speaking Part 2 and a short Part 3 · better words, higher band | Unit 28: Art and the artist
+book Check Workbook Unit 3 (pages 18–23) · Destination B2 pages 88–89 · Copy your three best sentences of today into your notebook
+app Speaking app: Part 2, one full card, and Part 3, Health and habits (4 questions)
+@flash key words of Unit 27
+old placebo, remedy, prescribe, side effect, sedentary, wellbeing, swollen, setback, stamina, posture, trial, reluctant, alleviate, thrive, incentive, vital
+@use wear off | (of an effect, a feeling or a pain) to become weaker and then disappear | The pain wore off after an hour, and so did his interest in skateboards. | giảm dần rồi hết (tác dụng, cơn đau)
+The effect of the coffee wore ___ at eleven. :: off|out|away from|down :: Phrasal verb <b>wear off</b>: hết tác dụng.
+He was diagnosed ___ a broken toe. :: with|of|by|for :: <b>be diagnosed with</b>.
+She’s slowly building ___ her stamina. :: up|on|off|out :: <b>build up stamina</b>.
+The cat was reluctant ___ into the water. :: to go|going|go|for going :: <b>reluctant to</b> + V.
+Some plants thrive ___ very little light. :: on|of|to|at :: <b>thrive on</b>: phát triển nhờ.
+You need a ___ for this medicine. :: prescription|prescribe|prescribed|prescribing :: Sau a cần danh từ: đuôi <b>-tion</b>.
+It took him a long time to ___ over the operation. :: get|make|take|come :: <b>get over</b>: hồi phục, vượt qua.
+Everybody must ___ part in the trial of their own free will. :: take|make|do|have :: <b>take part in</b>.
+She agreed [[reluctantly]] to see a doctor. (RELUCTANT) :: Bổ nghĩa cho agreed cần trạng từ.
+He isn’t ill. He’s full of [[vitality]]. (VITAL) :: Sau full of cần danh từ: đuôi <b>-ity</b>.
+@page 123 | Writing Task 1 | Formula challenge – Two pictures, one story | 15 questions against the clock | One chart, one table and two hungry teams. Who finds the link first?
++ chart chart=active
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula.
+In 2025, the under-30s sat ___ longer than the over-60s. :: far|very|by far :: far + so sánh hơn.
+The 30–44 group changed only [[slightly]] in the chart. (SLIGHT) :: Bổ nghĩa động từ: trạng từ.
+In 2005, the over-60s were nowhere ___ as active as the under-30s. :: near|close|far :: nowhere near as … as.
+43% and 40%: in 2025, the under-30s were only ___ ahead. :: slightly|far|nowhere near :: Chênh ba điểm: slightly.
+The opposite was true [[of]] the oldest group. :: be true of.
+The under-30s not only exercised less ___ sat longer. :: but also|and so|but they :: not only … but also.
+The figure for the over-60s rose [[by]] 18 points. :: by + phần chênh.
+A large ___ of adults sat for more than eight hours. :: number|amount|deal :: adults đếm được.
+The over-60s were the only group [[whose]] sitting time fell. (who / whose) :: whose + danh từ.
+The two younger groups sat for 10 and 9 hours ___. :: respectively|respectfully|regularly :: lần lượt.
+Is this correct? “There was a fall of the number of active young adults.” :: No: “a fall in”.|Yes.|No: “a fall on”. :: a fall in.
+Which sentence belongs in the overview? :: With one exception, all age groups sat for longer.|In 2005, the figure was 52%.|The table is next to the chart. :: Xu hướng chung, không số liệu.
+Just [[over]] half of the under-30s exercised regularly in 2005. (52%) :: just over half.
+~This change is also reflected in the table. :: be reflected in.
+~Despite exercising more, this group also sat longer. :: Despite + V-ing.
+@page write | Writing test | Writing test – A chart and a table in 20 minutes | 20 minutes to write, then work with a partner | Three minutes to look, fifteen to write, two to check. Find the link before you pick up your pen!
++ timer 20
++ write Test | Your report | 150 | chart=clinic
+<p>The chart shows how patients in Holmby contacted their doctor in 2010 and 2025. The table gives the average number of days that they had to wait for an appointment.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction | | 30
+STEP Overview | | 30
+STEP Body 1 | | 45
+STEP Body 2 | | 45
+CHECK An overview with both pictures and no figures | The link in every body paragraph | “far”, “slightly” or “nowhere near” | No reasons, no advice | At least 150 words
+MODEL
+The bar chart compares three ways in which patients in Holmby contacted their doctor in 2010 and 2025, while the table shows how long they had to wait on average before they were seen.
+Overall, going to the surgery in person remained the most common choice, but it became far less popular, whereas online contact grew more than anything else. Waiting times became longer for everybody except those who used the internet.
+In 2010, almost three quarters of all patients made their appointment in person. By 2025, this figure had dropped to 41%, and the people who still did so had to wait considerably longer, for nine days instead of six. The telephone was slightly more popular than before, at 28%, and callers waited for four days, one day longer than in 2010.
+The opposite was true of online contact. Only 2% of patients used it in 2010, but this had become the second most common option by 2025, at 31%. It was also by far the fastest: the average waiting time was halved from two days to one.
+@page speak | Speaking Part 2 and 3 | Speaking – Better words, higher band | One full card and a short Part 3 | The idea is the same. The words are not. Can you hear the difference?
++ upgrade From band 6.5 to band 7
+I sit all day at work. => I have a rather **sedentary** job.
+I didn’t want to go to the gym. => I was **reluctant to** join a gym.
+I got a cold last week. => I **came down with** a cold last week.
+The pain went away slowly. => The pain gradually **wore off**.
+Running is much harder than walking. => Walking is **nowhere near as hard as** running.
+Friends are very important for your health. => Friends **play a vital role in** our wellbeing.
++ cue Describe a sport or activity that you would like to try for your health
+P what it is :: I’ve always been curious| about rowing. // The activity that I’d love to try| is climbing, preferably on a very small wall.
+P where you could do it :: There’s a club on the river,| ten minutes from my flat. // They’ve just opened a hall| in the old post office.
+P who you would do it with :: I’d take my brother along,| because he’s far stronger than I am. // I’d rather go alone at first,| so that nobody can laugh at me.
+L explain why you think it would be good for your health
+A First of all,| I have a sedentary job, and my back knows it.
+I It would do wonders for my posture,| which is nowhere near as good as it used to be. // You use nearly every muscle that you’ve got.
+M But it isn’t only about my body. // I think it’s impossible to worry about your emails| while you’re sitting in a wet boat.
+E A colleague of mine took it up last year| after a serious knee injury. // She says that after the first week,| she couldn’t even lift a cup of tea.
+S **I’ve always been curious about** rowing. There’s a club on the river, ten minutes from my flat, and I cross the bridge every morning on my way to work. The boats look so quiet and elegant from up there. I’m sure it feels completely different when you’re inside.
+**First of all,** I have a sedentary job, and my back knows it. Rowing would do wonders for my posture, which is nowhere near as good as it used to be. Apparently, you use nearly every muscle that you’ve got.
+**But it isn’t only about** my body. I think it’s impossible to worry about your emails while you’re sitting in a wet boat. **A colleague of mine** took it up last year after a serious knee injury. She says that after the first week, she couldn’t even lift a cup of tea, and that she’s never slept better.
+**I’d take my brother along,** because he’s far stronger than I am, and somebody has to do the work. The only thing that’s missing is an incentive to get up at six. **Maybe** that’s what brothers are for.
++ aime Part 3: Health and habits
+Q Why is it so hard for people to change their habits?
+A Largely because| habits save us a lot of thinking. // I suspect| it’s because the reward comes so late.
+I If you eat a biscuit, you’re happy at once. // If you don’t eat it,| you may be a bit healthier in twenty years.
+M So it’s hardly surprising| that the biscuit usually wins. // That’s why small steps work better| than great plans.
+E My father gave up sugar| by putting one spoon less into his tea every month. // It took him half a year,| and he never noticed it.
+S **I suspect it’s because** the reward comes so late. If you eat a biscuit, you’re happy at once. If you don’t eat it, you may be a bit healthier in twenty years. **So it’s hardly surprising that** the biscuit usually wins. **That’s why** small steps work better than great plans. My father gave up sugar by putting one spoon less into his tea every month. He never noticed it.
+Q Should companies look after the health of the people who work for them?
+A To some extent, yes,| since people spend half of their day there. // They should,| and it’s in their own interest, too.
+I A company can offer good chairs, healthy lunches| and a place for bicycles. // Small things can make a substantial difference.
+M Having said that,| nobody should be forced to do yoga with their boss. // What people do after work| is none of the company’s business.
+E At my aunt’s office,| there’s a free fruit basket every Monday. // By ten o’clock,| only the lemons are left.
+S **To some extent, yes,** since people spend half of their day there. A company can offer good chairs, healthy lunches and a place for bicycles, and such small things can make a substantial difference. **Having said that,** nobody should be forced to do yoga with their boss. What people do after work is none of the company’s business.
+@hw
+@page quiz | Vocabulary | Unit 27 Test | Words, grammar and report sentences · 20 questions | Twenty questions. Sit up straight, and mind your posture!
++ set Test | Unit 27
+A medicine with nothing active in it is a [[placebo]]. (p…) :: giả dược.
+A job in which you sit all day is ___. :: sedentary|swollen|genuine :: ít vận động.
+Take one [[dose]] of this medicine before bed. (d…) :: liều.
+My whole class has come ___ with a cold. :: down|up|on :: come down with.
+He [[made]] a full recovery in three weeks. (make) :: make a recovery.
+Her ankle is badly ___. :: swollen|frail|chronic :: sưng.
+There was a small [[setback]], but we didn’t give up. (s…) :: trở ngại.
+The new drug is ___ more effective than the old one. :: far|very|by far :: far + so sánh hơn.
+My cooking is nowhere near as [[good]] as yours. (good / better) :: as + tính từ gốc + as.
+The more you walk, the [[better]] you sleep. (WELL) :: the more …, the better ….
+This cream will ___ the pain. :: alleviate|recuperate|thrive :: làm dịu.
+A large [[number]] of people signed up. (number / amount) :: people đếm được.
+Nurses ___ for two thirds of the staff. :: account|count|consist :: account for: chiếm.
+The effect wears [[off]] after an hour. :: wear off.
+It would be ___ to test it without telling them. :: unethical|ethics|ethically :: trái đạo đức.
+Nobody spoke, so she took the [[initiative]]. (INITIATE) :: take the initiative.
+Free fruit is an ___ to come early. :: incentive|epidemic|outcome :: động lực.
+The figure rose from 20% to 30%. It rose [[by]] ten points. :: by + phần chênh.
+~Older people were far more active than before. :: far + so sánh hơn.
+~Overall, waiting times became slightly longer. :: become + so sánh hơn.
+@page spell | Vocabulary | Use of English – Unit 27 | Collocations and word families from Day 13 to Day 16 · 20 questions | A man with a bad back buys a dog, a bicycle and a trampoline. Look at the words around each gap!
++ mcz The man who bought everything
+Mr Quill had a bad back. His doctor told him to {1} regular exercise, and Mr Quill, who had never liked half measures, went shopping.
+First, he bought a bicycle. On the second day, he {2} an injury while he was trying to ring the bell. Then he bought a trampoline. It was {3} the most expensive one in the shop, and his wife found him in the neighbour’s apple tree. After that, he ordered a machine that was supposed to do the work for him. It {4} of four belts, two motors and a small screen. He fell asleep in it.
+“I’m making no {5},” he told his doctor sadly. “I’ve spent a fortune, and I feel ten times {6} than before.” The doctor looked at him for a while. “Have you ever thought of a dog?” she asked.
+Biscuit was small, brown and completely uninterested in machines. She wanted to go out at six, at noon and at nine, come rain or {7}. Mr Quill grumbled, but he went. He got to know every tree in the area, and after a month, he noticed that the pain had {8} off.
+He made a full {9}. The trampoline is still in the garden. Biscuit sleeps {10} it when it rains.
+- take|make|suffer|play :: <b>take exercise</b>: tập thể dục.
+- suffered|made|did|took :: <b>suffer an injury</b>.
+- by far|far|very|much :: <b>by far the most</b> + tính từ.
+- consisted|contained|included|divided :: <b>consist of</b>: gồm có.
+- progress|advance|success|recovery :: <b>make progress</b>: tiến bộ.
+- worse|bad|worst|badly :: So sánh hơn với than: <b>worse</b>.
+- shine|sun|snow|dry :: <b>come rain or shine</b>: dù mưa hay nắng.
+- worn|gone|put|broken :: <b>wear off</b>: hết dần.
+- recovery|remedy|health|cure :: <b>make a full recovery</b>.
+- under|underneath of|below to|down :: Nằm phía dưới tấm bạt: <b>under</b>.
++ wform The slowest race in the world
+Every spring, our town has a race that nobody wants to win. The rule is simple: the last person to arrive gets the prize, but you aren’t allowed to stop. It was the idea of a [[PHYSIOTHERAPY>physiotherapist]] called Ada, who thought that people were far too proud of their speed.
+At first, the [[REACT>reaction]] was cool. Serious runners signed up [[RELUCTANT>reluctantly]], and the newspaper made jokes. But moving slowly for an hour turned out to be [[SURPRISE>surprisingly]] hard. It takes stamina, good balance and a lot of [[PATIENT>patience]].
+The [[EXPECT>unexpected]] star of the first race was Mrs Bell, who was ninety. For years, people had been worried about her [[FRAIL>frailty]]. Now everybody studied her technique. She took tiny steps, talked to the flowers and was overtaken by a snail.
+She won by eleven minutes. Her training programme, she told the newspaper, was not very [[SCIENCE>scientific]]. “I’ve been practising since my [[OPERATE>operation]],” she said. “You young people rush through everything, and then you wonder why you’re tired.”
+Ada says that the race has done more for the [[HEALTHY>health]] of our town than any gym. The prize, by the way, is a pair of very fast shoes.
+- Chỉ người, sau a: đuôi <b>-ist</b>.
+- Sau the cần danh từ: đuôi <b>-ion</b>.
+- Bổ nghĩa cho signed up cần trạng từ: đuôi <b>-ly</b>.
+- Bổ nghĩa cho hard cần trạng từ.
+- Sau a lot of cần danh từ: <b>patience</b>.
+- Trước danh từ star cần tính từ, nghĩa là bất ngờ: tiền tố <b>un-</b>.
+- Sau her cần danh từ: đuôi <b>-ty</b>.
+- Sau very cần tính từ: đuôi <b>-ific</b>.
+- Sau my cần danh từ: đuôi <b>-ion</b>.
+- Sau the và trước of cần danh từ: <b>health</b>.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write the report again | Even doctors look at their patients twice. Give your report a second check-up!
++ set Step 1 | Check your report | ✅ What would you do? | chart=clinic
+Your introduction mentions only the chart. ___ :: Add what the table shows.|Delete the chart.|Add a conclusion. :: Mở bài nhắc cả hai hình.
+Your overview says: “Overall, 74% went in person.” ___ :: Take out the figure and name the trend.|Add 41% as well.|Write it twice. :: Overview không có con số.
+You wrote “very longer”. Change “very” to “[[far|much]]”. :: far / much + so sánh hơn.
+You wrote “the waiting time fell by one day” for online contact. It fell from 2 to 1. Is that correct? :: Yes.|No: “to two days”.|No: “by two days”. :: 2 trừ 1 bằng 1.
+You wrote “People went online because they’re lazy.” ___ :: Delete it. The pictures don’t give reasons.|Change “lazy” to “tired”.|Put it into the overview. :: Task 1 không đoán lý do.
+Body 1 is about the chart, and Body 2 is about the table. ___ :: Mix them: each way of contact with its waiting time.|Perfect. Keep it.|Write them in one line. :: Nối hai hình trong mỗi đoạn.
+You wrote “the amount of patients”. Change “amount” to “[[number|proportion|percentage]]”. :: patients đếm được.
+You wrote “a rise of the waiting time”. Change “of” to “[[in]]”. :: a rise in.
+You used “increased” four times. Which one can’t replace it? :: grew up|rose|went up :: grow up: trưởng thành.
+74% is almost three ___. :: quarters|thirds|fourths of :: 3/4 = 75%.
+~Online contact was by far the fastest option. :: by far the + so sánh nhất.
+~Waiting times became longer for most patients. :: become + so sánh hơn.
++ write Step 2 | Write the report again | 150 | chart=clinic
+<p>The chart shows how patients in Holmby contacted their doctor in 2010 and 2025. The table gives the average number of days that they had to wait for an appointment. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write a better version of your own report. Do not copy the sample answer.</p>
+STEP Introduction | **The bar chart illustrates how** … **, and the table gives** … | 30
+STEP Overview | **Overall,** … · **With the exception of** … | 30
+STEP Body 1 | … **fell from** … **to** … **, and at the same time,** … | 45
+STEP Body 2 | **By contrast,** … **, which was also** … | 45
+CHECK Every correction from your teacher | No copied sentences | Both pictures in both bodies | At least 150 words
+MODEL
+The bar chart illustrates how people in Holmby got in touch with their doctor in 2010 and 2025, and the table gives the average time between this first contact and the appointment itself.
+Overall, patients moved away from personal visits towards the internet, although the former were still more common at the end of the period. With the exception of online users, everybody had to be more patient in 2025 than fifteen years earlier.
+The proportion of patients who went to the surgery to make an appointment fell from 74% to 41%, and at the same time, their waiting time rose by half, from six to nine days. Those who preferred the telephone were a slightly larger group than before, accounting for 28% instead of 24%, and they waited for four days rather than three.
+By contrast, online contact, which had been extremely rare in 2010, was chosen by almost a third of all patients in 2025. It was also the only option that had become faster. Online users were seen after one day on average, nowhere near as long as the nine days of those who turned up in person.
+@dict Four hundred more steps
+Woman: What are you doing in the [[kitchen]]? // Man: Walking.
+Woman: It’s [[midnight]], Walter. // Man: I need four hundred more steps.
+Woman: You’re walking around the [[table]]. // Man: It counts.
+Woman: How many have you got [[now]]? // Man: Nine thousand six hundred and fifty.
+Woman: And what happens at ten [[thousand]]? // Man: My watch claps.
+Woman: Your watch [[claps]]? // Man: And there are little stars.
+Woman: Can I wear it for a [[moment]]? // Man: Why?
+Woman: I want to go and get the [[milk]]. // Man: That’s only eleven steps.
+Woman: I’ll go the [[long]] way. // Man: Be careful. The dog has found out about it.
+Woman: The [[dog]]? // Man: He did twenty thousand yesterday. He was wearing it at lunch.
+Woman: So that’s why the stars were so [[bright]].
