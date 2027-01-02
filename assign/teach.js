@@ -410,7 +410,7 @@
   function sheets() {
     var R = window.PKC && PKC.res || {}, out = [];
     Object.keys(R).forEach(function (l) {
-      var r = R[l], d = r.d[r.d.length - 1]; if (!d || !d.at || Date.now() - d.at < 2 * 864e5 || Date.now() - d.at > 14 * 864e5) return;
+      var r = R[l], d = PKC.baiCuoi ? PKC.baiCuoi(r) : r.d[r.d.length - 1]; if (!d || !d.at || Date.now() - d.at < 2 * 864e5 || Date.now() - d.at > 14 * 864e5) return;
       var miss = r.s.filter(function (_, i) { return !d.m[i]; }).map(function (s) { return s[1] || s[0].split(' ').slice(-1)[0]; });
       if (miss.length) out.push({ id: 'ws|' + l + '|' + d.k, lop: l, t: d.t, miss: miss, n: r.s.length, u: PKC.linkDay ? PKC.linkDay(l, d.k) : '' });
     });
@@ -685,7 +685,7 @@
   }
   function tell() { document.dispatchEvent(new CustomEvent('pkt:items')); }   /* ô lớp (giaovien/cls.js) vẽ lại checklist bài Cambridge */
   function bell() {
-    var s = staff(); if (!s || window.parent !== window && !window.PK_XEM) return; addCss(); if (!window.PKBe && !document.getElementById('xb-js')) document.head.append(el('script', { id: 'xb-js', src: ROOT + 'office/be.js?v=8' }));   /* PK_XEM: Dashboard xem màn hình giáo viên */
+    var s = staff(); if (!s || window.parent !== window && !window.PK_XEM) return; addCss(); if (!window.PKBe && !document.getElementById('xb-js')) document.head.append(el('script', { id: 'xb-js', src: ROOT + 'office/be.js?v=9' }));   /* PK_XEM: Dashboard xem màn hình giáo viên */
     if (!bl) {
       bl = el('button', { type: 'button', class: 'pkt-bell', 'aria-label': 'Thông báo', 'aria-expanded': 'false', on: open }, [el('b'), '🔔']);
       var z = document.querySelector('.zbar'); if (z) z.append(bl); else { bl.classList.add('fx'); document.body.append(bl); document.body.classList.add('pkt-fx'); }
