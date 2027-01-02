@@ -1,0 +1,186 @@
+=== 11
+--- gram The examiner’s toolbox | Tenses, articles and little words from Units 25 and 26 · 12 questions | A good sentence is like a good bicycle. It doesn’t matter how beautiful it is if one little screw is missing!
+R By or since? | **By 2005**, it **had risen** · **Since 2005**, it **has risen** · **In 2005**, it **rose** | **By 2015**, painting **had overtaken** computing.
+R General or particular? | general idea: **no article** · we know which one: **the** | **Nature** calms us. **The nature of** the problem is different.
+R Where does “it” go? | put **it** off · work **it** out · but: run out **of it**, come across **it** | We can’t **put it off** any longer.
+R Say how true it is | **largely** true · true **to some extent** · **only partly** true | This is **true to some extent**.
+By the time the teacher found the key, the class ___ home. :: had gone|has gone|goes :: Việc xảy ra trước: <b>had + V3</b>.
+The number of students [[has doubled]] since 2010. (double) :: since: hiện tại hoàn thành, số ít.
+In 2015, the college ___ two new courses. :: opened|has opened|had been open :: Mốc đã xong: quá khứ đơn.
+Most people would agree that ___ health matters more than money. :: – (nothing)|the|a :: health nói chung: không mạo từ.
+I love [[the]] light in this room. (a / the / –) :: Xác định bởi in this room: <b>the</b>.
+She gave me two useful ___. :: pieces of advice|advices|advice :: advice không đếm được: <b>pieces of advice</b>.
+The meeting? They’ve put ___ until Monday. :: it off|off it|it of :: Đại từ đứng giữa: put <b>it</b> off.
+This view is only [[partly]] true. (PART) :: Trước true cần trạng từ: đuôi <b>-ly</b>.
+Find the mistake: “I came it across in an old box.” :: it across|old|box :: come across <b>it</b>: không tách.
+Find the mistake: “Since 1995, the fees had risen sharply.” :: had|sharply|fees :: Since tới nay: <b>have</b> risen.
+~By the end of the year, he had saved enough money. :: By the end of + had + V3.
+~The statement is true to a certain extent. :: to a certain extent.
+--- build Build your writing – Are exams a good mirror? | Step 2: sentences · Step 3: two short paragraphs | 📝 “Exams show how clever a student is. How true is this statement? What else shows what somebody can do?” In your homework, you repair a whole essay. Warm up with this one!
+Which position is the clearest? :: This is only partly true, because exams measure just a few abilities.|Exams are exams, and students are students.|Some people like exams. :: Có lập trường và lý do.
+It is certainly [[true]] that a good mark often stands for hard work. (t…) :: It is certainly true that: đúng là.
+However, this does not [[mean]] that a bad mark stands for a slow brain. (m…) :: this does not mean that: điều đó không có nghĩa là.
+Which example shows the limit of the statement? :: My sister knew everything, but she panicked and left two pages empty.|Exams usually take two or three hours.|My sister has a blue pen. :: Giỏi nhưng mất bình tĩnh.
+Exams ___ measure how fast somebody can write. :: tend to|tend|are tending :: <b>tend to</b> + V.
+A far more reliable [[sign]] is the way in which somebody solves a real problem. (s…) :: a reliable sign: dấu hiệu đáng tin.
+Hands-on projects take weeks, ___ means that anxiety plays a smaller part. :: which|what|that :: Thay cho cả câu: <b>which</b>.
+Find the mistake: “Some people argue that the intelligence can’t be measured.” :: the|argue|be :: intelligence nói chung: không có the.
+~While this may be so, exams are still fairer than interviews. :: While this may be so.
+~A mark tells us little about a person’s curiosity. :: tell somebody little about.
+--- cloze Step 3 | Put the two paragraphs together · 12 gaps
+It is certainly true that exams reward students who have worked hard. Nobody can write three good pages about a [[subject]] that they have never studied. However, this does not [[mean]] that a bad mark is the [[proof]] of a slow brain. Some people know everything at home but lose their [[composure]] as soon as the clock starts. Exams also [[tend]] to measure how much we can remember, rather [[than]] what we can do with it. In [[short]], they show us one side of a student, and not always the best one.
+A far more reliable sign is a project that takes several weeks. Students have to [[come]] up with an idea, work in a team and solve problems that nobody has [[prepared]] for them. Some people [[argue]] that teachers can’t judge such work fairly. While this may be [[so]], a future boss will never ask for an exam paper. He or she will ask what we have [[done]].
+--- lnew The woman who names colours | Note completion · 10 questions | Somebody has to decide that a grey is called “Wet Elephant”. Meet the woman who does it every day, and listen once!
+rub Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post Look at the wall in front of you. What name would you give its colour?
+---
+H Ella, the colour namer
+N Before this job, Ella wrote the texts for [[menus|menu]]. :: viết lời cho <b>menus</b>, thực đơn.
+N She found the job through a [[neighbour|neighbor]]. :: nhờ một <b>neighbour</b> kể.
+N The company brings out [[90|ninety]] new colours a year. :: năm trăm là tổng cộng, mỗi năm <b>ninety</b>.
+H How she works
+N She always looks at a new colour in [[daylight]]. :: luôn xem dưới <b>daylight</b>.
+N She collects ideas in an old [[suitcase]]. :: cất ý tưởng trong <b>suitcase</b>.
+N A good name should remind people of a [[place]] or a feeling. :: gợi nhớ một <b>place</b> hoặc cảm giác.
+H Success and failure
+N A white called “Cold [[Milk]]” is their best seller. :: bán chạy nhất: “Cold <b>Milk</b>”.
+N Nobody bought a green with the name of a [[disease]]. :: không ai mua màu mang tên như một <b>disease</b>.
+H Advice and plans
+N Test a new colour on the wall for at least [[3|three]] days. :: thử trên tường <b>three</b> ngày.
+N She is writing a [[dictionary]] of colours. :: đang viết <b>dictionary</b> về màu sắc.
+---
+Oliver: Welcome back to “Strange Jobs”. Our next guest has given names to more than a thousand children, and all of them are colours. Ella, what did you do this morning?
+Ella: Good evening, Oliver. I spent three hours with a grey. It was called number four hundred and seven when I arrived, and now it’s called “Wet Elephant”.
+Oliver: Wonderful! How does somebody become a colour namer? Did you study art?
+Ella: Everybody thinks that, but I can’t even draw a cat. I used to work for restaurants. I wrote the texts for their menus. If you can make people hungry for cabbage, you can make them fall in love with a brown.
+Oliver: And did you see an advertisement in the newspaper?
+Ella: No, there wasn’t one. My neighbour works in the factory. One evening, he complained that they’d run out of names for blue. I gave him eleven before the soup was cold.
+Oliver: How many names do you need?
+Ella: We’ve got about five hundred colours altogether, but fashions change, so we bring out ninety new ones every year. And ninety old ones have to go. I always find that a little sad.
+Oliver: Let’s imagine that there’s a new pot on your desk. What happens then?
+Ella: First, I carry it to the window. Under a lamp, every colour tells lies. I need daylight, and I need it in the morning. Then I open my suitcase.
+Oliver: Your suitcase? Are you going away?
+Ella: It belonged to my grandfather, and it’s full of ideas. I don’t trust computers. There are postcards, leaves, old buttons and bits of paper with words on them.
+Oliver: What makes a good name?
+Ella: It mustn’t just describe the colour. “Light blue” makes nobody dream. It should take you to a place, such as a harbour in the early morning, or bring back a feeling. And you have to be able to say it in a shop without turning red.
+Oliver: Which name has been your greatest success?
+Ella: You won’t believe it. It’s a white. For years, it was called “White Three”, and hardly anybody wanted it. I changed it to “Cold Milk”, and since then, it’s been our best seller. It’s exactly the same paint.
+Oliver: And has anything ever gone wrong?
+Ella: Oh yes. I once found a beautiful old word for a green, and I thought it was the name of a flower. It was the name of a disease. We sold two pots, and both of them went to a doctor.
+Oliver: I’m going to paint my kitchen next month. Have you got any advice for me?
+Ella: Don’t choose from a tiny card in the shop. Paint a piece of the wall, as big as a door, and live with it for at least three days. Look at it when you’re happy, when you’re tired and when it’s raining.
+Oliver: One last question. What would you like to do next?
+Ella: I’ve already started. I’m writing a dictionary of colours, with all the names that have disappeared. There used to be a brown called “Dead Leaf” and a grey called “Worried Mouse”. Somebody should remember them.
+Oliver: I certainly will. Thank you, Ella. I’m suddenly very fond of my grey sofa.
+--- lex
+cabbage | noun | a large round vegetable with green leaves | bắp cải | a round green vegetable | My grandmother makes soup from a whole [[cabbage]].
+altogether | adverb | counting everything | tổng cộng | in total | That’s forty euros [[altogether]], please.
+dream | verb | to imagine something that you would like | mơ ước | imagine | I often [[dream]] of a house by the sea.
+harbour | noun | a place where ships are safe | bến cảng | a place for ships | Twenty small boats were lying in the [[harbour]].
+describe | verb | to say what something is like | miêu tả | say what it’s like | Can you [[describe]] the man who took your bag?
+disease | noun | an illness | căn bệnh | a serious health problem | Doctors found a cure for the [[disease]].
+button | noun | a small round thing that closes a shirt or coat | cái cúc áo | it closes your shirt | There’s a [[button]] missing on your coat.
+tiny | adjective | extremely small | bé xíu | very small | The baby has got [[tiny]] feet.
+trust | verb | to believe that somebody is honest or that something works | tin tưởng | believe in | I don’t [[trust]] a cook who is thin.
+fond | adjective | liking somebody or something very much (+ of) | yêu thích | liking something a lot | He’s very [[fond]] of his old hat.
+--- lmiss
+Gap 1 – “wrote the texts for ___” :: something that you can read|a colour|a year :: for + vật có chữ.
+Gap 2 – “found the job through a ___”. What may be the trap? :: a newspaper advertisement|a friend who paints elephants|a pot of paint :: Người dẫn hỏi về quảng cáo.
+Gap 3 – You will hear 500 and 90. Which one is “a year”? :: the one that comes with “every year”|the one that the presenter says first|the larger one :: Nghe cụm every year.
+Gap 4 – “looks at a colour in ___” :: a kind of light|a kind of wallpaper|a person :: in + loại ánh sáng.
+Gap 6 – “a ___ or a feeling”. The word must be ___. :: a singular noun|an adverb of manner|a verb :: a + danh từ số ít.
+Gap 7 – “their best seller” is probably ___. :: a surprise|a green|a number :: Bài nói hay có điều bất ngờ.
+Gap 9 – “for at least ___ days” :: a number|a weekday|an adjective :: Trước days là số.
+Gap 10 – “She is writing a ___” :: a kind of book|a kind of wall paint|a shop :: write a + loại sách.
+--- lseg
+1 :: What did Ella do this morning? :: She found a name for a grey.|She painted an elephant.|She counted to 407. :: Number 407 giờ có tên.
+3 :: What does she say about cabbage? :: Good words can make it attractive.|It should be painted in a dark brown.|She can’t draw it. :: make people hungry for cabbage.
+5 :: Why did the neighbour complain? :: The factory had no more names for blue.|His soup was already cold when he came home.|There was no blue paint. :: run out of names for blue.
+9 :: Why does she carry the pot to the window? :: Lamps change the colour.|The pot is too warm.|She wants to throw it out. :: Under a lamp, every colour tells lies.
+11 :: What is in the suitcase? :: things that give her ideas|clothes for a long journey|an old computer :: postcards, leaves, old buttons.
+15 :: What did she change about the white paint? :: only the name|the price|the colour :: It’s exactly the same paint.
+17 :: What is the joke about the green? :: Only doctors bought it.|It looked like a flower.|The doctor was green. :: both of them went to a doctor.
+19 :: Why should you look at the wall for several days? :: Your mood and the light change.|Paint dries slowly.|The card may fall down. :: when you’re happy, when you’re tired.
+--- ldic
+Ella :: I can’t even [[draw]] a cat.
+Ella :: I gave him eleven before the [[soup]] was cold.
+Ella :: I always find that a little [[sad]].
+Ella :: Under a [[lamp]], every colour tells lies.
+Ella :: “Light blue” makes nobody [[dream]].
+Ella :: I thought it was the name of a [[flower]].
+Ella :: Paint a piece of the wall, as big as a [[door]], and live with it for at least three days.
+Oliver :: I’m suddenly very [[fond]] of my grey sofa.
+
+=== 12
+--- gram Ten mistakes that cost points | Graphs, opinions, little words · 12 questions | The test is over, and your brain is already on the sofa. But your eyes can still catch a few small mistakes!
+R Adjective or adverb? | a **sharp** rise · it rose **sharply** · a **steady** fall · it fell **steadily** | There was a **slight** fall. It fell **slightly**.
+R In, by, to, at | a rise **in** sales · rose **by** 10% · rose **to** 30% · stood **at** 30% | It rose **by** ten points **to** 36%.
+R Compare | **twice as** high **as** · **by far the** highest · much **higher than** | White was **three times as** popular **as** red.
+R Although, despite, however | **Although** it rained, … · **Despite** the rain, … · It rained. **However**, … | **Despite** the high price, it sold well.
+The share of white cars rose ___ in the last decade. :: sharply|sharp|sharpness :: Bổ nghĩa cho rose: trạng từ <b>sharply</b>.
+There was a [[steady]] fall in the number of red cars. (STEADILY) :: Trước danh từ: tính từ <b>steady</b>.
+From 30% to 8%: it fell [[by]] 22 points. :: 30 − 8 = 22: fall <b>by</b>.
+In 2025, the figure for blue stood ___ 11%. :: at|on|to :: stand <b>at</b> + số.
+36% is more than four times [[as]] high as 8%. :: four times <b>as</b> high <b>as</b>.
+___ their high price, grey cars remained popular. :: Despite|Although|However :: <b>Despite</b> + cụm danh từ.
+White was by far the ___ popular colour in 2025. :: most|more|much :: by far <b>the most</b> popular.
+Practice is just as [[important]] as fun. (IMPORTANCE) :: just as + tính từ + as.
+Find the mistake: “There was a rise of white cars.” :: of|was|cars :: a rise <b>in</b>.
+Find the mistake: “Red was less popular as blue.” :: as|less|was :: less … <b>than</b>.
+~The opposite was true of red and blue. :: The opposite was true of.
+~Silver was by far the most popular colour in 2005. :: by far the most popular.
+--- build Build your writing – What colour is your bicycle? | Step 2: sentences · Step 3: a short report | Your Writing test is still fresh in your head. Do a small report slowly, with all the time in the world!
+C {"kind":"line","title":"The colours of new bicycles sold in Holmby, 2000–2020 (%)","x":[2000,2005,2010,2015,2020],"series":[["Black",[15,18,26,38,45]],["Red",[40,34,25,18,12]],["Blue",[22,23,21,22,23]]],"unit":"%"}
+Which introduction uses its own words? :: The graph compares three colours in terms of their popularity among people who bought a bicycle.|The colours of new bicycles sold in Holmby, 2000–2020.|This is a graph with lines. :: Diễn đạt lại tên biểu đồ.
+Which is the best overview? :: Overall, black replaced red as the most popular colour, whereas blue hardly changed.|Overall, black was 15% in 2000, 18% in 2005 and 26% in 2010.|Overall, I prefer blue. :: Xu hướng chính, không số liệu.
+The figure for black exactly [[tripled]] between 2000 and 2020. (× 3) (t…) :: 15 × 3 = 45: <b>tripled</b>.
+By 2010, black [[had overtaken]] red by one point. (overtake) :: By + năm: <b>had + V3</b>.
+Red fell by 28 points, ___ from 40% to 12%. :: dropping|dropped|drop :: Mệnh đề phân từ: <b>dropping</b>.
+The share of blue bicycles [[remained]] stable at just over 20%. (remain) :: remain stable: giữ ổn định.
+In 2020, black was almost ___ as popular as blue. :: twice|two|double times :: 45 và 23: gần <b>twice as</b>.
+Find the mistake: “There was a steadily fall in red.” :: steadily|was|in :: Trước danh từ: <b>steady</b>.
+~Red lost its first place to black in 2010. :: lose its place to.
+~The most striking change was the rise of black. :: The most striking change was.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The graph [[compares]] three colours in terms of [[how]] popular they were among people who bought a new bicycle in Holmby between 2000 and 2020.
+Overall, black [[replaced]] red as the favourite colour, [[whereas]] the demand for blue bicycles hardly changed.
+In 2000, red was by [[far]] the most popular choice, with 40% of all sales. After that, it fell [[steadily]] and had reached only 12% [[by]] the end of the period. The [[opposite]] was true of black. Having [[started]] in last place, at 15%, it overtook red in 2010 and finished at 45%, which was exactly [[three]] times as high as at the beginning.
+The figure for blue, on the other [[hand]], remained [[stable]] throughout the period, at between 21% and 23%.
+--- lex
+cosy | adjective | warm, small and comfortable | ấm cúng | warm and comfortable | We sat in a [[cosy]] little café and talked.
+stove | noun | a metal thing that heats a room | bếp lò sưởi | it heats the room | Put some more wood in the [[stove]], please.
+fuel | noun | something that you burn to get heat or power | nhiên liệu | you burn it for heat | The ship ran out of [[fuel]] near the island.
+string | noun | a thin rope | sợi dây | a thin rope | He tied the parcel with a piece of [[string]].
+sleeve | noun | the part of a shirt that covers your arm | tay áo | it covers your arm | There’s jam on your left [[sleeve]].
+ink | noun | the coloured liquid in a pen | mực | the liquid in a pen | The letter was written in green [[ink]].
+strict | adjective | making sure that people follow the rules | nghiêm khắc | not letting people break rules | Our coach is [[strict]] but fair.
+crowded | adjective | full of people | đông đúc | full of people | The bus was so [[crowded]] that I couldn’t move.
+field | noun | a piece of land where plants grow | cánh đồng | farm land | A lonely horse was standing in the [[field]].
+frost | noun | thin white ice that covers the ground on cold nights | sương giá | ice on the ground | The [[frost]] killed all my tomatoes.
+--- lmiss
+Gap 1 – “There were ___ children in this one room.” You will also hear ___. :: the number of visitors today|a phone number|the name of the teacher :: Có một con số bẫy: twelve of you.
+Gap 2 – “a piece of ___” :: an uncountable noun|a plural noun|a verb :: a piece of + danh từ không đếm được.
+Gap 3 – “cleaned them with a ___” may be said as “a small ___ which hung on a string”. You need ___. :: an object|a person|a time :: with a + đồ vật.
+Gap 4 – “try to write with ink and a ___”. “You won’t get a pen” tells you that ___. :: “pen” is wrong|“pen” is right|there is no ink :: Loại trừ bút thường.
+Gap 5 – “with his wife and a ___” :: something that can live in a house|a tool|a school subject :: Người hoặc con vật.
+Gap 7 – “doesn’t exist” is the same as ___. :: “it has never existed”|“it’s too small”|“it’s very old” :: Cách nói khác.
+Gap 8 – “because of the ___” :: a noun|a full sentence|a verb :: because of + danh từ.
+Gap 10 – “The last lesson begins at ___” :: a time|a place|a name :: begins at + giờ.
+--- lseg
+1 :: Why did the children bring wood? :: The school couldn’t pay for fuel.|They built their own desks.|It was a present for the teacher. :: the school had no money for fuel.
+1 :: What happened if a child forgot the wood? :: He or she had to sit in a cold place.|He or she had to go home.|The teacher took the child’s boots. :: sit next to the door.
+2 :: What did most boys really use to clean their slates? :: their sleeves|a sponge|a feather :: In reality, most of the boys used their sleeves.
+2 :: Why shouldn’t visitors wear white? :: Writing with ink makes stains.|White is the teacher’s colour.|It’s cold in the room. :: You’ll get a feather.
+3 :: What did people hear on Sundays? :: the steps of an animal|a piano|a school song :: hear it walking up and down.
+4 :: How did the lake get onto the map? :: The painter tried to hide a mistake.|The lake dried up later.|A child drew it. :: turned the stain into a lake.
+5 :: Why wasn’t the autumn holiday a real holiday? :: The children had to work.|It was too short.|The school stayed open. :: needed every hand in the fields.
+6 :: What does the last sentence mean? :: Anyone who talks may have to stand behind it.|She is going to play a song.|The piano is for sale. :: I can see the piano from here.
+--- ldic
+Mrs Green :: That’s [[better]].
+Mrs Green :: In winter, it was so [[cold]] that the ink froze.
+Mrs Green :: Paper was [[expensive]], so the little ones used slates.
+Mrs Green :: Please don’t [[wear]] anything white.
+Mrs Green :: It must have been very [[crowded]] back there.
+Mrs Green :: It’s beautiful, and it’s [[wrong]].
+Mrs Green :: For thirty years, children had to learn its [[name]].
+Mrs Green :: We [[teach]] four lessons a day, and the last one begins at quarter past four.

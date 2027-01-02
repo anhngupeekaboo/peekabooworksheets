@@ -1,0 +1,331 @@
+# 11 | Review of Units 25 and 26 | plan | Complete 6.5–7.5 SB pages 28–29 (Vocabulary and grammar review, Units 1 and 2)
+nomatch 1
+mins 6 4 20 7 33 20
+path “How true is this statement?” · a full essay in 40 minutes | A reading with note completion, TWO letters and short answers · Formula bank · repair a weak report with the four criteria · Speaking Part 1 and Part 2 | Mock test 13: Listening, Task 2 and Speaking in class
+book Complete 6.5–7.5 SB pages 28–29 · Read your corrected report (Day 5) and essay (Day 10) again
+app Speaking app: Part 2, a mistake that taught you something
+@flash words that get lost
+old mentor, syllabus, recruiter, hands-on, curiosity, dismantle, anxiety, hinder, rehearse, bold, appetite, surroundings, synthetic, fade, blend, assumption
+@use brush up on | to practise something that you used to know well | I must brush up on my French before the trip. “Bonjour” won’t be enough. | ôn lại, trau dồi lại
+Let’s brush ___ on our grammar before the test. :: up|out|off|over :: Phrasal verb <b>brush up on</b>: ôn lại.
+The noise hindered her ___ working. :: from|of|to|against :: <b>hinder</b> somebody <b>from</b> doing something.
+He couldn’t hide his ___ before the exam. :: anxiety|anxious|anxiously|hands-on :: Sau his cần danh từ: <b>anxiety</b>.
+The green door blends ___ the garden. :: into|off|over|away :: <b>blend into</b>: hòa lẫn vào.
+Never make ___ about people because of their shoes. :: assumptions|assume|assumed|curiosity :: <b>make assumptions</b>: vội cho là đúng.
+Please don’t ___ the clock on your bed. There are two hundred parts. :: dismantle|rehearse|fade|hinder :: tháo rời: <b>dismantle</b>.
+The cat examined the robot with great ___. :: curiosity|curious|curiously|mentor :: Sau great cần danh từ: <b>curiosity</b>.
+We want people with ___ experience, not only good marks. :: hands-on|hand-in|synthetic|bold of :: <b>hands-on experience</b>: kinh nghiệm thực hành.
+The final [[rehearsal]] begins at six. Bring your own horse. (REHEARSE) :: Sau tính từ final cần danh từ: đuôi <b>-al</b>.
+The [[recruitment]] of new pilots takes months. (RECRUITER) :: Sau The cần danh từ chỉ việc: đuôi <b>-ment</b>.
+@read Reading | Reading – Fifty strips of yellow | Note completion, Choose TWO letters, Short-answer questions · 11 questions | Draw an American street, and you’ll probably draw a yellow bus. But who decided that it should be yellow, and why not green?
+qtitle Questions 1–4
+ptitle Fifty strips of yellow
+rub Complete the notes. Choose ONE WORD ONLY from the passage for each answer.
+post What colour would you choose for a school bus in your country? Give two reasons.
+pre The “aisle” of a bus is ___. :: the space between the seats where you walk|the driver’s seat|the back window :: Lối đi giữa hai hàng ghế.
+pre Something that is “at dusk” happens ___. :: when it’s getting dark|at noon|in the middle of summer :: Lúc chạng vạng.
+pre For “Choose TWO letters”, the options usually say the same thing as the passage ___. :: in different words|word for word|in another language :: Phương án diễn đạt lại ý trong bài.
+---
+H Before 1939
+N In one district, children still went to school in wagons that were pulled by [[horses]]. :: Xe do <b>horses</b> kéo.
+N Every state had its own rules, for example for the size of the front [[door]]. :: Nơi 24 inch, nơi 30 inch: cửa trước, <b>door</b>.
+H The meeting in New York
+N It was paid for by a foundation and lasted a [[week]]. :: Kéo dài một <b>week</b>.
+N The experts agreed on 44 [[standards]]. :: Họ thống nhất 44 <b>standards</b>, tức là tiêu chuẩn.
+H Questions 5–8
+P Which TWO criticisms of red, white and blue buses does Cyr make? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;They were expensive to paint.
+N B. &nbsp;They were more difficult to see.
+N C. &nbsp;They looked like fire engines.
+N D. &nbsp;They hardly changed the way children felt about their country.
+N E. &nbsp;They were ugly.
+P Answers: [[B]] and [[D]] :: Ông gọi đó là <b>ngụy trang</b>, tức là khó nhìn thấy. ;; Ông nghi ngờ việc nó làm trẻ <b>yêu nước hơn</b>.
+P Which TWO facts about the winning colour are true? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;It was chosen because of its beauty.
+N B. &nbsp;It can be seen when the light is poor.
+N C. &nbsp;It was chosen by a small group of people.
+N D. &nbsp;It is required by a law for the whole country.
+N E. &nbsp;It has become lighter over the years.
+P Answers: [[B]] and [[C]] :: Dễ thấy trong <b>sương sớm và lúc chạng vạng</b>. ;; Một <b>ủy ban nhỏ</b> chọn màu cuối cùng.
+H Questions 9–11
+P Answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer.
+P What were some states hoping that children would become? [[patriotic|more patriotic]] :: Họ mong trẻ trở nên <b>patriotic</b>.
+P What did the first official name of the colour refer to? [[a metal|metal|the metal]] :: Tên đầu tiên lấy từ <b>a metal</b> có trong sơn.
+P Which colour did Cyr himself see when he looked at a school bus? [[orange]] :: Với ông, nó trông như <b>orange</b>.
+---
+Ask a child in Texas or Alaska to draw a street, and there will probably be a yellow bus in the picture. It’s so familiar that hardly anybody asks why it isn’t green. The answer takes us to New York, to a long wall and to a professor who had grown up a very long way from any bus stop.
+Frank Cyr was born in Nebraska in 1900, in a house made of earth and grass. Before he became a professor, he’d worked in small country schools for almost a decade, so he knew what it meant to live ten kilometres from your desk. In the late 1930s, he led a study in ten states and looked at how children there got to school. Some came by bus and others on the back of a truck. {{1 In one district in Kansas, they sat in wagons behind a pair of horses.}} And every state had its own idea of what a school bus should be. {{2 In one of them, the front door had to be twenty-four inches wide. In another, it was thirty.}} For a poor district, this was bad news. A bus that is different from all the others is never cheap.
+So in April 1939, Cyr invited officials from all forty-eight states to Columbia University, together with people from the companies that built the buses. {{3 A foundation gave five thousand dollars, and for a whole week, they argued about ceilings, seats and the width of the aisle.}} {{4 In the end, they agreed on forty-four standards.}} One of them was the colour.
+This was a more delicate matter than it sounds. Several districts had already chosen yellow. One town in the state of New York was proud of its purple buses. {{9 And a number of states had painted theirs red, white and blue, like the flag, in the hope that the children inside would become patriotic.}} Cyr wasn’t impressed. {{5 With so many stripes, he said, a bus was more or less camouflaged}}, and {{6 he doubted that the paint had much effect on anybody’s love of their country.}}
+He had prepared the discussion well. On the wall, there were strips of paint in fifty different shades, from a pale lemon yellow to a deep orange-red. {{8 A small committee was asked to make the final choice.}} It wasn’t looking for the prettiest strip. “It wasn’t because we thought it was beautiful,” Cyr explained half a century later. {{7 What mattered was the time of day at which children are usually on the road. The colour had to stand out in the fog of an early morning and at dusk.}} The winner was a warm yellow with a touch of orange in it.
+Nobody was forced to follow this advice. The meeting had no power at all, and to this day, there’s no national law which says that a school bus has to be yellow. And yet every state soon adopted the idea, simply because it made sense. {{10 The colour has changed its name since then, because the old one referred to a metal in the original paint. Now it’s officially called “National School Bus Glossy Yellow”.}} The shade itself has stayed the same for more than eighty years.
+Cyr lived long enough to see his buses in films, in children’s books and in toy shops. People called him the father of the yellow school bus, and he didn’t mind. There was only one small problem. {{11 To him, as he once admitted to a journalist, the famous yellow had always looked orange.}}
+@bank All the Writing formulas of this course live here. Choose one, say your own sentence, then tap to check.
+You want to say what a graph compares. :: The graph compares … in terms of …|The graph is about many things|I can see a graph :: Unit 25: in terms of.
+You want to say what had happened before a year in the past. :: By 2005, this figure had risen to …|By 2005, this figure rises to …|In 2005, this figure will rise :: Unit 25: By + năm + had V3.
+Formula: This was by [[far]] the highest figure of all. (f…) :: Unit 25: by far the highest.
+You want one sentence for two lines. :: Both A and B saw a sharp rise|A rose. B rose.|Both A and B has risen :: Unit 25: Both … and … + số nhiều.
+You want to begin the overview. :: Overall, … , whereas …|In 1985, the figure was 12%|In my opinion, … :: Unit 25: Overall, không có số liệu.
+Formula: There was a sharp rise [[in]] the number of graduates. :: Unit 25: a rise in.
+You want to take a position that isn’t black or white. :: I believe that this is true to some extent, although …|I don’t know if this is true|This is a question :: Unit 26: true to some extent.
+You want to open the part that supports the statement. :: It is certainly true that …|In conclusion, …|By 2005, … :: Unit 26: It is certainly true that.
+You want to show where the statement stops being true. :: However, this does not mean that …|Furthermore, …|For example, … :: Unit 26: chỉ ra giới hạn.
+Formula: In short, the walls help, but they can’t [[replace]] a good teacher. (r…) :: Unit 26: In short, chốt đoạn.
+You want to answer another person’s view. :: While this may be so, …|This is nonsense, …|As for me, I think … :: Unit 26: While this may be so.
+You want to move on to the second question. :: A far more powerful influence is …|The second question is the second one|Next, number two … :: Unit 26: A far more powerful influence is.
+@page tick | Writing Task 1 + 2 | Writing – From band 6.5 to band 7 | The four criteria again · a weak report becomes a strong one | Band 6.5 tells the examiner what happened. Band 7 shows what matters. Take out your red pen, or a green one!
++ text
+<h3>What changes between 6.5 and 7?</h3><ul class="cues"><li><b>Task:</b> you choose what is important, and you say clearly where you stand.</li><li><b>Order:</b> every paragraph has one job, and the reader always knows which one.</li><li><b>Words:</b> you use less common words, and they sound natural in their place.</li><li><b>Grammar:</b> different kinds of sentences, and many of them without a single mistake.</li></ul>
++ drill
+* Task: choose, don’t count | look for the biggest change, the highest and the lowest figure, and what stayed the same | Weak: “In 1995 it was 90, in 2005 it was 110, in 2015 it was 210.” Strong: “The number of painters **almost quadrupled**, from 90 to 330, **with the fastest growth after 2005**.” | A report isn’t a shopping list
+Which sentence shows that the writer has chosen? :: Painting overtook languages at the end of the period.|In 2005, it was 110, and in 2015, it was 210.|There are twelve numbers in the graph. :: Chọn điểm đáng nói.
+From 180 to 450: the figure more than [[doubled]]. (× 2.5) (d…) :: Hơn gấp đôi.
+In an essay, “choose what matters” means: one factor ___, not five in a row. :: explained in detail|mentioned quickly|hidden at the end :: Phát triển sâu một ý.
+“How true is this statement? What else matters?” How many answers does the examiner expect? [[two|2]] :: Hai câu hỏi, hai câu trả lời.
+Which sentence is an overview? :: Overall, interest moved from computers to paintbrushes.|In 1995, 180 people learned about computers.|There are four years. :: Xu hướng chính.
+Between 300 and 340 for thirty years: the figure remained fairly [[stable|steady|constant]]. (s…) :: Gần như không đổi.
+“The statement is true and not true.” What is the problem? :: The position isn’t clear.|The sentence is too long.|There is no number. :: Lập trường không rõ.
+The [[lowest]] figure of all in 2025 was the one for computing. (LOW) :: So sánh nhất: the lowest.
+A small change of two points ___. :: can be left out|needs its own paragraph|belongs in the overview :: Chi tiết nhỏ có thể bỏ.
+~The most striking change was the rise of painting. :: The most striking change was.
+* Order: one paragraph, one job | overview → what changed → what didn’t · judge → limit → second answer | “**By contrast,** painting grew without a break.” · “**A far more powerful influence is** the teacher.” | The first sentence of a paragraph is the sign on the door
+In the report, the line that hardly moved should stand ___. :: in a group of its own|in every paragraph|in the title :: Nhóm riêng.
+Which first sentence tells the reader the job of the paragraph? :: The biggest changes took place in the computing classes.|Now I will write Body 1.|In 1995, 2005, 2015 and 2025. :: Câu chủ đề rõ ràng.
+Computing fell sharply. By [[contrast]], painting became more popular. (c…) :: By contrast: ngược lại.
+“It is certainly true that …” opens the paragraph which ___. :: supports the statement|ends the essay|shows the numbers :: Phần ủng hộ.
+Having [[reached]] a peak in 2005, the figure fell. (reach) :: Having + V3.
+Which link is too heavy for two short sentences about the same line? :: Furthermore, in addition, moreover|then|before falling :: Quá nhiều từ nối.
+“It rose to 450 and then fell to 150.” = “It rose to 450 before [[falling]] to 150.” (fall) :: before + V-ing.
+A conclusion ___ a new argument. :: never contains|always contains|begins with :: Kết luận không có ý mới.
+“This” in “This increase …” refers to something that the reader ___. :: has just read|will read later|can’t find :: Nhắc lại ý vừa nêu.
+~The opposite was true of the computing classes. :: The opposite was true of.
+* Words and grammar: small mistakes, big points | the number of + people + **has** · information, advice, furniture: no -s · general ideas: no “the” | “**The number of** adults **has** grown.” · “**Nature** calms us.” | Read your text backwards, sentence by sentence. Mistakes hate that
+The number of evening classes [[has]] grown since 1995. (have) :: The number of: số ít.
+Find the mistake: “By 2005, the figure has risen to 450.” :: has|figure|to :: By 2005: <b>had</b> risen.
+“This gives us an important ___.” :: piece of information|information|informations :: information không đếm được.
+Find the mistake: “The nature has a soothing effect on us.” :: The|soothing|on :: nature nói chung: không có the.
+The price hinders many people [[from]] studying. :: hinder somebody from doing.
+Which one is the exact word? “The painting classes ___ more and more people.” :: attracted|made|got in :: attract: thu hút.
+Find the mistake: “There was a steadily rise in the figure.” :: steadily|rise|in :: Trước danh từ: steady.
+Many adults aspire ___ a second language. :: to learn|learning|for learn :: aspire to + V.
+We mustn’t make the [[assumption]] that older people don’t want to learn. (ASSUME) :: make the assumption that.
+~Generally speaking, adults study in order to relax. :: Generally speaking, + câu.
+* MIX
+Find the mistake: “Both figure rose after 2005.” :: figure|Both|after :: Both + số nhiều: figures.
+“___ this may be so, few adults have time for homework.” :: While|However|Despite :: While this may be so.
+Which one belongs in Task 1? :: The figure for languages hardly changed.|I think everybody should paint.|Why is computing so boring? :: Task 1: không ý kiến.
+By 2025, painting [[had overtaken]] languages. (overtake) :: By + năm: had + V3.
+Find the mistake: “People which paint are calmer.” :: which|calmer|are :: Chỉ người: who.
+An evening class is often a good ___ to stress. :: answer|answering|answered for :: answer to something.
+It fell by 150 [[between]] 2015 and 2025. :: between … and ….
+Which sentence has a clear limit? :: This is true, but only for people who have the time.|This is true, true and true.|This is a sentence. :: Có giới hạn rõ.
+Four adults out of ten wanted a [[hands-on]] course. (h…-o…) :: hands-on: thực hành.
+What should you check in the last two minutes of a report? :: tenses and figures|your handwriting only|the names of the students :: Soát thì và số liệu.
+~Overall, adults lost interest in computing classes. :: Overall, không số liệu.
+~A good teacher matters more than a bright room. :: matter more than.
++ write Step 3 | Repair a band 5.5 report | 90 | chart=evening
+<p>The graph shows how many adults took three kinds of evening class at Norbury College between 1995 and 2025. Rewrite the main part of this report so that it is stronger.</p><p><i>“In 1995 computing is 180. Then in 2005 it has risen to 450, then it was 300 and then 150. The painting was 90, 110, 210 and 330. The languages were 320, 340, 310 and 300. I think the painting is the best for the people.”</i></p>
+STEP An overview without figures | **Overall,** … **, whereas** … | 20
+STEP The two lines that changed | **The most striking change** … · **before falling** … · **By contrast,** … | 50
+STEP The line that hardly moved | **remained** … **throughout the period** | 20
+CHECK No opinion in Task 1 | Past simple and past perfect in the right place | Two groups, not twelve numbers | No “then … then … then”
+MODEL
+Overall, painting became far more popular, whereas computing attracted many people for a while and then lost most of them again.
+The most striking change took place in the computing classes. The number of adults who took one rose from 180 to 450 in the first ten years before falling back to 150, which was by far the lowest figure in 2025. By contrast, painting grew without a break. Having started with only 90 people, it had overtaken languages by the end of the period, when 330 adults came to class with a brush.
+The figure for languages, on the other hand, remained fairly stable throughout the period, at between 300 and 340.
+@page speak | Speaking Part 1 and 2 | Speaking – Short answers, long stories | Part 1 in thirty seconds, Part 2 in two minutes | In Part 1, you play table tennis with the examiner. In Part 2, you have the whole stage!
++ aime Part 1: Learning and colours
+Q Is there anything that you’d like to learn in the future?
+A Definitely,| and it has nothing to do with my job. // To be honest,| my list is longer than my life.
+I I’ve always wanted| to play the saxophone. // I’d love to be able| to repair things on my own.
+M I admire people| who make something with their hands. // My neighbours may see it differently,| of course.
+E A friend of mine started at forty-two,| and now he plays at weddings. // Last week, I dismantled a radio| and had four parts left at the end.
+S **Definitely,** and it has nothing to do with my job. **I’d love to be able** to repair things on my own, because I admire people who do something useful with their hands. **Last week,** I dismantled an old radio and put it back together. It works, but I had four parts left at the end.
+Q Did you have a favourite colour when you were a child?
+A Yes, and I was very strict about it. // Yes,| but it changed every week.
+I I refused to eat anything| that wasn’t orange. // I would only wear green,| from my hat down to my socks.
+M My parents used to panic| before every trip to the supermarket. // I suppose| it made me feel special.
+E For months,| I lived on carrots, cheese and apricots. // There’s a photo of me on a lawn,| and you can hardly make me out.
+S **Yes, and I was very strict about it.** I would only wear green, from my hat down to my socks, and **I suppose** it made me feel special. **There’s a photo of me** on my grandparents’ lawn, and you can hardly make me out. You can only see a face with two missing teeth.
++ cue Describe a mistake that taught you something
+P what you did wrong :: I’d like to talk about a mistake| that involved a cake and a hundred guests. // It happened on the day| of my very first job interview.
+P when and where it happened :: This must have been about three years ago,| at my cousin’s wedding. // I had just left school,| and I thought I knew everything.
+P what happened then :: At first, nobody noticed anything. // By the time I realised what I’d done,| it was far too late.
+L explain what you learned from it
+A Looking back,| it taught me more than a whole year at school.
+I I’ve learned to read instructions twice,| especially the boring part at the bottom. // Since then,| I’ve always asked when I’m not sure.
+M What matters isn’t the mistake itself,| but what you do in the next five minutes. // People forgive almost anything| if you tell them straight away.
+E My cousin still keeps a piece of that cake| in a glass box. // The recruiter laughed so much| that she offered me the job.
+S **I’d like to talk about** a mistake that involved a cake and a hundred guests. **This must have been** about three years ago, at my cousin’s wedding. I’d offered to bake the cake, because I’d baked two before, and nobody had died.
+**I made one small assumption.** There were two white boxes in the kitchen, and I assumed that both of them contained sugar. One of them didn’t. **By the time I realised** what I’d done, the bride was already holding the knife.
+I had about thirty seconds. I could have hidden in the garden, but I walked over to her and whispered, “It’s salt.” She looked at me, she looked at the guests, and then she cut the smallest piece in the history of weddings and ate it with a smile.
+**Looking back, it taught me** more than a whole year at school. I’ve learned to taste before I serve. **More importantly,** I’ve learned that people forgive almost anything if you tell them straight away. My cousin still keeps a piece of that cake in a glass box. Apparently, it will last for ever.
+@hw
+@page spell | Vocabulary + Grammar | Review – The intern and the pink ducks | 12 key words · grammar of Units 25 and 26 | It’s only her third day at the paint factory, and she wants to be helpful. Oh dear!
++ cloze Part A | Complete the text
+When Nora started her [[internship]] at the paint factory, she was given a [[mentor]] called Mr Hobbs, who had been mixing colours for forty years. “It’s a [[hands-on]] job,” he told her. “Your hands will be blue on Monday and green on Tuesday.”
+Nora was always [[punctual]]. On the third morning, she was even an hour early. She wanted to be helpful, so she opened a tap. She had made one small [[assumption]]: that the pipe was empty.
+It wasn’t. Two hundred litres of [[pastel]] pink ran under the door, across the yard and into the pond. By nine o’clock, the whole staff was standing around eleven pink ducks. The ducks looked [[bewildered]]. So did the boss.
+Nora had lost her [[appetite]] and wanted to go home. But Mr Hobbs had an [[ingenious]] idea. He took a photo, wrote “A colour that gets around” under it and sent it to all the newspapers.
+It became their best-selling pink. The [[pigment]] was made from vegetables, so the ducks were fine, and by Easter, their feathers had [[faded]] to white again. Only the [[stain]] on the boss’s shoes is still there. He wears them every year on Nora’s birthday.
++ set Part B | Old words and grammar, new sentences
+By the time the lecturer arrived, half of the students ___ home. :: had gone|have gone|go :: Việc xảy ra trước: had + V3.
+I [[have known]] my mentor since 2019. (know) :: since + mốc: hiện tại hoàn thành.
+Did you ___ hate vegetables? :: use to|used to|using to :: Sau did: use to.
+She’s used to [[getting]] up at five. (get) :: be used to + V-ing.
+Is he capable ___ keeping a secret? :: of|for|to :: capable of.
+We need some new ___ for the office. :: furniture|furnitures|a furniture :: Không đếm được.
+In this sentence, “the” or nothing? “___ curiosity is stronger than fear.” :: – (nothing)|The|A :: Nói chung: không mạo từ.
+The plan was good, but they had to put it [[off]] because of the snow. (not now, later) :: put off: hoãn lại.
+We’ve ___ out of milk again. :: run|worked|put :: run out of.
+[[Surprisingly]], nobody complained about the purple soup. (SURPRISE) :: Trạng từ đứng đầu câu: đuôi -ly.
+~She applied for a scholarship and won it. :: apply for.
+~Most people associate yellow with the sun. :: associate A with B.
+@partc
+Her [[composure]] in front of the camera surprised everybody. (COMPOSE) :: Sau Her cần danh từ: <b>composure</b>.
+The castle is now a very [[prestigious]] school. (PRESTIGE) :: Trước danh từ school cần tính từ: đuôi <b>-ious</b>.
+Nobody could explain the [[disappearance]] of the chocolate. (DISAPPEAR) :: Sau the cần danh từ: đuôi <b>-ance</b>.
+It was an [[accidental]] discovery, like most good things. (ACCIDENT) :: Trước danh từ discovery cần tính từ: đuôi <b>-al</b>.
+We have to be [[consistent]] when we train the dog. (CONSISTENCY) :: Sau be cần tính từ: đuôi <b>-ent</b>.
+In the end, ___ pays off. :: perseverance|persevere|persevering of|persevered :: Chủ ngữ cần danh từ: <b>perseverance</b>.
+I can hardly tell the two shades apart. I can’t ___ between them. :: distinguish|interpret|perceive|dismantle :: <b>distinguish between</b> A and B.
+There’s a job at ___ here, so please be serious. :: stake|risk of|danger|loss of :: <b>at stake</b>: đang bị đe dọa, được mất.
+He got away ___ it because he looked so innocent. :: with|from|of|by :: <b>get away with</b>.
+Could you write me a ___ for my new job? :: reference|vacancy|candidate|syllabus :: <b>write a reference</b>: viết thư giới thiệu.
+@page write | Writing | Writing – Repair an essay | From a band 5.5 essay to a strong one · 220 words | The ideas are good, but somebody wrote them on the bus. Find the mistakes, then build the essay again!
++ text
+<h3>The task</h3><p>Young people choose a university mainly because of its name. How true is this statement? What else should they consider?</p><h3>The essay</h3><p>Many young people choose a university because of the name. It is true and not true.</p><p>The name is important. Companies likes famous universities. My cousin has studied at a famous university in 2019 and found a job after two weeks. But the informations on the website are not always true, and it is very expensive.</p><p>There are other things, for example the tuition fees, the town, the teachers, the sport and the food. The young people should think about all this things.</p><p>In conclusion, the name is important and other things are also important.</p>
++ set Step 1 | Find what’s wrong | 🔍 Be the examiner! Read the essay again and check it line by line.
+What is the problem with “It is true and not true”? :: The position isn’t clear.|The sentence is too long.|There is a spelling mistake. :: Lập trường không rõ.
+Which is a better position? :: This is largely true, although more and more students look at the costs first.|This is true. Or is it?|I can’t answer this question. :: Có lập trường và giới hạn.
+“Companies <u>likes</u>” Correct: Companies [[like]] :: Số nhiều: không có -s.
+“My cousin <u>has studied</u> there in 2019.” Correct: My cousin [[studied]] there in 2019. :: Mốc đã xong: quá khứ đơn.
+“The <u>informations</u> … <u>are</u> not always true.” Correct: The information ___ not always true. :: is|are|were being :: information không đếm được, số ít.
+“The young people should think …” Better: ___ people should think … :: Young|The youngs|A young :: Nói chung: không có the.
+“all <u>this</u> things” Correct: all [[these]] things :: Số nhiều: these.
+Body 2 mentions five factors. What should it do? :: explain one or two in detail|mention ten factors|leave out all of them :: Phát triển sâu một hoặc hai ý.
+“There are other things.” Which opening is stronger? :: A far more important factor is the cost.|Other things are things, too.|Now the second part. :: Câu chủ đề rõ.
+The cousin is a good [[example]], but nobody says what it shows. (e…) :: Ví dụ cần được giải thích.
+~A famous name does not guarantee good teaching. :: guarantee: bảo đảm.
+~Students should compare the fees before they apply. :: compare … before.
++ write Step 2 | Write the essay again | 220
+<p>Young people choose a university mainly because of its name. How true is this statement? What else should they consider?</p><p>Keep the good ideas, but finish them. Write about 220 words.</p>
+STEP Introduction: the statement and your position | **It is often said that** … · **This is largely true, although** … | 40
+STEP Body 1: how true is it? | **It is certainly true that** … · **However, this does not mean that** … | 75
+STEP Body 2: what else matters? | **A far more important factor is** … **, which means that** … | 70
+STEP Conclusion | **In conclusion,** … · **should** … | 35
+CHECK A clear position, twice | The cousin has a purpose | One or two factors in detail | No “the” in front of general ideas
+MODEL
+It is often said that young people look at the name of a university before they look at anything else. I believe that this is largely true, although it is not always a wise way to choose.
+It is certainly true that a prestigious name opens doors. Many employers trust it, and this saves them time. My cousin, for instance, studied at a well-known university and received a job offer two weeks after his final exam, before anybody had asked about his marks. However, this does not mean that the teaching is better there. In his first year, he shared a lecture hall with six hundred others and never spoke to a professor.
+A far more important factor is what daily life will look like. Tuition fees and rents differ enormously from town to town, which means that some students have to work every evening and are too tired to learn. Another point to consider is how much hands-on experience a course offers. A small college that sends its students into real companies may prepare them better than a famous one.
+In conclusion, the name still plays the main role for most young people, but it tells them very little about the next four years. Before they apply, they should compare the costs and talk to somebody who is already studying there.
+@dict The wrong yellow
+Woman: Excuse me, is this the [[school]] bus? // Man: No, madam. This is a taxi.
+Woman: But it’s [[yellow]]! // Man: Lots of things are yellow.
+Woman: My son got into a yellow car this [[morning]]. // Man: Small boy, green hat?
+Woman: Yes! With a [[trumpet]]. // Man: He’s been to the airport and back.
+Woman: Oh no! Was he [[frightened]]? // Man: Not at all. He played for the [[passengers]].
+Woman: And where is he now? // Man: In his [[lesson]]. Only two hours late.
+Woman: How much do I [[owe]] you? // Man: Nothing. He’s already [[paid]].
+Woman: With what? // Man: With a [[concert]]. And he has promised to stop.
+@read 20 | Reading 1 | Test – Reading Passage 1 | True / False / Not Given, Note completion · 13 questions · 20 minutes | This is the Reading part of Mock test 13. Do the three passages one after the other: 60 minutes, no dictionary.
+qtitle Questions 1–6
+ptitle Eight crayons for five cents
+rub Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.
+post Did you finish Passage 1 in 20 minutes? Which question took too long?
+pre The answer is NOT GIVEN if the passage ___. :: says nothing about it|says the opposite|uses other words :: Bài không nhắc tới.
+---
+T The company’s earliest products were made for artists. :: FALSE :: Lúc đầu họ bán <b>bột màu cho chuồng trại</b> và màu đen. {1}
+T The new chalk improved the air in classrooms. :: TRUE :: Phấn mới <b>ít bụi</b>, trước đó giáo viên bị ho. {2}
+T Alice Binney had worked in a school. :: TRUE :: Bà từng là <b>giáo viên</b>. {3}
+T Alice Binney chose the eight colours of the first box. :: NOT GIVEN :: Bài chỉ nói bà đặt <b>tên</b>, không nói ai chọn màu. {4}
+T “Flesh” was the first colour to get a new name. :: FALSE :: <b>Prussian blue</b> đổi tên trước, năm 1958. {5}
+T Nobody has ever made more crayons than Emerson Moser. :: NOT GIVEN :: Bài cho biết số bút ông làm, <b>không so với người khác</b>. {6}
+H Questions 7–13
+P Complete the notes. Choose ONE WORD ONLY from the passage for each answer.
+H The name of the crayons
+N “Craie” is the French word for [[chalk]]. :: “craie” nghĩa là <b>chalk</b>.
+H New names for old colours
+N “Prussian blue”: most children had never heard of this [[kingdom]]. :: Trẻ em không biết <b>kingdom</b> này.
+N “Flesh”: not everybody has the same [[skin]]. :: Không phải ai cũng có cùng màu <b>skin</b>.
+H 1990
+N Eight old colours made room for [[brighter]] ones. :: Nhường chỗ cho tám màu <b>brighter</b>.
+N Angry fans came to the company’s [[headquarters]]. :: Biểu tình ở <b>headquarters</b>, trụ sở.
+N The old colours returned in a special [[collection]]. :: Trở lại trong một <b>collection</b> đặc biệt.
+H Emerson Moser
+N When he wasn’t sure about a colour, he asked his [[colleagues]]. :: Ông hỏi <b>colleagues</b>.
+---
+Open a box of wax crayons, close your eyes and breathe in. Most adults are six years old again at once. In a study at Yale University, the smell of crayons was among the twenty that Americans recognised most easily. Yet the company that gave us this smell had nothing to do with children at first.
+Edwin Binney and his cousin, Harold Smith, were in the colour business. {{1 At the end of the nineteenth century, they sold a red powder which farmers mixed into the paint for their barns, and a deep black for all kinds of industrial goods.}} Their black was so good that it won a gold medal in Paris in 1900. Around the same time, they began to make pencils for school slates, and so their salesmen found themselves in classrooms, where they listened to the teachers. The teachers complained. {{2 The chalk was soft and crumbly, and by the end of the day, everybody was coughing. In 1902, the two cousins brought out a chalk that hardly made any dust.}} The schools were delighted, and there was another gold medal two years later.
+But chalk was only half of the problem. Good colours for drawing came from Europe, and no ordinary school could afford them. Now, Binney and Smith already had a black wax stick in their factory, which workers used to mark wooden boxes. Could it be made smaller, safer and in every colour of the rainbow? It could. In 1903, the first box was sold: eight crayons for five cents. For the price of a loaf of bread, a child now had black, brown, blue, red, violet, orange, yellow and green. {{3 The name was the idea of Binney’s wife, Alice, a former teacher.}} {{7 She took “craie”, the French word for chalk}}, and put it together with part of a word that means “oily”. {{4 The result was “Crayola”.}}
+The eight crayons became forty-eight, and then, in 1958, sixty-four. So many colours need names, and names grow old. {{5 The first one to go, in that same year, was “Prussian blue”.}} {{8 Prussia was a kingdom that had vanished from the map, and most children had never heard of it.}} Teachers were tired of giving a history lesson every time somebody wanted to draw the sea. The colour has been “midnight blue” ever since. Four years later, it was the turn of a pale pink which had been called “flesh”. {{9 More and more people had pointed out that the children who used it didn’t all have the same skin.}} Now it’s “peach”, and nobody has ever felt hurt by a peach.
+What happened in 1990, however, took the company by surprise. {{10 It had decided to retire eight old colours, among them raw umber and maize, and to replace them with eight brighter ones.}} Children liked the new shades. Their parents didn’t. {{11 A few weeks later, people with signs were standing in front of the headquarters}}, and some had founded a society to save their favourite brown. The company was sensible enough to give in, at least a little. {{12 Before the end of the year, the eight pensioners were back in the shops, in a special collection.}}
+In the same year, a man called Emerson Moser retired, too. He’d started in the packing department in 1953, and for most of the following thirty-seven years, he had poured hot wax into moulds. {{6 By his own company’s count, he had made about 1.4 billion crayons.}} Journalists came to say goodbye to him, and he told them something that they hadn’t expected. He couldn’t see all of his colours properly. A doctor had noticed it at the very beginning, when he tested the young man’s eyes. It was only a slight problem with blue and green, Moser explained, and it had never affected his work. {{13 If he wasn’t sure what he had in front of him, he simply asked one of his colleagues.}}
+Perhaps there’s a lesson in that for all of us who were told at school that we couldn’t draw.
+@read 20 | Reading 2 | Test – Reading Passage 2 | Matching headings, Sentence completion, Multiple choice · 13 questions · 20 minutes | Passage 2: it’s half past seven in the morning, and thirty teenagers are looking at a teacher. Or are they asleep with their eyes open?
+qtitle Questions 1–5
+ptitle The bell that rings too early
+rub The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–F from the list. There are two headings that you do not need.
+post What time does your school or work begin? When should it begin, in your opinion?
+pre Your “body clock” tells you when to ___. :: feel tired or awake|buy a watch|go to the doctor :: Đồng hồ sinh học.
+---
+N i. &nbsp;A decision for a whole state
+N ii. &nbsp;How to fall asleep more quickly
+N iii. &nbsp;Worries that turned out to be wrong
+N iv. &nbsp;A result that nobody had predicted
+N v. &nbsp;Why teachers are against the idea
+N vi. &nbsp;Evidence from the wrist
+N vii. &nbsp;A clock that runs late
+M Paragraph B :: iv :: Ngủ vẫn cần chín tiếng, <b>trái với dự đoán</b>.
+M Paragraph C :: vii :: Đồng hồ sinh học <b>chạy muộn</b> hơn.
+M Paragraph D :: iii :: Nhiều <b>lo lắng</b> đã không xảy ra.
+M Paragraph E :: vi :: Đồng hồ đeo ở <b>cổ tay</b> đo giấc ngủ.
+M Paragraph F :: i :: Luật cho <b>cả bang</b> California.
+H Questions 6–10
+P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+N Carskadon had expected older children to need [[less]] sleep. :: Người ta tưởng càng lớn càng cần <b>less</b>.
+N For a teenager, it’s [[dark]] in the head when the alarm clock rings. :: Trong đầu vẫn còn <b>dark</b>.
+N In Edina, most parents said that their children were [[easier]] to live with. :: Con cái <b>easier</b> để sống cùng.
+N The students in Seattle went to [[bed]] at about the same time as before. :: Giờ đi <b>bed</b> gần như không đổi.
+N In one school in Seattle, fewer students were [[absent|late]] in the first lesson. :: Ít người <b>absent</b> hoặc late hơn.
+H Questions 11–13
+C What was usually the most difficult problem for a district? | the results of the sports teams | the school buses | jobs after school | the teachers’ lunch break :: B :: Khó nhất là sắp xếp <b>xe buýt</b>. {11}
+C Why were the researchers in Seattle careful about the better marks? | The exams had become easier. | The students had cheated. | The marks were given by teachers who knew about the change. | Only two students had improved. :: C :: Giáo viên <b>biết về sự thay đổi</b> nên có thể chấm rộng tay hơn. {12}
+C What did the opponents of the new law in California say? | Every town should decide for itself. | Young people should go to bed earlier. | The law came too late. | Schools should be open at night. :: A :: Họ muốn <b>từng địa phương tự quyết</b>. {13}
+---
+[A] It’s twenty past seven in the morning. The sun isn’t up yet, and a teacher is explaining the French Revolution to thirty pairs of half-closed eyes. For generations, adults have looked at this scene and made the same assumption: teenagers are lazy, and they’d be fine if they went to bed on time. It took a group of scientists, a lot of wires and many long nights to find out that the adults were wrong.
+[B] In 1975, a student called Mary Carskadon helped to run an unusual summer camp at Stanford University. During the day, the children played games. At night, they were connected to machines that recorded their sleep. They were between ten and twelve years old, and they came back for several summers, so the researchers could watch them grow up. {{6 Everybody, including Carskadon, was convinced that they would need less and less sleep with each year.}} {{1 It didn’t happen. Whether they were twelve or sixteen, they slept for about nine hours if nobody woke them.}}
+[C] Something else did change, though, as Carskadon was able to show years later. {{2 In our teens, the clock in our body moves back, in some cases by as much as two hours.}} The signal that says “time for bed” simply comes later, and no angry parent can hurry it. Most teenagers find it hard to fall asleep before eleven. If they have to get up at six, they lose two hours every night, and by Friday, they’ve lost a whole one. {{7 The alarm clock may say that it’s morning, but inside the head, it’s still dark.}}
+[D] In 1996, the town of Edina in Minnesota became one of the first to act. Its high school no longer began at 7.20 but at 8.30. {{3 People had been full of fears. The students would only stay up later, they said. The sports teams would lose. Nobody would get to their job in the afternoon. When researchers asked a year later, none of this had come true.}} {{8 More than ninety per cent of the parents agreed that their children were easier to live with.}} That doesn’t mean that it was simple. {{11 The biggest headache, here and elsewhere, was the buses. They usually have to bring several age groups to school one after the other, so if the teenagers sleep longer, somebody else has to get up.}}
+[E] For a long time, such studies had a weak point: they relied on what the students said about their own sleep. {{4 In Seattle, it was done differently. In 2016, the city moved the first lesson from 7.50 to 8.45. Before and after the change, students in biology classes wore a kind of watch for two weeks. It recorded every movement, day and night.}} {{9 The critics had expected them to go to bed later. They hardly did. They got up later}}, and on average, they gained thirty-four minutes of sleep. {{10 In one of the two schools, where many families were poor, fewer students were late or absent in the morning.}} The marks in biology went up as well. {{12 Here, the researchers were careful. The teachers, they wrote, had known about the change, and perhaps they had been a little more generous than usual.}}
+[F] {{5 In 2019, California became the first American state to turn all this into a law. Since July 2022, high schools there haven’t been allowed to begin before 8.30, and schools for younger teenagers not before eight.}} Doctors were in favour. They’d been warning for years that tired teenagers are more likely to become ill, unhappy and dangerous behind the wheel. {{13 Many school boards, however, were against it. What was right for Los Angeles, they argued, might be wrong for a village in the mountains, so each place should make its own decision.}} And what about parents who have to be at work at seven?
+[G] These are fair questions, and a later bell doesn’t answer all of them. But it’s worth remembering how the story began. A few scientists were certain that they knew the answer, and they measured it all the same. The next time a teenager yawns at you over breakfast, don’t take it personally. Where they come from, it’s the middle of the night.
+@read 20 | Reading 3 | Test – Reading Passage 3 | Matching information, Yes / No / Not Given, Summary completion · 14 questions · 20 minutes | The last passage: wear red, and you’ll win. It was in all the newspapers. But was it true? And is it still true?
+qtitle Questions 1–5
+ptitle Lucky red
+rub The passage has seven paragraphs, A–G. Which paragraph contains the following information? You may use any letter more than once.
+post Do you have a lucky colour or a lucky object? Does it work?
+pre If scientists “repeat” an experiment, they want to know if ___. :: the result is the same|the coffee is ready|the first team was famous :: Kiểm tra kết quả có lặp lại không.
+---
+M an experiment in which people were shown two versions of the same event :: C :: Cùng một trận đấu, chỉ <b>đổi màu áo</b> trên video. {1}
+M a reason why some experiments remain unknown :: E :: Kết quả “không có gì” thường <b>nằm trong ngăn kéo</b>. {2}
+M how it was decided who would wear which colour :: B :: Màu áo được chia <b>ngẫu nhiên</b>. {3}
+M a technical change in the way points are counted :: F :: Từ 2012 có <b>cảm biến điện tử</b>. {4}
+M a personal memory of sporting failure :: A :: Tác giả kể đội của mình <b>thua liên tục</b>. {5}
+H Questions 6–9 · YES, NO or NOT GIVEN
+Y The scientists who published the study in 2005 worked carelessly. :: NO :: Tác giả khen nghiên cứu đó <b>cẩn thận</b>. {6}
+Y Newspapers should also report on studies that correct a famous result. :: YES :: Tác giả mong việc đính chính cũng được <b>lên trang nhất</b>. {7}
+Y Sports shirts in red cost more than shirts in other colours. :: NOT GIVEN :: Bài <b>không nói gì</b> về giá áo. {8}
+Y Colours have no influence on people at all. :: NO :: Tác giả nói rõ là mình <b>không khẳng định</b> điều đó. {9}
+H Questions 10–14
+P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+P In 2005, scientists reported that fighters in red, who had received their colour by [[chance]], won more often. Two years later, another team claimed that a red [[cover]] made people do worse in a test. But in later studies, this effect became [[smaller]]. In the sports themselves, red no longer helps. Today, electronic [[sensors]] count many of the points, and the personal opinion of the [[referee]] is less important than it used to be. :: Màu áo được chia bằng <b>chance</b>, ngẫu nhiên. ;; Một cái bìa, <b>cover</b>, màu đỏ trước bài kiểm tra. ;; Ở các nghiên cứu sau, tác động <b>smaller</b> dần. ;; <b>Sensors</b> trong áo ghi lại cú đá. ;; Ý kiến riêng của <b>referee</b> ít quan trọng hơn trước.
+---
+[A] {{5 When I was eleven, our school football team lost fourteen games in a row.}} Our shirts were a tired light blue, and our captain was sure that they were to blame. He had read somewhere that teams in red win more often. We collected money, we bought red shirts, and we lost the fifteenth game by nine goals. I’ve been interested in the subject ever since.
+[B] The captain was ahead of his time, for it wasn’t until 2005 that two scientists from Durham, Russell Hill and Robert Barton, gave the idea its most famous proof. {{6 It was a careful piece of work.}} They looked at boxing, wrestling and taekwondo at the Olympic Games in Athens. These sports are perfect for such a question, because one fighter wears red and the other one blue, {{3 and nobody can choose. The colour is decided by chance}}, {{10 as if somebody had thrown a coin.}} So in the end, both colours should win equally often. They didn’t. Red was ahead, especially when two fighters were almost equally good.
+[C] How could a piece of cloth do that? Some thought of the animal world, where a strong male often shows more red than a weak one, and where the others prefer to keep out of his way. Others looked not at the fighters but at the people who judge them. {{1 In a clever experiment, German researchers showed the same taekwondo fights to experienced referees. In one version, they had simply swapped the colours on the computer.}} The fighters were the same, and so was every kick. Yet whoever was in red was given more points.
+[D] The story was too good to stay in the gym. Two years later, psychologists reported that red could also make us less clever. {{11 People who saw a red number or a red cover just before a test did worse than people who saw green or grey.}} The explanation sounded convincing: we’ve all learned at school that red means “wrong”. I know teachers who put away their red pens that very week. Articles and books followed, full of advice on what to wear for a date, for an interview and for a game of poker.
+[E] Then other scientists tried to repeat the experiments about red and tests, with more people and stricter rules. Some of them found nothing at all. In 2020, a researcher put the results of thirty-eight groups of people next to one another, and a clear pattern appeared. {{12 In the first studies, the effect had been large. In the later ones, it became smaller and smaller.}} {{2 There’s a simple reason for this. An exciting result gets published, whereas “we saw no difference” usually stays in a drawer, where nobody will ever read it.}} Once he had taken this into account, there was hardly any evidence left.
+[F] And the fighters? In 2025, a large team, which once again included Hill and Barton, published a second look at their sports. This time, it was based on sixteen big competitions and more than 6,500 results. Before 2005, red had really won fifty-six per cent of the close fights. But if you look at the whole period up to 2020, it won 50.5 per cent of all the fights, which is no more than you’d expect from that coin. The advantage had vanished. {{4 The researchers think that technology has played a part. Since 2012, sensors in the clothes of taekwondo fighters have recorded whether a kick has landed}}, {{13 so a machine now counts many of the points.}} {{14 The rules have become clearer, too, and there’s less room for the opinion of the referee.}}
+[G] Some people will say, “Typical! First they tell us one thing, and then the opposite.” I see it differently. What I admire most in this story is that two scientists went back and tested their own famous result. {{9 I’m not claiming that colours do nothing to us.}} A red traffic light certainly influences my behaviour. But a small effect in a small study isn’t a law of nature, and we ought to be a little more patient before we throw away our blue shirts. {{7 I only wish that the newspapers which put the first study on the front page would do the same with the second one.}} {{8 As for our old captain, he runs a shop for sports clothes now.}} He tells me that red is still his best-selling colour.
