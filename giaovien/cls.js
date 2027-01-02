@@ -278,7 +278,7 @@
     var c = box._c, r = RES && RES[c.lop], cam = camBox(c); box.textContent = '';
     if (!r) { if (cam) box.append(cam); return; }
     box.classList.add('has-kq');
-    var d = r.d[r.d.length - 1];
+    var d = baiCuoi(r);
     var b = el('button', { class: 'mini', type: 'button' }, ['📊 Xem kết quả']); b.onclick = function () { table(c, r); };
     if (!d) { box.append(el('p', { class: 'nores' }, ['Chưa bé nào nộp bài'])); if (r.v || cam) box.append(el('div', { class: 'st3b' }, [b])); if (cam) box.append(cam); return; }
     var idx = Object.keys(d.m), done = idx.length, tot = r.s.length, miss = r.s.filter(function (_, i) { return !d.m[i]; });
@@ -312,9 +312,12 @@
     return p[0] + '?b=' + btoa(unescape(encodeURIComponent(JSON.stringify(a)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') + (p[1] ? '#' + p[1] : '');
   }
   function dayDir(k) {   /* thư mục của Day; '' = bài cũ, không biết link */
+    for (var g in DAYS || {}) if (DAYS[g].some(function (y) { return y.p === k + '/'; })) return k + '/';   /* thư mục không có chữ "day": ket-c-test6-part2 */
     if (/^(kids|superkids)\/[a-z0-9-]+\/day[\d-]+$/.test(k) || /^[a-z0-9-]*day[\d-]*[a-z0-9-]*$/.test(k)) return k + '/';
     return /^superkids\/[a-z0-9-]+$/.test(k) ? k + '/' : '';
   }
+  /* Day giao gần nhất để nhắc: bỏ qua bài không phải bài tập của Day (Shadowing…), vì bài đó không có link để gửi */
+  function baiCuoi(r) { return r.d.filter(function (d) { return dayDir(d.k); }).pop() || r.d[r.d.length - 1]; }
   /* link cả Day cho chuông (assign/teach.js); thông tin lớp lấy từ ô lớp đang hiện */
   function linkDay(lop, k) { var b = [].filter.call(document.querySelectorAll('.cc .res'), function (x) { return x._c && x._c.lop === lop; })[0], dir = dayDir(k); return b && dir ? linkGiao(b._c, new URL(dir, WEB).href) : ''; }
   /* các bài của Day, đọc từ trang Day: [{ t: tên bài, u: link }] */
@@ -506,5 +509,5 @@
       '.tst.est.tst-y{background:#fff;color:#8a6d00;box-shadow:inset 0 0 0 2px #FFD84D}.tst.est.tst-o{background:#fff;color:#c66a00;box-shadow:inset 0 0 0 2px #F5931E}.tst.est.tst-r{background:#fff;color:#C8102E;box-shadow:inset 0 0 0 2px #C8102E}';
     document.head.appendChild(st);
   })();
-  window.PKC = { linkDay: linkDay, bang: bang, week: weekOf, planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, y26: y26, road: road, roadTag: roadTag, card: card, resBox: resBox, soon: soon, tests: tests, mocks: mocks, nextTest: nextTest, isEnded: isEnded };
+  window.PKC = { linkDay: linkDay, baiCuoi: baiCuoi, bang: bang, week: weekOf, planOf: planOf, total: total, loadResults: loadResults, study: study, shareBtn: shareBtn, shareTool: shareTool, printNote: printNote, el: el, old: old, y26: y26, road: road, roadTag: roadTag, card: card, resBox: resBox, soon: soon, tests: tests, mocks: mocks, nextTest: nextTest, isEnded: isEnded };
 })();

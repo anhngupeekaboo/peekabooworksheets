@@ -942,7 +942,10 @@ function photoSave_(d) {
    Giáo viên chỉ nhận lớp mình; tài khoản Văn phòng / Tổng nhận mọi lớp.
    Trả về res[lớp] = { s: [[họ tên, nickname]…], d: [{ k, t, at, m: { chỉ số bé: [% lần 1, % tốt nhất, số bài đã nộp] } }…] }, Day cũ trước. */
 var OFFICE_ACC = ['Văn phòng', 'Tổng'], RESULT_WEEKS = 20;
+/* Day mà tên thư mục không có chữ "day"; khớp cột p trong office/days.json, thêm Day kiểu này thì thêm vào đây */
+var DAY_TM = { 'movers-unit7': '21', 'flyers-c-unit19': '7-8', 'flyers-c-unit20': '10-11', 'flyers-c-review5': '13-14', 'ket-unit3': '17-18', 'ket-c-test6': '21', 'ket-c-test6-part2': '22', 'ket-c-test6-part3': '23', 'ket-c-test6-part4': '24', 'ket-c-test6-part5': '25', 'ket-c-test7-reading': '26', 'ket-c-test7-listening': '27', 'ket-c-test8-reading': '28', 'ket-c-test8-listening': '29' };
 function dayOf_(url, task) {
+  var tm = (String(url || '').match(/\/peekabooworksheets\/([^\/?#]+)(?:\/|$)/i) || ['', ''])[1].toLowerCase(); if (DAY_TM.hasOwnProperty(tm)) return { k: tm, t: 'Day ' + DAY_TM[tm] };
   var u = String(url || ''), m = u.match(/\/((?:kids|superkids)\/[a-z0-9-]+\/day[\d-]+)\//i) || u.match(/\/(superkids\/[a-z0-9-]+)\//i) || u.match(/\/peekabooworksheets\/((?:[^\/?#]*day[\d-]*[^\/?#]*)|(?:[^\/?#]+\/day\d[^\/?#]*))(?:\/|$)/i);
   var k = m ? m[1].toLowerCase() : String(task || '').trim(), n = k.match(/day-?(\d+(?:-\d+)?)/i);
   if (m && n) return { k: k, t: 'Day ' + n[1].replace(/(^|-)0+(?=\d)/g, '$1') };
