@@ -1,0 +1,315 @@
+# 8 | One teacher, 160,000 students | tablet | Complete 6.5–7.5 SB pages 63–66 (Reading Passage 3; Vocabulary)
+mins 8 7 25 17 18 15
+path Listening Part 4, adjective + noun collocations · the introduction and the advantages paragraph | 8 new words · Reading Passage 3: multiple choice, Yes / No / Not Given, matching sentence endings · discourse markers · the disadvantages paragraph · Speaking Part 3: learning with and without a teacher | Reading in 20 minutes: the day the map was wrong · the conclusion and the whole essay
+book Complete 6.5–7.5 SB pages 63–66 (Reading Passage 3) · Find an online course about anything you like and watch the first five minutes. Would you finish it? Give two reasons
+app Speaking app: Part 3, Learning with machines (4 questions)
+@flash learning online
+dropout | noun | a person who leaves a school or a course before finishing it | người bỏ học giữa chừng | He’s the most famous dropout of our dancing school. | Staying or leaving | 🚪 | drop out v = bỏ học giữa chừng | the dropout rate = tỉ lệ bỏ học · a college dropout = người bỏ học đại học
+self-discipline | noun | the ability to make yourself do what you should do | tính tự giác, kỷ luật bản thân | I’ve got great self-discipline. I stopped after nine biscuits. | Staying or leaving | 🧘 | self-disciplined adj = có kỷ luật | lack self-discipline = thiếu tự giác · require self-discipline = đòi hỏi tính tự giác
+peer | noun | a person of the same age or in the same situation as you | người đồng trang lứa, bạn cùng nhóm | Grandpa only listens to his peers, and they’re all asleep. | Learning with others | 👯 | - | peer pressure = áp lực từ bạn bè · learn from your peers = học từ bạn cùng lứa
+engage | verb | to interest somebody and keep their attention | thu hút, lôi cuốn | The film didn’t really engage the cat. It wanted more birds. | Learning with others | 🧲 | engagement n = sự tham gia, gắn kết · engaging adj = lôi cuốn | engage an audience = lôi cuốn khán giả · engage with others = tương tác với người khác
+passive | adjective | letting things happen without doing anything yourself | thụ động | My role in the kitchen is passive. I eat. | Learning with others | 🛋️ | passively adv = một cách thụ động · passivity n = tính thụ động | a passive listener = người nghe thụ động · remain passive = vẫn thụ động
+retain | verb | to keep something, for example information in your memory | giữ lại, ghi nhớ | I can only retain one phone number, and it’s the pizza shop’s. | Inside your head | 🧠 | retention n = sự ghi nhớ, sự giữ lại | retain information = ghi nhớ thông tin · retain control = giữ quyền kiểm soát
+personalise | verb | to make something right for one particular person | cá nhân hóa | He’s personalised his mug. It says, “Not yours, Kevin.” | Learning with others | 🏷️ | personalised adj = được cá nhân hóa · personal adj = cá nhân | personalise a course = cá nhân hóa khóa học · a personalised gift = món quà mang dấu ấn riêng
+viable | adjective | able to work successfully | khả thi | Living on cake isn’t a viable plan, but it was a good week. | Inside your head | ✅ | viability n = tính khả thi | a viable alternative = giải pháp thay thế khả thi · commercially viable = khả thi về mặt kinh doanh
+@use lag behind | to move or develop more slowly than others | On every walk, one child lags behind, talking to a snail. | tụt lại phía sau
+Learning online isn’t a viable ___ to school for everybody. :: alternative|opposite|other|option of :: <b>a viable alternative to</b>.
+The course has a very high ___ rate. Most people leave after a week. :: dropout|drop|falling|leaving out :: <b>the dropout rate</b>: tỉ lệ bỏ học.
+He started smoking because of peer ___. :: pressure|force|weight|stress of :: <b>peer pressure</b>: áp lực bạn bè.
+You need a lot of [[self-discipline]] to learn alone. (s…) :: <b>self-discipline</b>: tính tự giác.
+I read the page four times, but I can’t ___ the information. :: retain|remain|contain|maintain :: <b>retain information</b>: ghi nhớ.
+Our village lags ___ when it comes to fast internet. :: behind|after|back|under :: Phrasal verb <b>lag behind</b>.
+She’s such an [[engaging]] speaker that nobody looks at the clock. (ENGAGE) :: Trước danh từ speaker cần tính từ: đuôi <b>-ing</b>.
+Sleep is important for the [[retention]] of new words. (RETAIN) :: Sau the cần danh từ: <b>retention</b>.
+Don’t just sit there [[passively]]. Ask something! (PASSIVE) :: Bổ nghĩa cho sit cần trạng từ.
+Every pupil gets a [[personalised|personalized]] plan. (PERSONALISE) :: Trước danh từ plan cần tính từ: đuôi <b>-ed</b>.
+@read Reading | Reading – One teacher, 160,000 students | Multiple choice, Yes/No/Not Given, Matching sentence endings · 14 questions | You can study at one of the best universities in the world, in your pyjamas and for free. So why do nine out of ten people give up?
+qtitle Questions 1–4
+ptitle One teacher, 160,000 students
+rub Questions 1–4: choose the correct letter, A, B, C or D. Questions 5–9: do the statements agree with the claims of the writer? Write YES, NO or NOT GIVEN. Questions 10–14: complete each sentence with the correct ending, A–G.
+post Have you ever given up a course? What would have kept you there?
+pre In Passage 3, the question “Why does the writer mention …?” asks about ___. :: the writer’s purpose|the date|the longest word :: Hỏi mục đích của tác giả.
+pre YES means that the statement agrees with ___. :: what the writer claims|what you think|what most people say :: Theo ý tác giả, không theo ý mình.
+pre In “matching sentence endings”, the questions ___. :: follow the order of the passage|come in no order|are all about the title :: Câu hỏi thường theo thứ tự bài.
+---
+C What surprised people about the course at Stanford? | It was taught by a famous actor and his wife. | It was extremely expensive. | An enormous number of people joined it. | It lasted for two years. :: C :: <b>160.000 người</b> ghi danh.
+C What did most of the students on the campus do after a while? | They complained loudly about the two professors. | They watched the lessons on a screen. | They left the university. | They translated the videos. :: B :: Họ bỏ giảng đường để <b>xem video</b>.
+C Why does the writer mention the number ten? | to show how far people’s expectations went | to explain how the price of a course is calculated | to compare countries | to warn of bad teachers :: A :: Dự đoán <b>chỉ còn mười trường</b> cho thấy kỳ vọng quá cao.
+C According to the passage, who usually finished the courses? | teenagers without a school | people who had been unlucky in life | the friends of the professors | people who already had a degree :: D :: Phần lớn <b>đã có bằng đại học</b>.
+H Questions 5–9
+Y The experiment at San José turned out as its organisers had hoped. :: NO :: Kết quả <b>kém hơn hẳn</b> lớp học thường.
+Y It was brave of Thrun to speak so openly about his own product. :: YES :: Tác giả <b>khen</b> sự thẳng thắn đó.
+Y The students at San José did not like their teachers. :: NOT GIVEN :: Bài <b>không nói</b> họ nghĩ gì về giáo viên.
+Y Listening to a good lecture is the best way to learn. :: NO :: Nghe giảng dễ làm ta <b>thụ động</b>.
+Y A course can be valuable even if many people do not finish it. :: YES :: Giống như <b>cuốn sách</b> bỏ dở.
+H Questions 10–14
+P Complete each sentence with the correct ending, A–G.
+N A. &nbsp;are more likely to fail an exam.
+N B. &nbsp;are more likely to stay until the end.
+N C. &nbsp;are usually cheaper.
+N D. &nbsp;had help from people around him.
+N E. &nbsp;was offered a place at a famous university.
+N F. &nbsp;notice when somebody is missing.
+N G. &nbsp;learned English within a year.
+M Students who only listen :: A :: Nguy cơ trượt cao <b>gấp rưỡi</b>. {10}
+M Real classrooms have one advantage: other people :: F :: Có người <b>nhận ra</b> khi bạn vắng mặt. {11}
+M People who have paid for a course :: B :: Người trả tiền <b>dễ học tới cùng</b> hơn. {12}
+M After his excellent result, the boy from Mongolia :: E :: Cậu được <b>nhận vào MIT</b>. {13}
+M What many articles left out is that the boy :: D :: Cậu có <b>thầy hiệu trưởng</b> và một kỹ sư trẻ giúp. {14}
+---
+[A] In the autumn of 2011, two professors at Stanford University in California did something unusual. Sebastian Thrun and Peter Norvig were teaching a course on artificial intelligence, as they did every year, but this time, they recorded it and offered it to the whole world for nothing. {{1 Their lecture hall had room for about two hundred people. Within a few weeks, 160,000 had enrolled.}} There were soldiers among them, and grandmothers, and pupils who should have been doing something else. Volunteers translated the lessons into dozens of languages.
+[B] On the campus itself, something strange happened. {{2 The hall became emptier from week to week. The students hadn’t given up. They just preferred the videos, which they could stop, repeat and watch in bed.}} By the end, only about thirty of them were still coming to listen to one of the most respected experts in his field. Thrun was deeply impressed. Before long, he had started his own company.
+[C] The newspapers loved the story, and 2012 was called the year of the online course. Why should anybody pay thousands of dollars for a second-rate lecturer if the best one was only a click away? {{3 Thrun himself told a journalist that in fifty years’ time, there might be only ten universities left in the world.}} A girl in a village without a library would have the same chances as the son of a millionaire. It was a beautiful idea, and I have to admit that I believed in it, too.
+[D] Then people began to count. Of the 160,000, around 23,000 had reached the end, and that was a good result. In many of the courses that followed, more than nine out of ten people dropped out, often after the first week. {{4 Even worse was the question of who finished. It was hardly ever the girl in the village. Most of those who stayed until the end already had a degree, a good job and a quiet room.}} The new schools were mainly helping people who had already been helped.
+[E] In 2013, San José State University tried out some of these courses with its own students, many of whom had had a difficult start in life. {{5 The results were so much worse than in the normal classes that the project was soon put on hold.}} {{6 “We have a lousy product,” Thrun said later that year. Few people in his position would have had the courage to say that in public, and he deserves respect for it.}}
+[F] What had gone wrong? It wasn’t the videos, which were often more engaging than the lectures that I had to sit through as a student. {{8 The trouble is that even the most brilliant lecture makes us passive. We nod, we feel clever, and we retain almost nothing.}} {{10 In 2014, a team of researchers compared 225 studies of science and maths classes. Those who only listened were one and a half times as likely to fail as those who had to solve problems and discuss them with their peers.}} A screen can’t lean over your shoulder and ask, “Are you sure?” {{11 Nor does it notice that the chair by the window has been empty since Tuesday. Other people do.}}
+[G] So was it all a mistake? I don’t think so. {{9 Nobody calls a book a failure because half of its readers never get to the last page. Some of them found what they needed on page twelve.}} {{12 Besides, we know now what keeps people in a course: a small group, a fixed date, or simply the fact that they’ve paid something for it.}} None of this is new. It’s what we used to call a school.
+[H] The defenders of these courses like to tell the story of Battushig, a boy from the capital of Mongolia. At the age of fifteen, he took a very difficult course on electronics from the Massachusetts Institute of Technology, and he got everything right. {{13 Not long afterwards, MIT offered him a place.}} It’s a true story, and a touching one. {{14 But most of the articles forgot to mention that his headmaster had studied there himself, and that he’d invited a friend, a young engineer, to come over with suitcases full of equipment and help the class.}} The screen opened the door for Battushig. It was a person, though, who had shown him where the door was.
+@page 123 | Vocabulary + Grammar | Grammar – Road signs for your reader | admittedly, that said, above all, in turn, in particular | Without road signs, your reader gets lost in your essay, and a lost reader doesn’t give good marks!
++ gram Discourse markers | One sign at each corner is enough. If there’s a sign on every tree, nobody can see the forest!
+r admit | **Admittedly,** … · **It is true that** … · **Of course,** … | **Admittedly,** not every pupil has a quiet room.
+r turn round | **That said,** … · **Even so,** … · **Nevertheless,** … | Online courses are cheap. **That said,** few people finish them.
+r a chain of results | **As a consequence,** … · **This, in turn,** … | They watch no videos. **This, in turn,** makes the lesson useless.
+r the most important one | **Above all,** … · **in particular** · **not least because** … | **Above all,** it takes time. It is hard for small children **in particular**.
+___, the method takes a lot of time at first. But it pays off. :: Admittedly|In particular|In turn :: Admittedly: phải thừa nhận.
+Tablets are expensive. [[Even]] so, more and more schools buy them. (E…) :: Even so: dù vậy.
+Some children don’t watch the video. This, in ___, slows down the whole class. :: turn|result|time of :: This, in turn: điều này lại khiến.
+It needs money, time and, [[above]] all, good teachers. (a…) :: above all: trên hết.
+Which one turns the argument round? :: That said,|As a consequence,|In particular, :: That said: tuy vậy.
+Find the mistake: “Nevertheless the noise, we could work.” :: Nevertheless|noise|could :: Despite + danh từ.
+Younger pupils in [[particular]] need help from an adult. (PARTICULARLY) :: in particular: đặc biệt là.
+The school had no internet. As a [[consequence]], the lesson was cancelled. (c…) :: As a consequence.
+The idea failed, not ___ because nobody had asked the teachers. :: least|last|less :: not least because: một phần lớn là vì.
+Find the mistake: “In the other hand, it is cheap.” :: In|hand|cheap :: On the other hand.
+Videos are useful. ___, they can’t answer questions. :: That said|As a consequence|Above all of :: Đổi chiều.
+Which sentence has too many signs? :: Firstly, admittedly, however, it is, in fact, above all, good.|Admittedly, it costs money.|Even so, I support it. :: Quá nhiều từ nối.
+[[Admittedly]], the first month is hard work. (ADMIT) :: Trạng từ: admitted + -ly.
+~That said, these problems can be solved. :: That said,.
+~This, in turn, leads to better results. :: This, in turn, + V.
+@page idea | Writing Task 2 | Writing Task 2 – The light side | The disadvantages paragraph and your answer | Be fair to the other side. Give it a good chair and a cup of tea, and then show it the door!
++ text
+<div class="pv"><b>📝 The question for this Unit</b><p>In some schools, pupils watch video lessons at home and do their homework in class.</p><p><b>Do the advantages of this method outweigh the disadvantages?</b></p></div>
++ drill
+* Open the paragraph politely | **Admittedly,** … · **The main drawback of this method is that** … · **There is a danger that** … · **It is true that** … | **Admittedly,** this method **is not without its problems. The main drawback is that** some families have no fast internet. | “Is not without its problems” = it has problems, but it sounds like band 7!
+This method is not ___ its problems. :: without|with|less of :: not without its problems.
+There is a [[danger]] that weaker pupils will lag behind. (DANGEROUS) :: There is a danger that.
+The main drawback is [[that]] it requires a great deal of self-discipline. (t…) :: is that + mệnh đề.
+It is ___ that video lessons take a long time to prepare. :: true|truth|truly :: It is true that.
+Which word is stronger and more exact than “bad thing”? :: drawback|stuff|something wrong :: drawback: mặt hạn chế.
+Find the mistake: “The main drawback is the internet is slow.” (formal) :: is the internet|slow|drawback :: is that the internet.
+It requires a great [[deal]] of time. (d…) :: a great deal of + danh từ không đếm được.
+Which topic sentence is for Body 1? :: Admittedly, this method is not without its problems.|In conclusion, I support this idea.|The greatest benefit is the time saved. :: Mở phần yếu hơn.
+Pupils who have not watched the video are ___ to take part. :: unable|disabled of|not possible :: be unable to + V.
+~There is a danger that some pupils will lag behind. :: There is a danger that.
+* Explain it: who suffers and why? | **This is a particular problem for** … · **They may** … · **In the worst case,** … | **This is a particular problem for** children who share a room with three brothers. **They may** come to class without having seen the lesson. | One person, one room, one noisy brother. Now we can see the problem!
+This is a particular problem ___ children from poor families. :: for|to be|of :: a problem for.
+They may come to class without [[having]] seen the video. (have) :: without + having V3.
+In the [[worst]] case, they understand nothing at all. (BAD) :: So sánh nhất: in the worst case.
+Which sentence explains WHY it’s a problem? :: Without the video, they can’t take part in the lesson.|It’s a problem.|Many people say so. :: Giải thích lý do.
+Children already spend hours in front of a screen. This method adds [[even]] more. (e…) :: even more: thậm chí thêm.
+Find the mistake: “They may to lag behind.” :: may to|lag|behind :: may + V.
+“A large ___ of parents have no time to help.” :: proportion|deal|amount :: a large proportion of + danh từ số nhiều.
+Teachers have to record the lessons, [[which]] takes up their free time. (w…) :: , which: thay cho cả câu trước.
+Which sentence is too strong? :: This method destroys every child.|Some pupils may find this difficult.|It can be hard for younger children. :: Khẳng định quá mức.
+~This is a particular problem for large families. :: a particular problem for.
+* Answer it, and the side becomes light | **That said,** … **can be** + V3 · **Nevertheless, this is a question of** … **rather than of** … · **provided that** … | **That said, this can be** solved by lending out tablets. **Nevertheless, it is a question of** money **rather than of** the method itself. | “It’s a problem of money, and not a problem of the idea.” Checkmate!
+That said, this problem can be solved by [[lending]] out tablets. (lend) :: by + V-ing.
+It is a question of organisation ___ than of the method itself. :: rather|better|other :: rather than: hơn là.
+The method works well, [[provided]] that everybody can watch the videos. (PROVIDE) :: provided that: miễn là.
+Which answer makes the drawback lighter? :: Schools can open a quiet room with computers in the afternoon.|That’s terrible.|It will always be like this. :: Có cách giải quyết.
+These are problems of the first few weeks, and they tend to [[disappear]] with time. (APPEAR) :: Nghĩa trái ngược: dis-.
+Find the mistake: “Despite this problem can be solved, it is serious.” :: Despite|solved|serious :: Although + mệnh đề.
+The videos can be used again year ___ year, so the work pays off. :: after|by|from :: year after year: năm này qua năm khác.
+How long should your answer be? :: one or two sentences|a whole page|one word :: Một hai câu.
+Self-discipline is a skill that can be [[learned|learnt]]. (learn) :: can be + V3.
+~That said, this problem can easily be solved. :: That said, + can be V3.
+* MIX
+Which order is right for Body 1? :: admit → explain → answer|answer → admit → explain|explain → title → admit :: Thừa nhận, giải thích, trả lời.
+[[Admittedly]], the first videos take a long time to make. (ADMIT) :: Admittedly,.
+This, in turn, ___ more work for the teacher. :: means|mean|meaning :: This + động từ số ít.
+Find the mistake: “There is a danger of that pupils get bored.” :: of that|get|pupils :: There is a danger that.
+Which one is NOT a drawback? :: Pupils can stop the video when they’re lost.|Some homes have no internet.|The screen time goes up. :: Đây là lợi ích.
+In a traditional lesson, pupils often remain [[passive]]. (p…) :: remain passive: thụ động.
+The drawback is real, but it isn’t ___ enough to change my mind. :: serious|seriously|more serious :: be + tính từ + enough.
+Parents worry about screens, [[which]] is understandable. (w…) :: , which.
+“It is a question of money rather than of the idea.” What does the writer think of the idea? :: It’s good.|It’s too expensive for ever.|It’s wrong. :: Ý tưởng tốt, chỉ thiếu tiền.
+Body 1 shouldn’t be longer ___ Body 2. :: than|as|that :: So sánh hơn: than.
+~This method is not without its problems. :: not without its problems.
+~It works well, provided that everybody takes part. :: provided that.
++ write Step 3 | Write the disadvantages paragraph | 110
+<p>In some schools, pupils watch video lessons at home and do their homework in class. Do the advantages of this method outweigh the disadvantages?</p><p>Write Body 1: the weaker side, with your answer.</p>
+STEP Admit the drawback | **Admittedly, this method is not without its problems. The main drawback is that** … | 35
+STEP Explain who suffers and why | **This is a particular problem for** … **They may** … **This, in turn,** … | 40
+STEP Answer it | **That said,** … **rather than** … **provided that** … | 35
+CHECK One main drawback, not five | A person who suffers from it | An answer that makes it lighter | Three discourse markers, not more
+MODEL
+Admittedly, this method is not without its problems. The main drawback is that it relies on equipment which not every family can afford, and on a quiet hour in the evening which not every home can offer.
+This is a particular problem for children from large families. They may come to class without having seen the lesson, and this, in turn, makes it impossible for them to join in. In the worst case, those who need the most help would receive the least.
+That said, it is a question of organisation rather than of the method itself. If schools lend out tablets and keep a room open in the afternoon, every pupil can come prepared.
+@page speak | Speaking Part 3 | Speaking Part 3 – On the one hand, a robot | Good sides, bad sides and a fair decision | “Is it good or bad?” “Yes!” That’s very short. Show both sides first, and then choose!
++ ways
+o Would you like to have a robot as a teacher?
+Name a good side :: The good [[thing]] about it is that it would never be in a bad mood. (t…) :: The good thing about it is that.
+Name a bad side :: The [[downside]] is that it wouldn’t laugh at my jokes, either. (d…) :: The downside is that.
+o Is it a good idea to learn a language with an app?
+Say when it works :: It’s fine [[up]] to a point. You can learn words with it. (u…) :: up to a point: tới mức nào đó.
+Say when it doesn’t :: But when it [[comes]] to real conversation, you need somebody who doesn’t understand you. (come) :: when it comes to + danh từ.
+o Should pupils be allowed to use their phones in class?
+Say what you’d gain :: They’d be able to look things up, which [[saves]] time. (save) :: , which + V số ít.
+Say what you’d lose :: But it comes at a [[price]], because nobody would look out of the window any more. (p…) :: come at a price: có cái giá của nó.
+o Do children need to learn to write by hand?
+Weigh it :: If I had to [[weigh]] it up, I’d say that it’s still worth it. (WEIGHT) :: weigh up: cân nhắc.
+Give the main reason :: Your hand remembers things that your head has [[forgotten]]. (forget) :: have + V3.
+o Is it better to study alone or with others?
+Show both sides :: It’s a bit of a trade-[[off]]: alone I’m faster, but with others I’m happier. (o…) :: a trade-off: sự đánh đổi.
+Decide :: On [[balance]], I’d rather be happy and a little late. (b…) :: On balance.
++ aime Part 3: Learning with machines
+Q What are the advantages and disadvantages of learning on the internet?
+A Well, the good thing about it is| that you can learn almost anything, at any time. // I’d say it’s a bit of a trade-off| between freedom and company.
+I You can choose your own speed,| and nobody sees you making mistakes. // The downside is| that nobody notices when you stop.
+M So you need a great deal of self-discipline,| and most of us have more ideas than discipline. // In other words, it’s perfect for people who already know how to learn.
+E I once enrolled on a course about bees. // I learned everything about their legs| and nothing about the rest, because I gave up after lesson two.
+S **Well, the good thing about it is that** you can learn almost anything, at any time and at your own speed. **The downside is that** nobody notices when you stop. So you need a great deal of self-discipline, and most of us have more ideas than discipline. I once enrolled on a course about bees. I learned everything about their legs and nothing about the rest, because I gave up after lesson two.
+Q Will machines ever replace teachers?
+A I can see why people think so,| but I very much doubt it. // Up to a point, they already have.
+I A machine can explain something a hundred times| without getting tired. // But it doesn’t care whether you understand it or not.
+M And when it comes to motivation,| caring is everything. // You work for a person, and not for a program.
+E My maths teacher used to put her hand on her heart| whenever I got something right. // I learned fractions just to see that.
+S **I can see why people think so, but I very much doubt it.** A machine can explain something a hundred times without getting tired, but it doesn’t care whether you understand it or not. **And when it comes to** motivation, caring is everything. My maths teacher used to put her hand on her heart whenever I got something right. I learned fractions just to see that.
+Q Do you think that schools rely on technology too much?
+A It depends on what it’s used for. // In my experience, it’s rather the other way round.
+I If a tablet only replaces a book,| you’ve spent a lot of money on a heavy book. // But if it lets you do something that you couldn’t do before, it’s worth it.
+M So the question shouldn’t be, “Do we have it?”| It should be, “What for?”
+E Our school bought an electronic board for every room. // For two years, they were used for birthdays.
+S **It depends on what it’s used for.** If a tablet only replaces a book, you’ve spent a lot of money on a heavy book. But if it lets you do something that you couldn’t do before, it’s worth it. **So the question shouldn’t be** “Do we have it?” **It should be** “What for?” Our school bought an electronic board for every room, and for two years, they were used for birthdays.
+@hw
+@page spell | Vocabulary | Vocabulary review – The online gardener | 8 new words and 4 words from before | Mr Oduya has enrolled on a course about roses. He’s got no garden, no roses and four hundred new friends!
++ cloze Part A | Complete the text
+Mr Oduya had never finished a course in his life. He was a proud [[dropout]] of two schools, a choir and a swimming club. “I’ve got no [[self-discipline]],” he used to say, and he ate another biscuit.
+Then, one winter, he enrolled on an online course about roses. The teacher was wonderful. She could [[engage]] four hundred people with a dead leaf. She asked so many questions that nobody could remain [[passive]]. And each week, the students had to help one of their [[peers]]. Mr Oduya’s partner was called Ingrid.
+The program tried to [[personalise]] his lessons. “You live on the ninth floor,” it said, “so a rose garden isn’t really [[viable]].” But Ingrid sent him a very small rose by post. It looked [[lifelike]], because it was alive.
+He found it hard to [[retain]] all the Latin names. His homework was full of mistakes, and the videos stopped every time because of some [[glitch]]. But he went back every Monday. It wasn’t the roses, to be honest. His old [[reliance]] on biscuits had disappeared, too.
+In June, he got his certificate. His sister couldn’t believe it. “What was different this time?” she asked. Mr Oduya turned red. Next to his [[obsolete]] computer stood a small rose, and next to the rose, there was a train ticket.
++ set Part B | Choose or write
+A person who leaves a course before the end is a [[dropout]]. (d…) :: người bỏ học giữa chừng.
+People of your own age are your ___. :: peers|dropouts|parents :: peers: người đồng trang lứa.
+Her lessons are so [[engaging]] that nobody’s ever late. (ENGAGE) :: Sau so cần tính từ: đuôi -ing.
+A plan that can work is a ___ plan. :: viable|passive|flawed :: khả thi.
+“to keep in your memory” = to [[retain]] (r…) :: ghi nhớ.
+Don’t lag ___! The bus won’t wait. :: behind|under|off :: lag behind.
+In a lecture, most people stay [[passive]]. (PASSIVELY) :: stay + tính từ.
+He could eat the whole cake, but he has great self-[[discipline]]. (d…) :: self-discipline.
+The program can be ___ for every pupil. :: personalised|person|personality :: Bị động: be + V3.
+It’s cheap. ___, hardly anybody uses it. :: That said|In particular|As a consequence :: That said: tuy vậy.
+~Above all, learning should be fun. :: Above all,.
+~This is a viable alternative to homework. :: a viable alternative to.
+@partc
+We need to talk about the [[viability]] of this project. (VIABLE) :: Sau the cần danh từ: đuôi <b>-ity</b>.
+The school wants to increase the [[engagement]] of the parents. (ENGAGE) :: Sau the cần danh từ: đuôi <b>-ment</b>.
+A [[self-disciplined]] student doesn’t need an alarm clock. (SELF-DISCIPLINE) :: Trước danh từ student cần tính từ: đuôi <b>-ed</b>.
+She gave me a [[personalised|personalized]] mug with a duck on it. (PERSONALISE) :: Trước danh từ mug cần tính từ: đuôi <b>-ed</b>.
+Short breaks improve the [[retention]] of information. (RETAIN) :: Sau the cần danh từ: <b>retention</b>.
+Teenagers are often under a lot of peer ___. :: pressure|heaviness|power|stressing :: <b>peer pressure</b>.
+The project isn’t ___ viable. It costs more than it earns. :: commercially|personally|lately|heavily :: <b>commercially viable</b>.
+Learning to play the violin ___ a lot of self-discipline. :: requires|asks|spends|makes :: <b>require self-discipline</b>.
+He tried to ___ control of the car on the ice. :: retain|detain|obtain of|contain :: <b>retain control</b>: giữ quyền kiểm soát.
+The speaker knew how to ___ her audience. :: engage|enrol|entry|enable :: <b>engage an audience</b>.
+@page write | Writing | Writing – Lost without a phone? The light side | The disadvantages paragraph and your answer | Be fair to the old paper map. Let it speak, and then answer it politely!
++ set Step 1 | Admit, explain, answer | 📱 “More and more people rely on their phones to find their way. Do the advantages of this development outweigh the disadvantages?”
+[[Admittedly]], this development is not without its problems. (ADMIT) :: Admittedly,.
+What’s the most serious drawback? :: People lose the ability to find their own way.|The screen gets dirty.|The voice is unfriendly. :: Mất khả năng tự định hướng.
+This is a particular problem ___ young people who have never used a paper map. :: for|of|by :: a problem for.
+They pay no [[attention]] to the streets around them. (a…) :: pay attention to.
+This, in ___, means that they can’t remember the route. :: turn|time|fact of :: This, in turn.
+In the [[worst]] case, they drive into a lake because the voice says so. (BAD) :: in the worst case.
+Which one is a good answer to this drawback? :: Nobody is forced to switch the phone on for a route that they know.|Lakes are beautiful.|Everybody should throw away their phone. :: Làm nhẹ mặt hạn chế.
+It’s a question of habit ___ than of technology. :: rather|other|more of :: rather than.
+Phones are helpful, [[provided]] that we also use our eyes. (PROVIDE) :: provided that.
+Find the mistake: “There is a danger that the battery be empty.” :: be|danger|battery :: may be / is.
+~That said, this is a matter of habit. :: a matter of habit: chuyện thói quen.
+~The phone should help us, not replace our eyes. :: should + V.
++ write Step 2 | Write the disadvantages paragraph | 110
+<p>More and more people rely on their phones to find their way. Do the advantages of this development outweigh the disadvantages?</p><p>Write Body 1: the weaker side, with your answer.</p>
+STEP Admit the drawback | **Admittedly,** … **The main drawback is that** … | 35
+STEP Explain who suffers and why | **This is a particular problem for** … **This, in turn,** … | 40
+STEP Answer it | **That said,** … **rather than** … | 35
+CHECK One main drawback, not five | A person who suffers from it | An answer that makes it lighter | Three discourse markers, not more
+MODEL
+Admittedly, this development is not without its problems. The main drawback is that those who always follow an arrow stop paying attention to the world around them, and gradually lose the ability to find their own way.
+This is a particular problem for young people who have never learned to read a map. They may have lived in a city for years without knowing where the river is. This, in turn, leaves them helpless as soon as the battery is empty or the signal is lost.
+That said, this is a matter of habit rather than of technology. Nobody is forced to switch on a phone for a journey that they have made a hundred times, and a short look at the whole route before leaving is often enough.
+@dict The robot teacher
+Man: Good morning, [[class]]. I’m your new teacher. // Woman: Are you a robot?
+Man: Yes. Is that a [[problem]]? // Woman: No. Do you give homework?
+Man: [[Every]] day. // Woman: Oh. Can you get tired?
+Man: [[Never]]. // Woman: Can you see us?
+Man: I’ve got [[six]] eyes. // Woman: Can you hear us?
+Man: Even in the [[corridor]]. // Woman: Is there anything that you can’t do?
+Man: I can’t swim. // Woman: [[Interesting]].
+Man: Why are you [[writing]] that down? // Woman: Oh, no reason.
+Man: What’s on the [[plan]] for Friday? // Woman: The swimming pool!
+Man: I don’t [[feel]] very well. // Woman: I thought you never got tired!
+@listen Extra practice | Extra listening – The pen and the keyboard | Listening Part 3 · Multiple choice, Matching · 10 questions | Kate and Omar want to know who learns more: the one with the pen or the one with the laptop. Somebody has asked that question before, and somebody else has asked it again. Listen once, as in the test!
+rub Questions 1–5: choose the correct letter, A, B or C. Questions 6–10: what should the students do with each part of their experiment? Choose from the list A–G.
+post Do you take notes with a pen or with a machine? Would you change after this talk?
+pre “I used to think …, but now …” What does the speaker believe today? :: the part after “but now”|the part after “used to”|both parts :: Nghe phần sau but now.
+pre Option A is “They write down every word.” The speaker might say, “___” :: They copy the whole lecture like a machine.|They don’t own a pen.|They fall asleep. :: Chép cả bài giảng.
+pre In the matching part, the professor gives advice. Which words often introduce advice? :: I’d … if I were you|once upon a time|by the way, hello :: I’d … if I were you: lời khuyên.
+---
+H Questions 1–5
+C Why is Omar interested in this topic? | He’s lost his laptop. | His handwriting is terrible. | He wants to become a teacher. :: B :: Chữ viết tay của cậu <b>không ai đọc được</b>.
+C What did the students with laptops do in the first study? | They played games during the whole lecture. | They wrote down almost every word. | They wrote very little. :: B :: Họ chép <b>gần như từng chữ</b>.
+C In which questions were the students with pens better? | questions about names, years and other simple facts | questions about the speaker | questions that needed some thinking :: C :: Câu hỏi cần <b>hiểu và suy nghĩ</b>.
+C What happened when other researchers repeated the study? | They found hardly any difference in the results. | They found exactly the same big difference again. | They had to stop early. :: A :: Lần lặp lại <b>gần như không thấy khác biệt</b>.
+C What does the professor think that the two studies show? | Laptops should be banned. | One study is never enough. | The first team made things up. :: B :: <b>Một nghiên cứu</b> chưa bao giờ là đủ.
+H Questions 6–10 · The experiment
+P What should the students do with each part of their experiment? Choose the correct letter, A–G.
+N A. &nbsp;make it shorter
+N B. &nbsp;ask for permission
+N C. &nbsp;do it twice
+N D. &nbsp;leave it out
+N E. &nbsp;find more of them
+N F. &nbsp;put it at the beginning
+N G. &nbsp;do it a week later
+M the film of the lecture :: A :: Cắt còn <b>mười lăm phút</b>.
+M the volunteers :: E :: Mười hai người là <b>quá ít</b>.
+M the test :: G :: Làm bài kiểm tra <b>sau một tuần</b>.
+M the photos of the notes :: B :: Phải <b>xin phép</b> người viết.
+M the question about age :: D :: <b>Bỏ đi</b>, vì ai cũng cùng tuổi.
+---
+Professor: Hello, Kate. Hello, Omar. Your topic is taking notes. I must say, it sounds a little dry. What made you choose it?
+Kate: It was Omar’s idea. He’s got a problem.
+Omar: Well, I’ve always written everything on my laptop. Not because I like machines. It’s because nobody can read my handwriting, and that includes me. Last year, I had to phone a friend to ask what I’d written. And then my sister told me that people with a pen learn more.
+Professor: And do they?
+Kate: There’s a famous study from 2014, from Princeton. They showed lectures to a group of students. Half of them had laptops, and the other half had pen and paper.
+Professor: And what did the ones with laptops do? Did they go shopping on the internet?
+Omar: They couldn’t. They weren’t online. No, they were working very hard. They can type so fast that they copied the lecture almost word for word, like a machine.
+Kate: With a pen, you’re too slow for that. You have to decide what’s important.
+Professor: And which group did better in the test?
+Kate: If the question was about a fact, a year, for example, there wasn’t much of a difference. But when they had to explain an idea or compare two things, the students with the pens were better.
+Professor: So Omar should buy a pen.
+Omar: That’s what I thought. I’d already bought one! But then I found a second study, from another university, and that was in 2021. They did exactly the same thing again, with more than twice as many students.
+Professor: And?
+Omar: The people with the laptops wrote more words, just like the first time. But in the test, it was practically a draw. They found no real difference, not even in the difficult questions.
+Professor: Then who’s right?
+Kate: We had a long argument about that. I thought that one of them must have made a mistake.
+Professor: Not necessarily. It may depend on the lecture, or on the students. I wouldn’t ban anything because of this, and I certainly wouldn’t say that anybody had cheated. What I’d like you to remember is something else. One study is a beginning. You need a second one, and a third one, before you go out and buy a pen.
+Omar: It was a nice pen.
+Professor: Now, you want to try it yourselves. Tell me about your plan.
+Kate: We’ve got a film of a lecture about volcanoes. It’s fifty minutes long.
+Professor: Fifty! You’ll lose half of them before the first volcano. Cut it down to fifteen.
+Omar: All right. Then there are our volunteers. We’ve got twelve people, mostly friends.
+Professor: That’s six with pens and six with laptops. If one of them has a headache, your whole result changes. You’ll need at least forty.
+Kate: Forty! I don’t know forty people.
+Professor: Put up a poster. Offer them biscuits. Now, what about the test?
+Omar: We wanted to give it to them right after the film.
+Professor: You could do that. But who needs to remember something for five minutes? If I were you, I’d wait for a week. Then you’ll see what’s really stayed in their heads.
+Kate: That’s a good point. Oh, and we’re going to take photos of their notes, so that we can show them in our talk.
+Professor: Be careful there. Notes can be quite personal. People draw things. I’d show nobody’s notes before they’ve said yes.
+Omar: Right. We’ll ask them first. And the last thing is the list of questions at the beginning. Name, age, favourite subject.
+Professor: How old are your volunteers going to be?
+Kate: Nineteen or twenty, I suppose. All of them.
+Professor: Then why do you want to know their age? You won’t learn anything from it, so get rid of that one. The favourite subject might be interesting, though.
+Omar: Good. Shall I write all that down?
+Professor: I hope so. With what?
+Omar: Oh no. I’ve left my pen at home.

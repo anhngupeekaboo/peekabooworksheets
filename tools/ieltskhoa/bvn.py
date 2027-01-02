@@ -137,7 +137,7 @@ DE = {4: {1: ('R', 'How baby talk gives infant brains a boost', 'cambridge/c13t3
           30: ('R', 'Insight or evolution?', 'cambridge/c17t2p3'), 31: ('L', 'The benefits of playing video games', 'listening-dang-3/bai-5'), 32: ('R', 'Timur Gareyev, blindfold chess champion', 'cambridge/c17t4p3'), 33: ('L', 'Start-ups', 'listening-dang-2/bai-32'),
           34: ('R', 'Oxytocin', 'cambridge/c13t2p2'),
           35: ('R', 'Back to the future of skyscraper design', 'cambridge/c14t2p2'), 36: ('L', 'Changes in Barford', 'listening-dang-3/bai-1')},
-      7: {1: ('R', 'A skull', 'reading/bai-14'), 2: ('R', 'An ancient turtle', 'reading/bai-2'), 3: ('R', 'Homo sapiens', 'reading/bai-42'), 4: ('R', 'Raising the Mary Rose', 'cambridge/c11t2p1'), 5: ('L', 'Angkor Wat', 'listening-dang-2/bai-17')}}
+      7: {1: ('R', 'A skull', 'reading/bai-14'), 2: ('R', 'An ancient turtle', 'reading/bai-2'), 3: ('R', 'Homo sapiens', 'reading/bai-42'), 4: ('R', 'Raising the Mary Rose', 'cambridge/c11t2p1'), 5: ('L', 'Angkor Wat', 'listening-dang-2/bai-17'), 6: ('R', 'Robot inspector', 'reading/bai-6'), 7: ('R', 'Changes in reading habits', 'cambridge/c16t4p2'), 8: ('R', 'Attitudes towards Artificial Intelligence', 'cambridge/c16t4p3'), 9: ('L', 'Wind power', 'listening-dang-2/bai-18'), 10: ('R', 'Tourism New Zealand website', 'cambridge/c13t1p1')}}
 _kho = {x['p'].replace('/ielts-', '', 1).strip('/'): x for x in json.load(open(os.path.join(HERE, 'kho.json'), encoding='utf-8'))}
 for _k in DE:
     for _n, (_c, _t, _u) in DE[_k].items(): assert _kho[_u]['k'] == _c, (_k, _n, _u)

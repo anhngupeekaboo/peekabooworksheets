@@ -1,0 +1,268 @@
+# 9 | The day the map was wrong | road | Complete 6.5–7.5 SB pages 68–71 (Speaking; Writing Task 2; Key grammar); WB pages 36–41
+mins 8 7 20 17 23 15
+path Learning online, discourse markers · a drawback and its answer | 8 new words · a whole passage in 20 minutes · two sides in one sentence: much as, for all, given that · weigh the sides and write the conclusion · Speaking Parts 2 and 3: intonation, a time when you got lost | Unit 32 Challenge: Use of English, a full essay in 40 minutes, Speaking Parts 2 and 3
+book Complete 6.5–7.5 SB pages 68–71 · Workbook pages 36–41 (Unit 6) · Walk somewhere without your phone and draw a map of the way from memory
+app Speaking app: Part 2, A time when you got lost, and Part 3, Learning with machines (2 questions)
+@flash finding your way
+satellite | noun | a machine that goes round the earth and sends signals | vệ tinh | There are thousands of satellites up there, and my phone still can’t find me. | Machines that help | 🛰️ | - | a satellite picture = ảnh vệ tinh · launch a satellite = phóng vệ tinh
+signal | noun | radio waves that carry sound, pictures or information | tín hiệu, sóng | The only place with a signal is the top of the apple tree. | Machines that help | 📶 | signal v = ra hiệu, báo hiệu | a weak signal = sóng yếu · lose the signal = mất sóng
+outdated | adjective | old, and no longer correct or useful | lỗi thời, không còn đúng | My map’s outdated. It shows my school as a swamp. | Machines that help | 🗺️ | - | outdated information = thông tin lỗi thời · hopelessly outdated = quá lỗi thời
+rely | verb | to need or trust somebody or something | dựa vào, tin cậy vào | You can rely on Uncle Jo. He’s always an hour late. | You and your head | 🤝 | reliable adj = đáng tin cậy · reliability n = độ tin cậy | rely on technology = dựa vào công nghệ · rely heavily on = phụ thuộc nhiều vào
+blindly | adverb | without thinking or asking questions | một cách mù quáng | He followed the arrow blindly, straight into the car wash. | You and your head | 🙈 | blind adj = mù | follow blindly = làm theo mù quáng · trust blindly = tin mù quáng
+disorientated | adjective | confused, and not knowing where you are | mất phương hướng | After the roundabout, we were completely disorientated. It had been fun, though. | You and your head | 🌀 | orientation n = sự định hướng | feel disorientated = thấy mất phương hướng · completely disorientated = hoàn toàn mất phương hướng
+glance | verb | to look quickly at something | liếc nhìn | She glanced at my painting and asked which way up it went. | You and your head | 👀 | glance n = cái liếc nhìn | glance at the clock = liếc nhìn đồng hồ · at first glance = thoạt nhìn
+undermine | verb | to make something weaker, little by little | làm suy yếu, làm giảm sút | Nothing undermines your confidence like a laughing parrot. | You and your head | 🕳️ | - | undermine somebody’s confidence = làm ai mất tự tin · undermine an argument = làm yếu lập luận
+@use end up | to be in a place or a situation that you didn’t plan | We wanted to see the opera, and we ended up in a garage. | rốt cuộc lại ở, cuối cùng thành ra
+Don’t rely too heavily ___ your phone. :: on|at|of|with :: <b>rely on</b>: dựa vào.
+In the tunnel, we lost the ___. :: signal|satellite|glance|sign of :: <b>lose the signal</b>: mất sóng.
+We took the wrong bus and ended ___ at the airport. :: up|off|out|over :: Phrasal verb <b>end up</b>.
+At first ___, the two maps look the same. :: glance|look at|view|watch :: <b>at first glance</b>: thoạt nhìn.
+One wrong figure can ___ the whole argument. :: undermine|underline|glance|engage :: <b>undermine an argument</b>.
+The timetable on the wall is hopelessly ___. :: outdated|disorientated|upgraded|blind :: <b>hopelessly outdated</b>.
+Nobody doubts the [[reliability]] of this machine. (RELY) :: Sau the cần danh từ: đuôi <b>-ability</b>.
+Don’t follow the instructions [[blindly]]. (BLIND) :: Bổ nghĩa cho follow cần trạng từ.
+The pictures were taken by a [[satellite]]. (s…) :: <b>satellite</b>: vệ tinh.
+He felt completely [[disorientated|disoriented]] when he woke up. (d…) :: <b>disorientated</b>: mất phương hướng.
+@read 20 | Reading | Reading – The day the map was wrong | Matching information, True / False / Not Given, Summary completion · 13 questions · 20 minutes | “Turn left,” says the friendly voice. On the left, there’s the sea. Three students once trusted the voice, and they weren’t the first to believe a map!
+qtitle Questions 1–4
+ptitle The day the map was wrong
+rub Questions 1–4: the passage has eight paragraphs, A–H. Which paragraph contains the following information? Questions 5–9: TRUE, FALSE or NOT GIVEN? Questions 10–13: complete the summary. Write ONE WORD ONLY from the passage for each answer.
+post When did you last find your way without any help? Could you draw a map of your district from memory?
+pre You’ve got twenty minutes. For matching information, it’s often a good idea to ___. :: do the other questions first and then come back|start with paragraph H|leave it out :: Làm dạng khác trước vì dạng này không theo thứ tự.
+pre “an expression used by people who …” You should look for ___. :: words in quotation marks|a date|a long list :: Tìm chữ trong ngoặc kép.
+pre In a summary, the missing word must fit the grammar and ___. :: be in the passage|have six letters|be a name :: Phải có trong bài.
+---
+P Which paragraph contains the following information? Write the correct letter, A–H.
+M a warning that a result should be read with care :: G :: Chỉ có <b>mười ba người</b> đo lại. {1}
+M how a device works out where it is :: C :: Tính từ tín hiệu của ít nhất <b>bốn vệ tinh</b>. {2}
+M a natural event that may explain an old mistake :: F :: <b>Đá bọt</b> núi lửa trôi trên biển. {3}
+M an expression that is used by people who look after a desert :: B :: Kiểm lâm gọi là <b>“death by GPS”</b>. {4}
+H Questions 5–9
+T The three students were able to drive their car back to the road. :: FALSE :: Họ phải <b>bỏ xe lại</b> và lội bộ vào bờ. {5}
+T The three students had bought a paper map of the island. :: NOT GIVEN :: Bài <b>không nói</b> gì về bản đồ giấy. {6}
+T The scientists on the “Southern Surveyor” had left the harbour only to look for the island. :: FALSE :: Họ đang <b>nghiên cứu đáy biển</b>. {7}
+T Some people had known before 2012 that the island did not exist. :: TRUE :: Người Pháp đã <b>xóa từ 1974</b>. {8}
+T The more the drivers in the study used their devices, the faster their sense of direction got worse. :: TRUE :: Dùng <b>càng nhiều</b> thì giảm càng nhanh. {9}
+H Questions 10–13 · The island that was never there
+P Complete the summary. Write ONE WORD ONLY from the passage.
+N In 1876, Sandy Island was reported by a ship that was hunting [[whales]]. :: Tàu săn <b>whales</b>, cá voi.
+N Mapmakers all over the world then [[copied]] it from each other. :: Họ <b>copied</b>, chép của nhau.
+N In 2012, a group of scientists reached the place and found nothing but deep [[water]]. :: Chỉ có <b>water</b>, nước sâu.
+N The ship’s [[captain]] had been worried that they might hit something in the dark. :: <b>captain</b>, thuyền trưởng, lo đâm phải đảo.
+---
+[A] In March 2012, three students from Tokyo were on holiday in Australia. They wanted to visit North Stradbroke Island, and they had rented a small car with a navigation device. “Turn here,” it said, and they left the road. The gravel became sand, and the sand became mud. What the device had forgotten to mention was that there were about fifteen kilometres of sea between them and the island. The tide was coming in. {{5 They tried to turn round, but the wheels were stuck, so they had to leave the car in the bay and walk back to dry land.}} A few hours later, only the roof could be seen.
+[B] “It told us we could drive down there,” one of them explained. It’s easy to laugh, and the whole world did. But they aren’t alone. {{4 In the deserts of the American West, the rangers of one national park even have an expression for it. They call it “death by GPS”.}} People follow the arrow blindly, onto tracks that nobody has used for forty years, and they end up without water, without petrol and without a signal.
+[C] The odd thing is that the technology itself is hardly ever wrong. {{2 High above us, at a distance of about twenty thousand kilometres, satellites are constantly sending out signals. Your device needs at least four of them. It measures how long each signal has been travelling, and from these tiny differences, it calculates where you are.}} It knows your position better than you do. What it doesn’t know is what’s in front of you. For that, it relies on a map, and every map has been made by human beings.
+[D] Human beings make mistakes, and some of these live for a very long time. Take Sandy Island. {{10 In 1876, a ship that was hunting whales reported a long, sandy island in the sea between Australia and New Caledonia.}} It was put on a map, and then on another. {{11 Mapmakers have always copied from each other}}, because nobody can measure the whole world alone. On some maps, it was about as large as Manhattan. Later, the paper maps were turned into digital ones, and the island moved onto our screens.
+[E] {{7 In November 2012, the Australian ship “Southern Surveyor” was in the area to study the bottom of the sea.}} The scientists on board noticed that the island was on one of their maps, but not on another. So they decided to have a look. {{13 The captain was nervous. It was dark, and he didn’t want to go down in history as the man who had run into an island.}} He needn’t have worried. {{12 They sailed right across it, and there was nothing there but water, more than 1,300 metres of it.}} Four days later, it disappeared from the best-known map on the internet.
+[F] How can you see an island that doesn’t exist? The sailors of 1876 may not have been lying. {{3 When a volcano erupts under the sea, it can produce huge amounts of a light grey stone that floats. From a distance, such a raft of stones looks exactly like a beach.}} What’s more embarrassing is the second part of the story. {{8 The French, whose charts are used in these waters, had already removed the island in 1974, and some radio amateurs had looked for it in vain in the year 2000.}} They said so, too. Nobody had thought of telling the computers.
+[G] There’s another question that worries scientists. What happens to our own sense of direction if we never use it? In 2020, two researchers in Montreal published a study of fifty drivers. Those who relied most heavily on their devices were worse at remembering a route. Three years later, some of them were tested again. {{9 The more they’d used the technology in the meantime, the more quickly this ability had declined.}} {{1 Only thirteen people took part in the second test, however, so we should be careful with big headlines.}}
+[H] Nobody needs to throw their phone into the sea. But it may help to glance at the whole route before you leave, and to lift your eyes from the screen now and then. A map tells you what somebody else once saw. The window of the car tells you what’s there. And if the two disagree, and the window is full of water, it’s probably best to believe the window.
+@page 123 | Vocabulary + Grammar | Grammar – Two sides in one sentence | much as, for all, given that, however + adjective | “I love you, but you snore.” That’s band 5. “Much as I love you, you snore.” Welcome to band 7!
++ gram Balanced sentences | The light side comes first, and the heavy side comes last. The end of a sentence is its loudest place!
+r although, but nicer | **Much as** + clause · **While** + clause | **Much as** I like my phone, I don’t trust it.
+r a noun is enough | **For all** + noun · **Despite** + noun / -ing | **For all its advantages,** the method has one weak point.
+r no matter how | **However** + adjective / adverb + S + V | **However good** a map is, it can be wrong.
+r because and if | **Given that** + clause · **provided that** + clause | **Given that** the tide was coming in, they had no time.
+Much ___ I enjoy technology, I still prefer books. :: as|like|so :: Much as + mệnh đề: dù rất.
+For [[all]] its faults, the old system worked. (a…) :: For all + danh từ: bất chấp.
+___ that nobody could see the road, the accident was no surprise. :: Given|Despite|For all :: Given that: xét rằng.
+However [[clever]] a machine is, it can’t be kind. (c…) :: However + tính từ + S + V.
+Find the mistake: “For all it is expensive, people buy it.” :: it is expensive|people|For :: For all + danh từ.
+You can borrow my car, ___ that you don’t drive into the sea. :: provided|given|however :: provided that: miễn là.
+Despite [[having]] two maps, we got lost. (have) :: Despite + V-ing.
+Find the mistake: “However the map is good, don’t trust it.” :: the map is good|trust|don’t :: However good the map is.
+Which one puts the stronger side last? :: While it costs a lot, it saves lives.|It saves lives, although it costs a lot. :: Ý mạnh ở cuối câu.
+“Much as I admire him” = “Although I admire him ___” :: a lot|a little|never :: Much as: dù rất nhiều.
+___ hard he tried, the door stayed closed. :: However|Much|Despite :: However + trạng từ.
+[[Given]] that children learn in different ways, one method isn’t enough. (GIVE) :: Given that: vì, xét rằng.
+Find the mistake: “Despite of the rain, we went out.” :: of|rain|went :: despite + danh từ, không có of.
+~For all its advantages, it is not perfect. :: For all + danh từ.
+~However expensive it is, we need it. :: However + tính từ.
+@page write | Writing Task 2 | Writing Task 2 – The end of the scales | Weigh the sides, link the paragraphs and write the conclusion | Both sides are sitting on the scales. Now tell us which one goes down, and why!
++ text
+<div class="pv"><b>📝 The question for this Unit</b><p>In some schools, pupils watch video lessons at home and do their homework in class.</p><p><b>Do the advantages of this method outweigh the disadvantages?</b></p></div>
++ drill
+* Link your paragraphs | **Despite these difficulties, the benefits** … · **These problems are small, however, compared with** … · **What tips the scales is that** … | **Despite these difficulties, the benefits of this method are** considerable. | The first sentence of Body 2 shakes hands with the last sentence of Body 1!
+[[Despite]] these difficulties, the benefits are considerable. (D…) :: Despite + danh từ.
+What does “these difficulties” point to? :: the drawbacks in Body 1|the benefits in Body 2|the title :: Chỉ đoạn trước.
+These problems are small compared ___ the benefits. :: with|as|by :: compared with.
+What [[tips]] the scales is that every pupil gets help. (t…) :: tip the scales: làm nghiêng cán cân.
+Which sentence links the two paragraphs best? :: Serious though these problems are, they can be solved, which is not true of the old method.|Now I will talk about advantages.|Body 2. :: Nhắc lại đoạn trước rồi chuyển.
+Find the mistake: “Despite these difficulties are real, I support it.” :: are real|support|these :: Despite + danh từ.
+Such [[difficulties]] should not be underestimated. (DIFFICULT) :: Such + danh từ số nhiều.
+“The former” and “the latter” help you to ___. :: avoid repeating two nouns|make the essay longer|begin the conclusion :: Tránh lặp hai danh từ.
+In Body 2, “this approach” = ___. :: the method from the title|the tablet|the teacher :: Từ khác cho this method.
+~Despite these difficulties, the benefits are clear. :: Despite + danh từ.
+* Say why one side is heavier | **While the drawbacks are** temporary**, the benefits are** lasting · **The former can be** solved**, whereas the latter** … · **affect a few / affect everybody** | **While the drawbacks are** mostly technical and temporary**, the benefits** last for a lifetime. | This sentence is the heart of the essay. Most students forget it!
+While the drawbacks are temporary, the benefits are ___. :: lasting|last|lately :: lasting: lâu dài.
+The [[former]] can be solved with money, whereas the latter cannot be bought. (f…) :: the former: cái trước.
+The disadvantages affect a few pupils, ___ the advantages affect everybody. :: whereas|despite|given :: whereas: trong khi.
+Which sentence really weighs the two sides? :: A missing tablet can be replaced, but a lost year cannot.|There are two sides.|I like tablets. :: So độ nặng nhẹ.
+Find the mistake: “The benefits are more heavier than the drawbacks.” :: more heavier|benefits|drawbacks :: heavier.
+The long-term benefits far [[outweigh]] the initial costs. (o…) :: outweigh.
+For [[all]] its weaknesses, the method puts the pupil at the centre. (a…) :: For all + danh từ.
+“mostly technical and temporary” means that the problems ___. :: will go away|are terrible|are new :: temporary: tạm thời.
+Given [[that]] most problems can be solved, I support the idea. (t…) :: Given that.
+~The benefits far outweigh the drawbacks. :: far outweigh: hơn hẳn.
+* The conclusion | **In conclusion, for all** its drawbacks**,** … · **On balance, I am convinced that** … · **provided that** … · what should happen now | **In conclusion, although** the method demands a lot from schools and families**, I am convinced that** its benefits far outweigh its drawbacks, **provided that** nobody is left without help. | Two sentences: the decision, and one wish for the future. No new ideas!
+What does NOT belong in the conclusion? :: a new argument|your decision|a short wish :: Không thêm ý mới.
+In conclusion, I am [[convinced]] that the benefits are greater. (CONVINCE) :: be convinced that.
+The conclusion must say the same as ___. :: the introduction|the question|Body 1 :: Ý kiến thống nhất.
+Governments should [[ensure]] that every child has the equipment. (SURE) :: ensure that: bảo đảm.
+Find the mistake: “In conclusion, I am agree with this method.” :: am agree|conclusion|with :: I agree.
+Which last sentence is the best? :: Schools should try it, step by step, and with enough support.|That’s all.|Thank you for reading. :: Một đề xuất ngắn.
+Much [[as]] I value tradition, I believe that it is time for a change. (a…) :: Much as.
+The conclusion should be ___ the introduction. :: about as long as|three times as long as|longer than Body 2 plus :: Dài bằng mở bài.
+It is worth ___ this method in every school. :: trying|try|to try :: be worth + V-ing.
+~On balance, I am convinced that it is worth trying. :: be worth + V-ing.
+* MIX
+Which essay plan is balanced AND clear? :: light side + answer → heavy side → decision|heavy side → heavy side → “it depends”|only one side :: Công bằng nhưng rõ.
+The main point of Body 2 is often ___ in one sentence at the end. :: summed up|summed off|added out :: sum up: tóm lại.
+[[However]] modern the equipment is, pupils need a good teacher. (H…) :: However + tính từ.
+Find the mistake: “The advantages are outweighed the disadvantages.” :: are outweighed|advantages|The :: outweigh, chủ động.
+These arguments [[clearly]] show that the method works. (CLEAR) :: Bổ nghĩa cho show cần trạng từ.
+A reader should be able to follow your essay by reading only ___. :: the first sentence of each paragraph|the long words|the title :: Câu chủ đề dẫn đường.
+The cost of a tablet is lower than [[that]] of ten printed books. (that / those) :: that of.
+The two paragraphs aren’t linked. Add: “[[Despite]] these drawbacks, …” (D…) :: Despite + danh từ.
+What tips the scales ___ the help that everybody receives. :: is|are|being :: What … is.
+Is “on balance” the same as “in balance”? :: No. “On balance” means “after thinking about both sides”.|Yes, always.|Both are wrong. :: on balance: cân nhắc mọi mặt.
+~For all its drawbacks, the method deserves a chance. :: For all + danh từ.
+~These problems can be solved, provided that we try. :: provided that.
++ write Step 4 | Link, weigh and finish | 120
+<p>In some schools, pupils watch video lessons at home and do their homework in class. Do the advantages of this method outweigh the disadvantages?</p><p>Write the sentences that are still missing. Then copy the whole essay into your notebook in the right order: introduction, Body 1, Body 2, conclusion.</p>
+STEP The link at the beginning of Body 2 | **Despite these difficulties,** … | 25
+STEP The sentences that weigh the two sides | **While the drawbacks are** … **, the benefits** … **The former** … **, whereas the latter** … | 45
+STEP Conclusion | **In conclusion, for all** … **, I am convinced that** … **provided that** … | 50
+CHECK A link between the paragraphs | A reason why one side is heavier | The same decision as in the introduction | No new argument at the end
+MODEL
+Despite these difficulties, which should not be underestimated, the benefits of this approach are considerable, and they affect every single pupil in the class.
+While the drawbacks are mostly technical and temporary, the benefits are lasting. The former can be solved with a few tablets and a quiet room, whereas the latter, such as the courage to ask a question or the joy of solving a problem together, cannot be bought.
+In conclusion, for all its weaknesses, I am convinced that the advantages of this method far outweigh its disadvantages, provided that nobody is left alone with a slow connection. Schools should introduce it step by step, and they should give their teachers enough time to prepare good lessons.
+@page speak | Speaking Part 2 and 3 | Speaking – We’re not lost, we’re exploring | Intonation in a discussion, one full card and one big question | “It’s a good map …” If your voice goes up at the end, everybody is waiting for the “but”!
++ pron Your voice shows the two sides | On the first side, your voice goes down and then up a little: there’s more to come. On the second side, it falls: that’s your point. | Use your hand like a bird. It dips and rises on the first half, and it lands on the second.
+It’s **cheap** ↗, but it’s not very **good** ↘.
+Much as I **like** it ↗, I don’t **trust** it ↘.
+On the **one** hand, it saves **time** ↗. On the **other** hand, we stop **thinking** ↘.
+**Some** people would agree ↗. **I** wouldn’t ↘.
+It **may** be true ↗, but I’ve never **seen** it ↘.
++ cue Describe a time when you got lost
+P where you were :: It was in the old part of Lisbon,| where the streets look like spaghetti. // It happened in a forest| that I’d known since I was a child.
+P how you got lost :: I was so sure of the way| that I didn’t even glance at the map. // My phone lost its signal,| and I realised that I’d been following it blindly.
+P what you did to find your way :: I asked an old man on a balcony,| and he drew me a map on a paper bag. // I decided to walk downhill,| because every town has a river at the bottom.
+L explain how you felt about the experience
+A At first, I was rather embarrassed. // For the first ten minutes, I was close to panic.
+I But once I’d accepted that I was lost,| I began to look around. // And then something changed. I wasn’t in a hurry any more.
+M Much as I like my phone,| it had never shown me a street like that. // I think we miss a lot| when we always know where we’re going.
+E I ended up in a tiny bakery| with the best cake of the whole trip. // I’ve never been able to find it again.
+S **It was in** the old part of Lisbon, where the streets look like spaghetti that somebody has dropped. I was nineteen, I was alone, and I wanted to get back to my hotel. I was so sure of the way that I didn’t even glance at the map.
+After half an hour, I passed a blue door with a cat in front of it. After an hour, I passed the same cat. I took out my phone, but there was no signal between those high walls. **To be honest, I was close to panic.**
+In the end, I asked an old man who was standing on a balcony. He couldn’t speak English, and my Portuguese is limited to “thank you”. So he went inside, and he came back with a paper bag on a string. **He’d drawn me a map on it.** There was a church, a tree and, believe it or not, the cat.
+**Much as I like my phone, it has never shown me a street like that.** I found a tiny bakery on the way, with the best cake of the whole trip, and I’ve never been able to find it again. I got back to the hotel three hours late. I think we miss a lot when we always know where we’re going. I’ve still got the paper bag.
++ aime Part 3: Learning with machines
+Q Do people rely on their phones too much?
+A On balance, I’d say that they do,| but I don’t think it’s the phone’s fault. // Much as I hate to admit it, yes, and I’m no exception.
+I It’s so convenient| that we stop using our own heads. // If you never practise something, you lose it.
+M That said, I wouldn’t want to go back. // For me, it’s a question of using it on purpose, and not out of habit.
+E Ask anybody for the phone number of their best friend. // Twenty years ago, everybody knew ten numbers by heart.| I don’t even know my own.
+S **Much as I hate to admit it,** yes, and I’m no exception. **It’s so convenient that** we stop using our own heads, and if you never practise something, you lose it. Twenty years ago, everybody knew ten phone numbers by heart. I don’t even know my own. **That said, I wouldn’t want to go back.** For me, it’s a question of using it on purpose, and not out of habit.
+@hw
+@page spell | Vocabulary | Vocabulary review – Turn left at the pig | 8 new words and 4 words from before | The Novaks have a new navigation system. It’s polite, it’s patient, and it has never been outside!
++ cloze Part A | Complete the text
+Mr Novak was very proud of his new navigation system. “We can [[rely]] on it completely,” he said. “It talks to a [[satellite]] in space.” Mrs Novak only [[glanced]] at the little arrow and put a paper map into her bag.
+“Turn left,” said the voice, and Mr Novak did. The road became a path, and the path became a field. “You can’t follow it [[blindly]],” said his wife. “Its maps might be [[outdated]].” But he wanted to give the machine a chance. “Turn left at the pig,” said the voice. That was strange, because there really was a pig.
+Then they lost the [[signal]]. Mr Novak got out. There was grass in front of him, and there was grass behind him, and he felt completely [[disorientated]]. “This is starting to [[undermine]] my confidence,” he admitted. Was it only a small [[glitch]], or did the thing have a serious [[flaw]]?
+Mrs Novak opened the window. “Excuse me,” she called to a farmer. “Is there a more [[user-friendly]] way out of this field?” He laughed until he had to hold on to the pig. “You’re the fourth car today,” he said. “I’ve started selling soup.”
+It was very good soup. And since then, Mrs Novak’s paper map has been the only [[viable]] system in the family.
++ set Part B | Choose or write
+A quick look is a [[glance]]. (g…) :: glance: cái liếc nhìn.
+There’s no ___ in this valley. You can’t phone anybody. :: signal|satellite|sign :: sóng điện thoại.
+Information that is no longer correct is ___. :: outdated|upgraded|viable :: lỗi thời.
+Never trust a stranger [[blindly]]. (BLIND) :: Bổ nghĩa cho trust cần trạng từ.
+You can rely ___ me. I’ll be there. :: on|at|to :: rely on.
+His jokes [[undermined]] the teacher’s authority. (undermine) :: làm suy yếu, quá khứ.
+Without the sun or a map, you quickly become ___. :: disorientated|personalised|outdated :: mất phương hướng.
+We got on the wrong train and [[ended]] up in a village with no hotel. (end) :: end up: rốt cuộc lại ở.
+___ all its faults, I love this old car. :: For|Much|Given :: For all + danh từ.
+Much [[as]] I love the sea, I’d never live on a boat. (a…) :: Much as.
+~We rely heavily on this kind of technology. :: rely heavily on.
+~At first glance, the two islands look the same. :: at first glance.
+@partc
+This bus is old, but it’s the most [[reliable]] of them all. (RELY) :: Sau the most cần tính từ: đuôi <b>-able</b>.
+He [[glanced]] at his watch and ran out of the room. (GLANCE) :: Quá khứ, song song với ran: đuôi <b>-ed</b>.
+I lose all sense of [[orientation]] in big car parks. (ORIENTATE) :: Sau of cần danh từ: đuôi <b>-ion</b>.
+There’s a [[blind]] man in our choir who knows every song by heart. (BLINDLY) :: Trước danh từ man cần tính từ.
+They question the [[reliability]] of the old figures. (RELY) :: Sau the cần danh từ: đuôi <b>-ability</b>.
+The country wants to ___ its own satellite next year. :: launch|throw|send of|start up :: <b>launch a satellite</b>: phóng vệ tinh.
+The phone’s useless here. The signal’s too ___. :: weak|thin|narrow|poorly :: <b>a weak signal</b>.
+One bad mark shouldn’t undermine your ___. :: confidence|signal|glance|proportion :: <b>undermine somebody’s confidence</b>.
+This book is full of ___ information about the town. :: outdated|outgrown|disorientated|overtime :: <b>outdated information</b>.
+They rely ___ on tourists in the summer. :: heavily|strongly of|widely|closely :: <b>rely heavily on</b>.
+@page write | Writing | Writing – Lost without a phone? The whole essay | Link, weigh and finish | Your introduction and your two bodies are ready. Put the last stones into the wall!
++ set Step 1 | Repair before you build | 🔧 Each of these sentences comes from a student’s essay.
+“Despite these problems are real, phones are useful.” ___ :: Despite these problems, phones are useful.|Despite of these problems, phones are useful.|These problems despite, phones are useful. :: Despite + danh từ.
+“The benefits are more bigger.” ___ :: The benefits are greater.|The benefits are more great.|The benefits are the bigger than. :: So sánh hơn: greater.
+Which sentence really weighs the two sides? :: A forgotten skill can be learned again, but a lost life cannot be brought back.|There are good and bad sides.|Phones are popular. :: So độ nặng.
+The former is a matter of comfort, [[whereas]] the latter is a matter of safety. (w…) :: whereas: trong khi.
+“In conclusion, another advantage is the price.” What’s wrong? :: There’s a new argument in the conclusion.|The price is too high.|Nothing. :: Không thêm ý mới ở kết bài.
+For [[all]] its weaknesses, this technology saves lives. (a…) :: For all + danh từ.
+“I am agree that …” ___ :: I agree that …|I am agreeing that …|I agreed to that … :: agree là động từ.
+Given [[that]] batteries can die, a paper map is still useful. (t…) :: Given that.
+However [[good]] the system is, drivers must keep their eyes on the road. (g…) :: However + tính từ + S + V.
+“it is worth to learn” ___ :: it is worth learning|it is worth learn|it worths to learn :: be worth + V-ing.
+~The benefits far outweigh the drawbacks. :: far outweigh.
+~Despite these difficulties, the benefits are considerable. :: Despite + danh từ.
++ write Step 2 | Link, weigh and finish | 120
+<p>More and more people rely on their phones to find their way. Do the advantages of this development outweigh the disadvantages?</p><p>Write the sentences that are still missing. Then copy the whole essay in the right order.</p>
+STEP The link at the beginning of Body 2 | **Despite these difficulties,** … | 25
+STEP The sentences that weigh the two sides | **While the drawbacks** … **, the benefits** … **The former** … **, whereas the latter** … | 45
+STEP Conclusion | **In conclusion, for all** … **, I am convinced that** … **provided that** … | 50
+CHECK A link between the paragraphs | A reason why one side is heavier | The same decision as in the introduction | No new argument at the end
+MODEL
+Despite these difficulties, which are mainly a matter of habit, the benefits of this development are considerable, and some of them are even vital.
+While the drawbacks can be avoided by anybody who looks up from the screen now and then, the benefits cannot be replaced. The former concern our memory and our comfort, whereas the latter may decide whether an ambulance arrives in time.
+In conclusion, for all its weaknesses, I am convinced that the advantages of this technology far outweigh its disadvantages, provided that we do not follow it blindly. Children should still learn to read a map at school, so that they can find their way home when the battery is empty.
+@dict The voice in the car
+Woman: Turn [[right]]. // Man: There’s a river on the right.
+Woman: Turn right [[now]]. // Man: No! I can’t swim.
+Woman: You’ve [[missed]] your turn. // Man: I know. I’m still dry.
+Woman: Go back to the [[bridge]]. // Man: Which bridge?
+Woman: The [[old]] bridge. // Man: There’s no bridge. Only a duck.
+Woman: Follow the [[duck]]. // Man: Are you serious?
+Woman: It’s the [[shortest]] way. // Man: The duck’s swimming!
+Woman: You have [[reached]] the river. // Man: I told you so!
+Woman: Would you like to [[rate]] your trip? // Man: No. I’d like a boat.
+Woman: Your boat arrives in [[five]] minutes. // Man: Oh. Thank you!
+@listen Extra practice | Extra listening – The town on the corner | Listening Part 4 · Note completion · 10 questions | It had a name, it was on the map, and nobody had ever lived there. Then, one day, it turned up on somebody else’s map, too! Part 4: listen once, as in the test!
+rub Questions 1–10: complete the notes. Write ONE WORD ONLY for each answer.
+post Would you visit a town that doesn’t exist? What would you put there?
+pre The notes say, “Rival companies saved money by ___ maps”. What kind of word is missing? :: an -ing form|an adjective|a name :: Sau by cần V-ing.
+pre “The name was made from the ___ of two men.” Which answer is possible? :: a plural noun|a verb|a year :: Sau the cần danh từ.
+pre In a story with a surprise, the speaker often says what people believed first, and then ___. :: what really happened|the same thing again|nothing :: Nghe phần đính chính.
+---
+H The trap
+N Rival companies saved money by [[copying]] maps :: Các hãng khác <b>copying</b>, chép bản đồ.
+N Agloe was placed where two [[dirt]] roads met :: Nơi hai con đường <b>dirt</b>, đường đất, gặp nhau.
+N The name was made from the [[initials]] of two men :: Ghép từ <b>initials</b>, chữ cái đầu của tên.
+N The maps were given away for free at [[petrol]] stations :: Phát miễn phí ở trạm <b>petrol</b>, xăng.
+H The surprise
+N Years later, Agloe appeared on the map of a big [[competitor]] :: Hiện trên bản đồ của một <b>competitor</b>, đối thủ.
+N The other company said that there was a [[store]] of that name :: Họ nói ở đó có một <b>store</b>, cửa hàng.
+N Its owner was said to have found the name on a [[map]] :: Chủ tiệm được cho là lấy tên từ <b>map</b>.
+N However, old [[neighbours|neighbors]] do not remember any such place :: <b>neighbours</b>, hàng xóm, không nhớ có tiệm nào.
+H Later
+N Agloe became famous because of a [[novel]] for young people :: Nổi tiếng nhờ một cuốn <b>novel</b>, tiểu thuyết.
+N In a list from 2014, the name has the note “not [[official]]” :: Ghi chú là không <b>official</b>, chính thức.
+---
+Professor: Good morning. Last week, we talked about an island that was on the map by mistake. Today, I’d like to tell you about a town that was on the map on purpose, although it had never existed. Its name is Agloe. It’s spelled A, G, L, O, E, and it’s in the state of New York. Or rather, it isn’t.
+Professor: Let’s go back to the 1920s. More and more Americans had a car, and they needed maps. Now, making a good map was extremely expensive. You had to send people out to drive along every road. Stealing a good map, on the other hand, was very cheap. Rival companies simply saved money by copying. And how can you prove that? If two maps are both correct, they look the same.
+Professor: So mapmakers set little traps. They added a tiny mistake, a bend in a river, perhaps, or a street with a funny name. If the same mistake turned up on somebody else’s map, they’d caught the thief.
+Professor: In this case, the trap was a whole town. It was placed in the mountains, a few hours from New York City, at a crossing of two dirt roads. There was nothing there, no house and no barn, so nobody would complain.
+Professor: And where did they get the name from? It sounds Scottish, doesn’t it? In fact, the head of the company and his assistant had taken their initials, Otto G. Lindberg and Ernest Alpers, and mixed them up like the letters in a game.
+Professor: You couldn’t buy these maps in a bookshop, by the way. They were printed for an oil company, and drivers were given them for nothing at petrol stations. So thousands of people had a town called Agloe in their car.
+Professor: Then, some years later, it happened. Agloe appeared on a map by a big competitor, one of the most famous names in the business. “Got you!” said the first company, and they were already talking to their lawyers.
+Professor: But the competitor wasn’t worried at all. “We didn’t steal anything,” they said. “Our people looked at the records of the district. There’s a store there, and it’s called the Agloe General Store. And if there’s a store in a place called Agloe, then there is an Agloe.”
+Professor: How was that possible? The story goes that somebody had built a little shop at that crossing and was looking for a good name for it. So he looked at his map. And there it was! An invented town had become a real one, because somebody had believed the map.
+Professor: It’s a wonderful story, and I’ve told it at many dinner parties. But now I have to be a good scientist and spoil it a little. When people went there and asked the oldest neighbours, they shook their heads. They’d lived there all their lives, and they’d never seen a store at that corner. So was there one, or wasn’t there? We can’t be sure.
+Professor: In the 1990s, Agloe was finally taken off the maps. That might have been the end of it. But in 2008, an American writer used it in a novel for young people. A girl disappears, and the boy who loves her finds her in, of all places, Agloe. The book became a bestseller, and later a film, and suddenly, people wanted to go there.
+Professor: And so, in 2014, a government office added Agloe to its list of place names. In brackets, it says “not official”. I like that very much. A town that began as a lie is now officially not official. So next time you look at a map, remember that somebody made it, and that this somebody may have had a sense of humour.

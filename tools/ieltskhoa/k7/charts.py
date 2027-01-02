@@ -12,10 +12,11 @@ CHARTS = {
  'sand': W('The village of Fenwick, 1650 to today', ('🏘️', '1650: 300 people live in a village near the sea'), ('🪓', 'they cut down the trees on the dunes for firewood'), ('💨', 'the wind blows the loose sand inland'), ('🏚️', 'storms bury the houses up to the roof'), ('🚶', 'the last families leave'), ('🌾', 'grass grows over the sand, and the village is forgotten'), ('🌊', '1990: a storm carries the sand away'), ('🏛️', 'archaeologists uncover the walls and open a small museum')),
  'wreck': W('How a ship came to lie under a car park', ('⛵', '1100: a trading ship sinks at the mouth of a river'), ('🌊', 'mud fills the ship and keeps the air out'), ('🧱', '1600: the river becomes narrower, and people build on the new land'), ('🏭', '1850: a factory is built above the ship'), ('🚜', '1975: the factory is pulled down, and a car park takes its place'), ('📡', '2020: a radar picture shows the shape of a ship'), ('⛏️', 'workers open the ground and keep the wood wet'), ('🏛️', 'the ship is dried for 5 years and then shown in a museum')),
 }
-UNITS = {1: (31, 'Stepping back in time')}
-LABEL = {31: 'Task 1 · A diagram in stages'}
+UNITS = {1: (31, 'Stepping back in time'), 6: (32, 'IT society')}
+LABEL = {31: 'Task 1 · A diagram in stages', 32: 'Task 2 · Do the advantages outweigh the disadvantages?'}
 SKIP = set()
 _l = lambda d, n: f'/ielts-listening-dang-{d}/bai-{n}/'
 _r = lambda n: f'/ielts-reading/bai-{n}/'
 _c = lambda s: f'/ielts-cambridge/{s}/'
-EXTRA = {1: [_r(14)], 2: [_r(2)], 3: [_r(42)], 4: [_c('c11t2p1')], 5: [_l(2, 17)]}
+EXTRA = {1: [_r(14)], 2: [_r(2)], 3: [_r(42)], 4: [_c('c11t2p1')], 5: [_l(2, 17)],
+         6: [_r(6)], 7: [_c('c16t4p2')], 8: [_c('c16t4p3')], 9: [_l(2, 18)], 10: [_c('c13t1p1')]}

@@ -1,0 +1,207 @@
+# 6 | The class that went backwards | laptop | Complete 6.5–7.5 SB pages 62, 71 and 117 (Starting off; Key grammar: referencing)
+mins 12 8 25 25 20
+path Unit 31: history and discovery, hypothetical sentences, a diagram in stages | 12 new words · referencing: this, those, the former, doing so · Task 2 “Do the advantages outweigh the disadvantages?”: weigh both sides and plan · Speaking Part 2: what to say when a word is missing | Listening Part 4: the lamp that learned to jump · the advantages paragraph
+book Complete 6.5–7.5 SB page 71 (Key grammar: referencing) · Ask two people over sixty: “Which machine has made your life easier, and which one drives you crazy?” Write down their answers
+app Speaking app: Part 2, A piece of technology that was difficult to use (1 minute to prepare, 2 minutes to speak)
+@flash technology in daily life
+faulty | adjective | not working correctly or not made correctly | bị lỗi, bị hỏng | The doorbell’s faulty. It only rings when nobody’s there. | Machines and how they behave | 🔌 | fault n = lỗi, sự cố · faultless adj = hoàn hảo, không lỗi | a faulty wire = dây điện bị lỗi · faulty goods = hàng lỗi
+glitch | noun | a small problem that stops something from working correctly | trục trặc nhỏ | Because of a glitch, the lift only stops at the roof. | Machines and how they behave | ⚡ | - | a technical glitch = trục trặc kỹ thuật · due to a glitch = do trục trặc
+malfunction | verb | (of a machine) to fail to work correctly | hỏng hóc, chạy sai | The coffee machine malfunctioned, and so did the whole office. | Machines and how they behave | 🚨 | malfunction n = sự cố máy móc · function v, n = hoạt động; chức năng | a malfunctioning alarm = chuông báo bị hỏng · malfunction badly = hỏng nặng
+upgrade | verb | to make something better or more modern | nâng cấp | They upgraded my seat, and now I’m sitting next to the toilet. | Machines and how they behave | ⬆️ | upgrade n = bản nâng cấp | upgrade a system = nâng cấp hệ thống · upgrade to a new model = nâng lên đời mới
+automate | verb | to use machines so that people no longer have to do a job | tự động hóa | They’ve automated the factory, except for the tea break. | Machines and how they behave | 🤖 | automation n = sự tự động hóa · automatic adj = tự động | automate a process = tự động hóa quy trình · fully automated = tự động hoàn toàn
+obsolete | adjective | no longer used because something newer exists | lỗi thời | My phone was obsolete before I’d found the switch. | Old or new? | 📼 | - | become obsolete = trở nên lỗi thời · make something obsolete = khiến cái gì lỗi thời
+cutting-edge | adjective | using the newest ideas and methods | tiên tiến nhất | It’s a cutting-edge fridge. It laughs at your diet. | Old or new? | 🚀 | - | cutting-edge technology = công nghệ tiên tiến nhất · cutting-edge research = nghiên cứu mũi nhọn
+sophisticated | adjective | (of a machine or a system) clever and complicated | tinh vi, phức tạp | It’s such a sophisticated alarm that nobody can switch it off. | Old or new? | 🧠 | sophistication n = sự tinh vi | a sophisticated system = hệ thống tinh vi · highly sophisticated = cực kỳ tinh vi
+user-friendly | adjective | easy to use or to understand | dễ dùng | The new machine is very user-friendly. It says “sorry” every time. | Easy or difficult? | 🙂 | - | a user-friendly website = trang web dễ dùng
+intuitive | adjective | easy to use because you can feel what to do | trực quan, dùng được theo cảm tính | A door should be intuitive. Ours has instructions. | Easy or difficult? | 👆 | intuition n = trực giác · intuitively adv = theo trực giác | an intuitive design = thiết kế trực quan
+seamless | adjective | going from one part to the next without any problem or break | liền mạch, trơn tru | The change was seamless. Only the cat noticed the new baby. | Easy or difficult? | 🪡 | seamlessly adv = một cách liền mạch | a seamless change = sự chuyển đổi trơn tru · work seamlessly = hoạt động trơn tru
+reliance | noun | the state of needing somebody or something | sự phụ thuộc, sự trông cậy | My reliance on sticky notes has turned the door yellow. | Easy or difficult? | 🪢 | rely on v = dựa vào · reliable adj = đáng tin cậy · reliant adj = phụ thuộc | reliance on technology = sự phụ thuộc vào công nghệ · reduce our reliance on = giảm phụ thuộc vào
+@use back up | to make a copy of something, in case you lose it | She backs up her photos twice a day, and she’s never looked at one. | sao lưu
+Our growing reliance ___ machines worries my grandfather. :: on|of|to|from :: <b>reliance on</b>: sự phụ thuộc vào.
+Typewriters have ___ obsolete, but my aunt still loves hers. :: become|made|gone|turned to :: <b>become obsolete</b>: trở nên lỗi thời.
+The concert started late due to a technical ___. :: glitch|malfunctioning|upgrade|reliance :: <b>a technical glitch</b>.
+I should have backed ___ my essay. Now it’s gone. :: up|off|on|over :: Phrasal verb <b>back up</b>: sao lưu.
+It’s one of the most ___ sophisticated systems in the world. :: highly|heavily|deeply|strongly :: <b>highly sophisticated</b>: cực kỳ tinh vi.
+Most of the work in this factory has been ___. :: automated|automatic|automation|automate :: Bị động: has been + <b>V3</b>.
+The two programs work together [[seamlessly]]. (SEAMLESS) :: Bổ nghĩa cho work cần trạng từ.
+Is this lift [[reliable]], or should we take the stairs? (RELY) :: Sau is cần tính từ: đuôi <b>-able</b>.
+The [[automation]] of the office has changed everybody’s job. (AUTOMATE) :: Sau The cần danh từ: đuôi <b>-tion</b>.
+I used the menu quite [[intuitively]], without any help. (INTUITION) :: Bổ nghĩa cho used cần trạng từ.
+@page 123 | Vocabulary + Grammar | Grammar – Words that point | this, those, the former, doing so, one | “I saw my boss with a goose. She was angry.” Who was angry, the boss or the goose? Point carefully!
++ gram Referencing | Good writers don’t repeat nouns, they point at them. But you should always be able to answer the question, “What does it point to?”
+r a whole idea | **This** + verb · **This** + summary noun (change, trend, problem) | Pupils watch the lesson at home. **This change** saves time.
+r the same kind | **that of** / **those of** · **one** / **ones** | My results are better than **those of** my brother.
+r two things | **the former** … **the latter** · **the first** … **the other** | We have books and tablets. **The former** never need a battery.
+r an action | **do so** · **doing so** · **such** + noun | Some people still pay in cash, but fewer and fewer **do so**.
+Many pupils copy their homework. ___ has always existed. :: This problem|These|It problem :: This + danh từ tóm ý.
+The price of a tablet is higher than [[that]] of a book. (that / those) :: Thay cho the price, số ít: that of.
+Online courses are cheaper than ___ at a university. :: those|that|them :: Thay cho courses, số nhiều: those.
+We offer tea and coffee. The former is free, and the [[latter]] costs two euros. (l…) :: the former: cái trước, the latter: cái sau.
+You may bring your own computer, but you don’t have to [[do]] so. (do) :: have to do so.
+Some schools have banned phones. By ___ so, they hope to improve the results. :: doing|do|making :: By + V-ing: by doing so.
+Find the mistake: “I like my old phone more than the new.” :: the new|more|old :: the new one: thay cho phone đếm được.
+Many shops have closed. ___ is hardly surprising. :: This|These|The former :: This thay cho cả câu trước.
+Teachers who record lessons are often younger than [[those]] who don’t. :: those who: những người mà.
+Find the mistake: “The screens of these phones are larger than that of the old ones.” :: that|ones|these :: screens số nhiều: those of.
+Cyberbullying and cheating: ___ problems need a clear answer. :: such|so|this :: such + danh từ số nhiều.
+The teacher talked to the girl because she was tired. What’s the problem? :: We don’t know who was tired.|“Tired” is wrong.|There is no verb. :: she chỉ ai cũng được: không rõ.
+I need a new bag. This [[one]] is too small. (o…) :: this one: thay cho bag.
+~This development has both benefits and drawbacks. :: This + danh từ tóm ý.
+~Those who can afford it should pay more. :: Those who + V.
+@page idea | Writing Task 2 | Writing Task 2 – Put it on the scales | “Do the advantages outweigh the disadvantages?”: read, weigh, plan | You know this question. But today, we don’t count the points. We weigh them!
++ text
+<div class="pv"><b>📝 The question for this Unit</b><p>In some schools, pupils watch video lessons at home and do their homework in class.</p><p><b>Do the advantages of this method outweigh the disadvantages?</b></p></div>
++ drill
+* Weigh, don’t count | **How many** people does it affect? · **How long** does it last? · **Can it be repaired?** | A slow internet connection **can be repaired**. A child who never gets any help **can’t wait**. | One heavy point can beat three light ones!
+Which question helps you to weigh a point? :: Can the problem be solved?|Is it a long word?|Do I like it? :: Giải quyết được thì nhẹ hơn.
+“Some pupils have no internet at home.” How can this point become lighter? :: The school lends them a tablet with the videos.|We don’t mention it.|We write it twice. :: Có cách khắc phục.
+Three small drawbacks can still be ___ than one big benefit. :: lighter|more light|the lightest :: So sánh hơn: lighter.
+Which point is the heaviest? :: Every pupil gets help at the moment when it’s needed.|The videos have music.|The teacher saves chalk. :: Tác động tới việc học của mọi học sinh.
+To “outweigh” means to be more [[important]] than something. (IMPORTANCE) :: outweigh: nặng hơn, quan trọng hơn.
+The question asks about “this method”. What does it point to? :: video lessons at home and homework in class|all schools|technology in general :: Chỉ phương pháp trong câu trước.
+Find the mistake: “The advantages are outweighing than the disadvantages.” :: are outweighing than|advantages|The :: outweigh + tân ngữ.
+How many points do you need for each side? :: one or two that you can explain|at least six|none for the weak side :: Ít mà giải thích kỹ.
+“There are good and bad sides” is not an answer because you haven’t ___. :: decided which side is heavier|used a comma|counted to ten :: Phải quyết định.
+~On balance, the benefits outweigh the drawbacks. :: On balance: cân nhắc mọi mặt.
+* One side is stronger | The stronger side gets **Body 2** and **two ideas** · The weaker side gets **Body 1** and **one answer** | Body 1: some homes have no internet, **but this can be solved**. Body 2: pupils get help **when they need it**. | The last thing that the examiner reads stays in the mind!
+Where do you put the stronger side? :: in Body 2|in Body 1|in the title :: Phần mạnh để sau.
+You believe that the advantages are stronger. What is Body 1 about? :: the disadvantages|the advantages|your hobbies :: Phần yếu hơn trước.
+At the end of Body 1, you show that the drawback can be [[solved]]. (SOLUTION) :: can be + V3.
+Which sentence makes a drawback lighter? :: However, this is a problem of the first few weeks.|This will destroy every school.|This is the end. :: Chỉ là tạm thời.
+Which one gives both sides the same weight? It’s a weak plan! :: Body 1: 2 good points. Body 2: 2 bad points. Conclusion: “It depends.”|Body 1: 1 drawback + answer. Body 2: 2 benefits.|Body 1: 1 benefit. Body 2: 2 heavy drawbacks. :: Không có bên nào nặng hơn.
+Your position must be the same in the introduction and in the [[conclusion]]. (CONCLUDE) :: Ý kiến phải thống nhất.
+“The teacher has to work more” is a drawback for ___. :: teachers|parents only|nobody :: Nghĩ tới từng nhóm người.
+A good plan takes about ___ of your forty minutes. :: five|thirty|zero :: Khoảng năm phút.
+~This drawback can easily be overcome. :: can be overcome: khắc phục được.
+~The stronger side goes into the second body paragraph. :: Bố cục của mình.
+* Groups of people | **For pupils,** … · **For teachers,** … · **For parents,** … | **For shy pupils,** it’s easier to ask a question in a small group than in front of thirty people. | No ideas? Walk through the school gate in your mind and ask everybody whom you meet!
+A pupil was ill for a week. What’s the advantage for him? :: He can watch the missed lessons.|He needn’t learn anything.|He gets a new teacher. :: Xem lại bài đã lỡ.
+A video can be [[paused]] as often as you like. (PAUSE) :: can be + V3.
+For teachers, the method means ___ work at first. :: more|many|a few :: work không đếm được.
+Which drawback is about health? :: Children spend even more time in front of a screen.|The school needs money.|Videos can be boring. :: Thời gian nhìn màn hình.
+Which drawback is about fairness? :: Not every family has a quiet room and fast internet.|Some teachers are shy.|The videos are short. :: Công bằng giữa các gia đình.
+In class, pupils solve the difficult tasks [[together]], instead of alone at the kitchen table. (TOGETHERNESS) :: together: cùng nhau.
+Parents no longer have to ___ with the maths homework. :: help|helping|be helped :: have to + V.
+Find the mistake: “For the teachers, they can see who needs help.” :: they|who|help :: Lặp chủ ngữ: For teachers, it is easier to see …
+~For shy pupils, this method is ideal. :: For + nhóm người.
+~A video never loses its patience. :: lose patience: mất kiên nhẫn.
+* MIX
+Schools have tried this method for years. [[This]] gives us some experience to look at. (T…) :: This thay cho cả câu.
+Which position is clear? :: I believe that the benefits clearly outweigh the drawbacks.|It is an interesting question.|Many people have opinions. :: Nói rõ bên nào nặng hơn.
+The results of this class are better than ___ of the others. :: those|that|them :: those of: số nhiều.
+Find the mistake: “The disadvantages of this method is small.” :: is|method|small :: Chủ ngữ disadvantages: are.
+A point that affects every pupil every day is ___ than one that affects a few for a week. :: heavier|lighter|shorter :: Nặng hơn.
+By [[watching]] the explanation at home, pupils save time for practice. (watch) :: By + V-ing.
+“Children can watch TV at school.” Why is this a bad point? :: It isn’t what the question says.|It’s too long.|It’s about children. :: Hiểu sai đề.
+The weaker side deserves a fair paragraph, ___ it shouldn’t win. :: but|because|so that :: Công bằng nhưng không thắng.
+Which example is the best? :: In one American school, two chemistry teachers began to film their lessons for pupils who were ill.|Some people do this.|My friend knows a school. :: Cụ thể: ai, ở đâu, làm gì.
+This is a drawback that time and money can [[solve]]. (SOLUTION) :: can + V.
+~The advantages of this method outweigh the disadvantages. :: outweigh.
+~This problem can be solved by lending out tablets. :: by + V-ing.
++ write Step 3 | Write your plan in full sentences | 110
+<p>In some schools, pupils watch video lessons at home and do their homework in class. Do the advantages of this method outweigh the disadvantages?</p><p>Write your plan: one drawback with an answer, two benefits and your decision.</p>
+STEP The weaker side | **Admittedly,** … · **However, this can be solved by** … | 40
+STEP The stronger side | **For pupils,** … · **For teachers,** … | 45
+STEP My decision | **On balance, I believe that** … **outweigh** … | 25
+CHECK One drawback with an answer | Two benefits for two groups of people | “This” or “those” at least twice | A clear decision
+MODEL
+Admittedly, not every family has fast internet and a quiet room. However, this can be solved by lending out tablets and by opening a classroom in the afternoon for those who cannot work at home.
+For pupils, the main benefit is that they get help at the moment when they need it, because the difficult part now takes place in class. For teachers, it is easier to see who has understood the lesson and who has not. Such information used to come weeks later, in the form of a bad mark.
+On balance, I believe that the advantages outweigh the disadvantages, since the drawbacks can be solved with a little money and good planning.
+@page speak | Speaking Part 2 | Speaking Part 2 – The thing for the thing | What to say when the word is missing | “Could you pass me the … the … the thing that eats the dust?” Perfect! That’s exactly how you do it!
++ ways
+o You don’t know the word “charger”.
+Say what it’s for :: It’s a sort of cable that you [[use]] to give your phone new energy. (u…) :: use to + V: dùng để.
+Say when you need it :: It’s the thing [[that]] you always forget in hotel rooms. (t…) :: the thing that.
+o You don’t know the word “keyboard”.
+Say what it looks like :: It looks a bit [[like]] a flat piano, but with letters on it. (l…) :: look like: trông giống.
+Say what it’s part of :: It’s the [[part]] of the computer that you write on. (p…) :: the part of.
+o You don’t know the word “drill”.
+Say what it does :: It’s a tool for [[making]] holes in the wall, and for waking up the neighbours. (make) :: a tool for + V-ing.
+Be honest about it :: I can’t remember the exact [[word]], but you’d use it to hang up a picture. (w…) :: can’t remember the exact word.
+o You don’t know the word “vacuum cleaner”.
+Compare it :: It’s something like a broom, [[except]] that it’s electric and my dog hates it. (e…) :: except that: chỉ khác là.
+Give the sound :: It makes a terrible [[noise]], and it eats small socks. (n…) :: make a noise.
+o You’ve said the wrong word.
+Correct yourself :: It was in the oven. Or [[rather]], in the microwave. (r…) :: Or rather: nói đúng hơn là.
+Explain what you mean :: What I [[mean]] is that it went round and round, but it stayed cold. (m…) :: What I mean is.
++ cue Describe a piece of technology that you found difficult to use
+P what it was :: It was the new ticket machine at our station. // I’d like to tell you about the thing in our kitchen| that is supposed to make coffee. I can’t remember the exact word for it.
+P when and why you had to use it :: It was on the morning of a very important exam,| and I had seven minutes. // My parents had gone away for the weekend,| and I needed coffee.
+P what was difficult about it :: It was anything but user-friendly. // There were fourteen buttons,| and not one of them said “coffee”.
+L explain how you felt about this experience
+A To be honest, I felt completely helpless. // I was furious,| and it didn’t make things better that the machine kept saying “Welcome”.
+I It made me realise how much we rely on these things. // When everything works, you don’t even notice them.
+M I’m not against technology, far from it. // But a machine should either be intuitive,| or there should be a person next to it.
+E The woman behind me said,| “It likes to be hit on the left.” And she was right!
+S **I’d like to tell you about** the new ticket machine at our station. It was on the morning of a very important exam. I had seven minutes, and that’s usually more than enough.
+**It was anything but user-friendly.** I pressed “English”, and it spoke Dutch to me. It wanted to know my zone, and I had no idea that I had a zone. I put in a coin, and it gave me back a different one, which was nice, but not a ticket. **First I pressed every button, and then I spoke to it politely.** Behind me, there was a long queue, and I could feel all those eyes in my back.
+**To be honest, I felt completely helpless.** I’ve passed exams in physics, and I couldn’t buy a ticket for two euros forty. **What made it worse was that** the machine kept saying, “Welcome, how can I help you?”
+Then the woman behind me said, “It likes to be hit on the left.” She hit it with the thing that you use when it rains, **I can’t remember the word**, and the ticket came out. Umbrella! That’s it. I caught the train, and I passed the exam. **It made me realise** how much we rely on these machines, and how little most of us understand them.
+@hw
+@page spell | Vocabulary | Vocabulary review – The house that knew everything | 12 new words in one story | The newest house in town opens the curtains, cooks the eggs and says good morning. What could possibly go wrong?
++ cloze Part A | Complete the text
+Mr Pym had always been afraid of new things, so his children gave him a whole house full of them. It was the most [[sophisticated]] house in the country. Every lamp, every door and every spoon could think for itself. “It’s really [[user-friendly]],” said his daughter. “You don’t need any instructions, because it’s all completely [[intuitive]].”
+For a month, life was wonderful. The house had [[automated]] everything that he didn’t like: the washing, the cooking and the phone calls from his sister. The change from his old life was so [[seamless]] that he hardly noticed how his [[reliance]] on the house was growing.
+Then somebody decided to [[upgrade]] the system at two in the morning. At first, it was only a small [[glitch]]. The toaster sang. Perhaps a wire was [[faulty]]. But by breakfast, the whole house had begun to [[malfunction]]. The bath was full of coffee. The front door asked him for his mother’s favourite colour, and it didn’t like the answer.
+“Your model is now [[obsolete]],” said the fridge, and it locked itself.
+Mr Pym climbed out of the window in his pyjamas. In the garden shed, he found his old kettle and a box of matches. It wasn’t [[cutting-edge]] technology. But the tea was hot, and the kettle didn’t ask any questions.
++ set Part B | Choose or write
+Something that nobody uses any more because there is something newer is [[obsolete]]. (o…) :: lỗi thời.
+A small technical problem is a ___. :: glitch|upgrade|reliance :: trục trặc nhỏ.
+The alarm [[malfunctioned]] and rang all night. (malfunction) :: hỏng, quá khứ.
+We depend on computers too much. = Our ___ on computers is too great. :: reliance|upgrade|automation :: reliance on.
+The [[former]] owner of this house was a clown. (f…) :: former: trước đây.
+The change to the new system was ___. Nobody noticed it. :: seamless|obsolete|faulty :: liền mạch.
+This app is so [[intuitive]] that a child can use it. (INTUITION) :: Sau so cần tính từ.
+The salaries here are higher than ___ in my old company. :: those|that|them :: Thay cho salaries: those.
+I always [[back]] up my files on Fridays. (b…) :: back up: sao lưu.
+Some shops don’t take cash, and more will [[do]] so soon. (do) :: will do so.
+~Our reliance on phones is growing every year. :: reliance on.
+~This machine is anything but user-friendly. :: anything but: không hề.
+@partc
+The castle is protected by a very [[sophisticated]] alarm. (SOPHISTICATION) :: Trước danh từ alarm cần tính từ.
+Nobody can explain the [[malfunction]] of the lift. (m…) :: Sau the cần danh từ: <b>malfunction</b>.
+The heating comes on [[automatically]] at six. (AUTOMATE) :: Bổ nghĩa cho comes on cần trạng từ.
+My car is old but completely [[reliable]]. (RELY) :: Sau completely cần tính từ: đuôi <b>-able</b>.
+She’s still [[reliant]] on her parents’ money. (RELY) :: <b>be reliant on</b>: phụ thuộc vào.
+The hospital uses ___ technology. :: cutting-edge|sharp-edge|cutting-side|knife-edge :: <b>cutting-edge technology</b>: công nghệ tiên tiến nhất.
+New phones ___ the old ones obsolete. :: make|do|turn in|become :: <b>make something obsolete</b>.
+The shop must take back ___ goods. :: faulty|guilty|glitch|malfunction :: <b>faulty goods</b>: hàng lỗi.
+I’ve upgraded ___ the newest version. :: to|on|in|at :: <b>upgrade to</b>: nâng lên.
+The flight was cancelled ___ to a technical glitch. :: due|because|thanks of|reason :: <b>due to</b>: do.
+@page write | Writing | Writing – Lost without a phone? | Weigh both sides and make a plan | Your phone knows the way to everywhere. Do you still know the way to the baker’s?
++ set Step 1 | Weigh the points | 📝 “More and more people rely on their phones to find their way. Do the advantages of this development outweigh the disadvantages?”
+What is “this development”? :: People use their phones to find their way.|Phones are getting bigger.|More people travel. :: Chỉ câu trước.
+Which one is an advantage for ambulances? :: They save minutes when every minute counts.|They can listen to music.|They look modern. :: Tiết kiệm thời gian quý.
+Which one is a drawback for our brain? :: We no longer learn to remember the way.|Phones are expensive.|Maps are large. :: Trí nhớ không được tập.
+“The battery can die.” This point is rather light because it can easily be [[solved]]. (SOLVE) :: can be + V3.
+Which point is heavier? :: Lives can be saved.|The voice is unfriendly. :: Cứu mạng người nặng hơn.
+People who use a paper map get a better picture of the city than [[those]] who only follow an arrow. :: those who.
+Drivers look at the screen. ___ habit is dangerous. :: This|These|Those :: This + danh từ số ít.
+You can visit a strange city alone. For ___, this is a great freedom. :: tourists|maps|streets :: Nghĩ tới nhóm người.
+Find the mistake: “The advantages outweighs the drawbacks.” :: outweighs|drawbacks|The :: Chủ ngữ số nhiều: outweigh.
+Your decision: more good than bad. Where do the drawbacks go? :: into Body 1|into Body 2|nowhere :: Bên yếu đặt trước.
+~On balance, I consider this a positive development. :: On balance.
+~This drawback can easily be overcome. :: can be overcome.
++ write Step 2 | Write your plan in full sentences | 110
+<p>More and more people rely on their phones to find their way. Do the advantages of this development outweigh the disadvantages?</p><p>Write your plan: one drawback with an answer, two benefits and your decision.</p>
+STEP The weaker side | **Admittedly,** … · **However,** … | 40
+STEP The stronger side | **For** … **,** … · **For** … **,** … | 45
+STEP My decision | **On balance,** … | 25
+CHECK One drawback with an answer | Two benefits for two groups of people | “This”, “those” or “such” at least twice | A clear decision
+MODEL
+Admittedly, those who always follow an arrow on a screen no longer learn the way, and their sense of direction may suffer. However, this is a matter of habit. Nobody is forced to switch the phone on for a route that they already know.
+For visitors, such programs are a great freedom, because they can explore a strange city without being afraid of getting lost. For ambulance drivers, they are even more important. If they find the right house three minutes earlier, this can save a life.
+On balance, I believe that the advantages clearly outweigh the disadvantages, provided that we use our own eyes as well.
+@dict Talking to the oven
+Man: Good morning, [[oven]]. // Woman: Good morning. Please say your name.
+Man: It’s me. [[Peter]]. // Woman: I’m sorry. I don’t know a Meter.
+Man: Not Meter! [[Listen]] to my voice. // Woman: Playing choice music.
+Man: No! No music! I want a [[pizza]]. // Woman: Calling Lisa.
+Man: Who’s [[Lisa]]? // Woman: Lisa says hello.
+Man: Please just get [[hot]]. // Woman: How hot?
+Man: Two [[hundred]] degrees. // Woman: For how long?
+Man: [[Twelve]] minutes. // Woman: Thank you, Peter.
+Man: You do know my [[name]]! // Woman: Of course. I was only joking.
+Man: Is the pizza [[ready]]? // Woman: What pizza?

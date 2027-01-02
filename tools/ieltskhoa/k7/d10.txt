@@ -1,0 +1,175 @@
+# 10 | Unit 32 Challenge: IT society | trophy | Writing Task 2 (full essay) · Use of English, Unit 32 · Workbook Unit 6
+nomatch 1
+mins 5 5 15 50 15
+path Everything from Day 6 to Day 9 | Formula challenge · a full “Do the advantages outweigh the disadvantages?” essay in 40 minutes · Speaking Part 2 and a short Part 3 · better words, higher band | Review of Units 31 and 32, and then Mock test 16
+book Check Workbook Unit 6 (pages 36–41) · Copy your three best sentences of today into your notebook
+app Speaking app: Part 2, one full card, and Part 3, Machines and people (4 questions)
+@flash key words of Unit 32
+old glitch, malfunction, automate, obsolete, sophisticated, intuitive, seamless, reliance, convincing, painstaking, flaw, viable, retain, passive, outdated, undermine
+@use phase out | to stop using something, step by step | They’re phasing out paper tickets, and my grandmother’s phasing out trains. | loại bỏ dần
+The old machines will be phased ___ by next summer. :: out|off|down to|away :: Phrasal verb <b>phase out</b>: loại bỏ dần.
+Our reliance ___ technology has its price. :: on|of|to|at :: <b>reliance on</b>.
+The flight was delayed due to a technical ___. :: glitch|glance|peer|signal :: <b>a technical glitch</b>.
+There’s a serious ___ in the design of this chair. :: flaw|texture|upgrade|dropout :: <b>a flaw in</b>.
+Typewriters have become ___, but they look beautiful. :: obsolete|passive|seamless|viable :: <b>become obsolete</b>.
+It took hours of ___ work to repair the clock. :: painstaking|convincing|outdated|passive :: <b>painstaking work</b>.
+Wind power is a viable ___ to coal. :: alternative|replace|choice of|opposite :: <b>a viable alternative to</b>.
+The [[automation]] of the factory took two years. (AUTOMATE) :: Sau The cần danh từ: đuôi <b>-tion</b>.
+Good sleep helps with the [[retention]] of new words. (RETAIN) :: Sau the cần danh từ: <b>retention</b>.
+The two systems work together [[seamlessly]]. (SEAMLESS) :: Bổ nghĩa cho work cần trạng từ.
+@page 123 | Writing Task 2 | Formula challenge – Man against machine | 15 questions against the clock | Team A is the man, and Team B is the machine. Only one of you gets tired!
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula.
+Pupils learn at home and practise at school. ___ method is called “flipped”. :: This|These|It :: This + danh từ tóm ý.
+The cost of a robot is higher than [[that]] of a lamp. (that / those) :: that of: số ít.
+It has become increasingly common ___ people to shop online. :: for|that|to :: It is common for … to.
+The drawbacks are clearly [[outweighed]] by the benefits. (OUTWEIGH) :: Bị động: are + V3.
+___ all its faults, I still like the old system. :: For|Much|Given :: For all + danh từ.
+Much [[as]] I like computers, I prefer people. (a…) :: Much as.
+Find the mistake: “Despite it was late, we went on.” :: it was late|went|on :: Despite + danh từ.
+It enables pupils ___ at their own speed. :: to learn|learning|learn :: enable + O + to V.
+It is a question of money [[rather]] than of the idea itself. (r…) :: rather than.
+Find the mistake: “The advantages outweighs the disadvantages.” :: outweighs|advantages|disadvantages :: Chủ ngữ số nhiều.
+This, in ___, leads to new problems. :: turn|time|all of :: This, in turn.
+The former is temporary, [[whereas]] the latter is lasting. (w…) :: whereas.
+Which pair is correct? :: heavy traffic, strong evidence|strong traffic, heavy evidence|high traffic, deep evidence :: heavy traffic; strong evidence.
+~That said, the problem can easily be solved. :: That said,.
+~This method is not without its problems. :: not without its problems.
+@page write | Writing test | Writing test – A full Task 2 essay | 40 minutes to write, then work with a partner | Five minutes to weigh, thirty to write, five to check. Which side of the scales goes down today?
++ timer 40
++ write Test | Your essay | 250
+<p>In many shops, banks and restaurants, machines now do work that used to be done by people.</p><p>Do the advantages of this development outweigh the disadvantages?</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.</p>
+STEP Introduction | | 45
+STEP Body 1: the weaker side and my answer | | 75
+STEP Body 2: the stronger side | | 90
+STEP Conclusion | | 40
+CHECK A clear decision in the introduction and in the conclusion | One sentence that really weighs the two sides | A real person in an example | “This”, “those” or “the former” at least three times | At least 250 words
+MODEL
+In many towns, customers now pay at a machine, collect their money from a wall and order their dinner on a screen. While this development undoubtedly saves time and money, I believe that its disadvantages outweigh its advantages.
+Admittedly, there is something to be said for these machines. They never fall ill, they do not go on holiday, and they work at three o’clock in the morning. Those who are in a hurry can pay within seconds instead of standing in a long queue. For the companies, this means lower costs, and some of them may even pass these savings on to their customers.
+Despite these benefits, far more is lost than gained. To begin with, people with few qualifications depend on such jobs. A mother who works at the supermarket in the morning cannot simply become a programmer. What is more, many customers need a human being. Take an old man who lives alone. The short chat with the woman at the bank may be the only conversation that he has all day, and when the machine does not accept his card, there is nobody to ask. The machine saves him two minutes, which he does not need, and takes away something that he does.
+On balance, for all their speed, I am convinced that these machines do more harm than good if they replace people completely. The former save us time, whereas the latter give us a reason to spend it. Companies should therefore offer both, provided that there is always at least one person behind the counter.
+@page speak | Speaking Part 2 and 3 | Speaking – Better words, higher band | One full card and a short Part 3 | The idea is the same. The words are not. Can you hear the difference?
++ upgrade From band 6.5 to band 7
+The machine stopped working suddenly. => The machine **malfunctioned** without any warning.
+It’s very easy to use. => It’s completely **intuitive**.
+Nobody uses it any more. => It’s become **obsolete**.
+We need our phones too much. => Our **reliance on** our phones is **getting out of hand**.
+It has good and bad sides, but the good sides are stronger. => **For all its drawbacks**, the benefits **far outweigh** them.
+I forget everything after the lesson. => I find it hard to **retain** what I’ve heard.
++ cue Describe an object that you would find it hard to live without
+P what the object is :: It’s not my phone, although I’d probably be lost without that, too. // The object I’ve chosen is an old bicycle| with one and a half brakes.
+P how long you’ve had it :: I’ve had it since I was fourteen. // It was a present from my aunt,| and she’d ridden it for twenty years before that.
+P what you use it for :: I use it for everything:| going to work, carrying water and getting away from people. // It gets me to work every morning,| come rain or shine.
+L explain why it would be hard for you to live without it
+A Well, for one thing, I can rely on it. // It isn’t only useful. It’s a part of who I am.
+I It’s got no screen, it never needs an update,| and when it breaks, I can repair it with a spoon. // I do my best thinking on it.
+M Much as I like modern technology, it’s always asking me for something. // My bicycle has never asked me for a password.
+E It was stolen once. // Two hours later, it was back at the corner,| with a note that said, “Sorry about the brakes.”
+S **The object I’ve chosen is** an old green bicycle with one and a half brakes. It was a present from my aunt when I was fourteen, and she’d ridden it for twenty years before that. So it’s older than I am, and it’s probably in better shape.
+I use it for everything. **It gets me to work every morning, come rain or shine.** I’ve carried a chair on it, and once, a wedding cake. It was a very slow journey, and nobody noticed the hole.
+**For one thing, I can rely on it.** It’s got no screen, it never needs an update, and when something breaks, I can usually repair it with a spoon. **Much as I like modern technology,** it’s always asking me for something. My bicycle has never asked me for a password.
+**But it isn’t only useful.** I do my best thinking on it, and most of my good ideas have come to me at the same traffic light. It was stolen once, and I was heartbroken. Two hours later, it was back at the corner, with a note that said, “Sorry about the brakes.” You see, nobody else could live with it. And I couldn’t live without it.
++ aime Part 3: Machines and people
+Q Are there any jobs that should never be done by machines?
+A Definitely the ones where somebody is frightened or in pain. // I’d say anything| that has to do with trust.
+I A robot may be able to give you an injection,| but it can’t hold your hand and mean it. // People don’t only need the right answer. They need somebody who understands the question.
+M That said, I’ve got nothing against machines that help. // If a machine does the paperwork,| the nurse has more time for her patients.
+E When my grandfather was in hospital, there was a cleaner who sang. // He’s forgotten all the doctors, but he still talks about her.
+S **Definitely the ones where** somebody is frightened or in pain. A robot may be able to give you an injection, but it can’t hold your hand and mean it. **That said, I’ve got nothing against** machines that help. If a machine does the paperwork, the nurse has more time for her patients. When my grandfather was in hospital, there was a cleaner who sang. He’s forgotten all the doctors, but he still talks about her.
+Q Why do some older people find it hard to get used to new technology?
+A I don’t think it’s a question of age as such. // It’s mainly because| these things are designed by people of twenty-five.
+I The writing’s too small, the words are strange,| and everything changes again as soon as you’ve learned it. // If you’ve done something in the same way for fifty years,| you need a good reason to change.
+M So it’s the machines that should adapt,| and not the other way round. // In many cases, it’s a lack of patience, and I mean ours.
+E My grandmother learned to use video calls within a day,| because she wanted to see the baby. // She still can’t set the alarm clock.
+S **I don’t think it’s a question of age as such.** It’s mainly because these things are designed by people of twenty-five. The writing’s too small, the words are strange, and everything changes again as soon as you’ve learned it. **So it’s the machines that should adapt, and not the other way round.** My grandmother learned to use video calls within a day, because she wanted to see the baby. She still can’t set the alarm clock.
+@hw
+@page quiz | Vocabulary | Unit 32 Test | Words, grammar and essay sentences · 20 questions | Twenty questions, no glitches, no updates. Switch on your brain and press “start”!
++ set Test | Unit 32
+Something that is no longer used because there is something newer is [[obsolete]]. (o…) :: lỗi thời.
+The system is so ___ that you don’t need any instructions. :: intuitive|sophisticated|outdated :: dùng theo cảm tính.
+The change from the old system to the new one was ___. :: seamless|faulty|blind :: trơn tru.
+She couldn’t find a single [[flaw]] in my plan. (f…) :: khuyết điểm.
+Our growing [[reliance]] on phones is a topic for Part 3. (RELY) :: Sau tính từ growing cần danh từ.
+You can’t just sit there and be ___. Take part! :: passive|viable|lifelike :: thụ động.
+More than half of the students dropped [[out]] in the first month. (o…) :: drop out: bỏ học.
+At first ___, the painting looks like a photo. :: glance|signal|texture :: at first glance.
+These results are better than ___ of last year. :: those|that|them :: Thay cho results.
+Cats and robots: the former scratch, and the [[latter]] need electricity. (l…) :: the latter: cái sau.
+There’s a ___ range of courses on the internet. :: wide|heavy|strong :: a wide range of.
+Pay [[close]] attention to the road. (c…) :: pay close attention.
+Much ___ I like the idea, it won’t work. :: as|so|that :: Much as.
+___ good the machine is, it makes mistakes. :: However|Although|Despite :: However + tính từ.
+For [[all]] its drawbacks, the method is popular. (a…) :: For all + danh từ.
+Find the mistake: “It enables people work at home.” :: work|enables|home :: enable + O + to V.
+Find the mistake: “There was heavy evidence against him.” :: heavy|against|There :: strong evidence.
+Some children have no help at home. This, in [[turn]], slows them down. (t…) :: This, in turn.
+~The benefits far outweigh the drawbacks. :: far outweigh.
+~It is a question of habit rather than of technology. :: rather than.
+@page spell | Vocabulary | Use of English – Unit 32 | Collocations and word families from Day 6 to Day 9 · 20 questions | A robot waiter spills the soup, and a phone goes on holiday. Look at the words around each gap!
++ mcz The waiter with wheels
+The little restaurant on the corner has a new waiter. He’s got wheels, a round white head and a very {1} smile, which is painted on. The owner, Mr Tam, was tired of looking for staff, so he decided to {2} the job.
+On the first evening, everything went like {3}. The robot rolled from table to table, and the guests took photos. It was completely {4}: you pressed a button, and the soup came. But on the second evening, there was a technical {5}. The robot brought table four the dinner of table nine. Then it {6} up in the ladies’ toilet, with a fish.
+“It’s only a small {7} in the program,” said the man from the company. Mr Tam wasn’t so sure. He’d noticed something else. The guests were eating faster, and they were leaving earlier. Nobody {8} attention to the food any more, and nobody laughed.
+So he called his old waiter, Hugo, who’s slow, forgets half of the orders and knows everybody’s name. {9} all his faults, the guests love him. And the robot? It’s still there. It carries the heavy plates, and Hugo does the talking. “It’s the perfect team,” says Mr Tam. “One of them is {10}, and the other one is Hugo.”
+- convincing|convinced|outdated|disorientated :: <b>a convincing smile</b>: nụ cười trông như thật.
+- automate|animate|undermine|glance at :: <b>automate a job</b>: tự động hóa.
+- clockwork|a machine of|homework|an engine :: <b>go like clockwork</b>: trơn tru.
+- user-friendly|self-disciplined|time-consuming|groundbreaking :: <b>user-friendly</b>: dễ dùng.
+- glitch|glance|dropout|satellite :: <b>a technical glitch</b>.
+- ended|went|turned out|finished :: <b>end up</b>: rốt cuộc lại ở.
+- flaw|signal|peer|proportion :: <b>a flaw in</b>: lỗi trong.
+- paid|gave|made|took :: <b>pay attention to</b>: chú ý.
+- For|Much|Despite of|Given :: <b>For all</b> + danh từ: bất chấp.
+- reliable|reliant|rely on|relying :: <b>reliable</b>: đáng tin cậy.
++ wform The phone that went on holiday
+Last summer, I made a [[COURAGE>courageous]] decision. I put my phone into a drawer and went away for a week without it. My friends reacted as if I’d announced my [[APPEAR>disappearance]]. “What if something happens?” they asked.
+The first day was terrible. My hand kept going to my pocket, and I felt strangely [[PROTECT>unprotected]]. On the second day, I asked a stranger for the way, and we had a long and very [[ENGAGE>engaging]] conversation about tomatoes. On the third day, something unexpected happened. I was bored! I’d forgotten what [[BORE>boredom]] felt like, and it was lovely.
+By the end of the week, I’d read two books from [[BEGIN>beginning]] to end. My ability to [[CONCENTRATION>concentrate]] had come back, and I was sleeping like a cat. I had no photos at all, but I can still remember everything [[PERFECT>perfectly]].
+When I came home, I took the phone out of the drawer. There were 211 messages. I sat down with a [[CONSIDER>considerable]] amount of tea and read them all. Do you know how many of them were [[IMPORTANCE>important]]? Two. And one was from my dentist.
+- Trước danh từ decision cần tính từ: đuôi <b>-ous</b>.
+- Sau my cần danh từ, nghĩa là biến mất: <b>dis-</b> và <b>-ance</b>.
+- Sau felt cần tính từ, nghĩa là không được bảo vệ: <b>un-</b>.
+- Trước danh từ conversation cần tính từ: đuôi <b>-ing</b>.
+- Chủ ngữ của felt like cần danh từ: đuôi <b>-dom</b>.
+- Cụm <b>from beginning to end</b>.
+- Sau ability to cần động từ nguyên mẫu: đuôi <b>-ate</b>.
+- Bổ nghĩa cho remember cần trạng từ.
+- Trước danh từ amount cần tính từ: đuôi <b>-able</b>.
+- Sau were cần tính từ.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write the essay again | Software gets an update every week. Your essay deserves one, too!
++ set Step 1 | Check your essay | ✅ What would you do?
+You wrote, “There are many advantages and disadvantages, so it depends.” ___ :: Decide which side is heavier and say so.|Add a third side.|Delete the title. :: Phải trả lời câu hỏi.
+You wrote, “The disadvantages is bigger.” Change it to “The disadvantages [[are]] greater.” (be) :: Chủ ngữ số nhiều.
+Your Body 1 is longer than your Body 2. ___ :: Cut Body 1 and add an example to Body 2.|Add a third body about robots.|It’s perfect. :: Phần mạnh phải dài hơn.
+You wrote, “Machines are good for people.” Which version is better? :: Those who are in a hurry can pay within seconds.|Machines are very, very good for people.|People like good machines. :: Cụ thể: ai, được gì.
+“Despite machines are fast, I prefer people.” ___ :: Much as I appreciate fast machines, I prefer people.|Despite of fast machines, I prefer people.|Despite machines fast, I prefer people. :: Much as + mệnh đề.
+You used “machine” eleven times. Use “[[these]] devices” or “they” instead. (th…) :: these + danh từ số nhiều.
+Your conclusion contains a new example. ___ :: Move it to Body 2 or delete it.|Add another one.|Put it in the title. :: Kết bài không có ý mới.
+You forgot to weigh the two sides. Add: “The former save time, [[whereas]] the latter give us company.” (w…) :: whereas.
+You wrote, “A lot of people will lose their job by machines.” ___ :: lose their jobs to machines|lose their job with machines|lose their jobs of machines :: lose a job to somebody.
+How many words do you need? At least [[250]]. (a number) :: Task 2: ít nhất 250 từ.
+~On balance, this development does more harm than good. :: do more harm than good.
+~Despite these benefits, a great deal is lost. :: Despite + danh từ.
++ write Step 2 | Write the essay again | 250
+<p>In many shops, banks and restaurants, machines now do work that used to be done by people. Do the advantages of this development outweigh the disadvantages? Write at least 250 words.</p><p>Write a better version of your own essay. Do not copy the model.</p>
+STEP Introduction | **It has become increasingly common for** … **While this** … **, I believe that** … | 45
+STEP Body 1: the weaker side and your answer | **Admittedly,** … **This is a particular problem for** … **That said,** … | 75
+STEP Body 2: the stronger side | **Despite these** … **,** … **What is more,** … **Take** … **who** … | 90
+STEP Conclusion | **On balance, for all** … **, I am convinced that** … **provided that** … | 40
+CHECK Every correction from your teacher | The same decision at the beginning and at the end | One sentence that weighs the two sides | At least 250 words
+MODEL
+It has become increasingly common for customers to be served by a screen instead of a person. While this development has made some people unhappy, I believe that, in the long run, its advantages outweigh its disadvantages.
+Admittedly, there is a price to pay. Some jobs disappear, and customers who are used to a friendly face may feel lost in front of a row of buttons. This is a particular problem for older people, some of whom stop going to their bank altogether. That said, this is a question of planning rather than of the technology itself. If companies train their staff for other tasks and keep one counter open, nobody has to be left behind.
+Despite these difficulties, the benefits are considerable. The work that machines take over is usually the kind that nobody dreams of. A young woman who no longer has to move ten thousand products across a scanner every day can advise customers instead, which is more useful and far less tiring. What is more, shops can stay open for longer. A nurse who finishes work at midnight can still buy her dinner, and a deaf customer can order a meal without having to explain anything. Such freedom did not exist twenty years ago.
+On balance, for all the worries that it causes, I am convinced that this change is a positive one. The drawbacks are mostly temporary, whereas the benefits will last, provided that the time which the machines save is given back to people.
+@dict The smart fridge
+Man: Good evening, [[fridge]]. // Woman: Good evening. It’s eleven o’clock.
+Man: I know. Please [[open]] the door. // Woman: You had dinner at seven.
+Man: I’m [[hungry]] again. // Woman: That was your third dinner.
+Man: I only want some [[milk]]. // Woman: You said that yesterday.
+Man: And it was [[true]]! // Woman: The cake disappeared.
+Man: That was the [[cat]]. // Woman: The cat can’t use a fork.
+Man: Please! Just one [[yoghurt]]. // Woman: How about an apple?
+Man: All right. An [[apple]]. // Woman: Thank you. The door’s open.
+Man: Is that [[chocolate]] behind the apples? // Woman: Oh no. I forgot about that.
+Man: You’re my best [[friend]]. // Woman: I’m telling your doctor.

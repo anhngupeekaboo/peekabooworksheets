@@ -1,0 +1,486 @@
+=== 6
+--- use
+The lift [[malfunctioned]], and we ate our sandwiches on the seventh floor. (m…, past) :: <b>malfunction</b>: hỏng hóc.
+Somebody has to pay for the ___ goods, and it won’t be me. :: faulty|seamless|intuitive :: <b>faulty goods</b>: hàng lỗi.
+My new watch is so [[intuitive]] that even my cat can use it. (i…) :: <b>intuitive</b>: dùng theo cảm tính.
+We’ve ___ to a bigger fridge, and it’s already full. :: upgraded|automated|backed up :: <b>upgrade to</b>: nâng cấp lên.
+The bank wants to reduce its [[reliance]] on paper. (RELY) :: Sau its cần danh từ: <b>reliance</b>.
+Telephones with a cord have become almost ___. :: obsolete|sophisticated|cutting-edge :: <b>become obsolete</b>: trở nên lỗi thời.
+Before the trip, she [[backed]] up all her photos. (back) :: <b>back up</b>: sao lưu, quá khứ.
+It’s a highly [[sophisticated]] machine, and it’s afraid of water. (s…) :: <b>highly sophisticated</b>: cực kỳ tinh vi.
+There was a ___ in the system, and everybody got a free pizza. :: glitch|device|reliance :: <b>glitch</b>: trục trặc nhỏ.
+The website isn’t very [[user-friendly]]. I ordered forty chairs by mistake. (u…) :: <b>user-friendly</b>: dễ dùng.
+They’ve fully [[automated]] the car wash, including the smile. (AUTOMATIC) :: have + V3: <b>automated</b>.
+~The change to the new system was seamless. :: seamless: trơn tru.
+--- gram Referencing | this, those of, the former, do so … · 12 questions | Point at things, but point carefully. Somebody might think that you mean the goose!
+R A whole idea | **This** + verb · **This** + noun (trend, habit, problem) | Shops are closing. **This trend** worries many people.
+R The same kind | **that of** · **those of** · **one** / **ones** | The screen is larger than **that of** my old phone.
+R Two things | **the former** … **the latter** | We need time and money. **The latter** is easier to find.
+R An action | **do so** · **by doing so** | You may leave, but please **do so** quietly.
+More people work from home. ___ development has changed our towns. :: This|These|It :: This + danh từ số ít.
+Her marks are better than [[those]] of her twin brother. (that / those) :: marks số nhiều: <b>those</b> of.
+The price of the blue bag is the same as ___ of the red one. :: that|those|it :: price số ít: <b>that</b> of.
+Dogs and cats: the [[former]] come when you call them. (f…) :: <b>the former</b>: cái trước.
+He was asked to apologise, but he refused to [[do]] so. (do) :: refuse to <b>do so</b>.
+___ who arrive late must sing a song. :: Those|They|That :: <b>Those who</b>: những người mà.
+These socks are wet. Have you got any dry [[ones]]? (o…) :: <b>ones</b>: thay cho socks.
+They lowered the price. By [[doing]] so, they doubled their sales. (do) :: <b>By doing so</b>.
+Find the mistake: “The streets here are wider than that in my village.” :: that|wider|streets :: streets số nhiều: <b>those</b>.
+“Tom phoned Ben after he had won.” Why is this sentence a problem? :: “He” could be Tom or Ben.|“After” is wrong.|There’s no verb. :: Không rõ <b>he</b> là ai.
+~Such problems can easily be avoided. :: Such + danh từ số nhiều.
+~This is hardly surprising. :: This thay cho cả câu trước.
+--- build Build your writing – Tablets instead of books (your plan) | Step 2: sentences · Step 3: put the plan together | A tablet weighs less than ten books. But can you dry a flower in it?
+In the question, you read: “In some schools, tablets have replaced printed books.” What does “this” point to in “Do the advantages of this outweigh the disadvantages?” :: using tablets instead of books|all schools|printing books :: Chỉ ý trong câu trước.
+Which point is an advantage for pupils? :: Their school bags become much lighter.|The battery may be empty.|Screens make their eyes tired. :: Cặp nhẹ hơn.
+Which drawback can be solved easily? :: The battery is empty in the morning.|Children sleep badly because of screens.|They lose the habit of reading long texts. :: Chỉ cần <b>sạc pin</b>.
+Which drawback is the heaviest? :: Pupils find it harder to concentrate on long texts.|The colour of the tablet is boring.|Some tablets are black. :: Ảnh hưởng tới việc học.
+The advantages of tablets are greater than [[those]] of printed books. (that / those) :: advantages số nhiều: <b>those</b>.
+Books and tablets: the [[latter]] can be updated every year. (l…) :: <b>the latter</b>: cái sau, là tablets.
+You believe that the advantages are stronger. They go into ___. :: Body 2|Body 1|the title :: Bên mạnh vào <b>Body 2</b>.
+This problem can be [[solved]] by charging the tablets at school. (SOLUTION) :: can be + <b>V3</b>.
+~Printed books are quickly outdated. :: outdated: lỗi thời.
+~On balance, I consider this a positive change. :: On balance.
+--- cloze Step 3 | Put the plan together · 12 gaps
+Admittedly, tablets have one serious [[drawback]]. Many pupils find [[it]] harder to concentrate on a screen [[than]] on a page. However, [[this]] can be learned, and teachers can help [[those]] who have difficulties.
+For pupils, the main [[benefit]] is that they no longer have to [[carry]] five kilos of paper. For schools, tablets are cheaper in the long [[run]], because a digital book can be [[updated]] every year, whereas a printed [[one]] has to be thrown away.
+On [[balance]], I believe that the advantages [[outweigh]] the disadvantages.
+--- para Your turn: a voice in the living room (your plan) | 90
+T More and more people have a device at home that they can talk to. It answers questions, plays music and switches on the lights. Do the advantages of this development outweigh the disadvantages? Write your plan in full sentences.
+S The weaker side | **Admittedly,** … **However, this can be** … | 30
+S The stronger side | **For** … **,** … **For** … **,** … | 40
+S My decision | **On balance, I believe that** … | 20
+K One drawback with an answer
+K Two benefits for two groups of people
+K “This”, “those” or “such” at least twice
+M Admittedly, many people do not like the idea of a microphone in their living room. However, this can be solved by a simple switch, and those who are worried can turn the device off at night. / For blind people, such devices are a great help, because they can listen to the news or call a friend without finding a button. For parents who are cooking with a baby on one arm, they are an extra pair of hands. / On balance, I believe that the advantages outweigh the disadvantages.
+--- rnew Six letters that conquered the world | True / False / Not Given, Summary completion, Multiple choice · 12 questions · 20 minutes | Look at your keyboard. Why on earth does it begin with Q, W, E, R, T and Y? Everybody knows the answer, and it’s probably wrong!
+rub Questions 1–5: TRUE, FALSE or NOT GIVEN? Questions 6–9: complete the summary. Write ONE WORD ONLY from the passage for each answer. Questions 10–12: choose the correct letter, A, B, C or D.
+post Would you learn a new keyboard if you could type ten per cent faster? Why, or why not?
+---
+H Questions 1–5
+T The first machine that Sholes built had keys like a piano. :: TRUE :: Phím của nó <b>giống đàn piano</b>.
+T Sholes became a rich man because of his invention. :: NOT GIVEN :: Bài <b>không nói</b> ông có giàu hay không.
+T The story about slowing down the typists has been proved. :: FALSE :: Tác giả nói câu chuyện đó <b>đáng ngờ</b>.
+T The two researchers from Kyoto think that telegraph offices influenced the keyboard. :: TRUE :: Họ cho rằng <b>nhân viên điện báo</b> góp ý.
+T The test of 1956 showed that Dvorak’s keyboard was much faster. :: FALSE :: Thử nghiệm 1956 <b>không thấy lợi thế</b>.
+H Questions 6–9 · Dvorak’s keyboard
+N August Dvorak, who was a [[professor]], presented his own keyboard in the 1930s. :: Ông là <b>professor</b>, giáo sư.
+N He put all the [[vowels]] under the fingers of the left hand. :: Các <b>vowels</b>, nguyên âm, nằm bên trái.
+N In 1944, his keyboard was tested by the American [[navy]]. :: Thử trong <b>navy</b>, hải quân.
+N Critics later pointed out that Dvorak himself had been involved in the [[experiment]]. :: Ông tham gia <b>experiment</b>, cuộc thử nghiệm.
+H Questions 10–12
+C Why does the writer mention the letters E and R? | They’re the most beautiful letters. | They don’t fit the popular explanation. | They were added later. | They are missing on some keyboards. :: B :: E và R hay đi cùng mà lại <b>nằm cạnh nhau</b>.
+C According to the passage, why did QWERTY win? | It was the cheapest keyboard. | The government ordered it. | More and more people had already learned it. | It was the only one with a shift key. :: C :: Nhiều người <b>đã học</b> nên không ai muốn đổi.
+C What is the writer’s main point? | Old inventions are always the best. | Something can survive because everybody is used to it. | Keyboards will soon disappear. | Dvorak was a dishonest man. :: B :: Thứ quen thuộc <b>sống lâu</b> vì ai cũng quen.
+---
+[A] In the 1860s, a newspaper man from Milwaukee called Christopher Sholes wanted to build a machine that could write. {{1 His first model looked like a small piano, with black and white keys}}, and the letters were in the order of the alphabet. Over the next few years, he moved them around again and again. In 1873, the plans were sold to a company called Remington, which made guns and sewing machines. They changed a few more letters, and the top row read Q, W, E, R, T, Y.
+[B] Why this strange order? Almost everybody has heard the same story. Inside the machine, each letter was fixed to a thin metal arm. If two arms that were close together were used too quickly, they got stuck. So, people say, Sholes separated the letters that often appear together. Some even claim that he wanted to slow the typists down.
+[C] {{3 It’s a good story, but there are reasons to doubt it.}} {{10 E and R make up one of the most common pairs in the English language, and they’re next-door neighbours on your keyboard.}} And in the early 1870s, there was hardly anybody who could type fast enough to cause a problem.
+[D] In 2011, two researchers from Kyoto suggested another explanation. {{4 Some of the first people who tested the machine were telegraph operators. They listened to Morse code and had to write down the message at once. The researchers believe that these people asked for changes which made their work easier.}} In other words, the keyboard may have been made for speed, and not against it. This hasn’t been proved, either.
+[E] In the 1930s, {{6 August Dvorak, a professor from Seattle}}, decided that the world deserved something better. {{7 On his keyboard, all the vowels lie under the left hand}}, and the most common consonants lie under the right. Your fingers hardly have to move. {{8 In 1944, the American navy tried it out}}, and the results were fantastic. {{9 Only later did people notice that Dvorak himself had taken part in the experiment.}} {{5 In 1956, a new test was carried out by somebody else, and the advantage had disappeared.}}
+[F] Today, most experts think that Dvorak’s keyboard may be a little better, but not by much. {{11 The real reason for the victory of QWERTY is a different one. Once thousands of people had learned it, companies bought the machines that these people could use. And because companies had these machines, even more people learned it.}} Nobody wanted to be the first to change.
+[G] The metal arms disappeared long ago. Your phone has no arms at all, and you probably type with your thumbs. Yet there it is, on a piece of glass, the order of letters that was chosen around 1873. {{12 Things don’t always survive because they’re the best. Sometimes, they survive because we’re all so used to them that we no longer see them.}}
+--- rlex
+newspaper | noun | sheets of paper with the news of the day | tờ báo | you read it at breakfast | He reads the [[newspaper]] from back to front, like his grandfather.
+sew | verb | to join cloth with a needle and thread | may, khâu | work with a needle | I tried to [[sew]] on a button, and now my sleeve is closed.
+row | noun | a line of things or people next to each other | hàng, dãy | a line of chairs | We sat in the first [[row]], and the clown chose me.
+arm | noun | a long, thin part that moves on a machine | cần, tay máy | part of a machine | The [[arm]] of the crane picked up the wrong car.
+pair | noun | two things that belong together | cặp, đôi | two that belong together | I own eleven socks and not a single [[pair]].
+neighbour | noun | a person who lives next to you | hàng xóm | the person next door | Our [[neighbour]] plays the trumpet, and we’ve bought him a book.
+operator | noun | a person who works with a machine | người vận hành máy | somebody who runs a machine | The crane [[operator]] has the best view of the whole town.
+message | noun | words that you send to somebody | tin nhắn, thông điệp | you send it to a friend | There was a [[message]] in the bottle. It said, “Recycle me.”
+thumb | noun | the short, thick finger of your hand | ngón tay cái | the short finger | He hit his [[thumb]] with the hammer and learned a new word.
+victory | noun | success in a game, a war or a competition | chiến thắng | when you win | After our first [[victory]] in nine years, the coach cried.
+--- rtrans
+Over the next few years, he moved them around again and again. :: Trong vài năm sau đó, ông cứ đổi chỗ chúng hết lần này tới lần khác.|Vài năm sau, ông chuyển nhà hết lần này tới lần khác, rồi quay lại chỗ cũ.|Trong vài năm sau đó, chúng tự xê dịch. :: again and again: nhiều lần.
+Almost everybody has heard the same story. :: Hầu như ai cũng từng nghe cùng một câu chuyện.|Hầu như không ai muốn nghe lại câu chuyện đó nữa.|Ai cũng kể một câu chuyện khác nhau. :: almost everybody: hầu như ai cũng.
+Inside the machine, each letter was fixed to a thin metal arm. :: Bên trong máy, mỗi chữ cái được gắn vào một cần kim loại mảnh.|Bên trong máy, các chữ cái bằng kim loại mảnh được sửa lại từng cái một.|Bên trong máy, mỗi lá thư được cài vào một cánh tay. :: be fixed to: được gắn vào.
+Some even claim that he wanted to slow the typists down. :: Có người còn cho rằng ông muốn làm người đánh máy chậm lại.|Có người còn than rằng người đánh máy làm việc quá chậm.|Có người còn đòi ông trả tiền cho người đánh máy. :: claim: khẳng định, cho rằng.
+It’s a good story, but there are reasons to doubt it. :: Câu chuyện hay đấy, nhưng có lý do để nghi ngờ nó.|Câu chuyện hay đấy, và không có lý do gì để nghi ngờ nó cả.|Câu chuyện hay vì nó đáng ngờ. :: doubt: nghi ngờ.
+They listened to Morse code and had to write down the message at once. :: Họ nghe mã Morse và phải ghi lại tin nhắn ngay lập tức.|Họ nghe mã Morse và chỉ được phép viết tin nhắn một lần duy nhất.|Họ nghe mã Morse rồi phải học thuộc tin nhắn. :: at once: ngay lập tức.
+This hasn’t been proved, either. :: Điều này cũng chưa được chứng minh.|Cả hai điều này đều đã được chứng minh từ lâu.|Điều này không cần chứng minh. :: either trong câu phủ định: cũng không.
+Your fingers hardly have to move. :: Các ngón tay của bạn hầu như không phải di chuyển.|Các ngón tay của bạn phải di chuyển rất nhiều và vất vả.|Ngón tay của bạn rất khó cử động. :: hardly: hầu như không.
+Today, most experts think that Dvorak’s keyboard may be a little better, but not by much. :: Ngày nay, đa số chuyên gia nghĩ bàn phím của Dvorak có lẽ tốt hơn một chút, nhưng không nhiều.|Ngày nay, đa số chuyên gia nghĩ bàn phím của Dvorak tốt hơn rất nhiều, nhưng không còn ai mua nữa.|Ngày nay, ít chuyên gia biết bàn phím của Dvorak. :: not by much: không hơn nhiều.
+Nobody wanted to be the first to change. :: Không ai muốn là người đầu tiên thay đổi.|Không ai muốn thay đổi người đứng đầu.|Lúc đầu, không ai muốn thay đổi, nhưng rồi ai cũng đổi. :: the first to + V: người đầu tiên làm gì.
+The metal arms disappeared long ago. :: Những cần kim loại đã biến mất từ lâu.|Những cần kim loại dài đã biến mất gần đây.|Những cần kim loại mất nhiều thời gian mới biến mất. :: long ago: từ lâu.
+Your phone has no arms at all, and you probably type with your thumbs. :: Điện thoại của bạn chẳng có cần nào, và chắc là bạn gõ bằng ngón cái.|Điện thoại của bạn không dành cho người không có tay, và bạn nên gõ bằng ngón cái.|Điện thoại của bạn có cần để gõ thay ngón cái. :: not … at all: chẳng … nào.
+=== 7
+--- use
+The cartoon cat is so [[lifelike]] that my dog barks at it. (l…) :: <b>lifelike</b>: giống như thật.
+It took weeks of ___ work to build a ship inside the bottle. :: painstaking|convincing|flawed :: <b>painstaking work</b>: công việc tỉ mỉ.
+The idea’s brilliant, but it has one small [[flaw]]: it’s illegal. (f…) :: <b>flaw</b>: khuyết điểm.
+The ears on the statue are out of ___. He could fly with them. :: proportion|texture|range :: <b>out of proportion</b>: không cân đối.
+She gave a [[convincing]] performance as a teapot. (CONVINCE) :: Trước danh từ performance cần tính từ.
+This cheese has the ___ of an old shoe, but it tastes wonderful. :: texture|proportion|flaw :: <b>texture</b>: kết cấu.
+They [[animated]] the whole film with pieces of fruit. (ANIMATION) :: Động từ ở quá khứ: <b>animated</b>.
+Her research on sleeping cows was truly ___. :: groundbreaking|faulty|lifelike :: <b>groundbreaking</b>: đột phá.
+A good guide can bring an old castle to [[life]]. (l…) :: <b>bring to life</b>: làm sống động.
+Nobody is [[flawless]], apart from my grandmother’s soup. (FLAW) :: Không có khuyết điểm: đuôi <b>-less</b>.
+The picture was [[painstakingly]] cleaned with a toothbrush. (PAINSTAKING) :: Bổ nghĩa cho cleaned cần trạng từ.
+~A large proportion of the class has a cold. :: a large proportion of: phần lớn.
+--- gram Adjective and noun partners | heavy, strong, high, deep, close, wide · 12 questions | Every noun has a favourite adjective. Don’t separate them, they’ll cry!
+R heavy / strong | **heavy** traffic, rain · **strong** wind, evidence, coffee | The **strong wind** brought **heavy rain**.
+R high / great | **high** price, risk, standard · **great** success, importance | The **high price** didn’t stop its **great success**.
+R deep / close | **deep** breath, sleep · **close** friend, attention | She took a **deep breath** and called a **close friend**.
+R wide / narrow | a **wide** range, choice · a **narrow** escape | There’s a **wide choice** of cakes.
+Drive carefully. There’s [[heavy]] rain in the mountains. (h…) :: <b>heavy rain</b>: mưa to.
+There is ___ evidence that laughing is healthy. :: strong|heavy|high :: <b>strong evidence</b>.
+The concert was a [[great]] success, apart from the fire. (g…) :: <b>a great success</b>.
+Teachers must pay ___ attention to the quiet pupils. :: close|heavy|wide :: <b>pay close attention</b>.
+The library has a [[wide]] range of books about spoons. (w…) :: <b>a wide range of</b>.
+He’s such a ___ sleeper that he missed his own birthday party. :: heavy|strong|high :: <b>a heavy sleeper</b>: người ngủ say.
+There’s a [[high]] risk of falling asleep during this film. (h…) :: <b>a high risk</b>.
+Find the mistake: “Be careful, there’s a heavy wind today.” :: heavy|careful|today :: <b>strong wind</b>.
+Find the mistake: “It is a question of strong importance.” :: strong|question|is :: <b>great importance</b>.
+It was a ___ escape. The piano fell right behind me. :: narrow|wide|high :: <b>a narrow escape</b>.
+~Take a deep breath before you answer. :: a deep breath.
+~We have high expectations of the new teacher. :: high expectations: kỳ vọng cao.
+--- build Build your writing – Tablets instead of books (introduction and advantages) | Step 2: sentences · Step 3: two paragraphs | Give your tablet a reason, a result and a real pupil with a sore back!
+It has become increasingly [[common]] for schools to replace books with tablets. (c…) :: It has become <b>common for … to</b>.
+Which sentence shows a clear decision? :: I believe that the advantages are greater.|This essay will discuss tablets.|Tablets are flat. :: Nói rõ bên nào hơn.
+While this change has certain drawbacks, they are clearly [[outweighed]] by the benefits. (OUTWEIGH) :: be + <b>V3</b>.
+The main advantage is ___ pupils no longer have to carry heavy bags. :: that|what|because of :: is <b>that</b> + mệnh đề.
+Which sentence is a RESULT? :: As a result, fewer children suffer from back pain.|A book weighs a kilo.|Tablets have a screen. :: Trả lời cho So what?
+Digital books [[enable]] pupils to look up a word with one touch. (ABLE) :: <b>enable</b> somebody to + V.
+Which example is the best? :: A girl who can’t see well can make the letters as large as she needs.|Many pupils like it.|Everybody knows that it’s good. :: Một người cụ thể.
+Instead of [[buying]] new books every four years, schools can simply update them. (buy) :: Instead of + <b>V-ing</b>.
+~Another advantage is that digital books can be updated. :: Another advantage is that.
+~This is of great benefit to weaker pupils. :: be of great benefit to.
+--- cloze Step 3 | Put the two paragraphs together · 12 gaps
+It has [[become]] increasingly common for schools [[to]] replace printed books with tablets. [[While]] this change has certain drawbacks, I believe that they are clearly [[outweighed]] by the benefits.
+The main [[advantage]] is that all the books fit into one light device. This is important [[because]] many children carry bags that are far too [[heavy]] for them. As a [[result]], they come to school with a straight back and a smile.
+[[Another]] advantage is that the text can be changed to suit the reader. A pupil [[who]] cannot see well can make the letters larger [[instead]] of asking her neighbour for help, and she can do so without feeling [[embarrassed]].
+--- para Your turn: a voice in the living room (the advantages) | 110
+T More and more people have a device at home that they can talk to. It answers questions, plays music and switches on the lights. Do the advantages of this development outweigh the disadvantages? Write the introduction and the paragraph about the advantages.
+S Introduction | **It has become increasingly common for** … **While** … **, I believe that** … | 35
+S The main advantage | **The main advantage is that** … **This is because** … **As a result,** … | 40
+S Another advantage with an example | **Another advantage is that** … **A** … **who** … | 35
+K A clear decision in the introduction
+K Each advantage has a reason
+K One real person in an example
+M It has become increasingly common for families to share their living room with a device that listens and answers. While some people find this strange, I believe that the benefits clearly outweigh the drawbacks. / The main advantage is that people can do things without using their hands or their eyes. This is because a few words are enough to call for help or to switch on a lamp. As a result, many older people can live in their own homes for longer. / Another advantage is that such devices save time. A father who is feeding a baby can ask for the weather or make a shopping list without putting down the spoon.
+--- rnew The computer in the wall | Multiple choice, True / False / Not Given, Sentence completion · 12 questions · 20 minutes | A wall, a hole and a computer. No teacher, no lesson, no instructions. What will the children do with it?
+rub Questions 1–4: choose the correct letter, A, B, C or D. Questions 5–8: TRUE, FALSE or NOT GIVEN? Questions 9–12: complete the sentences. Write ONE WORD ONLY from the passage for each answer.
+post What could you learn without any teacher? What could you never learn alone?
+---
+H Questions 1–4
+C Why was the computer placed in a wall? | to protect it from the rain | so that the children outside could use it | because there was no table | so that nobody could see it :: B :: Để trẻ em <b>phía bên kia tường</b> dùng được.
+C What did Mitra’s colleague suggest? | that the children had paid somebody | that a computer expert had shown them what to do | that the computer was too old | that the experiment should be stopped :: B :: Có thể ai đó đi ngang và <b>chỉ cho các em</b>.
+C What did the children in the village complain about? | the heat | the language of the programs | the other children | the size of the screen :: B :: Máy <b>chỉ dùng tiếng Anh</b>.
+C What does the writer think about the project? | It was a complete waste of money. | Every school should be closed. | It shows a lot about curiosity, but not that teachers are unnecessary. | It was the greatest success in the history of education. :: C :: Trẻ rất <b>tò mò</b>, nhưng vẫn cần người lớn.
+H Questions 5–8
+T The first computer was put into the wall in 1999. :: TRUE :: Tháng 1 năm <b>1999</b>.
+T Most of the children in Kalkaji had a computer at home. :: FALSE :: Hầu hết <b>chưa từng thấy</b> máy tính gần như vậy.
+T The girls used the computers more often than the boys. :: FALSE :: Người phê bình nói <b>con trai lớn</b> thường chiếm máy.
+T The retired teachers were paid by the Indian government. :: NOT GIVEN :: Bài <b>không nói</b> ai trả tiền cho họ.
+H Questions 9–12
+N After a few hours, the children were able to use the [[internet]]. :: Sau vài giờ, các em vào được <b>internet</b>.
+N Mitra believes that children learn best in small [[groups]]. :: Học tốt nhất theo <b>groups</b>, nhóm nhỏ.
+N Critics say that many of the machines were soon [[broken]]. :: Nhiều máy nhanh chóng bị <b>broken</b>, hỏng.
+N In 2013, Mitra won a [[prize]] of a million dollars. :: Ông nhận một <b>prize</b>, giải thưởng.
+---
+[A] In 1999, Sugata Mitra was teaching people how to write computer programs in an expensive office building in Delhi. On the other side of the wall was Kalkaji, one of the poorest districts of the city. {{6 Most of the children there had never been near a computer.}} Mitra often wondered about them. Was it possible that some of the cleverest programmers in the country were playing in the dust outside his window?
+[B] {{5 One day in January, he had a hole cut in the wall.}} {{1 He put a computer into it, with the screen facing the street, about a metre above the ground}}, and he switched it on. Then he went away. The children came running. “What is it?” they asked. “Can we touch it?” “It’s on your side of the wall,” he answered.
+[C] {{9 Within about eight hours, they were on the internet, and they were showing each other how to do it.}} Nobody had taught them anything. {{2 One of his colleagues wasn’t convinced. Perhaps some student had passed by, he said, and explained to them how to use the mouse.}} So Mitra repeated the experiment in a village hundreds of kilometres away, where hardly anybody had ever seen such a machine. The same thing happened.
+[D] In another village, there was no internet, so he left a computer there with a pile of discs, and he came back three months later. The children were playing a game. {{3 “We need a faster computer,” they said, “and a better mouse.” And they had one more complaint. He’d given them a machine that only understood English, so they’d had to teach themselves the language.}}
+[E] In the following years, more and more holes were cut into walls, first in India and then in other countries. {{10 Mitra became convinced that children can learn almost anything if they work in small groups}}, if they’re curious, and if the adults leave them alone. {{12 In 2013, he was given a prize of a million dollars to continue his work.}}
+[F] Not everybody was cheering, however. {{11 Other researchers visited some of the walls, and what they found was less exciting. Many of the computers were broken}}, and nobody had come to repair them. {{7 Often, the bigger boys stood in front, while the girls and the small children never got a turn.}} There were a lot of games and very little mathematics. Some parents even complained that their children no longer did their homework.
+[G] Mitra himself has added something important to his idea. For years, retired teachers in Britain have been talking to children in India over the internet. They don’t really teach. They ask questions, and they say what grandmothers say: “That’s wonderful! How did you do that?” The children’s results improved.
+[H] {{4 So what does the hole in the wall tell us? It shows that children are much more curious than most schools believe, and that a good question can be more useful than a long answer. It doesn’t show that nobody’s needed on the other side.}} Even the cleverest child likes to turn round and say, “Look what I’ve found!” And then somebody should be there.
+--- rlex
+dust | noun | dry dirt in the form of powder | bụi | it lies on old furniture | There was so much [[dust]] on the piano that I wrote my name in it.
+wonder | verb | to ask yourself a question | tự hỏi | ask yourself | I [[wonder]] who ate the top of the cake.
+pile | noun | many things lying on top of each other | chồng, đống | many things on top of each other | Under the [[pile]] of clothes, we found my brother.
+complaint | noun | words that say that you aren’t happy with something | lời phàn nàn | you’re not happy with something | The hotel got a [[complaint]] about the noisy sea.
+adult | noun | a person who is no longer a child | người lớn | not a child | The ticket for an [[adult]] costs more, and the seat’s the same.
+cheer | verb | to shout because you’re happy | reo hò | shout for joy | The crowd [[cheered]] when the snail reached the line.
+turn | noun | the time when you may do something | lượt | “Now it’s me!” | It’s my [[turn]] to choose the film, and I choose sleep.
+retired | adjective | no longer working because you’re old enough | đã nghỉ hưu | no more work at the age of seventy | Our [[retired]] postman still walks his old route every day.
+improve | verb | to become better | tiến bộ, cải thiện | get better | His cooking has [[improved]]. We only needed one glass of water.
+useful | adjective | helping you to do something | hữu ích | it helps you | An umbrella is very [[useful]], until the wind comes.
+--- rtrans
+Mitra often wondered about them. :: Mitra thường băn khoăn về chúng.|Mitra thường làm chúng ngạc nhiên.|Mitra thường kể cho người khác nghe về chúng. :: wonder about: băn khoăn, tự hỏi về.
+Then he went away. :: Rồi ông bỏ đi.|Rồi ông đuổi chúng đi chỗ khác.|Rồi ông đứng nhìn từ xa. :: go away: đi khỏi.
+The children came running. :: Bọn trẻ chạy ùa tới.|Bọn trẻ bỏ chạy hết cả.|Bọn trẻ tới rồi lại chạy đi. :: come running: chạy tới.
+Nobody had taught them anything. :: Chưa ai dạy chúng điều gì cả.|Chúng chưa dạy ai điều gì cả.|Không ai dạy được chúng vì chúng quá nghịch. :: had taught: đã dạy trước đó.
+One of his colleagues wasn’t convinced. :: Một đồng nghiệp của ông không tin.|Một đồng nghiệp của ông không thuyết phục được bọn trẻ.|Các đồng nghiệp của ông đều tin. :: be convinced: tin, bị thuyết phục.
+The same thing happened. :: Chuyện y như vậy lại xảy ra.|Một chuyện hoàn toàn khác đã xảy ra.|Không có chuyện gì xảy ra. :: the same thing: chuyện giống vậy.
+The children were playing a game. :: Lúc đó bọn trẻ đang chơi một trò chơi.|Bọn trẻ đã làm ra một trò chơi mới.|Bọn trẻ đang bày trò trêu ông. :: were playing: đang chơi.
+Not everybody was cheering, however. :: Tuy nhiên, không phải ai cũng reo hò ủng hộ.|Tuy nhiên, không một ai reo hò ủng hộ.|Dù sao thì mọi người đều reo hò ủng hộ. :: not everybody: không phải ai cũng.
+There were a lot of games and very little mathematics. :: Trò chơi thì nhiều mà toán thì rất ít.|Có nhiều trò chơi về môn toán cho trẻ nhỏ.|Trò chơi và toán đều rất ít. :: very little: rất ít.
+Some parents even complained that their children no longer did their homework. :: Có phụ huynh còn than là con mình không chịu làm bài tập nữa.|Có phụ huynh còn than là bài tập của con mình dài quá và quá khó.|Có phụ huynh còn làm bài tập thay con. :: no longer: không còn nữa.
+They don’t really teach. :: Thật ra họ không dạy.|Họ dạy không được tốt cho lắm.|Họ thật sự không muốn dạy. :: not really: không hẳn, thật ra không.
+And then somebody should be there. :: Và lúc đó nên có ai đó ở bên.|Và lúc đó chắc chắn không còn ai ở bên.|Và rồi ai đó đã phải tới đó. :: should: nên.
+=== 8
+--- use
+He’s the only [[dropout]] in a family of professors, and the only happy one. (d…) :: <b>dropout</b>: người bỏ học giữa chừng.
+It takes a lot of ___ to leave the last biscuit on the plate. :: self-discipline|peer pressure|retention :: <b>self-discipline</b>: tính tự giác.
+Children often listen to their [[peers]] more than to their parents. (p…, plural) :: <b>peers</b>: bạn cùng trang lứa.
+The speaker couldn’t ___ the audience. Even the microphone fell asleep. :: engage|retain|personalise :: <b>engage an audience</b>: lôi cuốn khán giả.
+Watching television is a [[passive]] activity, unless it’s football. (p…) :: <b>passive</b>: thụ động.
+A goldfish can [[retain]] information for months. (RETENTION) :: can + động từ: <b>retain</b>.
+You can [[personalise|personalize]] your cup with a photo of your favourite vegetable. (PERSONAL) :: can + động từ: đuôi <b>-ise</b>.
+Living on a boat is a ___ alternative, as long as you like fish. :: viable|passive|faulty :: <b>a viable alternative</b>.
+One boy always [[lags]] behind, because he collects stones. (lag) :: <b>lag behind</b>: tụt lại phía sau.
+The dropout ___ has fallen since the school began to serve pancakes. :: rate|number of|amount :: <b>the dropout rate</b>.
+Her lessons are so [[engaging]] that the caretaker comes, too. (ENGAGE) :: Sau so cần tính từ: đuôi <b>-ing</b>.
+~Learning alone requires self-discipline. :: require self-discipline.
+--- gram Discourse markers | admittedly, that said, above all, in turn … · 12 questions | Three road signs, one clear road. Twenty road signs, one big accident!
+R Admit | **Admittedly,** … · **It is true that** … | **Admittedly,** it costs money.
+R Turn round | **That said,** … · **Even so,** … · **Nevertheless,** … | It rained. **Even so,** we went swimming.
+R Results in a chain | **As a consequence,** … · **This, in turn,** … | He slept badly. **This, in turn,** made him angry.
+R The most important one | **Above all,** … · **in particular** · **not least because** … | **Above all,** be kind to the cook.
+[[Admittedly]], my plan has one small problem: it’s impossible. (ADMIT) :: <b>Admittedly</b>: phải thừa nhận.
+The road was closed. ___, we had to sleep in the car. :: As a consequence|That said|In particular :: <b>As a consequence</b>: kết quả là.
+The flat is tiny. [[Even]] so, he keeps a horse in it. (E…) :: <b>Even so</b>: dù vậy.
+The shops closed, and this, in [[turn]], meant that people moved away. (t…) :: <b>this, in turn,</b>.
+Good cooks need time, good knives and, ___ all, hungry friends. :: above|over|before :: <b>above all</b>: trên hết.
+I love old films, black-and-white ones in [[particular]]. (PARTICULARLY) :: <b>in particular</b>: đặc biệt là.
+The film was too long. ___, I enjoyed every minute of it. :: That said|As a consequence|This, in turn :: <b>That said</b>: tuy vậy.
+Find the mistake: “Nevertheless of the cold, they went out.” :: Nevertheless of|went|cold :: <b>Despite</b> the cold.
+Find the mistake: “Above of all, be honest.” :: Above of|honest|be :: <b>Above all</b>.
+She was chosen for the job, not [[least]] because she can whistle. (l…) :: <b>not least because</b>: một phần lớn là vì.
+~It is true that screens make our eyes tired. :: It is true that.
+~Even so, the idea deserves a chance. :: Even so,.
+--- build Build your writing – Tablets instead of books (the disadvantages) | Step 2: sentences · Step 3: one fair paragraph | Be polite to the paper book. It’s old, it’s heavy, and it’s right about some things!
+Admittedly, this change is not [[without]] its problems. (w…) :: <b>not without its problems</b>.
+Which drawback is the most serious? :: Pupils are easily distracted by games and messages.|The tablet is grey.|Books smell nice. :: Ảnh hưởng tới việc học.
+There is a [[danger]] that pupils will only read the first lines of a text. (DANGEROUS) :: <b>There is a danger that</b>.
+This is a particular problem ___ pupils who can’t concentrate easily. :: for|of|to :: <b>a problem for</b>.
+They look up one word, and ten minutes ___, they’re watching a video about ducks. :: later|after that of|last :: ten minutes <b>later</b>.
+This, in [[turn]], makes it harder to remember what they have read. (t…) :: <b>This, in turn,</b>.
+Which one is a good answer to this drawback? :: Schools can block games during the lessons.|Ducks are harmless.|Tablets should be thrown away. :: Có cách giải quyết.
+It is a question of clear rules [[rather]] than of the device itself. (r…) :: <b>rather than</b>: hơn là.
+~That said, this problem can easily be solved. :: That said,.
+~Tablets work well, provided that there are clear rules. :: provided that.
+--- cloze Step 3 | Put the paragraph together · 12 gaps
+[[Admittedly]], this change is not [[without]] its problems. The main [[drawback]] is that a tablet offers much [[more]] than a book. This is a particular problem [[for]] pupils who find it hard to concentrate. They only want to [[look]] up a word, but then they see a message, and ten minutes later, they have forgotten the text. This, in [[turn]], means that they retain very [[little]] of what they have read.
+That [[said]], it is a question of clear rules [[rather]] than of the device itself. If games are blocked [[during]] the lessons, tablets can be just as quiet [[as]] books.
+--- para Your turn: a voice in the living room (the disadvantages) | 90
+T More and more people have a device at home that they can talk to. It answers questions, plays music and switches on the lights. Do the advantages of this development outweigh the disadvantages? Write the paragraph about the disadvantages, with your answer.
+S Admit the drawback | **Admittedly,** … **The main drawback is that** … | 30
+S Explain who suffers and why | **This is a particular problem for** … **This, in turn,** … | 30
+S Answer it | **That said,** … **rather than** … | 30
+K One main drawback
+K A person or a group who suffers from it
+K An answer that makes it lighter
+M Admittedly, such devices are not without their problems. The main drawback is that nobody knows exactly who is listening, and what happens to all the words that are spoken in a family. / This is a particular problem for families with small children, who tell the friendly voice everything. Companies may use this information to sell them things, and this, in turn, leads to arguments at home. / That said, it is a question of clear laws rather than of the technology itself. Besides, the device has a switch, and nobody is forced to put it into the bedroom.
+--- lex
+handwriting | noun | the way that somebody writes with a pen | chữ viết tay | your letters on paper | The doctor’s [[handwriting]] looks like a spider on ice.
+type | verb | to write on a keyboard | đánh máy, gõ | write with ten fingers | She can [[type]] and eat spaghetti at the same time.
+compare | verb | to see how two things are similar or different | so sánh | find the differences | Don’t [[compare]] my cake with the picture in the book.
+argument | noun | an angry discussion | cuộc cãi vã, tranh luận | two people don’t agree | They had an [[argument]] about who was right about being wrong.
+ban | verb | to say officially that something isn’t allowed | cấm | not allow | Our school has [[banned]] whistling in the corridors.
+cheat | verb | to do something dishonest in order to win | gian lận | win in an unfair way | My grandmother always [[cheats]] at cards, and she’s proud of it.
+volunteer | noun | a person who does something without being paid | tình nguyện viên | somebody who helps for free | We need a [[volunteer]] to taste the soup.
+headache | noun | a pain in your head | đau đầu | it hurts above your eyes | The drums gave everybody a [[headache]], apart from the drummer.
+permission | noun | the act of saying that somebody may do something | sự cho phép | “Yes, you may.” | The cat sleeps on my pillow without [[permission]].
+draw | noun | a result with no winner | kết quả hòa | nobody wins | The game ended in a [[draw]], so both teams were angry.
+--- lmiss
+Question 1 – “Why is Omar interested in this topic?” Who will probably give the answer? :: Omar himself|only the professor|a stranger :: Hỏi về Omar thì nghe <b>Omar</b>.
+Question 2 – Option B is “They wrote down almost every word.” Which words mean the same? :: word for word, like a machine|hardly a word|only the headings :: Chép từng chữ.
+Question 3 – Pens were better in some questions. What might you hear about the other questions? :: There wasn’t much of a difference.|They were thrown away after the test.|Nobody read them. :: Nghe cả nhóm không khác biệt.
+Question 4 – “hardly any difference” could also be ___. :: practically a draw|a huge gap|a clear victory :: Gần như hòa.
+Question 5 – “What does the professor think?” You need ___. :: the professor’s opinion|the title of the first study|the year :: Ý kiến của giáo sư.
+Question 6 – Option A is “make it shorter”. The professor might say, “___” :: Cut it down.|Write it up.|Hand it in. :: cut down: rút ngắn.
+Question 8 – Option G is “do it a week later”. You may hear the word ___. :: wait|lose|smile :: Đợi một tuần.
+Questions 6–10 – There are seven letters and five questions. How many letters are left at the end? :: two|none|seven :: Thừa hai chữ.
+--- lseg
+3 :: Why did Omar have to phone a friend? :: He couldn’t read his own notes.|He’d lost all his notes on the bus.|He’d missed the last bus home. :: I had to phone a friend to ask what I’d written.
+7 :: Why didn’t the students go shopping? :: They had no internet.|They had no money.|They were too tired. :: They weren’t online.
+8 :: What do people with a pen have to do? :: choose what matters|write faster|ask for help :: You have to decide what’s important.
+12 :: What was different in the second study? :: There were many more students.|There was no lecture this time at all.|They used completely different machines. :: with more than twice as many students.
+21 :: Why should the film be shorter? :: People would stop paying attention.|A long film is much too expensive for them.|The part about the volcanoes is dangerous. :: You’ll lose half of them before the first volcano.
+23 :: What’s the problem with twelve people? :: One person can change the whole result.|They’re all friends and talk too much to each other.|They don’t like biscuits. :: If one of them has a headache, your whole result changes.
+29 :: Why do they have to ask first? :: Notes may contain private things.|Photos of notes are often too dark.|The notes are full of mistakes. :: Notes can be quite personal.
+33 :: Which question may stay? :: the one about the favourite subject|the one about the age of the volunteers|none of them :: The favourite subject might be interesting, though.
+--- ldic
+Professor :: I must say, it sounds a little [[dry]].
+Omar :: And then my [[sister]] told me that people with a pen learn more.
+Kate :: They showed [[lectures]] to a group of students.
+Omar :: I’d already [[bought]] one!
+Professor :: One study is a [[beginning]].
+Professor :: Put up a [[poster]].
+Professor :: Then you’ll see what’s really stayed in their [[heads]].
+Omar :: I’ve left my pen at [[home]].
+=== 9
+--- use
+The [[satellite]] sends pictures of the clouds to earth every hour. (s…) :: <b>satellite</b>: vệ tinh.
+In the cellar, there’s no ___, so nobody can find me there. :: signal|glance|satellite :: <b>signal</b>: sóng.
+This guidebook is [[outdated]]. The restaurant is a dentist’s now. (o…) :: <b>outdated</b>: lỗi thời.
+Farmers ___ on the weather, and the weather doesn’t care. :: rely|glance|end :: <b>rely on</b>: phụ thuộc vào.
+Never sign a contract [[blindly]]. (BLIND) :: Bổ nghĩa cho sign cần trạng từ.
+After four turns with my eyes closed, I was completely ___. :: disorientated|outdated|undermined :: <b>disorientated</b>: mất phương hướng.
+He [[glanced]] at the bill and turned pale. (g…, past) :: <b>glance at</b>: liếc nhìn.
+Laughing at a beginner can ___ his confidence. :: undermine|navigate|retain :: <b>undermine confidence</b>: làm mất tự tin.
+We only wanted to buy milk, and we [[ended]] up with a dog. (end) :: <b>end up with</b>: rốt cuộc có.
+At first [[glance]], the two brothers look the same. (g…) :: <b>at first glance</b>: thoạt nhìn.
+The [[reliability]] of these old figures is doubtful. (RELY) :: Sau The cần danh từ: đuôi <b>-ability</b>.
+~We lost the signal in the tunnel. :: lose the signal: mất sóng.
+--- gram Two sides in one sentence | much as, for all, given that, however good · 12 questions | Much as we love grammar, we love weekends more. See? You can do it!
+R although, but nicer | **Much as** + clause | **Much as** I love you, I can’t eat this.
+R a noun is enough | **For all** + noun · **Despite** + noun / V-ing | **For all its charm,** the house has no roof.
+R no matter how | **However** + adjective + S + V | **However late** it is, call me.
+R because and if | **Given that** + clause · **provided that** + clause | **Given that** it’s raining, let’s stay here.
+Much [[as]] I enjoy his company, I need some sleep. (a…) :: <b>Much as</b> + mệnh đề.
+___ all her money, she still cuts her own hair. :: For|Much|Given :: <b>For all</b> + danh từ.
+However [[small]] the flat is, there’s always room for a friend. (s…) :: <b>However</b> + tính từ + S + V.
+___ that he’d never cooked before, the dinner was a miracle. :: Given|For all|However :: <b>Given that</b>: xét rằng.
+You may keep the dog, [[provided]] that you walk it. (PROVIDE) :: <b>provided that</b>: miễn là.
+Despite [[sleeping]] for ten hours, he was still tired. (sleep) :: Despite + <b>V-ing</b>.
+Find the mistake: “For all she is rich, she isn’t happy.” :: she is rich|happy|isn’t :: For all + <b>danh từ</b>: her money.
+Find the mistake: “However it is cold, he wears shorts.” :: it is cold|wears|shorts :: <b>However cold it is</b>.
+Which sentence has the same meaning as “For all its faults, I love this town”? :: I love this town, although it has faults.|I love the faults of this town only.|I don’t love this town. :: For all = despite.
+___ hard I try, I can’t whistle. :: However|Much as|Despite :: However + trạng từ.
+~Much as I like the idea, it is too expensive. :: Much as + mệnh đề.
+~Despite its age, the machine still works. :: Despite + danh từ.
+--- build Build your writing – Tablets instead of books (weigh and finish) | Step 2: sentences · Step 3: the link, the scales and the conclusion | The book’s on the left, and the tablet’s on the right. Which side goes down? Tell us why!
+[[Despite]] these difficulties, the benefits are considerable. (D…) :: <b>Despite</b> + danh từ.
+Which sentence really weighs the two sides? :: A game can be blocked, but a back that has been damaged cannot be replaced.|Books and tablets are both flat.|There are many opinions. :: So mức độ nặng nhẹ.
+While the drawbacks can be avoided by clear rules, the benefits are [[lasting]]. (LAST) :: Sau are cần tính từ: đuôi <b>-ing</b>.
+The former is a matter of discipline, ___ the latter is a matter of health. :: whereas|despite|given :: <b>whereas</b>: trong khi.
+In conclusion, for [[all]] the charm of printed books, I support this change. (a…) :: <b>for all</b> + danh từ.
+What should NOT appear in the conclusion? :: a new example about eyes|your decision|one wish for the future :: Không thêm ý mới.
+Schools should keep a small library, ___ that there is enough room. :: provided|despite|however :: <b>provided that</b>: miễn là.
+I am [[convinced]] that the advantages outweigh the disadvantages. (CONVINCE) :: be <b>convinced that</b>.
+~The benefits far outweigh the drawbacks. :: far outweigh.
+~Much as I love printed books, it is time for a change. :: Much as + mệnh đề.
+--- cloze Step 3 | Put the link, the scales and the conclusion together · 12 gaps
+[[Despite]] these difficulties, the benefits of tablets are considerable, and they affect every pupil.
+While the drawbacks can be [[avoided]] by clear rules, the benefits are lasting. The [[former]] are a matter of discipline, [[whereas]] the latter concern the health of our children and the quality of [[their]] lessons. A game can be blocked within a second, [[but]] a damaged back stays with you for [[life]].
+In [[conclusion]], for [[all]] the charm of printed books, I am [[convinced]] that the advantages of this change outweigh the disadvantages, [[provided]] that schools do not forget how to read long texts. [[However]] modern a school is, it should still have a quiet room with real books.
+--- para Your turn: a voice in the living room (weigh and finish) | 100
+T More and more people have a device at home that they can talk to. It answers questions, plays music and switches on the lights. Do the advantages of this development outweigh the disadvantages? Write the link, the sentences that weigh the two sides, and the conclusion.
+S The link at the beginning of Body 2 | **Despite these** … **,** … | 20
+S The sentences that weigh the two sides | **While the drawbacks** … **, the benefits** … **The former** … **, whereas the latter** … | 40
+S Conclusion | **In conclusion, for all** … **, I am convinced that** … **provided that** … | 40
+K A reason why one side is heavier
+K The same decision as in the introduction
+K No new argument at the end
+M Despite these worries, which should be taken seriously, the benefits of such devices are considerable. / While the drawbacks can be reduced by better laws and a simple switch, the benefits change people’s lives. The former concern our data, whereas the latter may decide whether an old man can call for help after a fall. / In conclusion, for all the worries that they cause, I am convinced that the advantages of these devices outweigh their disadvantages, provided that their owners can switch them off at any time. Governments should also make sure that companies do not store private conversations.
+--- lex
+trap | noun | a clever plan to catch somebody | cái bẫy | you use it to catch a mouse | The mouse ate the cheese and then moved into the [[trap]].
+steal | verb | to take something that isn’t yours | ăn cắp | take without asking | Who [[steals]] one shoe? Was it a flamingo?
+bend | noun | a place where a road or a river turns | khúc cua, khúc uốn | not a straight road | After the [[bend]], there’s a cow that thinks it owns the road.
+barn | noun | a large building on a farm for hay or animals | nhà kho ở nông trại | a cow’s bedroom | They got married in a [[barn]], and the sheep sang.
+assistant | noun | a person who helps somebody in their work | trợ lý | a helper at work | The magician’s [[assistant]] has disappeared, and he can’t explain it.
+lawyer | noun | a person who knows the law and helps people in court | luật sư | he speaks for you in court | My [[lawyer]] told me to say nothing, so I sang.
+spoil | verb | to make something less good | làm hỏng, làm mất hay | make less enjoyable | Don’t [[spoil]] the film by telling me who the ghost is.
+shake | verb | to move quickly from side to side | lắc, rung | move from side to side | The dog [[shook]] itself, and we all had a shower.
+bestseller | noun | a book that very many people buy | sách bán chạy | everybody is reading it | His book about doing nothing became a [[bestseller]].
+bracket | noun | one of two signs that you put around extra information | dấu ngoặc đơn | (like this) | He always puts the truth in [[brackets]].
+--- lmiss
+Gap 1 – “saved money by ___ maps” Which answer fits the grammar? :: an -ing form|a noun in the plural|an adjective :: Sau <b>by</b> cần V-ing.
+Gap 2 – “two ___ roads” The missing word tells you ___. :: what kind of roads they were|who built the roads|how you can get there by bus from New York :: Loại đường nào.
+Gap 3 – “the ___ of two men” The speaker may also ___. :: say the names of the men|sing a song|describe their hats :: Ông ấy có thể nêu cả tên.
+Gap 4 – “given away for free at ___ stations” Drivers go there, so it could be a ___ station. :: petrol|police|space :: Người lái xe hay ghé trạm xăng.
+Gap 5 – “on the map of a big ___” Who would copy a map? :: another company|a school child|a tourist :: Một công ty khác.
+Gap 6 – The notes say “there was a ___ of that name”. You should write ___. :: one singular noun|two nouns|a verb :: Sau a cần một danh từ số ít.
+Gap 8 – “However, old ___ do not remember any such place.” You need ___. :: people, in the plural|a building|a month :: Chỉ người, số nhiều.
+Gap 10 – “not ___” is a note in a list. The word is probably ___. :: an adjective|a name|a number :: Sau not: <b>tính từ</b>.
+--- lseg
+2 :: Why did companies copy maps? :: It was much cheaper than making them.|They liked the colours of the other maps better.|They had lost their own maps. :: Stealing a good map, on the other hand, was very cheap.
+3 :: How could mapmakers catch a thief? :: They found their own mistake on his map.|They followed his car along every single road.|They asked his neighbours. :: If the same mistake turned up on somebody else’s map, they’d caught the thief.
+4 :: Why would nobody complain about the town? :: Nobody lived there.|It was very pretty.|It was too expensive. :: There was nothing there, no house and no barn, so nobody would complain.
+6 :: How much did the maps cost? :: nothing|a few dollars|as much as a book :: drivers were given them for nothing at petrol stations.
+8 :: Was the competitor afraid? :: no, not at all|yes, very much|only at first :: But the competitor wasn’t worried at all.
+9 :: How had the town become real? :: Somebody had believed the map.|The king had built it.|A storm had uncovered it. :: because somebody had believed the map.
+10 :: What does the professor do with the story? :: He tells us that it may not be true.|He proves that every word of it is true.|He refuses to tell it. :: But now I have to be a good scientist and spoil it a little.
+11 :: Who finds the girl in the novel? :: a boy who loves her|her father|a mapmaker :: the boy who loves her finds her in, of all places, Agloe.
+--- ldic
+Professor :: It’s in the state of New York. Or [[rather]], it isn’t.
+Professor :: So mapmakers set little [[traps]].
+Professor :: It was placed in the [[mountains]], a few hours from New York City.
+Professor :: It sounds [[Scottish]], doesn’t it?
+Professor :: We didn’t [[steal]] anything.
+Professor :: So he looked at his map. And there it [[was]]!
+Professor :: They’d lived there all their [[lives]].
+Professor :: I like that very [[much]].
+=== 10
+--- gram The essay grammar of Unit 32 | Referencing, partners, road signs, two sides · 14 questions | Fourteen updates for your brain. Please do not switch it off during the installation!
+R Point | **This** + noun · **that of** / **those of** · **the former** / **the latter** | **This habit** is common. **The latter** is cheaper.
+R Partners | **heavy** traffic · **strong** evidence · **high** risk · **wide** range | There’s **strong evidence** for it.
+R Road signs | **Admittedly,** · **That said,** · **This, in turn,** · **Above all,** | **That said,** it works.
+R Two sides | **Much as** + clause · **For all** + noun · **However** + adjective | **For all its faults,** it’s ours.
+The results of the girls are better than ___ of the boys. :: those|that|them :: results số nhiều: <b>those</b> of.
+Smoking has been banned here. [[This]] has improved the air. (T…) :: <b>This</b> thay cho cả câu.
+He was told to sit down, but he refused to [[do]] so. (do) :: <b>do so</b>.
+There’s ___ evidence that plants like music. :: strong|heavy|deep :: <b>strong evidence</b>.
+There’s a wide [[range]] of courses for beginners. (r…) :: <b>a wide range of</b>.
+Much ___ I respect him, I think that he’s wrong. :: as|like|so :: <b>Much as</b>.
+For [[all]] its beauty, the island has no water. (a…) :: <b>For all</b> + danh từ.
+However [[careful]] you are, something will go wrong. (CARE) :: However + <b>tính từ</b> + S + V.
+Some pupils are tired. This, in ___, makes them slower. :: turn|order|fact of :: <b>This, in turn,</b>.
+Find the mistake: “Admittedly of the price, it is a good car.” :: Admittedly of|good|price :: <b>Despite</b> the price.
+Find the mistake: “It enables to save time.” :: enables to|time|It :: enable <b>somebody</b> to + V.
+Given [[that]] nobody had any money, they had to walk. (t…) :: <b>Given that</b>.
+~The drawbacks are outweighed by the benefits. :: Bị động: are outweighed by.
+~It is a question of time rather than of money. :: rather than.
+--- build Build your writing – Work from home (one more essay) | Step 2: sentences · Step 3: a very short essay | Your office is the kitchen, your colleague is a cat, and your boss can’t see your trousers!
+The question is: “More and more people work from home. Do the advantages outweigh the disadvantages?” What does your introduction need? :: the topic in new words and a decision|three examples|a story about a cat :: Chủ đề và quan điểm.
+It has become increasingly common for people [[to]] work at their own kitchen table. :: It is common for … <b>to</b>.
+Which sentence opens the weaker side? :: Admittedly, working alone can be lonely.|In conclusion, I like my kitchen.|As a result, they save time. :: <b>Admittedly</b>: thừa nhận.
+This is a particular problem for [[those]] who live on their own. (t…) :: <b>those who</b>.
+That said, they can ___ a day in the office once a week. :: spend|take on|make of :: <b>spend a day</b>.
+Instead of [[sitting]] in heavy traffic, parents can have breakfast with their children. (sit) :: Instead of + <b>V-ing</b>.
+Which sentence weighs the two sides? :: Loneliness can be cured by a phone call, but lost time never comes back.|Some like it, and some don’t.|Kitchens are warm. :: So độ nặng nhẹ.
+On [[balance]], I am convinced that this is a positive development. (b…) :: <b>On balance</b>.
+~For all its drawbacks, working from home saves time. :: For all + danh từ.
+~This, in turn, makes families happier. :: This, in turn,.
+--- cloze Step 3 | Put the short essay together · 12 gaps
+It has become increasingly [[common]] for people to work from home. [[While]] this has certain drawbacks, I believe that the benefits are greater.
+[[Admittedly]], it can be lonely to work without colleagues, in [[particular]] for those who live on their [[own]]. That [[said]], this can be solved by spending one day a week in the office.
+[[Despite]] this problem, the benefits are considerable. [[Instead]] of sitting in heavy [[traffic]], people can start work at once. Take a mother [[who]] used to leave the house at six. Now she has breakfast with her children. This, in [[turn]], makes the whole family happier.
+On [[balance]], the advantages clearly outweigh the disadvantages.
+--- rnew The secretary who asked him to leave the room | Matching information, True / False / Not Given, Short answers · 12 questions · 20 minutes | In 1966, a computer asked people how they felt. It didn’t understand a single word of the answer. So why did they tell it their secrets?
+rub Questions 1–4: the passage has eight paragraphs, A–H. Which paragraph contains the following information? Questions 5–9: TRUE, FALSE or NOT GIVEN? Questions 10–12: answer the questions. Choose ONE WORD ONLY from the passage for each answer.
+post Would you tell a machine something that you wouldn’t tell a friend? Why, or why not?
+---
+H Questions 1–4 · Write the correct letter, A–H
+M the trick that the program used when it didn’t know what to say :: C :: Nó chỉ nói <b>“Please go on.”</b>
+M the discovery of some old pages in a box :: G :: Tìm thấy <b>mã gốc</b> trong hộp lưu trữ.
+M the reason why the program got its name :: B :: Đặt theo <b>nhân vật trong vở kịch</b>.
+M something that the inventor’s own family had gone through :: F :: Gia đình ông phải <b>rời nước Đức</b>.
+H Questions 5–9
+T The program could only work with a keyboard, because it couldn’t speak. :: TRUE :: Người dùng <b>gõ</b>, máy gõ lại câu trả lời.
+T Weizenbaum wanted to replace doctors with his machine. :: FALSE :: Ông <b>lo lắng</b> khi người khác muốn vậy.
+T The secretary knew how the program had been made. :: TRUE :: Cô đã <b>thấy ông viết</b> nó suốt nhiều tháng.
+T The secretary later left her job because of ELIZA. :: NOT GIVEN :: Bài <b>không nói</b> sau đó cô ra sao.
+T Weizenbaum thought that computers should make important decisions for people. :: FALSE :: Ông cho rằng có việc <b>không nên giao</b> cho máy.
+H Questions 10–12
+P What kind of person did the program pretend to be? a [[doctor|therapist]] :: Nó đóng vai <b>doctor</b>, bác sĩ.
+P What did the program look for in every sentence? a [[keyword]] :: Nó tìm một <b>keyword</b>, từ khóa.
+P According to the writer, what does everybody need when they are sad? a good [[listener]] :: Ai cũng cần một <b>listener</b>, người lắng nghe.
+---
+[A] “Please tell me your problem,” says the screen. You write, “I’m unhappy.” “I’m sorry to hear that you’re unhappy,” it answers. {{5 This conversation could have taken place in the 1960s, at the Massachusetts Institute of Technology. There was no voice, only a keyboard and a machine that typed back.}} On the other end, there was nobody at all.
+[B] The program was called ELIZA, and it was written by a computer scientist named Joseph Weizenbaum. {{3 He’d borrowed the name from a famous play, in which a flower seller called Eliza learns to speak like a duchess.}} Like her, he said, the program could be taught to speak better and better. And just as with her, it wasn’t quite clear if anything had changed on the inside.
+[C] {{10 In its most famous version, ELIZA played the part of a doctor who lets you talk.}} It was a clever choice, because this kind of doctor doesn’t need to know anything. {{11 The program looked for a keyword in every sentence.}} If you wrote something about your mother, it asked you about your family. If you wrote, “You’re very helpful,” it wanted to know why you thought so. {{1 And if it found nothing, it simply said, “Please go on.”}} That was all.
+[D] Weizenbaum expected people to laugh. Instead, they opened their hearts. One day, his secretary tried it out. {{7 She’d watched him working on the program for months, and she knew perfectly well that it was only a machine.}} After a few sentences, she turned round and asked him to leave the room.
+[E] He never forgot that moment. He hadn’t realised, he wrote later, that such a simple program could have such a powerful effect on perfectly normal people. {{6 What worried him even more was that some doctors were delighted. They were already dreaming of a machine that could treat hundreds of patients an hour.}} To him, this was a terrible thought. How could anybody be helped by something that didn’t know what sadness was?
+[F] {{4 He’d been born in Berlin, and he was thirteen when his Jewish family had to flee from Germany.}} Perhaps that’s why he asked different questions from most of his colleagues. They wanted to know what computers could do. {{9 He wanted to know what they should never do, and in 1976, he wrote a whole book about it.}} There are decisions, he said, that we mustn’t give away, even if the machine is faster.
+[G] For decades, everybody knew the story, but nobody had the original program any more. {{2 Then, in 2021, it was found on some yellowed pages in a box in the archives of the university.}} A small group of enthusiasts typed it in again, and shortly before Christmas in 2024, ELIZA woke up. She asked the same questions as before. She hadn’t learned anything, and she still didn’t understand a word.
+[H] Today’s machines are much better at pretending. But one question about the secretary is still a good one. What was she looking for? I don’t think that she was stupid, and I don’t think that she’d been fooled. {{12 When we’re sad, each of us needs a good listener.}} Perhaps it says less about the machine than about the rest of us, and about how rarely we say, “Please go on.”
+--- rlex
+borrow | verb | to use something that belongs to somebody else for a time | mượn | you have to give it back | May I [[borrow]] your umbrella until the spring?
+duchess | noun | a woman of very high rank | nữ công tước | a very important lady | The [[duchess]] eats chips with a silver fork.
+secretary | noun | a person who writes letters and makes appointments in an office | thư ký | he or she works in an office | The [[secretary]] knows everything, and the boss knows the secretary.
+delighted | adjective | very pleased | vui mừng, hân hoan | extremely happy | We’re [[delighted]] to tell you that the smell has gone.
+patient | noun | a person who is being treated by a doctor | bệnh nhân | the doctor looks after this person | The [[patient]] in room six has ordered a pizza.
+flee | verb | to leave a place quickly because of danger | chạy trốn | run away from danger | When Aunt Olga starts to sing, even the birds [[flee]].
+original | adjective | existing first, before any copies | gốc, nguyên bản | the first one, not a copy | This is the [[original]] painting. The copy’s much nicer.
+pretend | verb | to behave as if something were true | giả vờ | act as if it were true | He [[pretended]] to be asleep until he smelled the coffee.
+fool | verb | to make somebody believe something that isn’t true | đánh lừa | trick somebody | You can’t [[fool]] me. That’s a wig on a broom.
+decade | noun | a period of ten years | thập kỷ | ten years | The same song has been in my head for a [[decade]].
+--- rtrans
+On the other end, there was nobody at all. :: Ở đầu bên kia chẳng có ai cả.|Ở đầu bên kia có một người không tên.|Rốt cuộc, chẳng còn ai ở lại nghe máy. :: nobody at all: chẳng có ai.
+Like her, he said, the program could be taught to speak better and better. :: Ông nói, giống như cô ấy, chương trình có thể được dạy để nói ngày càng hay hơn.|Ông nói cô ấy thích dạy cho chương trình nói ngày càng hay hơn mỗi ngày.|Ông nói chương trình này nói hay hơn cô ấy. :: better and better: ngày càng tốt hơn.
+It was a clever choice, because this kind of doctor doesn’t need to know anything. :: Đó là lựa chọn khôn ngoan, vì kiểu bác sĩ này không cần biết gì cả.|Đó là lựa chọn khôn ngoan, vì bác sĩ tử tế thì cái gì cũng biết rõ.|Đó là lựa chọn dại dột, vì bác sĩ này không biết gì. :: doesn’t need to: không cần.
+Weizenbaum expected people to laugh. :: Weizenbaum tưởng mọi người sẽ cười.|Weizenbaum bị mọi người cười nhạo.|Weizenbaum muốn mọi người ngừng cười. :: expect somebody to + V: nghĩ ai sẽ.
+Instead, they opened their hearts. :: Thay vào đó, họ mở lòng.|Ngoài ra, họ bị đau tim.|Thay vào đó, họ nổi giận. :: open one’s heart: trải lòng.
+After a few sentences, she turned round and asked him to leave the room. :: Sau vài câu, cô quay lại và bảo ông ra khỏi phòng.|Sau vài câu, cô quay đi và xin phép ông cho ra khỏi phòng.|Sau vài câu, ông quay lại và bảo cô rời khỏi phòng. :: ask somebody to + V: đề nghị ai làm gì.
+He never forgot that moment. :: Ông không bao giờ quên khoảnh khắc đó.|Ông không nhớ nổi khoảnh khắc đó.|Ông chưa kịp quên khoảnh khắc đó. :: never forgot: không bao giờ quên.
+To him, this was a terrible thought. :: Với ông, đó là một ý nghĩ khủng khiếp.|Với ông, đó là một ý tưởng tuyệt vời.|Ông nghĩ mình là người khủng khiếp. :: terrible: khủng khiếp.
+How could anybody be helped by something that didn’t know what sadness was? :: Làm sao ai đó có thể được giúp bởi một thứ không biết nỗi buồn là gì?|Làm sao ai đó có thể giúp được một người không biết vì sao mình buồn như vậy?|Ai có thể giúp cho cái máy hiểu được nỗi buồn? :: be helped by: được giúp bởi.
+She asked the same questions as before. :: Nó vẫn hỏi những câu y như trước.|Nó hỏi những câu khác hẳn lúc trước.|Nó hỏi vì sao lúc trước có câu hỏi đó. :: the same … as before: giống như trước.
+Today’s machines are much better at pretending. :: Máy móc ngày nay giả vờ giỏi hơn nhiều.|Máy móc ngày nay tốt hơn nhiều và không còn giả vờ.|Ngày nay người ta giả vờ giỏi hơn máy. :: be good at + V-ing: giỏi làm gì.
+There are decisions, he said, that we mustn’t give away, even if the machine is faster. :: Ông nói, có những quyết định ta không được giao đi, cho dù máy nhanh hơn.|Ông nói, có những quyết định ta phải giao ngay cho máy, vì máy nhanh hơn nhiều.|Ông nói, máy nhanh hơn nên quyết định đúng hơn. :: mustn’t: không được phép.
