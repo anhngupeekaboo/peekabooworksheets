@@ -52,18 +52,28 @@
     return ve.join('\n');
   }
 
+  /* mã VietQR của tài khoản trung tâm (cùng tài khoản với phieu/qr-vcb.png), kèm sẵn số tiền và nội dung */
+  function vietQr(tien, nd) {
+    var t = function (m, v) { return m + ('0' + v.length).slice(-2) + v; }, c = 0xFFFF;
+    nd = kd(nd || '').replace(/[^\w .-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50);
+    var s = t('00', '01') + t('01', tien ? '12' : '11') + t('38', t('00', 'A000000727') + t('01', t('00', '970436') + t('01', '1072457979')) + t('02', 'QRIBFTTA')) + t('53', '704') + (tien ? t('54', String(tien)) : '') + t('58', 'VN') + (nd ? t('62', t('08', nd)) : '') + '6304';
+    for (var i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (var b = 0; b < 8; b++) c = (c & 0x8000 ? c << 1 ^ 0x1021 : c << 1) & 0xFFFF; }
+    return s + ('000' + c.toString(16).toUpperCase()).slice(-4);
+  }
+
   /* ---------- vẽ ảnh ---------- */
   var san;
+  function napQr() { return window.qrcode ? Promise.resolve() : new Promise(function (ok, no) { var x = el('script', { src: here + '../giaovien/pnx/vendor/qrcode.js' }); x.onload = ok; x.onerror = no; document.head.append(x); }); }
   function nap() {
     return san || (san = Promise.all([['PKHP', 'be-vietnam-pro', 500], ['PKHP', 'be-vietnam-pro', 700], ['PKHPB', 'baloo-2', 800]].reduce(function (a, f) {
       return a.concat([['latin', 'U+0000-00FF,U+0131,U+2000-206F,U+20AC,U+2122'], ['vietnamese', 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB']].map(function (s) {
         var x = new FontFace(f[0], 'url(' + here + 'phieu/' + f[1] + '-' + s[0] + '-' + f[2] + '-normal.woff2)', { weight: String(f[2]), unicodeRange: s[1] }); return x.load().then(function () { document.fonts.add(x); });
       }));
-    }, []).concat(new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = here + '../superkids/assets/logo.png'; }))).then(function (r) { return r[r.length - 1]; }).catch(function (e) { san = null; throw e; }));
+    }, []).concat(napQr(), new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = here + '../superkids/assets/logo.png'; }))).then(function (r) { return r[r.length - 1]; }).catch(function (e) { san = null; throw e; }));
   }
   function ve(nd, o) {
     return nap().then(function (logo) {
-      var W = 1240, L = 70, R = W - 70, c = document.createElement('canvas'), g = c.getContext('2d'), VIEC = [], y = 0;
+      var W = 1240, L = 70, R = W - 70, c = document.createElement('canvas'), g = c.getContext('2d'), VIEC = [], y = 0, TIEN = 0;
       var chu = function (n, s) { return n + ' ' + s + 'px PKHP, Arial, sans-serif'; };
       /* tô đậm: số tiền, ngày, tên bé, số tài khoản */
       var DAM = new RegExp('(' + [o.ten.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), '\\d{1,3}(?:\\.\\d{3})+', '\\d{1,2}/\\d{1,2}(?:/\\d{4})?', '\\d{8,}'].filter(Boolean).join('|') + ')', 'g');
@@ -87,7 +97,7 @@
         var t = D[i], m = t.match(/^(?:Vậy )?(tổng học phí[^:\d]*)[:\s]\s*(\d{1,3}(?:\.\d{3})+)\s*(?:đ|đồng|vnđ)?\s*\.?$/i);
         if (!t) { y += 20; continue; }
         if (m) {
-          var k = +m[2].replace(/\./g, ''); y += 14;
+          var k = TIEN = +m[2].replace(/\./g, ''); y += 14;
           if (o.cl && k === Math.max(0, can(o))) {
             var q = o.cl, n = clCon(q), du0 = q.du + (q.no || 0), dau = function (t) { var Y = y + 12; y += 62; VIEC.push(function () { g.fillStyle = '#FFF3C4'; g.fillRect(L, Y, R - L, 48); g.fillStyle = '#33479C'; g.font = chu(700, 28); g.textAlign = 'left'; g.fillText(t, L + 14, Y + 34); }); };
             dau('1. Học phí dư của lớp ' + q.lop); dong('Còn lại ' + n + ' trên ' + q.tong + ' buổi' + bt(n, du0), so(du0) + ' đ'); if (q.no > 0) { dong('Học phí lớp cũ chưa đóng', '−' + so(q.no) + ' đ'); dong(q.du < 0 ? 'Còn thiếu lớp cũ' : 'Học phí dư', so(Math.abs(q.du)) + ' đ'); }
@@ -97,9 +107,13 @@
           dong(o.cl ? 'Tổng cần đóng' : 'Tổng học phí của con', m[2] + ' đ', true); y += 8; continue;
         }
         if (/^CÔNG TY TNHH/i.test(t)) {   /* khung tài khoản: từ tên công ty tới dòng trống */
-          var Y0 = y + 14, at = VIEC.length; y = Y0 + 14;
-          for (var dau = true; i < D.length && D[i]; i++, dau = false) doan(D[i].replace(/^([^:]+:\s*)(.+)$/, '$1$2'), L + 32, R - 32, 31, '', dau || /^Nội dung/i.test(D[i]) && false); i--;
-          y += 30; (function (a, b) { VIEC.splice(at, 0, function () { g.fillStyle = '#EEF3FF'; g.beginPath(); g.roundRect ? g.roundRect(L, a, R - L, b - a, 22) : g.rect(L, a, R - L, b - a); g.fill(); }); })(Y0, y); y += 6; continue;
+          var Y0 = y + 14, at = VIEC.length, K = []; y = Y0 + 14; for (var j = i; j < D.length && D[j]; j++) K.push(D[j]);
+          /* chữ sửa tay sang tài khoản khác thì không in mã QR */
+          var nk = (K.join('\n').match(/Nội dung[^:\n]*:\s*(.+)/i) || [])[1], qr = /(^|\D)1072457979(\D|$)/.test(K.join(' ')) && window.qrcode ? window.qrcode(0, 'M') : null, QW = 300; if (qr) { qr.addData(vietQr(TIEN, nk)); qr.make(); }
+          for (var dau = true; i < D.length && D[i]; i++, dau = false) doan(D[i].replace(/^([^:]+:\s*)(.+)$/, '$1$2'), L + 32, R - 32 - (qr ? QW + 24 : 0), 31, '', dau || /^Nội dung/i.test(D[i]) && false); i--;
+          y += 30; if (qr) { y = Math.max(y, Y0 + QW + 84);
+            (function (q, x, t) { VIEC.push(function () { g.fillStyle = '#fff'; g.fillRect(x, t, QW, QW); var n = q.getModuleCount(), o = Math.floor(QW / (n + 6)), d = (QW - o * n) / 2 | 0; g.fillStyle = '#000'; for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect(x + d + c * o, t + d + r * o, o, o); g.fillStyle = '#33479C'; g.font = chu(700, 24); g.textAlign = 'center'; g.fillText('Quét mã để chuyển khoản', x + QW / 2, t + QW + 36); }); })(qr, R - 24 - QW, Y0 + 24); }
+          (function (a, b) { VIEC.splice(at, 0, function () { g.fillStyle = '#EEF3FF'; g.beginPath(); g.roundRect ? g.roundRect(L, a, R - L, b - a, 22) : g.rect(L, a, R - L, b - a); g.fill(); }); })(Y0, y); y += 6; continue;
         }
         doan(t, L, R, 31); y += 6;
       }
@@ -156,5 +170,5 @@
     d.addEventListener('close', function (e) { if (e.target !== d) return; if (url) URL.revokeObjectURL(url); d.remove(); st.remove(); if (o.dong) o.dong(); });
     document.head.append(st); document.body.append(d); d.showModal(); doi(); if (dmo) bao(''); dem(o.nut ? 1 : 0);
   }
-  window.PKHp = { mo: mo, mau: mau, ve: ve, du: clDu, can: can };
+  window.PKHp = { mo: mo, mau: mau, ve: ve, du: clDu, can: can, qr: vietQr };
 })();

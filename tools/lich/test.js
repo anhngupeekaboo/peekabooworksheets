@@ -217,6 +217,8 @@ ok('chuyển lớp: cách tính học phí dư và chữ của phiếu', functio
   t = P.mau({ ten: 'Ben', lop: 'MOVERS B19', cap: 'MOVERS', tong: 30, hp: 4800000, giam: 0, tl: 0, tru: 0, ngay: '2026-09-22', kg: '2026-10-01', gia: [4800000, 4125000], cl: { lop: 'MOVERS A19', tong: 30, tru: 0, hoc: 15, hp: 4800000, no: 0, du: 2400000 } });
   assert.match(t, /còn lại 15 buổi, vì vậy trung tâm trừ học phí 15 buổi là 2\.400\.000/); assert.match(t, /4\.800\.000 - 2\.400\.000 = 2\.400\.000/); assert.match(t, /tiếp tục sử dụng tài liệu/); assert.match(t, /tổng học phí của con là: 2\.400\.000/);
   t = P.mau(Object.assign({}, o, { hp: 1000000, giam: 0, tl: 0 })); assert.match(t, /còn dư là 280\.000/); assert.doesNotMatch(t, /Vietcombank/);
+  /* mã VietQR: không có số tiền thì y hệt mã in sẵn phieu/qr-vcb.png */
+  assert.equal(P.qr(0, ''), '00020101021138540010A00000072701240006970436011010724579790208QRIBFTTA53037045802VN63049F0A'); assert.match(P.qr(3810000, 'Hoc phi Văn An (Andy)'), /^000201010212.*5407\d{7}5802VN62\d\d08\d\dHoc phi Van An Andy6304[0-9A-F]{4}$/);
 });
 /* ---------- vinh danh ---------- */
 ok('vinh danh: ghi 1 lần, giáo viên của lớp được báo, nhắc tới khi bấm Đã chụp, đi theo lớp mới và tên mới', function () {
