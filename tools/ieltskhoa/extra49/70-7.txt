@@ -1,0 +1,59 @@
+--- rnew The smile that came too slowly | Matching headings, Yes / No / Not Given, Sentence completion · 13 questions · 20 minutes | A robot with a tin face is cute. A robot with nearly your face makes you want to leave the room. Why? Mind the valley!
+rub Questions 1–5: paragraphs B–F. Choose the correct heading for each paragraph. Write i–viii. Questions 6–9: YES, NO or NOT GIVEN? Questions 10–13: complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+post Think of a film or a game with a face that made you uncomfortable. What exactly was wrong with it?
+---
+H Questions 1–5 · Choose the correct heading for paragraphs B–F
+N i. &nbsp;A rival explanation: signals that disagree
+N ii. &nbsp;An expensive lesson for the cinema
+N iii. &nbsp;The hand in the dark
+N iv. &nbsp;Robots that are better than people
+N v. &nbsp;Evidence, with reservations
+N vi. &nbsp;The moment when animals learn to smile
+N vii. &nbsp;A warning about sickness and death?
+N viii. &nbsp;Advice that was ignored in Japan
+M Paragraph B :: iii :: Bắt tay một <b>bàn tay giả</b> trong bóng tối.
+M Paragraph C :: vii :: Giải thích bằng nỗi sợ <b>bệnh tật, cái chết</b>.
+M Paragraph D :: i :: Cách giải thích khác: các <b>tín hiệu trái nhau</b>.
+M Paragraph E :: v :: Có bằng chứng nhưng <b>còn dè dặt</b>.
+M Paragraph F :: ii :: Bài học <b>tốn kém</b> của điện ảnh.
+H Questions 6–9 · Do these statements agree with the views of the writer?
+Y Mori supported his idea with careful measurements. :: NO :: Ông thừa nhận đó là <b>phỏng đoán</b>, không đo đạc gì.
+Y The theory about disease explains why a talking teapot does not frighten us. :: NO :: Nó <b>không giải thích được</b>.
+Y The monkeys in the experiment had been trained to recognise faces. :: NOT GIVEN :: Bài <b>không nói</b> khỉ được huấn luyện.
+Y Designers would be wise to make the artificial nature of a robot visible. :: YES :: Nên để lộ rằng nó là <b>máy</b>.
+H Questions 10–13
+P Mori recommended that an artificial hand should be as beautiful as one that has been carved from [[wood]]. :: Như bàn tay tượng bằng <b>wood</b>, gỗ.
+P Volunteers were asked to lend money to the robots in order to measure their [[trust]]. :: Cho vay tiền để đo <b>trust</b>, lòng tin.
+P One film company delayed a film so that the main character could be given larger [[eyes]]. :: Vẽ lại với <b>eyes</b> to hơn.
+P According to the writer, a friendly machine should not pretend, but [[admit]] what it is. :: Nên <b>admit</b>, thừa nhận nó là máy.
+---
+[A] In 1970, a little-known Japanese journal called “Energy” printed a short essay by Masahiro Mori, a professor of robotics in Tokyo. It contained no experiments and a single graph. We grow fonder of machines, Mori suggested, as they come to resemble us: an industrial robot leaves us cold, whereas a toy with two arms and a round head is likely to be given a name. {{6 But the line does not climb steadily. Shortly before it reaches a healthy human being, it drops into a deep hole, where affection turns into disgust, and Mori, who freely admitted that he was guessing, called this hole the uncanny valley.}} For three decades, hardly anyone took notice. Today, few essays are quoted more often by people who design faces for a living.
+[B] {{1 Mori’s most memorable example is not a robot at all. Imagine, he writes, an artificial hand so well made that it has veins, nails and even fingerprints. At first sight, we take it for a real one. Then we shake it, in poor light perhaps, and instead of the warmth and the gentle pressure that we expect, there is something cold and limp between our fingers.}} In that instant, the object has not become uglier; it has become a lie. Movement makes matters worse. At the world exhibition in Osaka in the same year, there was a robot with twenty-nine artificial muscles in its face, and its inventor explained to him that a smile is a matter of speed. Played at half the normal pace, it ceases to be a smile and becomes something that one would not wish to meet on the stairs.
+[C] {{2 Why should we be built in this way? Mori himself thought of corpses. A dead person is, after all, as similar to a living one as it is possible to be, and yet the difference matters more than any other. The unpleasant feeling might therefore be an instinct that keeps us at a distance from danger. Later researchers have refined the idea by pointing to infection: pale skin, stiff movements and eyes that do not focus may be symptoms, and it would have been sensible for our ancestors to step back first and ask questions later.}} It is an attractive theory, and like many attractive theories about our ancestors, it is difficult to test. {{7 Nor does it explain why nobody is afraid of a talking teapot, which is not in perfect health either.}}
+[D] {{3 Other psychologists look for the answer not in the past but in the act of seeing. The brain is constantly predicting what will come next, and it does so by deciding what kind of thing is in front of it. A cartoon sends one message, and so does a photograph. An almost perfect face sends two at once: the skin says “human”, the eyes say “doll”}}, and the prediction fails several times a second. On this view, what matters is not how human a face is, but whether all its parts are human to the same degree. Support comes from experiments in which realistic skin was combined with enlarged eyes. Each feature was acceptable by itself. Together, they were disturbing.
+[E] {{4 Whether the valley exists at all was for a long time a matter of opinion. In 2016, two American researchers, Maya Mathur and David Reichling, collected photographs of eighty real robots and asked volunteers how friendly each of them appeared. The results formed a curve that Mori would have recognised immediately.}} {{11 In a second experiment, in which the volunteers had to decide how much money they would entrust to each machine, the pattern of trust was similar, though weaker.}} {{8 Even monkeys seem to be affected: in a study from 2009, five of them looked at real faces and at crude drawings for longer than at realistic computer images.}} A later study of the same species, on the other hand, found little to support this, and it has been suggested that younger people, who have grown up with artificial faces, may be harder to frighten. The valley is probably there, but its depth depends on who is walking through it.
+[F] {{5 The film industry did not wait for a verdict, for it had already paid for one. Several ambitious productions around the turn of the century, in which computers were supposed to replace actors, were described by critics as eerie rather than moving}}, and audiences seemed to agree. The lesson has been learned slowly. {{12 When the first pictures of a certain blue hedgehog were published in 2019, the small human teeth in his mouth caused such horror that the company postponed the film for three months and had him redrawn, with bigger eyes and far less dentistry.}} It was a great success.
+[G] Mori had drawn the practical conclusion long before. {{10 Designers, he advised, should not try to cross the valley but should stop on the hill in front of it. He mentioned the hands of Buddhist statues, which are carved from wood and show every joint and every line of the grain: nobody would mistake them for living hands, and everyone finds them beautiful.}} {{9 This still seems to me the wisest sentence in the whole debate.}} As voices and faces on our screens become more convincing every month, the temptation is to remove the last small faults and hope that nobody will notice. {{13 But a machine that wants to be liked need not pretend to be one of us. It would do better to admit what it is, and to smile, if it must, at the right speed.}}
+--- rlex
+resemble | verb | to look like somebody or something | giống | look similar to | He [[resembles]] his dog, especially before breakfast.
+disgust | noun | a strong feeling that something is very unpleasant | sự ghê tởm | a feeling of “ugh!” | She looked at the blue sausage with [[disgust]].
+vein | noun | a tube that carries blood in your body | mạch máu, tĩnh mạch | a thin blue line under the skin | The nurse looked for a [[vein]], and I looked for the door.
+limp | adjective | soft and without strength | mềm oặt | not firm at all | The salad was [[limp]], and so was the waiter.
+corpse | noun | a dead body | xác chết | the body of a dead person | The [[corpse]] in Act One sneezed, and everybody clapped.
+stiff | adjective | hard to bend or move | cứng đờ | difficult to bend | After the flight, my neck was as [[stiff]] as a broom.
+crude | adjective | simple and not carefully made | thô sơ | done without much detail or skill | His map was so [[crude]] that we dug up the wrong garden.
+verdict | noun | a decision or an opinion after careful thought | lời phán quyết | the final judgement | We’re waiting for Grandma’s [[verdict]] on the soup.
+eerie | adjective | strange in a frightening way | rờn rợn | mysterious and a little scary | There was an [[eerie]] silence, and then the fridge laughed.
+postpone | verb | to move an event to a later time | hoãn lại | delay until later | We [[postponed]] the barbecue because of the snow.
+--- rtrans
+An industrial robot leaves us cold. :: Một con robot công nghiệp không gợi cho ta cảm xúc gì.|Một con robot công nghiệp làm ta bị lạnh.|Một con robot công nghiệp bỏ ta ở ngoài trời lạnh. :: leave somebody cold: không gây cảm xúc.
+For three decades, hardly anyone took notice. :: Suốt ba thập kỷ, hầu như không ai để ý.|Suốt ba thập kỷ, ai cũng chăm chú ghi chép.|Ba thập kỷ trước, có người thông báo. :: hardly anyone: hầu như không ai.
+At first sight, we take it for a real one. :: Thoạt nhìn, ta tưởng đó là tay thật.|Nhìn lần đầu, ta cầm lấy cái thật.|Thoạt nhìn, ta biết ngay đó là đồ giả. :: take A for B: tưởng A là B.
+Movement makes matters worse. :: Cử động làm mọi chuyện tệ hơn.|Cử động khiến đồ vật bị hỏng.|Di chuyển không thành vấn đề. :: make matters worse: làm tình hình xấu thêm.
+It ceases to be a smile and becomes something that one would not wish to meet on the stairs. :: Nó không còn là nụ cười nữa mà thành thứ chẳng ai muốn gặp ở cầu thang.|Nó vẫn là nụ cười mà ai cũng muốn gặp ở cầu thang.|Nụ cười đó làm người ta vấp cầu thang. :: cease to be: không còn là.
+It would have been sensible for our ancestors to step back first and ask questions later. :: Tổ tiên ta mà lùi lại trước rồi hỏi sau thì hẳn là khôn ngoan.|Tổ tiên ta rất nhạy cảm nên hay đặt câu hỏi.|Tổ tiên ta nên hỏi trước rồi mới lùi lại. :: sensible: hợp lý, khôn ngoan, khác sensitive.
+Each feature was acceptable by itself. Together, they were disturbing. :: Từng nét riêng thì chấp nhận được, ghép lại thì gây khó chịu.|Từng nét riêng thì khó chịu, ghép lại thì đẹp.|Không nét nào được chấp nhận. :: by itself: riêng một mình nó.
+The valley is probably there, but its depth depends on who is walking through it. :: Thung lũng đó có lẽ có thật, nhưng sâu hay cạn còn tuỳ người đi qua.|Thung lũng đó rất sâu nên không ai đi qua được.|Chắc chắn không có thung lũng nào cả. :: depend on: tuỳ thuộc vào.
+The film industry did not wait for a verdict, for it had already paid for one. :: Ngành điện ảnh không chờ kết luận, vì họ đã trả giá để có được nó rồi.|Ngành điện ảnh chờ kết luận vì đã trả tiền.|Ngành điện ảnh không muốn trả tiền cho toà án. :: for ở đây nghĩa là vì.
+Nobody would mistake them for living hands, and everyone finds them beautiful. :: Không ai nhầm chúng với tay người sống, và ai cũng thấy chúng đẹp.|Ai cũng nhầm chúng với tay thật nên thấy đẹp.|Không ai tìm ra những bàn tay đẹp đó. :: mistake A for B: nhầm A với B.
+A machine that wants to be liked need not pretend to be one of us. :: Một cỗ máy muốn được yêu mến thì không cần giả vờ là một người trong chúng ta.|Một cỗ máy muốn được yêu mến thì phải giả làm người.|Một cỗ máy không cần được ai yêu mến. :: need not + V: không cần.

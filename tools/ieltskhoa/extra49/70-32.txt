@@ -1,0 +1,69 @@
+--- lnew The photograph without a moment | Note completion · 10 questions | It looks like an ordinary picture of a race. It isn’t. Every centimetre of it was taken at a different time!
+rub Complete the notes. Write ONE WORD ONLY for each answer.
+post Should a race be allowed to end with two winners? Give a reason for your opinion.
+---
+H The photo finish
+H Before 1937
+N Judges often disagreed, and there were [[arguments]] after a close race. :: Hay có <b>arguments</b>, tranh cãi.
+N Early cameras were started by a [[thread|string]] across the track. :: Con ngựa làm đứt <b>thread</b>, sợi chỉ.
+N Film cameras were too [[slow]] to show the exact moment. :: Máy quay quá <b>slow</b>, chậm.
+H The new method
+N The camera has only a narrow [[slit]], and it looks at nothing but the line. :: Chỉ có một <b>slit</b>, khe hẹp.
+N The film moves at the same [[speed]] as the horses. :: Phim chạy cùng <b>speed</b>, tốc độ.
+N If a foot stays on the line, it looks like a [[ski]] in the picture. :: Bàn chân dài như <b>ski</b>, ván trượt.
+H Improvements
+N An Australian added a [[mirror]], so that both sides could be seen. :: Thêm <b>mirror</b>, gương.
+N Today, no film is needed, and the result can be seen [[immediately]]. :: Có kết quả <b>immediately</b>, ngay.
+H Rules
+N In horse racing, the [[nose]] decides, but in athletics, it’s the upper body. :: Đua ngựa tính <b>nose</b>, mũi.
+N London 2012: the winner and the second in the triathlon had the same [[time]]. :: Hai người cùng <b>time</b>, thời gian.
+---
+Professor: Good morning. On the screen behind me, you can see the finish of a hundred-metre race. Eight runners, and they’re all leaning forward. I’d like you to look at it for a few seconds and tell me what’s wrong with it. No? Then let me tell you. This picture doesn’t show a moment. The head of the winner and the foot of the last man were photographed at different times. And still, it’s the most reliable picture in sport.
+Professor: Let’s go back to a time when there wasn’t one. In the early days of horse racing, the decision was made by a judge who sat next to the finishing line and used his eyes. Horses pass the line at about sixty kilometres an hour. If two of them arrived together, he had to guess, and as there was a lot of money in the game, you can imagine the arguments. In some places, judges were given a good pair of running shoes.
+Professor: So people turned to photography. The first serious attempt was made around 1890. A thread was stretched across the track, and when the first horse broke it, the camera went off. Clever, but it had a weakness. You got one picture, of one moment, and it only told you who had come first. Anybody who had bet on the second place was none the wiser.
+Professor: In the nineteen-twenties, they tried film cameras. That sounds like the perfect solution, doesn’t it? But a film is just a row of pictures with gaps in between, and in those days, the cameras were too slow. In the gap between two pictures, a horse moves by more than half a metre. So you’d see it before the line, and then you’d see it behind the line, and the interesting part was missing.
+Professor: The man who solved the problem worked for a film company in Hollywood, and he solved it by turning everything around. His name was Lorenzo del Riccio. Forget the horses, he said. Let’s photograph the line. He took away the part of the camera that opens and closes, and put in a metal plate with a narrow slit, thinner than a fingernail. Through this, the camera could see the finishing line, and nothing else in the world.
+Professor: Behind the slit, he let the film run past without ever stopping, in the same direction as the horses and at about the same speed. Think about what happens. At first, there’s only the empty line, and the film records a white background. Then a nose reaches the line, and the nose is recorded. A moment later, the neck, and then the saddle. The horse paints itself on to the film, slice by slice, as it passes. It was used for the first time in the summer of 1937, at a new racecourse in California, and within a few years, hardly anyone wanted to do without it.
+Professor: It explains why these pictures look so odd, by the way. Whatever moves as fast as the film looks normal. But if a runner’s foot happens to be standing on the line, it stays in front of the slit for much longer, and so it’s recorded again and again. In the picture, he seems to be wearing a ski. And an arm that swings forward quickly may be as short as a baby’s.
+Professor: There were improvements, of course. After the war, an Australian engineer had the idea of placing a mirror on the other side of the track. If a small horse was hidden behind a big one, you could still see it from behind. And the developing of the film, which had taken several minutes, was brought down to thirty-five seconds. Today, there’s no film at all. A digital camera looks at the line up to twenty thousand times a second, and the judges can see the result immediately.
+Professor: But no camera can tell you what counts as arriving. That’s a matter for human beings, and they’ve given different answers. If you’re a horse, it’s your nose. If you’re a cyclist, it’s the front edge of your wheel. In athletics, it’s neither the head nor the hands nor the feet. It’s the upper body, and that’s the reason why runners throw their chest forward in the last step. Some of them throw it too early, and they arrive lying down.
+Professor: I’ll give you one last example. At the Olympic Games in London in 2012, the women’s triathlon ended after nearly two hours of swimming, cycling and running, and two athletes, one from Switzerland and one from Sweden, crossed the line with exactly the same time. The judges studied the photo and gave the gold medal to the Swiss. The Swedish team protested. They asked whether there couldn’t be two winners, and the answer was no. The line had seen a difference.
+Professor: I’ve often wondered whether it was the right answer. We’ve built a machine that can find a winner where no human eye will ever see one. Whether we always want to know is a different question, and I’d like you to discuss it in your groups. You’ve got ten minutes. And no photographs, please. I’ll simply look at the clock.
+--- lex
+judge | noun | the person who decides the result of a competition | trọng tài, giám khảo | the person who chooses the winner | The [[judge]] ate the cake first and measured it later.
+attempt | noun | the act of trying to do something | nỗ lực, lần thử | a try | On his third [[attempt]], he hit the ball and the window.
+bet | verb | to risk money on the result of something | đánh cược | put your money on a horse | He [[bet]] five euros on a snail called Lightning.
+none the wiser | phrase | knowing no more than before | vẫn chẳng hiểu gì hơn | still without an answer | I read the instructions twice, and I was [[none the wiser]].
+narrow | adjective | measuring only a little from one side to the other | hẹp | not wide | The street is so [[narrow]] that the cats walk in single file.
+saddle | noun | the seat on a horse or a bicycle | yên ngựa | you sit on it when you ride | The [[saddle]] was ready, but the horse had gone for lunch.
+slice | noun | a thin, flat piece of something | lát | a thin piece of bread | One more [[slice]], and the cake is only a memory.
+odd | adjective | strange | kỳ lạ | not normal | It’s [[odd]] that the biscuits disappear only on Mondays.
+chest | noun | the front of your body, below the neck | ngực | your heart is inside it | He beat his [[chest]] like a gorilla and then coughed for an hour.
+protest | verb | to say officially that you do not agree | phản đối | say that something is unfair | The snowman [[protested]] when the sun came out.
+--- lmiss
+Gap 1 – “there were ___ after a close race” :: a plural noun|a singular noun|an adjective :: there were + danh từ số nhiều.
+Gap 2 – “started by a ___ across the track” :: an object|a loud noise|a judge :: a + vật, căng ngang đường.
+Gap 3 – “too ___ to show the exact moment” :: an adjective|a noun|a verb :: too + tính từ + to.
+Gap 5 – “at the same ___ as the horses” :: a noun that describes movement|a colour|a place :: the same … as.
+Gap 6 – “it looks like a ___ in the picture”. Listen for ___. :: a comparison with something long|the name of the runner|the length in centimetres :: looks like a: so sánh.
+Gap 8 – “the result can be seen ___” :: an adverb|a noun|an infinitive :: bổ nghĩa cho seen.
+Gap 9 – “the ___ decides, but in athletics, it’s the upper body” :: a part of the body|a person|a machine :: Đối với upper body.
+Gap 10 – “had the same ___” :: something that is measured|a country|a coach :: the same + danh từ.
+--- lseg
+0 :: What’s unusual about the picture on the screen? :: Its parts were taken at different times.|The winner isn’t in it.|It’s a drawing. :: doesn’t show a moment.
+1 :: Why did some judges need running shoes? :: People got angry with them.|They had to run with the horses.|They were athletes, too. :: Cách nói đùa về các cuộc cãi nhau.
+2 :: What couldn’t the camera of 1890 show? :: who had come second|who had come first|the track :: it only told you who had come first.
+3 :: What was the problem with a film? :: Something happened between two pictures.|It was too expensive.|It was only black and white. :: with gaps in between.
+4 :: What was del Riccio’s new idea? :: to photograph the line, and not the horses|to use two cameras|to make the horses run more slowly :: Forget the horses.
+6 :: Why does a runner seem to wear a ski? :: His foot stays in front of the slit for too long.|He’s running in the snow.|The film has stopped. :: recorded again and again.
+8 :: Why do runners throw their chest forward? :: The upper body is what counts.|They’re tired.|The judges like it. :: It’s the upper body.
+10 :: What does the lecturer want the students to discuss? :: whether it’s always good to find one winner|how to build a better camera|who should have won in 2012 :: Whether we always want to know.
+--- ldic
+Professor :: And still, it’s the most [[reliable]] picture in sport.
+Professor :: Clever, but it had a [[weakness]].
+Professor :: Forget the [[horses]], he said.
+Professor :: Behind the [[slit]], he let the film run past without ever stopping, in the same direction as the horses and at about the same speed.
+Professor :: A moment later, the neck, and then the [[saddle]].
+Professor :: Whatever moves as fast as the film looks [[normal]].
+Professor :: If you’re a cyclist, it’s the front edge of your [[wheel]].
+Professor :: The Swedish team [[protested]].

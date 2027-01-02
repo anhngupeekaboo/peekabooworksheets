@@ -1,0 +1,70 @@
+--- lnew The square that anyone can copy | Note completion · 10 questions | A factory, a board game and a tall building seen from a train. That’s how the little black and white square was born!
+rub Complete the notes. Write ONE WORD ONLY for each answer.
+post If you invented something useful, would you give it away for nothing? Why, or why not?
+---
+H The history of the QR code
+H The problem (Japan, early 1990s)
+N Ordinary barcodes could hold only about twenty [[characters]]. :: Chỉ chứa khoảng hai mươi <b>characters</b>, ký tự.
+N Workers had to scan several codes on every [[box]]. :: Mỗi <b>box</b>, thùng, phải quét nhiều mã.
+H The idea
+N Masahiro Hara noticed during his [[lunch]] break that a game board can show a lot of information. :: Giờ nghỉ <b>lunch</b>, trưa.
+N Unlike a barcode, the new code is read in two [[directions]]. :: Đọc theo hai <b>directions</b>, chiều.
+H Finding the code quickly
+N The scanner confused the code with printed [[text]] around it. :: Nhầm với <b>text</b>, chữ in xung quanh.
+N The team studied thousands of pages to find the [[rarest]] pattern of black and white. :: Tìm mẫu <b>rarest</b>, hiếm gặp nhất.
+N Three of the four [[corners]] have a special square. :: Ba trong bốn <b>corners</b>, góc.
+H Strengths
+N It can still be read if almost a third is covered with [[oil]], for example. :: Dính <b>oil</b>, dầu, gần một phần ba vẫn đọc được.
+N The company gave up its right to a [[fee]]. :: Không thu <b>fee</b>, phí.
+H A modern danger
+N Criminals put their own [[stickers]] over the real codes. :: Kẻ gian dán <b>stickers</b>, nhãn dán, đè lên.
+---
+Lecturer: Good afternoon. I’d like you to take out your phones, which I don’t say very often, and point them at the screen. You’ve all just opened a page with the reading list, and nobody had to be told how to do it. Today I want to talk about that little black and white square, because it’s one of the very few inventions that everybody uses and nobody has ever paid for.
+Lecturer: Our story begins in the early nineties, at a Japanese company called Denso, which made parts for cars. Every part had to be registered, and this was done with barcodes, the ones with the stripes that you see on a carton of milk. Now, a barcode is a wonderful thing, but it’s got a very small memory. It can hold about twenty characters, and that’s it.
+Lecturer: For milk, that’s plenty. But modern car factories were building many different models at the same time, and each delivery needed more and more information. So they simply added more codes. There might be as many as ten of them on a single box, and the workers had to scan every one. They did it a thousand times a day, and at some point, they went to the engineers and said, more or less politely: our arms hurt. Do something.
+Lecturer: The engineer who listened was Masahiro Hara. And the solution came to him, as good solutions often do, when he wasn’t looking for it. He liked to play Go in his lunch break. I don’t know whether you’re familiar with it: it’s a board with a grid of lines, and you place black and white stones on it. He was looking at the board one day, and it struck him how much information was lying there in front of him.
+Lecturer: You see, a barcode can only be read from left to right. Its height is a waste of space. It’s only that tall so that you can hit it with the scanner. On a Go board, on the other hand, every point means something, whether you go across or down. If a code could be read in both directions, you could store hundreds of times as much. In fact, a QR code can hold more than seven thousand digits.
+Lecturer: So far, so good. They built it, and it was hopeless. The code itself was fine, but the scanner couldn’t find it. Remember that labels are full of other things. There were names, numbers, addresses, and to a machine, a bit of text looks very much like a bit of code. It took far too long, and the whole point was to be fast. QR, by the way, stands for “quick response”.
+Lecturer: What they needed was a signal that says “here I am”, something that never appears in ordinary print. But what does never appear? There was only one way to find out. They collected newspapers, magazines, leaflets and cardboard boxes, and for weeks, they measured the black and the white parts in all of them. They were looking for the rarest pattern of all. And they found it. If a line has one part of black, one of white, three of black, one of white and one of black, it’s almost certainly not a letter.
+Lecturer: That’s the reason for the squares. Draw a line through one of them, in any direction you like, and you’ll get exactly that pattern. Hara says that the idea of where to put them came to him in a train, when he saw a tall building that stood out from everything around it. There are four corners, but only three of them have got one. And because the last one’s missing, the scanner knows which way up the code is. You can hold it upside down, and it couldn’t care less.
+Lecturer: There was one more difficulty. A factory isn’t a library. Labels get torn, and people touch them with dirty gloves. So the information was stored in such a way that the missing pieces can be calculated from the rest. You can lose up to thirty per cent of the square under a splash of oil, and it’ll still work. That’s also the reason why you can put a little picture in the middle of it. It isn’t magic. It’s damage.
+Lecturer: Now comes the part that I like best. In 1994, the code was ready, and the company had to decide what to do with it. They did take out a patent. But they announced that they weren’t going to use it against anyone. Whoever wanted to print a code could do so, without permission and without a fee. They published the details, too. At the time, it must have seemed a bit mad. But that’s why the code spread, first to other factories, then to telephones with cameras, and finally, when nobody wanted to touch a menu any more, to every restaurant on the planet.
+Lecturer: I ought to end with a warning. A human being can’t read a QR code, and that’s its weakness. You don’t know where it’ll take you until you’re there. In several cities, criminals have gone from one parking machine to the next with a roll of stickers, and people have paid for their parking, very quickly and very comfortably, to the wrong person. So before you scan, run your thumb across it. And now you may put your phones away again. Yes, all of them.
+--- lex
+register | verb | to put information on an official list | ghi nhận, đăng ký | record officially | The hotel [[registered]] my parrot as Mr Green.
+stripe | noun | a long, narrow line of colour | sọc | a zebra has many of them | He painted one [[stripe]] on the wall and called it art.
+delivery | noun | things that are brought to a house or a company | chuyến giao hàng | goods that arrive at your door | The [[delivery]] came at last: one shoe and a cucumber.
+grid | noun | a pattern of lines that cross each other | ô lưới | lines that form squares | He drew a [[grid]] on the cake so that everybody got the same.
+waste | noun | a bad use of something useful | sự lãng phí | a useless way of spending something | Ironing socks is a [[waste]] of time.
+leaflet | noun | a sheet of printed information that you get for free | tờ rơi | a piece of paper with advertising | The [[leaflet]] promised a castle. It was a shed.
+label | noun | a piece of paper with information on a product | nhãn | it tells you what’s in the jar | The [[label]] said “jam”, but the jar said “mustard” in its heart.
+splash | noun | a small amount of liquid that falls on something | vệt bắn | a few drops that land on you | One [[splash]] of soup, and the white shirt had a story to tell.
+patent | noun | the official right to be the only one who makes an invention | bằng sáng chế | it protects an invention | She has a [[patent]] on a fork with a fan.
+upside down | phrase | with the top at the bottom | lộn ngược | the wrong way up | He hung the painting [[upside down]], and the price doubled.
+--- lmiss
+Gap 1 – “only about twenty ___” :: letters, numbers or something similar|factories|hours :: hold: chứa được.
+Gap 2 – “several codes on every ___” :: a singular noun|a plural noun|a verb :: every + danh từ số ít.
+Gap 3 – “during his ___ break” :: a word that goes with “break”|a game|a company :: ___ break.
+Gap 4 – “read in two ___” :: a plural noun|an adjective|a singular noun :: two + danh từ số nhiều.
+Gap 6 – “to find the ___ pattern” :: an adjective in its strongest form|a colour|a verb with -ing :: the + tính từ so sánh nhất.
+Gap 7 – “Three of the four ___” :: parts of a square|workers|companies :: Hình vuông có bốn ….
+Gap 8 – “covered with ___, for example”. Where’s the code used? :: in a factory|in a library|in a school :: A factory isn’t a library.
+Gap 9 – “gave up its right to a ___” :: something that other companies would have to pay|a prize|a building :: right to: quyền thu.
+--- lseg
+0 :: Why does the lecturer ask the students to use their phones? :: to show how well they know the code|to take a photo of him|to play a game :: nobody had to be told how to do it.
+2 :: What were the workers unhappy about? :: They had to scan too much.|They earned too little.|The boxes were too heavy. :: our arms hurt.
+4 :: Why is a barcode so tall? :: so that it’s easy to hit|so that it holds more|so that it looks nice :: hit it with the scanner.
+5 :: What was wrong with the first version? :: The machine couldn’t find it quickly.|It was too small.|It couldn’t be printed. :: the scanner couldn’t find it.
+6 :: What did the team do for weeks? :: They measured printed paper.|They wrote articles for a newspaper.|They sorted boxes by colour. :: measured the black and the white parts.
+7 :: What does the missing square tell the scanner? :: which side is the top|who made the code|where the damage is :: which way up the code is.
+8 :: “It isn’t magic. It’s damage.” What does the lecturer mean? :: The picture simply covers a part of the code.|The picture contains the secret.|The code no longer works. :: lose up to thirty per cent.
+10 :: Why should you run your thumb across a code? :: to feel whether it’s been stuck on top|to clean it|to wake up the scanner :: a roll of stickers.
+--- ldic
+Lecturer :: For milk, that’s [[plenty]].
+Lecturer :: Its height is a [[waste]] of space.
+Lecturer :: They built it, and it was [[hopeless]].
+Lecturer :: Remember that [[labels]] are full of other things.
+Lecturer :: You can hold it [[upside]] down, and it couldn’t care less.
+Lecturer :: They did take out a [[patent]].
+Lecturer :: They [[published]] the details, too.
+Lecturer :: You don’t know where it’ll take you [[until]] you’re there.

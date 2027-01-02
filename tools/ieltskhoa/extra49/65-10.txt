@@ -1,0 +1,68 @@
+--- lnew Why surgeons stopped wearing white | Note completion · 10 questions | White is clean, white is bright, and white gave surgeons a headache. Then somebody thought of spinach!
+rub Complete the notes. Write ONE WORD ONLY for each answer.
+post Which colours would you choose for a hospital, a classroom and a prison? Why?
+---
+H Colour in the operating theatre
+H Around 1900
+N Before this time, surgeons often wore an old black [[coat]]. :: Trước đó mổ trong áo <b>coat</b> đen cũ.
+N White became popular because it showed every spot of [[dirt]]. :: Trắng thì thấy ngay vết <b>dirt</b>, bẩn.
+N New electric lamps caused a problem: [[glare]]. :: Đèn điện gây <b>glare</b>, chói.
+H San Francisco, 1914
+N A surgeon covered the patient with black cloths and later changed to the green of [[spinach]]. :: Màu xanh của <b>spinach</b>, rau chân vịt.
+N He chose it because it’s the [[opposite]] of red. :: Xanh lá <b>opposite</b>, đối nghịch, với đỏ.
+N Even the [[floor]] and the lower part of the walls were green. :: Cả <b>floor</b>, sàn nhà, cũng xanh.
+H Two advantages
+N The eye becomes more [[sensitive]] to small differences in red. :: Mắt <b>sensitive</b>, nhạy hơn.
+N The surgeon no longer sees green [[ghosts]] on a white surface. :: Hết thấy <b>ghosts</b>, bóng ma xanh.
+H Since then
+N A critic suggested changing the [[lighting|lights]] instead of the walls. :: Nên đổi <b>lighting</b>, ánh sáng.
+N There’s little evidence that green makes patients [[calm]]. :: Ít bằng chứng xanh làm người ta <b>calm</b>, bình tĩnh.
+---
+Lecturer: Good morning, everybody. If you’ve ever watched a hospital series on television, you’ll know what a surgeon looks like: green, or sometimes blue, from head to toe. You’ve probably never asked yourselves why. Doctors on the ward wear white. So who decided that the people with the knives should look like a vegetable?
+Lecturer: Let’s go back a little further. In the middle of the nineteenth century, nobody put on special clothes for an operation. A surgeon would arrive in an old black coat, and the more blood there was on it, the more experienced he looked. I’m not joking. Then doctors began to understand that invisible germs could kill, and everything changed.
+Lecturer: By 1900, the modern operating theatre was completely white. White walls, white sheets, white gowns. There was a good reason for it. On white, you can’t hide anything. Every spot of dirt is visible from across the room, and so white came to stand for cleanliness and for science. It looked wonderful in photographs.
+Lecturer: For the surgeons themselves, it was less wonderful. Electric light had arrived at about the same time, and the lamps were getting stronger every year. Imagine standing under one of them for three hours, with white cloth all around you. The glare was terrible. Surgeons complained of headaches, and some of them said that after looking up from the patient, they couldn’t see properly for several seconds.
+Lecturer: The man who did something about it was Harry Sherman, a surgeon in San Francisco. He first tried black cloths around the wound, and that did help. But black made the whole room rather gloomy. So he looked for something better, and in 1914 he published a paper in which he recommended green. Not any green, either. He described it quite precisely as the green of spinach.
+Lecturer: Why green? Well, think of the colour wheel that you painted at school. Red is on one side, and directly opposite is green. Sherman spent his days looking at red, so he wanted the opposite everywhere else. He had green cloths made, and he went further than that. The floor was green, and so were the walls, up to about the height of a door. Above that, they were left white, so that the room wouldn’t become too dark.
+Lecturer: Today, we can explain why it worked, and there are two reasons. The first one is about the red itself. If you look at a single colour for a long time, your eyes get tired of it, and after an hour, everything inside the body is just pink. But if you can rest them on green from time to time, they become sensitive again, and you can tell one red from another. In an operation, that might be rather important.
+Lecturer: The second reason you can test for yourselves. Stare at something bright red for half a minute, and then look quickly at a white wall. You’ll see a shape there, floating in front of you, and it’ll be green. Surgeons used to see these ghosts all the time, on every white sheet and on the gown of every nurse. On a green cloth, they simply disappear. The ghost is still there, but you don’t notice it.
+Lecturer: I don’t want to give you the impression that everybody was delighted. In 1919, an American doctor wrote an angry article in defence of white. He admitted that the glare was a problem. But if the light is wrong, he said, then change the lighting, and not the walls. A green room, in his opinion, was simply a room in which you couldn’t see whether it had been cleaned. And you know, he had a point.
+Lecturer: In the end, green won, although it took several decades, and in many countries, blue has joined it, partly because it looks better on television. Let me finish with a warning. You’ll often read that hospitals are green because it’s the colour of nature and therefore keeps patients calm. It’s a nice idea, and paint companies like it very much. But there isn’t much evidence for it, and it has nothing to do with why it was chosen. The colour was never meant for the patient at all. He was asleep. It was meant for the tired eyes of the person with the knife.
+--- lex
+surgeon | noun | a doctor who performs operations | bác sĩ phẫu thuật | a doctor with a knife | The [[surgeon]] cut the cake into twelve perfect pieces.
+ward | noun | a large room in a hospital with beds for patients | phòng bệnh | a hospital room with many beds | There was a pillow fight on the children’s [[ward]].
+experienced | adjective | having done something many times | có kinh nghiệm | with a lot of practice | He’s an [[experienced]] driver. He’s met every tree in town.
+germ | noun | a very small living thing that causes disease | vi trùng | a tiny thing that makes you ill | One [[germ]] said to the other: “Here comes the soap!”
+gown | noun | a long, loose piece of clothing | áo choàng | what a surgeon or a judge wears | The back of a hospital [[gown]] is always open. Always.
+wound | noun | an injury to the body, especially a cut | vết thương | a deep cut | It was a tiny [[wound]], but he asked for a helicopter.
+gloomy | adjective | dark in a way that makes you feel sad | tối tăm, ảm đạm | dark and sad | The castle was so [[gloomy]] that even the ghost moved out.
+recommend | verb | to say that something is good or right | khuyên dùng | advise somebody to use | I can [[recommend]] the soup, but not the spoon.
+stare | verb | to look at something for a long time | nhìn chằm chằm | look without moving your eyes | The fish [[stared]] at me until I ordered a salad.
+float | verb | to move slowly in the air or on water | lơ lửng | hang in the air or on water | A balloon [[floated]] past the window with somebody’s hat.
+--- lmiss
+Gap 1 – “an old black ___” :: a piece of clothing|a feeling|a verb :: wear + quần áo.
+Gap 2 – “every spot of ___” :: an uncountable noun|a person|a number :: spot of: vết của.
+Gap 3 – “New electric lamps caused a problem: ___.” :: a noun that names the problem|the name of the inventor|an adjective :: Sau dấu hai chấm là tên vấn đề.
+Gap 4 – The surgeon tries two colours. What should you listen for? :: a green thing that is named for comparison|the price of the cloths|the name of the patient :: the green of ___.
+Gap 5 – “the ___ of red” :: a noun between “the” and “of”|a verb|a plural noun :: the + N + of.
+Gap 6 – “Even the ___ and the lower part of the walls” :: a part of a room|a person|a tool :: Cùng nhóm với walls.
+Gap 9 – “instead of the walls”. The critic wants to change ___. :: something else in the room|the surgeon|the walls first :: instead of: thay vì.
+Gap 10 – “makes patients ___” :: an adjective|an adverb|a noun with “the” :: make + người + tính từ.
+--- lseg
+1 :: What did blood on a coat show in those days? :: that the surgeon had done many operations|that the hospital was poor|that the patient had died :: the more experienced he looked.
+2 :: Why was white chosen? :: It’s easy to see if it’s clean.|It was the cheapest colour.|The patients had asked for it. :: you can’t hide anything.
+3 :: What was the problem with white rooms? :: The light hurt the surgeons’ eyes.|They were too cold.|They got dirty too quickly. :: The glare was terrible.
+4 :: Why wasn’t Sherman satisfied with black? :: It made the room sad and dark.|It was too hot.|It didn’t help at all. :: rather gloomy.
+5 :: Why was the upper part of the walls white? :: to keep the room bright|to save money|to please the nurses :: so that the room wouldn’t become too dark.
+7 :: Where do you see the green ghost? :: on a white surface after looking at red|on a red surface after looking at green|only in a dark room :: look quickly at a white wall.
+8 :: What does the lecturer think of the angry doctor? :: He wasn’t completely wrong.|He was ridiculous.|He should have become a painter. :: he had a point.
+9 :: Who was the colour green really for? :: the surgeon|the patient|the visitors :: the tired eyes of the person with the knife.
+--- ldic
+Lecturer :: Then doctors began to understand that invisible [[germs]] could kill, and everything changed.
+Lecturer :: It looked wonderful in [[photographs]].
+Lecturer :: Surgeons complained of [[headaches]], and some of them said that after looking up from the patient, they couldn’t see properly for several seconds.
+Lecturer :: But black made the whole room rather [[gloomy]].
+Lecturer :: The second reason you can [[test]] for yourselves.
+Lecturer :: On a green cloth, they simply [[disappear]].
+Lecturer :: He admitted that the glare was a [[problem]].
+Lecturer :: The colour was never meant for the [[patient]] at all.

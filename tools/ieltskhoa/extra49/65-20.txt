@@ -1,0 +1,58 @@
+--- rnew Eight thousand waves | Matching headings, Multiple choice, Summary completion · 13 questions · 20 minutes | It cost no more than two bowls of noodles. Today, museums keep it in the dark. What happened to the most famous wave in the world?
+rub Questions 1–5: paragraphs B–F. Choose the correct heading for each paragraph. Write i–viii. Questions 6–9: choose the correct letter, A, B, C or D. Questions 10–13: complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+post Is a cheap poster in your bedroom art? Would it become art if only one hundred copies survived?
+---
+H Questions 1–5 · Choose the correct heading for paragraphs B–F
+N i. &nbsp;A colour that had travelled
+N ii. &nbsp;The artist who cut his own blocks
+N iii. &nbsp;Reading the damage
+N iv. &nbsp;Four trades and one picture
+N v. &nbsp;Forged waves on the market
+N vi. &nbsp;What the word “original” cannot mean here
+N vii. &nbsp;From packing paper to the walls of Europe
+N viii. &nbsp;A mountain that is easily overlooked
+M Paragraph B :: iv :: Một nhà xuất bản, một họa sĩ, thợ khắc, thợ in: <b>bốn nghề</b>.
+M Paragraph C :: viii :: Ngọn <b>núi Phú Sĩ</b> bé xíu, dễ nhầm là một ngọn sóng.
+M Paragraph D :: i :: Màu <b>xanh Phổ</b> đến từ Berlin.
+M Paragraph E :: iii :: Đếm <b>vết gãy</b> trên nét in để xếp thứ tự.
+M Paragraph F :: vi :: Không có một bản <b>gốc</b> duy nhất.
+H Questions 6–9
+C What does the writer say about the price of the print in 1831? | It was set by the government. | Ordinary people could pay it. | It rose when the blocks were worn. | It was lower than the cost of the paper. :: B :: Ngang hai tô mì, <b>ai cũng mua được</b>.
+C According to the passage, Hokusai’s drawing was | kept by the publisher. | copied several times by the printer. | destroyed while the block was being cut. | sold together with the first copies. :: C :: Bản vẽ dán lên gỗ rồi bị <b>cắt mất</b>.
+C What is the writer’s point about the viewer of the picture? | He or she sees the scene from the shore. | He or she stands on Mount Fuji. | He or she feels as if he or she were on the water. | He or she cannot see any people. :: C :: Người xem như đang ở <b>ngang mặt nước</b>.
+C Why did the researcher need photographs from other collections? | Her own museum did not own the print. | The prints could not all be examined side by side. | The older photographs had been lost. | She wanted to compare the prices. :: B :: Các bản in nằm <b>khắp thế giới</b>, không đặt cạnh nhau được.
+H Questions 10–13 · How a woodblock print grows old
+P Every time the block is pressed, the raised lines suffer a little. Small [[gaps]] appear in lines that used to be complete, :: Nét liền bắt đầu có <b>gaps</b>, chỗ hở.
+P for example in the frame around the [[title]]. :: Khung quanh <b>title</b>, tên tranh.
+P The prints themselves are also sensitive: some colours disappear in [[light]], :: Một số màu phai dưới <b>light</b>, ánh sáng.
+P which means that a pale sky does not prove that a copy is [[late]]. :: Trời nhạt không có nghĩa là bản in <b>late</b>, muộn.
+---
+[A] In 1831, a publisher in the Japanese capital announced a new series of pictures. They were landscapes, they were printed on sheets slightly smaller than two open pages of a modern magazine, and {{6 a single one cost little more than a double helping of noodles, so that a servant or a carpenter could take one home without a guilty conscience.}} The man who had designed them, Katsushika Hokusai, was about seventy and had been drawing since childhood. One of the sheets, whose full title translates roughly as “Under the Wave off Kanagawa”, has since become perhaps the most reproduced image in the history of art.
+[B] {{1 To speak of “Hokusai’s print” is nevertheless a simplification, because he neither cut it nor printed it. The publisher chose the subject, paid for everything and carried the risk; the artist supplied a drawing in black ink; a cutter transferred it to wood; and a printer, working with a separate block for almost every colour, rubbed the damp paper by hand.}} {{7 Hokusai’s own sheet did not survive the process, since it was pasted face down on the block and cut through line by line.}} What the customer bought was therefore not a copy of an existing picture. Until the first sheet was lifted from the wood, the picture had not existed.
+[C] Modern viewers usually remember the wave, whose crest breaks up into something resembling claws. Fewer of them can say how many boats there are, or notice that the rowers are bent flat over their oars. {{2 Most surprising of all is the number of people who have lived with the image for years before discovering that the small, snow-covered triangle in the centre is not another wave but Mount Fuji, which gave the whole series its name.}} The mistake is no accident. Hokusai had studied European pictures, in which distant things shrink towards a low horizon, and he used the trick to bring the highest mountain in Japan down to the size of a toy. {{8 The eye of the beholder is placed almost at the level of the sea, where there is nothing solid to stand on.}}
+[D] {{3 The colour, too, had come from far away. Prussian blue had been produced by accident in Berlin at the beginning of the eighteenth century, and it remained a luxury in Japan until cheap supplies began to arrive by way of China shortly before the series was designed.}} Earlier Japanese printers had relied on blues obtained from plants, which were delicate and tended to fade. The new pigment was deep, it lasted, and it could be thinned to an almost transparent grey. The advertisement of 1831 made a point of mentioning the blue, much as a cinema might once have announced that a film was in colour.
+[E] Because the series sold well, the blocks were used until they were exhausted, and experts estimate that as many as eight thousand impressions may have been taken. Little more than a hundred have been traced. {{4 When Capucine Korenberg, a scientist at the British Museum, set out to arrange them in order, she looked not for beauty but for injuries.}} {{10 A line that is unbroken in one print and full of gaps in another tells us which came first, for wood does not heal.}} {{11 The frame around the title is particularly helpful, because its thin edges began to break early}}, and there are further breaks in the boats and in the outline of the mountain. {{9 As no one could bring all the surviving sheets to the same table, she depended on detailed photographs supplied by other institutions}}, and by comparing them she was able to distinguish eight stages in the life of the block. Colour proved a less trustworthy witness. {{12 Some of the pigments fade when they are exposed to light}}, and {{13 a print with an empty, pale sky may be an early one that has simply hung too long in a sunny room, rather than a late one.}}
+[F] {{5 All this raises a question to which there is no comfortable answer: which of them is the real one? The drawing is lost, the blocks are lost, and every surviving sheet is slightly different from its neighbours.}} A collector will naturally pay more for an early impression, with its sharp lines, and museums now show their copies for only a few months at a time before returning them to the dark. Hokusai, who changed his name about thirty times and his address even more often, might have found such care amusing. His wave was made to be bought on the way home, pinned up, looked at and eventually thrown away. That a hundred or so escaped this fate is one reason why we admire it. That eight thousand did not need to escape it, because they had already done their work, may be a better one.
+--- rlex
+landscape | noun | a picture of the countryside | tranh phong cảnh | a picture of hills, fields and trees | She painted a [[landscape]], and then a cow walked into it.
+helping | noun | an amount of food for one person | suất ăn | a portion on your plate | A second [[helping]] is never as small as you promise.
+crest | noun | the highest part of a wave or a hill | đỉnh, ngọn sóng | the top of a wave | The duck sat on the [[crest]] of the wave like a captain.
+claw | noun | a sharp, curved nail of an animal | móng vuốt | a cat scratches with it | The sofa has met the cat’s [[claws]] many times.
+oar | noun | a long stick with a flat end for moving a boat | mái chèo | you row with it | We lost one [[oar]] and went round in circles until dinner.
+beholder | noun | the person who is looking at something | người ngắm, người nhìn | the one who looks | Beauty is in the eye of the [[beholder]], said the frog’s mother.
+pigment | noun | a substance that gives something its colour | chất tạo màu | dry material for making paint | The blue [[pigment]] is now on the door, the dog and my sandwich.
+exhausted | adjective | completely used up, with nothing left | cạn kiệt, mòn hết | used until nothing remains | Our supply of excuses is [[exhausted]].
+trace | verb | to find something by searching carefully | truy tìm được | discover where something is | They [[traced]] the missing cheese to my brother’s room.
+witness | noun | somebody or something that shows what happened | nhân chứng | a person who saw it happen | The only [[witness]] was a parrot, and it talked too much.
+--- rtrans
+The publisher chose the subject, paid for everything and carried the risk. :: Nhà xuất bản chọn đề tài, trả mọi chi phí và chịu rủi ro.|Nhà xuất bản chọn môn học, trả tiền và mang đồ đi.|Nhà xuất bản chọn đề tài nhưng họa sĩ phải trả tiền. :: carry the risk: chịu rủi ro.
+Hokusai’s own sheet did not survive the process. :: Tờ vẽ của chính Hokusai không còn sau quá trình đó.|Chính Hokusai đã không sống sót qua quá trình đó.|Hokusai không giữ được tấm khăn của mình. :: survive: còn lại.
+Until the first sheet was lifted from the wood, the picture had not existed. :: Trước khi tờ đầu tiên được nhấc khỏi tấm gỗ, bức tranh chưa hề tồn tại.|Khi tờ đầu tiên được nhấc lên, bức tranh không còn nữa.|Bức tranh tồn tại từ trước khi có tấm gỗ. :: until: cho tới khi.
+Fewer of them can say how many boats there are. :: Ít người hơn trong số họ nói được có bao nhiêu chiếc thuyền.|Có ít thuyền hơn họ nói.|Vài người nói có rất nhiều thuyền. :: fewer: ít hơn.
+The mistake is no accident. :: Nhầm lẫn đó không phải tình cờ.|Lỗi đó không gây tai nạn.|Không có tai nạn nào vì nhầm lẫn. :: no accident: có chủ ý.
+Distant things shrink towards a low horizon. :: Vật ở xa nhỏ dần về phía đường chân trời thấp.|Vật ở xa chìm xuống dưới đường chân trời.|Vật ở xa to dần khi chân trời thấp xuống. :: shrink: co nhỏ lại.
+The new pigment was deep, it lasted, and it could be thinned to an almost transparent grey. :: Màu mới đậm, bền, và có thể pha loãng thành màu xám gần như trong suốt.|Màu mới nằm dưới sâu, hết rất nhanh, và hơi mỏng.|Màu mới đậm nhưng không thể pha loãng. :: last (động từ): bền, giữ được lâu.
+Wood does not heal. :: Gỗ thì không tự lành lại được.|Gỗ không chữa được bệnh.|Gỗ không biết đau. :: heal: lành lại.
+Colour proved a less trustworthy witness. :: Màu sắc hoá ra là một nhân chứng kém tin cậy hơn.|Màu sắc đã chứng minh nhân chứng nói dối.|Nhân chứng không tin vào màu sắc. :: prove + danh từ: hoá ra là.
+Every surviving sheet is slightly different from its neighbours. :: Mỗi tờ còn lại đều hơi khác những tờ bên cạnh.|Những người hàng xóm giữ các tờ khác nhau.|Mọi tờ còn lại đều giống hệt nhau. :: neighbours: ở đây là các bản in khác.
+His wave was made to be bought on the way home, pinned up, looked at and eventually thrown away. :: Bức sóng của ông được làm ra để người ta mua trên đường về, ghim lên, ngắm, rồi cuối cùng vứt đi.|Bức sóng của ông được mua về rồi cất giữ rất cẩn thận.|Ông đã vứt bức sóng đi trên đường về nhà. :: eventually: cuối cùng thì.

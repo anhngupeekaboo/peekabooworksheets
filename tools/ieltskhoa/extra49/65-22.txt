@@ -1,0 +1,69 @@
+--- lnew The paintings that went underground | Note completion · 10 questions | In 1941, a king on a horse travelled to Wales in an enormous box. And the villagers were told that it was full of butter!
+rub Complete the notes. Write ONE WORD ONLY for each answer.
+post If your town had to hide three objects, which would you choose? Where would you hide them?
+---
+H The National Gallery in wartime
+H 1939
+N About 2,000 pictures were moved out of London within ten [[days]]. :: Chuyển đi trong mười <b>days</b>.
+N Most of them travelled by [[train]] to Wales. :: Đi bằng <b>train</b>, xe lửa.
+H 1940
+N The director wanted to send them to [[Canada]]. :: Định gửi sang <b>Canada</b>.
+N The prime minister refused: he suggested cellars and [[caves]]. :: Thủ tướng bảo giấu trong <b>caves</b>, hang động.
+H The quarry at Manod
+N To let the largest picture through, workers made the [[road]] under a bridge lower. :: Hạ thấp <b>road</b>, mặt đường, dưới cầu.
+N Small brick houses kept the air warm and [[dry]]. :: Giữ không khí ấm và <b>dry</b>, khô.
+N Local people were told that the trucks were carrying [[butter]]. :: Nói là chở <b>butter</b>, bơ.
+H Life in the empty gallery
+N People came at lunchtime to listen to a [[piano]]. :: Trưa tới nghe <b>piano</b>.
+N After a [[letter]] in a newspaper, one picture came back every month. :: Nhờ một <b>letter</b>, lá thư, trên báo.
+H A lesson
+N In the quarry, the paint hardly ever [[cracked]]. :: Lớp sơn hầu như không <b>cracked</b>, nứt.
+---
+Professor: Good morning. Today’s lecture is about a museum without pictures. I’m talking about the National Gallery in London, which owned some of the most famous paintings in the world, and which in the autumn of 1939 had nothing on its walls but pale squares where they’d been hanging.
+Professor: Everybody had seen the war coming, of course, and the gallery had been preparing for more than a year. They’d even practised. Ten days before the war began, the order was given, and about two thousand pictures were taken down, wrapped up and sent away. The last ones left on the very day when the prime minister told the nation that it was at war.
+Professor: How do you move two thousand paintings? You’d perhaps expect trucks. But most of them went by train, and that was largely the work of the gallery’s scientific adviser, a gentleman who happened to be mad about railways and knew every line in the country. They went to Wales, to a castle, to a library and to a university, because nobody thought that the bombers would ever fly as far as that.
+Professor: A year later, they did. France had fallen, and suddenly planes were flying over Wales every night on their way to Liverpool. So the director, Kenneth Clark, became nervous. He considered putting everything on a ship and sending it to Canada. But what if the ship was hit? He asked the prime minister, who was Winston Churchill by now, and Churchill’s answer was quite clear. Hide them in caves and cellars, he said, but not one picture shall leave this island.
+Professor: So they went looking for a cave. And they found one in the mountains of North Wales, an old quarry by the name of Manod, where slate had been dug out for roofs. There were halls inside as high as a cathedral, and above them, there were hundreds of feet of solid rock. No bomb in the world could have reached them. There was just one problem. The door was too small.
+Professor: They solved that with explosives. But the biggest picture, a king on a horse, more than three and a half metres high, had to get there first. It travelled on the back of a truck, in a case that looked like the side of a house. And on the way, there was a railway bridge. They measured it, and they measured it again, and it was too low. You can’t lift a bridge. So they dug up the road underneath and made it lower. They say that you can still see it today.
+Professor: Inside the quarry, it was cold and terribly damp, and that’s bad for pictures. So small houses of brick were built in the dark halls, with heating, where the air was always warm and dry. A little railway ran from one house to the next. There were guards, day and night, and they had to keep quiet about it. When somebody in the village asked what was in all those trucks, the owner of the quarry said that it was butter. And as butter was hard to get at the time, I imagine that there was a great deal of interest.
+Professor: Meanwhile, back in London, there was an empty building. A pianist by the name of Myra Hess had an idea. All the concert halls had been closed, and she offered to have a piano carried in and to play it at lunchtime. The first time, she thought that fifty people might come. There were about a thousand. She and her friends went on for more than six years, and there were sandwiches, too, which were said to be the best in London.
+Professor: And then, at the beginning of 1942, somebody wrote a letter to a newspaper. Music was lovely, it said, but the writer was hungry for a picture. Just one. Couldn’t they risk it? And so, every month, one painting travelled back from Wales and was hung on a wall, all by itself. At night, it was taken down to the cellar. Thousands came to look at it. People who’d never had time for a museum stood in front of a single picture for half an hour. The gallery still does it, by the way. It’s called the Picture of the Month.
+Professor: I’ve kept the most important thing until the end. In London, the people who looked after the collection had always been busy with repairs. Wood and paint don’t like it when the weather changes, and every winter, there were new cracks. In the quarry, where every day was exactly like the one before, there was almost nothing for them to do. The paint hardly ever cracked. Nobody had expected that. So when the pictures came home in 1945, all of them safe, the experts knew what they needed: the climate of a cave. It took them a few years, but that’s the reason why today, in every good museum, the air is the same in January and in July. So the next time you’re in a gallery and you feel a little chilly, think of Wales.
+--- lex
+nation | noun | a country and its people | quốc gia, toàn dân | all the people of a country | The whole [[nation]] watched the panda eat its breakfast.
+adviser | noun | a person who gives expert help | cố vấn | somebody who tells you what would be best | The king’s [[adviser]] advised him to stop singing.
+cellar | noun | a room under a house | hầm nhà | the lowest room of a house | We keep potatoes, wine and an old drum kit in the [[cellar]].
+quarry | noun | a place where stone is dug out of the ground | mỏ đá | stone comes from there | The boys found a dinosaur’s toe in the [[quarry]].
+solid | adjective | hard, with no holes or spaces inside | đặc, rắn chắc | not hollow | The cake was as [[solid]] as a brick, and we built a wall with it.
+explosive | noun | a substance that can blow something up | thuốc nổ | dynamite, for example | He used a little too much [[explosive]], and now the shed is a pond.
+damp | adjective | slightly wet in an unpleasant way | ẩm ướt | a little wet | The tent was so [[damp]] that a frog moved in.
+risk | verb | to do something although it could go wrong | liều | take a chance with | Don’t [[risk]] your tooth on that biscuit.
+crack | verb | to break so that thin lines appear | nứt | get thin lines on it | The mirror [[cracked]] when Uncle Ted sang.
+chilly | adjective | cold in an unpleasant way | lành lạnh | rather cold | It was a [[chilly]] morning, and the snowman asked for a scarf.
+--- lmiss
+Gap 1 – “within ten ___” :: a plural word for time|a place|a kind of picture :: ten + danh từ số nhiều chỉ thời gian.
+Gap 2 – “travelled by ___ to Wales”. The speaker mentions trucks first. What should you do? :: wait for the word after “but”|write “trucks”|write both words :: You’d expect trucks. But ….
+Gap 3 – “wanted to send them to ___” :: a place|a person’s job|a date :: to + nơi chốn.
+Gap 4 – “he suggested cellars and ___” :: another place under the ground|a country|a kind of ship :: Cùng nhóm với cellars.
+Gap 5 – “made the ___ under a bridge lower” :: something that runs under a bridge|a part of the picture|a person :: under a bridge.
+Gap 6 – “warm and ___” :: an adjective|a noun|a verb :: warm and + tính từ.
+Gap 8 – “listen to a ___” :: a musical instrument|a speech by the director|a radio :: listen to a + nhạc cụ.
+Gap 10 – “the paint hardly ever ___” :: a verb in the past|an adjective|a plural noun :: hardly ever + động từ.
+--- lseg
+1 :: When did the last pictures leave London? :: on the day when the war began|a year before the war|after the first bombs :: on the very day.
+2 :: Why was the scientific adviser so useful? :: He knew everything about railways.|He owned a truck.|He came from Wales. :: mad about railways.
+3 :: What was Churchill’s main wish? :: that the pictures should stay in Britain|that they should be sold|that they should go to Liverpool :: not one picture shall leave this island.
+4 :: What was the problem with the quarry? :: The entrance was too narrow.|It was too close to London.|It was full of slate. :: The door was too small.
+5 :: How did the king get past the bridge? :: The ground below it was dug out.|The picture was cut in two.|The bridge was lifted. :: dug up the road.
+6 :: Why does the speaker mention “a great deal of interest”? :: Everybody would have liked some butter.|Everybody loved art.|Everybody wanted to be a guard. :: butter was hard to get.
+8 :: What was special about one picture a month? :: People looked at it for a long time.|It was for sale.|It was always the same one. :: for half an hour.
+9 :: What did the experts learn in the quarry? :: Pictures need a climate that never changes.|Pictures need more repairs.|Pictures should be kept in the dark for ever. :: every day was exactly like the one before.
+--- ldic
+Professor :: They’d even [[practised]].
+Professor :: How do you [[move]] two thousand paintings?
+Professor :: But what if the ship was [[hit]]?
+Professor :: They solved that with [[explosives]].
+Professor :: You can’t [[lift]] a bridge.
+Professor :: A little [[railway]] ran from one house to the next.
+Professor :: The first time, she thought that [[fifty]] people might come.
+Professor :: At night, it was taken down to the [[cellar]].

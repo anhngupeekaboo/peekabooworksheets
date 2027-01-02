@@ -1,0 +1,69 @@
+--- lnew Pen or keyboard? | Note completion · 10 questions | Your laptop writes faster than your hand. So why might your hand be the better student? Listen once, as in the test!
+rub Complete the notes. Write ONE WORD ONLY for each answer.
+post How do you take notes? Would you try the other way for one week?
+---
+H Taking notes by hand and on a laptop
+H Background
+N Most laws of note-taking are based on habit rather than on [[evidence]]. :: Dựa vào thói quen hơn là <b>evidence</b>, bằng chứng.
+H The Princeton study (2014)
+N Students watched short talks on a large [[screen]]. :: Xem trên <b>screen</b>, màn hình.
+N Afterwards, they had to do something [[difficult|hard]] for half an hour, so that they would stop thinking about the talk. :: Làm việc <b>difficult</b> để quên bớt.
+N Both groups could remember simple facts, such as [[dates]]. :: Nhớ ngang nhau các <b>dates</b>, mốc thời gian.
+N Students with laptops were weaker when a question was about an [[idea]]. :: Kém hơn ở câu hỏi về <b>idea</b>, ý tưởng.
+H Explanation
+N People who type behave like a [[secretary]] and write down every word. :: Gõ từng chữ như <b>secretary</b>, thư ký.
+N Writing by hand is slow, so the listener has to [[select|choose]] what matters. :: Viết chậm nên phải <b>select</b>, chọn lọc.
+H Doubts
+N In 2021, a second team found only a very small [[difference]]. :: Nhóm sau chỉ thấy <b>difference</b>, khác biệt, rất nhỏ.
+N In both studies, nobody was allowed to [[review|revise]] the notes before the questions. :: Không được <b>review</b>, xem lại ghi chép.
+H Advice
+N After each lecture, write a short [[summary]] in your own words. :: Viết <b>summary</b>, tóm tắt.
+---
+Lecturer: Good morning. Before I begin, let me look around. I can see about sixty laptops, a dozen notebooks made of paper, and one gentleman in the back row who seems to be writing on his hand. All of you are taking notes, or you’re pretending to. Today I’d like to ask whether it makes any difference how you do it.
+Lecturer: Everybody has an opinion about this. Some of my colleagues have even forbidden laptops in their lectures. But if you ask them why, you’ll find that they’re relying on habit. “I’ve always done it with a pen.” That may be true, but it isn’t evidence. So let’s see whether there is any.
+Lecturer: The study that started the discussion was published in 2014 by two psychologists at Princeton. They invited sixty-seven students and showed them short talks of about fifteen minutes. The talks weren’t given by a real lecturer. They were shown on a screen at the front of the room. Half of the students had been given a notebook, and the other half had a laptop without an internet connection, so nobody could go shopping.
+Lecturer: They weren’t questioned at once, by the way. First, they were kept busy for thirty minutes with some difficult tasks that had nothing to do with the talk. That’s a common trick. If you ask people immediately, you’re only testing what’s still ringing in their ears.
+Lecturer: Then came the questions, and there were two kinds. Some of them asked for facts. In which year did this happen? How many people were there? And here, the two groups were equally good. Dates, for instance, were no problem for anybody. The others were harder. You had to explain an idea, or to compare two of them. And there, the students with the laptops did noticeably worse.
+Lecturer: Now, why should that be? The researchers counted the words, and the answer seemed to be in the numbers. Those who typed had written far more. But much of it was simply a copy of what the speaker had said, word for word. They were working like a secretary. The words went in through the ears and out through the fingers, and the brain was hardly disturbed.
+Lecturer: With a pen, you can’t do that. Nobody’s fast enough. So while you’re listening, you have to select. Is this important? Is it just an example? Can I put it more briefly? And it’s that small decision, repeated a hundred times, that seems to do the work. The interesting thing is that in a later experiment, the students with laptops were warned not to copy everything. They did it anyway.
+Lecturer: So far, so good. The newspapers loved it, and a lot of laptops were closed. But science doesn’t stop after one study, and it shouldn’t. In 2021, a team at another American university repeated the experiment with more than twice as many students. Again, those who typed wrote more, and again, they copied more. But when it came to the questions, the difference was so small that it might have been chance.
+Lecturer: What do we make of that? Well, there’s one thing that bothers me about both studies. You take notes, and then you’re asked questions, and in between, you’re not allowed to review what you’ve written. But who does that in real life? You write something down in October because you’d like to read it in January. And a full page may be more useful in January than three clever words.
+Lecturer: So I’m not going to forbid anything. Use whatever you like. But let me give you one piece of advice that fits both kinds of notes. When you leave this room, don’t run straight to the canteen. Sit down for five minutes, close the computer or the notebook, and write a summary of the lecture. In your own words, not in mine. If you can do that, you’ve understood it. If you can’t, you’ll know what to ask me next week. And that applies to the gentleman with the writing on his hand, too. Please don’t wash before you’ve done it.
+--- lex
+pretend | verb | to behave as if something were true | giả vờ | act as if | The cat [[pretended]] to be asleep next to the empty plate.
+forbid | verb | to say that somebody must not do something | cấm | not allow | They [[forbade]] singing in the lift after the opera week.
+rely on | phrase | to trust or depend on somebody or something | dựa vào | depend on | Don’t [[rely on]] the weather app. It’s written by an optimist.
+trick | noun | a clever way of doing something | mẹo | a clever method | There’s a [[trick]] to this door: kick it and say sorry.
+noticeably | adverb | so clearly that you can see it | rõ rệt | in a way that is easy to see | He was [[noticeably]] happier after the third pancake.
+briefly | adverb | using only a few words | ngắn gọn | in a few words | “No,” she explained [[briefly]].
+warn | verb | to tell somebody about a danger or a problem before it happens | cảnh báo | tell in advance about a danger | I [[warned]] you about the chair with three legs.
+repeat | verb | to do or say something again | lặp lại | do once more | They [[repeated]] the experiment, and it exploded again.
+bother | verb | to worry or annoy somebody | làm bận tâm | make somebody feel worried | Does the trombone [[bother]] you at three in the morning?
+apply to | phrase | to be true for somebody or something | áp dụng cho | be meant for | The rule also [[applies to]] people with very long hair.
+--- lmiss
+Gap 1 – “habit rather than on ___”. What kind of word do you need? :: a noun that is the opposite of habit|a verb|the name of a scientist :: rather than: thay vì, hai ý đối nhau.
+Gap 2 – “on a large ___”. Which word could fit? :: a noun for something you can look at|a number|an adverb :: Xem trên cái gì.
+Gap 3 – “something ___ for half an hour” :: an adjective|a plural noun|a place :: something + tính từ.
+Gap 4 – “simple facts, such as ___” :: a plural noun|a single person|a verb with -ing :: such as: ví dụ về facts.
+Gap 6 – “behave like a ___” :: a person’s job|a machine with a number|a feeling :: like a + người.
+Gap 7 – “the listener has to ___” :: a verb|a noun|an adjective :: has to + động từ.
+Gap 8 – The notes say “only a very small ___”. What will the speaker talk about? :: how the results compared|how many students came|how big the room was :: Kết quả hai nhóm.
+Gap 10 – “in your own words”. What could you write? :: a short text about the lecture|a question for your friends|a list of every word :: short … in your own words.
+--- lseg
+0 :: What does the lecturer notice at the beginning? :: that most of the students use a computer|that nobody is taking notes|that the room is almost empty :: sixty laptops, a dozen notebooks.
+1 :: What does he think of his colleagues’ reason? :: It’s only a habit.|It has been proved.|It’s a clever joke. :: relying on habit.
+2 :: Why did the laptops have no internet connection? :: so that the students couldn’t do other things|because the building was old|because the talks were too long :: nobody could go shopping.
+3 :: Why weren’t the students questioned at once? :: The test would have been too easy.|They were too tired.|The questions weren’t ready. :: still ringing in their ears.
+5 :: What was wrong with the notes of those who typed? :: They were a copy of the talk.|They were too short.|Nobody could read them. :: word for word.
+6 :: What happened when students were told not to copy? :: They copied all the same.|They stopped writing.|They asked for a pen. :: They did it anyway.
+8 :: What bothers the lecturer about both studies? :: They weren’t like real life.|They were too expensive.|They were done in October. :: who does that in real life?
+9 :: What should students do before they have lunch? :: write about the lecture from memory|ask the lecturer a question|copy a friend’s notes :: Sit down for five minutes.
+--- ldic
+Lecturer :: That may be true, but it isn’t [[evidence]].
+Lecturer :: They were shown on a [[screen]] at the front of the room.
+Lecturer :: Some of them asked for [[facts]].
+Lecturer :: The others were [[harder]].
+Lecturer :: Can I put it more [[briefly]]?
+Lecturer :: The newspapers loved it, and a lot of laptops were [[closed]].
+Lecturer :: So I’m not going to [[forbid]] anything.
+Lecturer :: If you can do that, you’ve [[understood]] it.

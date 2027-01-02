@@ -112,6 +112,7 @@ def moi(S, t):
     return x
 
 # Bài đề thi của từng Day: lấy trong kho Reading Cambridge và kho Listening trên web, gần chủ đề Unit nhất
+# 02/01/2027: 49 bài của khóa 6, 7 đã đổi trên web, danh sách đúng ở extra49/log49.json (sửa trang đang chạy, không dựng lại từ DE)
 DE = {4: {1: ('R', 'How baby talk gives infant brains a boost', 'cambridge/c13t3p2'), 2: ('L', 'Test 1 · Part 3', 'listening-dang-3/bai-7'), 3: ('R', 'The benefits of being bilingual', 'cambridge/c12t6p3'), 4: ('L', 'Test 2 · Part 3', 'listening-dang-3/bai-8'), 5: ('R', 'What’s the purpose of gaining knowledge?', 'cambridge/c12t5p3'),
           6: ('R', 'Does education fuel economic growth?', 'cambridge/c17t4p2'), 7: ('L', 'Test 3 · Part 3', 'listening-dang-3/bai-9'), 8: ('R', 'Maths', 'reading/bai-34'), 9: ('L', 'Test 5 · Part 3', 'listening-dang-3/bai-11'), 10: ('R', 'Logic', 'reading/bai-36'), 11: ('L', 'Test 6 · Part 3', 'listening-dang-3/bai-12'), 12: ('R', 'Time', 'reading/bai-33'),
           13: ('R', 'ChatGPT', 'reading/bai-27'), 14: ('L', 'Analysing newspaper articles', 'listening-dang-4/bai-6'), 15: ('R', 'An introduction to film sound', 'cambridge/c11t4p2'), 16: ('L', 'An advertising conference', 'listening-dang-4/bai-10'), 17: ('R', 'Artificial artists', 'cambridge/c13t1p3'),

@@ -1,0 +1,69 @@
+--- lnew Why is a tennis ball yellow? | Note completion · 10 questions | It’s been stuffed with hair, sewn by hand and painted green by the grass. And is it yellow at all? Half the world says no!
+rub Complete the notes. Write ONE WORD ONLY for each answer.
+post Should a sport change its traditions for television? Find one example for and one against.
+---
+H A short history of the tennis ball
+H Early balls
+N In the Middle Ages, they were filled with wool or [[hair]]. :: Nhồi len hoặc <b>hair</b>, tóc, lông.
+N A French king complained that some makers used [[sand]]. :: Thợ gian nhồi <b>sand</b>, cát.
+H The nineteenth century
+N New rubber balls could finally bounce on [[grass]]. :: Nảy được trên <b>grass</b>, cỏ.
+N A cover of cloth made them last longer and easier to [[control]]. :: Bọc vải cho dễ <b>control</b>, điều khiển.
+H The colour
+N White balls were hard to see on colour television, particularly near a [[line]]. :: Khó thấy khi bóng gần <b>line</b>, vạch.
+N In 1972, yellow was allowed after some [[research]]. :: Cho phép sau khi có <b>research</b>, nghiên cứu.
+N Wimbledon changed in 1986, because the white balls got [[stains]]. :: Bóng trắng bị <b>stains</b>, vết ố.
+H Yellow or green?
+N People who see the ball as yellow pay less attention to the [[shadow|shade]]. :: Ai thấy vàng là bỏ qua phần <b>shadow</b>, bóng tối.
+H Problems today
+N A new ball loses its [[pressure]] within weeks. :: Mất <b>pressure</b>, áp suất, trong vài tuần.
+N Old balls are used in schools to make [[chairs]] quieter. :: Gắn vào chân <b>chairs</b>, ghế, cho êm.
+---
+Professor: Good morning. I’ve brought you an object that you all know. Would somebody tell me what colour it is? I hear yellow. I hear green. Thank you, and please don’t fight. We’ll come back to that, because it’s a more serious question than you might think. But let’s begin with what’s inside.
+Professor: People have been hitting balls across a net, or at least across a rope, since the Middle Ages. It was a game for monks and kings, it was played indoors, and the balls were made by hand. They had a leather cover, and they were stuffed with whatever was soft and cheap. Wool, for instance. Or hair, and in some cases, I’m afraid, it was human. There are old balls that were found in the roof of a palace in London, and there’s no doubt about it.
+Professor: Not every maker was honest. In the fifteenth century, a French king had to pass a law about it, because people were filling balls with chalk, with earth or with sand, to save money. Now imagine being hit in the face by one of those. The king insisted on good leather and good wool. It’s perhaps the first rule about sports equipment that we know of.
+Professor: These balls had one great weakness. They hardly bounced. On a stone floor, it was just about enough, but outdoors, they landed in the grass and stayed there like an egg. Lawn tennis, as we know it, had to wait for a chemical discovery. In the middle of the nineteenth century, it became possible to make rubber that remained soft in the cold and didn’t melt in the sun. And all at once, there was a ball that could jump on a lawn.
+Professor: The first rubber balls were quite bare. They wore out quickly, they became slippery when they were wet, and they flew wherever they wanted. Then an English player had the idea of asking his wife to sew a piece of cloth around one. It lasted much longer, and what was more important, it was easier to control. The cloth slows the ball down in the air, and the racket can hold on to it for a moment. That’s still true of the yellow fur that you see today.
+Professor: Only it wasn’t yellow. For about a hundred years, tennis balls were white or, on some courts, black. Nobody saw any reason to change that, until something arrived that had nothing to do with sport. In the summer of 1967, the BBC showed Wimbledon in colour, and the man in charge of the channel was David Attenborough. Yes, the one with the gorillas. Viewers were delighted with the green lawn, but they kept losing the ball. Above all, when it landed close to a line, white on white, you simply couldn’t tell what had happened.
+Professor: The International Tennis Federation took the matter seriously. Some research was carried out, various colours were compared, and it turned out that people at home could follow a bright yellow ball more easily than any other. So in 1972, it was added to the rules. Added, mind you. White was never forbidden. If you happen to own a dozen white ones, you’re still welcome to play with them.
+Professor: One tournament wasn’t impressed, and you can guess which. Wimbledon, where even your socks have to be white, went on for another fourteen years. And when it gave in at last, in 1986, television wasn’t the reason that it gave. It was the lawn itself. After a few games, the white balls had green stains all over them. They’d been changing colour all along, just not in a very elegant way.
+Professor: Which brings us back to your little disagreement. A few years ago, an American journalist asked tens of thousands of people the same question, and slightly more than half of them said green. How’s that possible? One theory is this. Your brain never simply measures a colour. It tries to guess how the light is falling, and it takes away whatever it thinks doesn’t belong to the object. Some people ignore the cool shadow on the ball, and they end up with yellow. Others ignore the warm light of the sun, and they’re left with green. The official name, in case you’d like to win the argument, is “optic yellow”. The great Roger Federer was asked about it in the street, and he said yellow, too.
+Professor: Let me finish with something less amusing. A tennis ball is filled with air, and as soon as you open the can, the pressure begins to fall. After a few weeks, it’s tired, and after a few more, it’s rubbish. More than three hundred million of them are made every year, and they need centuries to disappear. People have found a second life for some of them. In many schools, they’re cut open and put on the legs of chairs, so that the noise doesn’t drive the teachers mad. Dogs like them as well, of course. And dogs, by the way, can’t see green at all. For them, the matter was settled long ago.
+--- lex
+rope | noun | very strong, thick string | dây thừng | sailors and climbers use it | They pulled the cow out with a [[rope]] and a song.
+monk | noun | a man who lives in a religious community | thầy tu | he lives in a monastery | The [[monk]] hadn’t spoken for a year, and then he said “Ouch”.
+stuff | verb | to fill something until it is full | nhồi | fill completely | She [[stuffed]] her suitcase with cheese and one sock.
+bounce | verb | to jump back after hitting the ground | nảy | jump like a ball | The potato doesn’t [[bounce]], as we now know.
+bare | adjective | not covered by anything | trần trụi | with nothing on it | He walked through the snow with [[bare]] feet and a proud face.
+slippery | adjective | wet or smooth and difficult to hold or walk on | trơn | easy to fall on | The soap was so [[slippery]] that it travelled to the kitchen.
+lawn | noun | an area of short grass | bãi cỏ | short grass in front of a house | Our [[lawn]] is two metres high, and something lives in it.
+tournament | noun | a competition with many games | giải đấu | a competition with several rounds | The chess [[tournament]] ended when the cat won.
+give in | phrase | to agree at last, although you didn’t want to | nhượng bộ | stop saying no | After two hours of singing, Dad [[gave in]] and bought the ice cream.
+settle | verb | to end an argument with a decision | giải quyết xong | decide once and for all | They [[settled]] the question with a pillow fight.
+--- lmiss
+Gap 1 – “filled with wool or ___” :: another soft material|a tool|an adjective :: wool or + chất liệu.
+Gap 2 – The king complained. What kind of thing will you hear? :: something cheap and bad|something expensive|a name :: Thợ gian nhồi thứ rẻ tiền.
+Gap 3 – “could finally bounce on ___” :: a surface outdoors|a part of the racket|a person :: bounce on + bề mặt.
+Gap 4 – “easier to ___” :: a verb|a noun with “the”|an adverb :: easier to + động từ.
+Gap 6 – “after some ___”. Which kind of noun follows “some” here? :: an uncountable noun|a singular countable noun|a verb :: some + danh từ không đếm được.
+Gap 7 – “the white balls got ___” :: a plural noun for marks|the name of a player|an adverb :: got + danh từ.
+Gap 8 – You’ll hear about two groups of people. Which group do you need? :: those who see yellow|those who see green|both :: People who see the ball as yellow.
+Gap 9 – “loses its ___ within weeks” :: something that the ball has inside|its owner|its colour name :: Thứ có trong quả bóng.
+--- lseg
+1 :: Where did people play the old game? :: inside buildings|on lawns|on beaches :: it was played indoors.
+2 :: Why did some makers use sand? :: because it cost less|because the king wanted it|because it was softer :: to save money.
+3 :: Why couldn’t lawn tennis exist earlier? :: The balls didn’t jump on grass.|There were no lawns.|The game was forbidden. :: stayed there like an egg.
+5 :: Who is the man with the gorillas? :: somebody who decided what was shown on television|a tennis champion|the gardener of Wimbledon :: the man in charge of the channel.
+6 :: What’s the rule about white balls today? :: They’re still allowed.|They’re forbidden.|They’re only for dogs. :: White was never forbidden.
+7 :: What reason did Wimbledon give in 1986? :: The balls were turning green.|The players had complained.|Television had paid for it. :: It was the lawn itself.
+8 :: Why don’t we all see the same colour? :: Our brains make different guesses about the light.|Some of us have bad eyes.|There are two kinds of balls. :: It tries to guess how the light is falling.
+9 :: Why’s the matter “settled” for dogs? :: They can’t see green.|They prefer white.|They don’t like tennis. :: dogs can’t see green at all.
+--- ldic
+Professor :: They had a [[leather]] cover, and they were stuffed with whatever was soft and cheap.
+Professor :: Not every maker was [[honest]].
+Professor :: They hardly [[bounced]].
+Professor :: The first rubber balls were quite [[bare]].
+Professor :: Viewers were [[delighted]] with the green lawn, but they kept losing the ball.
+Professor :: White was never [[forbidden]].
+Professor :: One [[tournament]] wasn’t impressed, and you can guess which.
+Professor :: Dogs like them as [[well]], of course.

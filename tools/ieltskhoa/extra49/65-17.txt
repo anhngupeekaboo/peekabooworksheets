@@ -1,0 +1,71 @@
+--- lnew The healthiest job on the bus | Note completion · 10 questions | One man drives, the other one runs up and down the stairs. Whose heart lasts longer? And what do trousers have to do with it?
+rub Complete the notes. Write ONE WORD ONLY for each answer.
+post Is your job or your school day more like the driver’s or the conductor’s? How could you change it?
+---
+H Jerry Morris and the London buses
+H Starting point, late 1940s
+N More and more people were dying of heart disease, and nobody knew the [[reason|cause]]. :: Không ai biết <b>reason</b>, lý do.
+N Morris thought that somebody’s [[job|occupation|work]] might play a part. :: Nghi do <b>job</b>, công việc.
+H The bus study
+N Drivers and conductors were similar, for example in their [[income|pay]]. :: Giống nhau về <b>income</b>, thu nhập.
+N Conductors spent their working day climbing [[stairs]]. :: Leo <b>stairs</b>, cầu thang, cả ngày.
+N Their risk of a heart attack was about [[half]] that of the drivers. :: Nguy cơ chỉ bằng <b>half</b>, một nửa.
+H Doubts
+N Perhaps fatter men chose to become drivers. Morris checked the size of their [[trousers]]. :: Xem cỡ <b>trousers</b>, quần đồng phục.
+N Another possible explanation was the [[traffic]], which made drivers nervous. :: Có thể do <b>traffic</b>, giao thông, căng thẳng.
+H More evidence
+N Postmen were healthier than men who answered the [[telephone|phone]] all day. :: Khỏe hơn người trực <b>telephone</b>.
+N Among office workers, [[gardening]] at the weekend was not enough. :: <b>gardening</b>, làm vườn, chưa đủ.
+H Later life
+N In 1996, he received a [[medal]] for his work. :: Nhận <b>medal</b>, huy chương.
+---
+Lecturer: Good morning. If I told you that sitting still all day was bad for your heart, you’d probably yawn. Everybody knows that. But seventy-five years ago, nobody did, and today I want to show you how we found out. The laboratory, if you like, was painted red, it had two floors, and it stopped at Piccadilly Circus.
+Lecturer: Let’s begin after the Second World War. Doctors in Britain had noticed something frightening. Heart attacks, which had once been rather rare, were becoming one of the most common causes of death, especially among middle-aged men. And nobody could give a reason. Was it the food? Was it stress? A young doctor called Jerry Morris was asked to look into it.
+Lecturer: Morris had grown up among poor people in Glasgow, and he’d always been interested in how people live, rather than only in what’s wrong with their bodies. So he had an unusual idea. Perhaps it had something to do with what a man does for a living. Perhaps it was his job. But to test that, he needed two groups of men whose lives were the same in every way, apart from their work.
+Lecturer: And he found them on the London bus. In those days, each bus had a crew of two. They came from the same streets, they ate in the same canteen, and their income was much the same. They wore the same uniform, and they breathed the same air. There was just one difference. The driver sat, for about ninety per cent of his working day. And the conductor, who sold the tickets, never did.
+Lecturer: Remember, these were buses with an upper floor. The conductor was up and down the stairs from morning till night, and somebody counted them: it was several hundred steps on every shift. That’s like climbing a tall building every day, for thirty years, with a bag full of coins.
+Lecturer: When the numbers arrived, in 1949, Morris could hardly believe them. Conductors had far fewer heart attacks than drivers, and when they did have one, they were more likely to survive it. All in all, the risk was about half. It was such a big difference that he didn’t publish it at once. He wanted to be quite sure that he wasn’t making a fool of himself.
+Lecturer: Because there’s a trap here, and I hope you’ve seen it. What if slim, lively men like to become conductors, and heavier ones prefer a seat? Then it isn’t the job that changes the man. It’s the man who chooses the job. So how do you find out what thousands of men looked like when they started? Well, each of them had been given a uniform, and the company had written down the size. Morris studied the trousers. And indeed, the drivers had been wider around the waist from the beginning. So that explained a part of it. But only a part.
+Lecturer: And there was something else. Have you ever driven through the centre of London? A driver has to deal with the traffic, hour after hour, and a conductor only has to deal with the passengers. Perhaps it was all a question of nerves. To answer that, he needed another group, without any buses at all.
+Lecturer: So he went to the post office. Postmen walk, or they ride a bicycle. Their colleagues in the same building sat at a desk, connecting people on the telephone. No traffic, no passengers. And the result was the same again. The men who moved were healthier than the men who sat.
+Lecturer: Later, he asked thousands of office workers to write down what they’d done at the weekend, minute by minute. And here came a surprise. A little gardening, it turned out, was very pleasant, but it didn’t protect anybody’s heart. Nor did a slow walk to the pub. It had to be something that makes you breathe hard: swimming, football, or riding your bicycle up a hill.
+Lecturer: It took years before other doctors accepted this. But Morris believed it at once, and he did something that was considered quite mad in the 1960s. He took off his jacket, handed it to his small son, and ran across the park. People stared at him. He went on exercising for the rest of his life. In 1996, when the Olympic Games were held in Atlanta, he was given a medal for his research, and he wasn’t even in the team.
+Lecturer: He died in 2009. He was ninety-nine and a half, and he insisted on the half. Now, this lecture has lasted for almost fifty minutes, and for all that time, you’ve been drivers. So I’d like you to become conductors. The lift is out of order. I’ve made sure of that. The stairs are on your left.
+--- lex
+yawn | verb | to open your mouth wide because you are tired | ngáp | what you do when you’re bored | One student [[yawned]], and then the whole train yawned.
+crew | noun | the people who work on a ship, a plane or a bus | tổ lái, thuỷ thủ đoàn | a team on a ship or a plane | The [[crew]] had eaten all the biscuits before we took off.
+conductor | noun | a person who sells tickets on a bus | người bán vé, phụ xe | he checks your ticket | The [[conductor]] sold me a ticket for my tuba, too.
+canteen | noun | a place where workers can buy lunch | căng tin | a simple restaurant at work | The soup in the [[canteen]] has its own fan club.
+shift | noun | one period of work | ca làm | eight hours of work, for example | The night [[shift]] starts when the owls wake up.
+survive | verb | to stay alive after something dangerous | sống sót | not die | My cactus has [[survived]] three holidays and one party.
+trap | noun | something that looks harmless but is dangerous | cái bẫy | a hidden danger | It was a [[trap]]: the last piece of cake belonged to the boss.
+waist | noun | the middle part of your body | vòng eo | you wear a belt around it | After the holidays, my [[waist]] had gone on holiday as well.
+slim | adjective | thin in an attractive way | mảnh khảnh, thon | thin and healthy-looking | The [[slim]] man won the cake competition. Nobody knows how.
+insist | verb | to say firmly that something must be true or must happen | khăng khăng | say firmly and not give up | He [[insisted]] on paying, and then he looked for his wallet for an hour.
+--- lmiss
+Gap 1 – “nobody knew the ___” :: a noun|a verb|an adjective :: the + danh từ.
+Gap 3 – “similar, for example in their ___”. Listen for ___. :: a list of things that were the same|the biggest difference|the name of the street :: similar: giống nhau.
+Gap 4 – “climbing ___” :: something in a bus that you can climb|a mountain in Scotland|a tree :: Xe buýt hai tầng.
+Gap 5 – “about ___ that of the drivers” :: a word for a part, like a third|a month|a name :: So sánh tỉ lệ.
+Gap 6 – “the size of their ___” :: clothes|buses|families :: size of: cỡ của quần áo.
+Gap 7 – “the ___, which made drivers nervous” :: something outside the bus|something in the canteen|something at home :: Chuyện trên đường.
+Gap 9 – “___ at the weekend was not enough”. Which form could fit? :: a verb with -ing|an infinitive without to|an adjective :: V-ing làm chủ ngữ.
+Gap 10 – “he received a ___ for his work” :: something that you win|a letter to the boss|a new bus :: receive a + danh từ.
+--- lseg
+0 :: What was the “laboratory”? :: a red bus|a red building near the station|a hospital in London :: two floors, Piccadilly Circus.
+2 :: Why did he need two very similar groups? :: to be sure that the job made the difference|to save time|because few men wanted to help :: the same in every way, apart from their work.
+4 :: Why did the conductors climb so much? :: The buses had an upper floor.|They lived in tall buildings.|They had to repair the roof. :: buses with an upper floor.
+5 :: Why didn’t Morris publish his results at once? :: He wanted to be certain.|He’d lost the numbers.|The company didn’t allow it. :: quite sure.
+6 :: What did the trousers show? :: Drivers had been bigger from the start.|Conductors were taller.|Drivers didn’t like the uniform. :: wider around the waist from the beginning.
+8 :: Why were postmen a good test? :: Their work had nothing to do with traffic.|They were older than the drivers.|They’d worked on buses before. :: No traffic, no passengers.
+9 :: Which kind of exercise helps the heart? :: one that makes you breathe fast|one that is slow and pleasant|only football :: makes you breathe hard.
+11 :: What has he done to the lift? :: He’s made sure that nobody can use it.|He’s repaired it.|He’s painted it red. :: out of order. I’ve made sure of that.
+--- ldic
+Lecturer :: Was it the food? Was it [[stress]]?
+Lecturer :: They wore the same [[uniform]], and they breathed the same air.
+Lecturer :: That’s like climbing a tall building every day, for thirty years, with a bag full of [[coins]].
+Lecturer :: So that explained a [[part]] of it.
+Lecturer :: Perhaps it was all a question of [[nerves]].
+Lecturer :: The men who [[moved]] were healthier than the men who sat.
+Lecturer :: Nor did a slow [[walk]] to the pub.
+Lecturer :: The lift is out of [[order]].

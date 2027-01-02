@@ -1,0 +1,71 @@
+--- lnew The doctor who told everyone to wash | Note completion · 10 questions | One hospital, two clinics and a deadly difference. The answer was on everybody’s hands!
+rub Complete the notes. Write ONE WORD ONLY for each answer.
+post Why do people sometimes refuse to believe good evidence? Think of an example from today.
+---
+H Ignaz Semmelweis in Vienna, 1847
+H The problem
+N Two clinics in the same hospital: one for training doctors, one for training [[midwives]]. :: Một khoa dạy bác sĩ, một khoa dạy <b>midwives</b>, nữ hộ sinh.
+N Some women preferred to have their baby in the [[street]]. :: Có người thà sinh ngoài <b>street</b>, đường.
+H Ideas that he rejected
+N The clinic wasn’t too [[crowded|full]]. :: Không phải do quá <b>crowded</b>, đông.
+N The women weren’t afraid of the priest’s [[bell]]. :: Không phải do sợ <b>bell</b>, chuông, của cha xứ.
+H The discovery
+N A colleague died after a student had cut him with a [[knife|scalpel]]. :: Đồng nghiệp bị <b>knife</b>, dao mổ, cứa vào tay.
+N Doctors came to the women straight from the room with the [[bodies|corpses]]. :: Bác sĩ đi thẳng từ chỗ <b>bodies</b>, xác chết, sang.
+H The solution
+N Everybody had to wash in a liquid that removed the [[smell]]. :: Chất lỏng khử được <b>smell</b>, mùi.
+N By [[June]], the number of deaths had fallen to just over two per cent. :: Tới <b>June</b>, tháng Sáu, còn hơn hai phần trăm.
+H Why he failed
+N Doctors were insulted, because a [[gentleman]] was supposed to have clean hands. :: <b>gentleman</b>, quý ông, thì tay phải sạch.
+N He had no [[theory]] that explained his results. :: Ông không có <b>theory</b>, lý thuyết, để giải thích.
+---
+Professor: Last week we talked about doctors who were right and became famous. Today I’d like to tell you about one who was right and became unhappy. His name was Ignaz Semmelweis, he came from Hungary, and in 1846 he started work at the General Hospital in Vienna, which was one of the largest in the world.
+Professor: The hospital had two clinics where women could have their babies without paying. They were next door to each other, they had the same food and the same kind of beds. In the first clinic, young doctors were trained. In the second one, they trained midwives. And in the first clinic, about one mother in ten died of a fever a few days after the birth. In the second, it was fewer than four in a hundred.
+Professor: You couldn’t choose your clinic. It depended on the day of the week. And the women of Vienna knew exactly what that meant. Semmelweis describes how they went down on their knees and begged to be sent next door. Some of them had their baby in the street on purpose and said that they hadn’t reached the hospital in time. And the strange thing was that these women hardly ever got the fever.
+Professor: So he did what a good detective does. He made a list of everything that was different and crossed things out. Was the first clinic too crowded? No, the second one was even fuller, because everybody wanted to go there. Was it the weather? Hardly. It’s the same weather on both sides of a wall.
+Professor: Then there was the priest. When a woman was dying, a priest would walk through the whole of the first clinic, and somebody walked in front of him, ringing a bell. Perhaps the others were simply frightened to death? Semmelweis asked him to take another way and to leave the bell at home. Nothing changed. He even made the women lie in a different position. Nothing changed there, either.
+Professor: In the spring of 1847, he went on holiday to Venice, and when he returned, he heard that a good friend of his, a professor, was dead. The professor had been teaching, and a student had slipped and cut him in the finger with a knife. It was a tiny wound. But he’d died of a fever, and when Semmelweis read the report, he recognised every line. It was the same illness that was killing the mothers.
+Professor: And now he understood. Every morning, the doctors and their students examined the bodies of people who had died the day before. Afterwards, they went straight to the women in the first clinic, with perhaps a quick wash with soap, if at all. The midwives never worked with the dead. Something was being carried from one room to the other, and it was being carried by the doctors themselves. He was one of them. He wrote later that only God knew how many women he’d sent to the grave.
+Professor: What could be done about it? He noticed that soap didn’t remove the smell of the dead from his fingers. So he looked for something that did, and he found it in a cheap powder that was used for cleaning drains. He put a bowl of it at the entrance, and from the middle of May, nobody was allowed in who hadn’t washed his hands in it.
+Professor: In April, more than eighteen per cent of the mothers had died. In June it was just over two per cent, in July just over one. There were even some months in the following year when nobody died at all.
+Professor: You’d expect a monument, wouldn’t you? Instead, he lost his job. What had gone wrong? First of all, think of what he was saying. He was telling the best doctors in Europe that they were killing their own patients. They were deeply insulted. A doctor was a gentleman, and a gentleman’s hands were clean.
+Professor: But it wasn’t only pride. They asked him a fair question: what is this thing on our hands? And he couldn’t answer it. He had excellent numbers, but he had no theory. Nobody had yet shown that germs cause disease. That came some twenty years later. And he made things worse by waiting more than ten years before he wrote his book, and then by calling everyone who disagreed with him a murderer. He died in 1865, at the age of forty-seven, in a hospital for the mentally ill.
+Professor: So what do we learn from that? That numbers can save lives, certainly. But also that they don’t speak for themselves. Somebody has to speak for them, and it helps if he’s patient, and polite. Next week, we’ll meet the man who finally found the germs. And before you go to lunch, you know what to do.
+--- lex
+midwife | noun | a person who helps women when a baby is born | nữ hộ sinh | she helps at a birth | The [[midwife]] said, “It’s a boy!”, and the father fell over.
+fever | noun | an illness in which your body is too hot | sốt | a very high temperature | He had a [[fever]], and he talked to the curtains.
+beg | verb | to ask for something very strongly | van xin | ask again and again | The dog [[begged]] for the sausage in four languages.
+on purpose | phrase | because you want to, and not by accident | cố ý | not by accident | You stepped on my sandcastle [[on purpose]]!
+priest | noun | a man who works for the church | linh mục | he speaks in a church | The [[priest]] forgot the names, so he married them twice.
+slip | verb | to lose control and move by accident | trượt tay, trượt chân | lose your hold for a moment | She [[slipped]] on a banana skin, like in an old film.
+examine | verb | to look at something very carefully | khám xét | study closely | The doctor [[examined]] my teddy bear first.
+grave | noun | the place where a dead person is buried | ngôi mộ | a hole for the dead | There are always fresh flowers on the [[grave]] of the parrot.
+drain | noun | a pipe that carries dirty water away | cống, ống thoát nước | dirty water leaves through it | My ring fell into the [[drain]], and so did my good mood.
+insulted | adjective | hurt by something rude | bị xúc phạm | feeling hurt by rude words | The cook was [[insulted]] when we asked for ketchup.
+--- lmiss
+Gap 1 – “one for training doctors, one for training ___” :: a plural noun for people|a place|a verb :: Cùng dạng với doctors.
+Gap 3 – “wasn’t too ___”. You need ___. :: an adjective|a noun|a verb :: too + tính từ.
+Gap 4 – “the priest’s ___” :: something that belongs to the priest|something that the women ate|a day of the week :: sở hữu cách.
+Gap 5 – “cut him with a ___” :: a tool|a person|a place :: cut with a + dụng cụ.
+Gap 6 – “the room with the ___” :: a plural noun|an adjective|a number :: with the + danh từ.
+Gap 7 – “a liquid that removed the ___” :: something that soap didn’t remove|a piece of clothing|a colour :: Xà phòng không khử được.
+Gap 9 – “Doctors were insulted, because a ___ …” :: a word for a kind of man|a word for a room|a word for a medicine :: a … was supposed to have clean hands.
+Gap 10 – “He had no ___ that explained his results.” Which word might you hear just before it? :: numbers|weather|holiday :: numbers … but no ….
+--- lseg
+1 :: What was the difference between the two clinics? :: the people who were trained there|the food|the kind of beds :: young doctors và midwives.
+2 :: What did women do if it was the wrong day? :: They begged to go to the other clinic.|They came back a week later.|They paid for a better bed. :: begged to be sent next door.
+3 :: Why was the second clinic so full? :: The women thought that it was safer.|It was smaller.|It was the only one with a priest. :: everybody wanted to go there.
+4 :: What did the priest have to change? :: his way and the bell|his clothes|his prayers :: another way; leave the bell.
+5 :: What did Semmelweis recognise in the report? :: the illness of the mothers|the handwriting of his friend|the name of the student :: the same illness.
+6 :: Why were the midwives’ patients safer? :: Midwives didn’t touch dead people.|Midwives used more soap.|Midwives worked only at night. :: never worked with the dead.
+10 :: What was the doctors’ fair question? :: what the dangerous thing was|how much the powder cost|who had paid him :: what is this thing on our hands?
+11 :: What should you do before you go to lunch? :: wash your hands|read a book about germs|write to the lecturer :: you know what to do.
+--- ldic
+Professor :: They were next door to each other, they had the same [[food]] and the same kind of beds.
+Professor :: It depended on the day of the [[week]].
+Professor :: It was a tiny [[wound]].
+Professor :: The midwives never worked with the [[dead]].
+Professor :: He noticed that [[soap]] didn’t remove the smell of the dead from his fingers.
+Professor :: They were deeply [[insulted]].
+Professor :: But it wasn’t only [[pride]].
+Professor :: So what do we learn from that? That numbers can save [[lives]], certainly.

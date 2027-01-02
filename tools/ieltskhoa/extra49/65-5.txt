@@ -1,0 +1,69 @@
+--- lnew A palace in your head | Note completion · 10 questions | Put the milk on the piano and a goat in the bathroom. It’s the oldest memory trick in the world, and it works!
+rub Complete the notes. Write ONE WORD ONLY for each answer.
+post Choose a room that you know well. Use it to remember six things, and test yourself tomorrow.
+---
+H The memory palace
+H Origin
+N According to the story, a Greek poet remembered where every [[guest]] had been sitting. :: Nhớ chỗ ngồi của từng <b>guest</b>, khách.
+N Later, the method was mainly used by people who gave [[speeches]]. :: Người hay đọc <b>speeches</b>, diễn văn.
+H How it works
+N Step 1: choose a [[route]] that you know well, and always follow it in the same direction. :: Chọn một <b>route</b>, lộ trình quen.
+N Step 2: give each place one [[image|picture]]. :: Mỗi chỗ một <b>image</b>, hình ảnh.
+N Step 3: to remember the list, go for a [[walk]] in your mind. :: Đi dạo, <b>walk</b>, trong đầu.
+H Research
+N Champions of memory don’t have a larger [[brain]] than other people. :: <b>brain</b> không to hơn người khác.
+N Beginners trained at home with a [[computer]] for forty days. :: Tập ở nhà bằng <b>computer</b>.
+N The improvement could still be measured after four [[months]]. :: Bốn <b>months</b> sau vẫn còn.
+H Limits
+N The method is best for things that come in a fixed [[order]]. :: Hợp với thứ có <b>order</b>, thứ tự.
+N It doesn’t help you with [[understanding]]. :: Không giúp <b>understanding</b>, sự thấu hiểu.
+---
+Lecturer: Good afternoon, and welcome back to our series on how we learn. I’d like to begin with a dinner party that went badly wrong. About two and a half thousand years ago, a Greek poet by the name of Simonides was performing at the house of a rich man. In the middle of the evening, he was called outside. And at that moment, the roof fell in.
+Lecturer: Everybody inside was killed, and the families couldn’t tell one body from another. But Simonides found that he could help them. He closed his eyes and walked around the table in his mind, and for each chair, he knew which guest had been sitting there. That gave him an idea. If places can remind us of people, they can remind us of anything.
+Lecturer: Now, whether the story is true is another matter. But the method certainly existed in ancient Rome, and it was taken very seriously there. Not by students, mind you, and not by actors. The people who needed it were politicians and lawyers, who had to give speeches that lasted for hours. Reading from a piece of paper was considered embarrassing. I sometimes wish it still were.
+Lecturer: So how is it done? You begin by choosing a route. It could be the way from your bed to your front door, or from the station to this building. The important thing is that you could walk it in the dark. Decide on ten or twenty places along the way, and always visit them in the same direction. People often ask me whether they need a real palace. My first one was a bus stop.
+Lecturer: Next, you take the things that you want to remember, and you put one at each place. But don’t use the word. Use an image, and make it a strange one. Let’s say you’ve got to buy eggs, and your first place is the sofa. Don’t put the eggs on the sofa. Let the sofa sit on the eggs, like a big red chicken. You won’t forget that in a hurry, I’m afraid.
+Lecturer: And when you’re in the supermarket, you simply go for a walk. Not with your feet, of course. You open your front door in your head, you look at the sofa, and there are the eggs. Then you go on to the kitchen and see what’s waiting there. Each place leads you to the next one, and so nothing can get lost in between.
+Lecturer: All of this sounds like a party trick, so let’s look at the research. In 2017, scientists examined twenty-three of the best memory athletes in the world, people who can learn the order of a whole pack of cards in a minute or less. They’d expected to find something unusual. Perhaps the brain would be larger, or at least a part of it. But it wasn’t. In size and shape, there was nothing to see. What was different was the way in which the parts were working together.
+Lecturer: So they went one step further. They took ordinary people who’d never done anything like this before, and let them practise for thirty minutes a day. They didn’t have to come to the university. They did it at home, on a computer, for forty days. At the beginning, they could remember about twenty-six words from a list of seventy-two. At the end, it was sixty-two. And their brains had begun to work a little more like those of the champions.
+Lecturer: You’ll say: fine, but how long does it last? The same people were invited again later. Not after four weeks, but after four months, and they hadn’t been asked to practise in between. They were still far better than at the beginning. A second group, who’d trained in a different way, had lost nearly everything.
+Lecturer: Should you all go home and build a palace, then? It depends on what you’d like to keep in it. For anything that comes in a fixed order, it’s wonderful: the points of a talk, the bones of the hand, the kings of France. It’s less helpful if the pieces can be moved around.
+Lecturer: And please don’t confuse memory with understanding. You can walk through your palace and find all the kings in the right rooms without having the faintest idea what any of them did. The method will carry your luggage. It won’t tell you where to travel. For that, I’m sorry to say, you’ll have to come back next week. Same place, same time. And if you forget, just imagine a large red chicken sitting in the front row.
+--- lex
+poet | noun | a person who writes poems | nhà thơ | a writer of poems | The [[poet]] needed three weeks to find a word for “spoon”.
+remind | verb | to help somebody to remember something | gợi nhớ, nhắc | make somebody remember | His voice [[reminds]] me of our old washing machine.
+embarrassing | adjective | making you feel ashamed or shy | xấu hổ | making your face turn red | It was [[embarrassing]]: he waved at a statue for five minutes.
+direction | noun | the way that somebody is going | hướng | north, south, left or right | We ran in the right [[direction]], but on the wrong day.
+unusual | adjective | different from what is normal | khác thường | not common | It’s [[unusual]] to see a penguin at a bus stop.
+athlete | noun | a person who is good at sport and competes | vận động viên | somebody who trains and competes | Our cat is an [[athlete]] as soon as it hears the fridge.
+ordinary | adjective | normal, not special | bình thường | not special in any way | It was an [[ordinary]] Tuesday until the cow rang the bell.
+practise | verb | to do something often in order to get better | luyện tập | train again and again | She [[practises]] the drums, and the neighbours practise patience.
+confuse | verb | to think that one thing is another | nhầm lẫn | mix up two things | Never [[confuse]] the salt with the sugar at a wedding.
+luggage | noun | the bags that you take with you when you travel | hành lý | suitcases and bags | My [[luggage]] is in Rome, and I’m in Oslo.
+--- lmiss
+Gap 1 – “where every ___ had been sitting”. You need ___. :: a person, singular|a plural noun|a piece of furniture :: every + danh từ số ít.
+Gap 2 – “people who gave ___”. What goes with “give”? :: speeches or lessons|a building|a colour :: give + danh từ.
+Gap 3 – “choose a ___ that you know well, and always follow it” :: something that you can follow|a person from history|an exact time :: follow: đi theo.
+Gap 5 – “go for a ___ in your mind” :: a noun after “go for a”|an adjective|a past form :: go for a + danh từ.
+Gap 6 – “don’t have a larger ___”. Be careful: the speaker will first tell you ___. :: what the scientists had expected|the right answer|the size in centimetres :: They’d expected … But it wasn’t.
+Gap 8 – You’ll hear “four weeks” and “four …”. Which one do you need? :: the one after “but”|the first one|both of them :: Not after …, but after ….
+Gap 9 – “a fixed ___” :: a noun|a verb|an adverb :: fixed + danh từ.
+Gap 10 – “It doesn’t help you with ___.” :: a noun or a verb with -ing|an adjective|a person’s name :: with + danh từ hoặc V-ing.
+--- lseg
+0 :: Why was Simonides not hurt? :: He’d left the room.|He was sitting under the table.|He’d gone home early. :: he was called outside.
+1 :: How did he help the families? :: He remembered the seats.|He repaired the roof.|He wrote a poem for them. :: for each chair, he knew which guest.
+2 :: Why did Roman politicians need the method? :: They didn’t want to be seen with a paper.|They couldn’t read.|Paper was too expensive. :: Reading … was considered embarrassing.
+3 :: What does he say about his first “palace”? :: It was a very ordinary place.|It was in Rome.|It was too dark. :: a bus stop.
+4 :: Why does he want the sofa to sit on the eggs? :: Strange pictures are easier to remember.|The eggs are cheaper.|The sofa is red. :: make it a strange one.
+6 :: What surprised the scientists? :: The champions’ brains looked normal.|The champions couldn’t play cards.|There were only twenty-three champions. :: there was nothing to see.
+8 :: What happened to the second group? :: They forgot almost everything again.|They were better than the first group.|They went on practising. :: had lost nearly everything.
+10 :: “The method will carry your luggage.” What does he mean? :: It stores facts, but it doesn’t explain them.|It’s useful at airports.|It’s very heavy work. :: It won’t tell you where to travel.
+--- ldic
+Lecturer :: And at that moment, the [[roof]] fell in.
+Lecturer :: If places can remind us of people, they can remind us of [[anything]].
+Lecturer :: My first one was a bus [[stop]].
+Lecturer :: But don’t use the [[word]].
+Lecturer :: Not with your [[feet]], of course.
+Lecturer :: They’d expected to find something [[unusual]].
+Lecturer :: They were still far [[better]] than at the beginning.
+Lecturer :: And please don’t confuse [[memory]] with understanding.
