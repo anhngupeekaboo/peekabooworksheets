@@ -44,12 +44,25 @@ def plot(c, pr):
     s += f'<path d="M{L} {H-B}H{W-R}" stroke="#555" stroke-width="1.5"/>'
     return f'<svg class="plt" viewBox="0 0 {W} {H}" role="img" aria-label="{e(alt(c))}">{s}</svg>' + (legend(c, pr) if len(S) > 1 else '')
 
+def hplot(c, pr):
+    """cột nhóm nằm ngang, cho hình có hơn 6 nhóm (nhãn dài không chồng nhau)"""
+    X, S = c['x'], c['series']; u = c.get('unit', '%'); HUE = ['#222', '#666', '#222', '#666'] if pr else globals()['HUE']
+    W, L, R, bh = 560, 124, 44, 15; rh = bh * len(S) + 12; H = rh * len(X) + 8; mx = nice(max(v for _, vs in S for v in vs)); w = lambda v: (W - L - R) * v / mx; s = ''
+    for j, x in enumerate(X):
+        y = 4 + rh * j; s += f'<text x="{L-9}" y="{y+rh/2+5:.1f}" text-anchor="end" font-size="15">{e(str(x))}</text>'
+        for i, (nm, vs) in enumerate(S):
+            v = vs[j]; t = y + 6 + bh * i
+            s += f'<g class="mk"><title>{e(nm)}, {e(str(x))}: {num(v)}{e(u)}</title><rect x="{L}" y="{t+.5:.1f}" width="{max(1, w(v)):.1f}" height="{bh-1}" rx="3" fill="{HUE[i]}" fill-opacity="{[1, .45, .75, .25][i] if pr else 1}"' + (' stroke="#333"' if pr else '') + f'/><text x="{L+w(v)+6:.1f}" y="{t+12:.1f}" font-size="13" font-weight="700">{num(v)}</text></g>'
+    s += f'<path d="M{L} 2V{H-2}" stroke="#555" stroke-width="1.5"/>'
+    return f'<svg class="plt" viewBox="0 0 {W} {H}" role="img" aria-label="{e(alt(c))}">{s}</svg>' + (legend(c, pr) if len(S) > 1 else '')
+
 def extra(c, pr=False):
     """phần thân của hình, hoặc None nếu là pie / bar"""
     k = c['kind']
     if k == 'table':
         return ('<table class="dt3"><thead><tr><td></td>' + ''.join(f'<th>{e(str(x))}</th>' for x in c['cols']) + '</tr></thead><tbody>'
                 + ''.join(f'<tr><th>{e(r[0])}</th>' + ''.join(f'<td>{num(v)}</td>' for v in r[1:]) + '</tr>' for r in c['rows']) + '</tbody></table>')
+    if k == 'gbar' and len(c['x']) > 6: return hplot(c, pr)
     if k in ('line', 'gbar'): return plot(c, pr)
     if k == 'maps': return '<div class="mps">' + ''.join(f'<figure><figcaption>{e(str(t))}</figcaption>{g}</figure>' for t, g in c['maps']) + '</div>'
     if k == 'flow': return '<ol class="pfl">' + ''.join(f'<li><b>{i}</b><i>{ic}</i><span>{e(t)}</span></li>' for i, (ic, t) in enumerate(c['steps'], 1)) + '</ol>'

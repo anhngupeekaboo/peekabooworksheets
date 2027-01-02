@@ -1,0 +1,213 @@
+=== 35
+--- gram The last traps of the examiner | Units 31 to 36 in one page · 12 questions | Six Units, one dinosaur, several owls and a very slow robot. Here are the traps that catch everybody. Don’t let them catch you today!
+R Time | **It was not until** … **that** · **By 2050,** … **will have** V3 · **Having** + V3 | **By 2050,** the ice **will have melted**.
+R Little words | result **in** · prevent … **from** · true **of** · an exception **to** · lose **to** | We lost **to** a team of pensioners.
+R Chances | **be bound to** · **may well** · **be unlikely to** · **be said to** | He **is said to** have left.
+R Order | **Only when** S + V **will** S + V · **What** … **is** … · **Much as** + clause | **Only when** it stops **will** I go out.
+It wasn’t until the last day [[that]] somebody noticed the mistake. :: It was not until … <b>that</b>.
+___ when you’ve read the question twice should you begin to write. :: Only|Not|Just :: <b>Only when</b> … should you.
+The former player is said ___ a small café in Norway. :: to run|running|that he runs :: be said <b>to</b> + V.
+By the end of next year, they will have [[finished]] the tower. (finish) :: By …: will have + <b>V3</b>.
+Much as I [[admire]] his courage, I wouldn’t lend him my car. (ADMIRATION) :: Much as + S + <b>V</b>.
+Snails were the only exception ___ this trend. :: to|of|from :: an exception <b>to</b>.
+For all its faults, the film is well [[worth]] watching. (w…) :: be <b>worth</b> + V-ing.
+The price of a ticket is higher than [[that]] of a whole meal. :: the price = <b>that</b> of.
+Find the mistake: “Having missed the bus, the meeting started without her.” :: Having missed|started|without :: Cuộc họp không lỡ xe buýt: sai chủ ngữ.
+Find the mistake: “There’s every chance that she wins if she will train hard.” :: will train|every|wins :: Sau if không dùng <b>will</b>: if she trains.
+~There is little doubt that the situation will improve. :: There is little doubt that.
+~What surprised me most was the silence. :: What … was.
+--- build Build your writing – The empty shop | Step 2: sentences · Step 3: a short report | Listening and Reading are done, and Writing is next. Warm up your hand with one small chart, one table and a shop that nobody visits any more.
+C {"kind":"multi","charts":[{"kind":"line","title":"How people in Fenwick bought their clothes, 2005–2025 (%)","x":[2005,2010,2015,2020,2025],"series":[["In a shop",[88,80,65,44,31]],["Online",[5,12,27,48,58]]],"unit":"%"},{"kind":"table","title":"Shops in Fenwick High Street (number)","cols":["2005","2025"],"rows":[["Clothes shops","14","5"],["Cafés","4","13"]]}]}
+Which introduction covers both pictures? :: The graph shows how the people of Fenwick bought their clothes over twenty years, while the table compares the number of clothes shops and cafés in the High Street.|The graph is about clothes, and I often buy clothes online, too.|The graph and the table show some information about Fenwick from 2005 to 2025. :: Giới thiệu đủ cả hai hình.
+In 2005, almost nine out of ten people [[bought]] their clothes in a shop. (buy) :: Mốc quá khứ: V2.
+The figure for shops fell steadily, ___ from 88% to 31%. :: dropping|dropped|drops :: , <b>V-ing</b>.
+Online shopping [[overtook]] the shops shortly before 2020. (overtake) :: overtake – <b>overtook</b> – overtaken.
+It was not until after 2015 ___ more people bought clothes online than in a shop. :: that|when|which :: It was not until … <b>that</b>.
+This change is also [[reflected]] in the table. (REFLECTION) :: be <b>reflected</b> in.
+Clothes shops, nine of ___ closed, made way for cafés. :: which|them|that :: nine of <b>which</b>.
+Which is the best overview? :: Overall, shopping moved from the High Street to the screen, and cafés took the place of many shops.|Overall, 88% became 31%, 5% became 58%, and 14 shops became 5.|Overall, it’s a pity that the shops are closing. :: Xu hướng chung, không số, không ý kiến.
+Find the mistake: “The number of cafés have more than trebled.” :: have|cafés|trebled :: The number of … <b>has</b>.
+~The opposite is true of cafés. :: the opposite is true of.
+~By 2025, the two figures had changed places. :: By 2025 … had + V3.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The line graph shows how the people of Fenwick [[bought]] their clothes between 2005 and 2025, [[while]] the table compares the [[number]] of clothes shops and cafés in the High Street.
+[[Overall]], customers moved from the shop to the screen, and the High Street changed as a [[result]].
+In 2005, 88% of the people bought their clothes in a shop, and [[only]] 5% did so online. Over the next twenty years, the first figure [[fell]] steadily and reached 31%. Online shopping, by [[contrast]], rose to 58%, and it was the more popular choice [[from]] 2020 on.
+This trend is also [[reflected]] in the table. Nine of the fourteen clothes shops closed during this period, [[whereas]] the number of cafés more than trebled, from four [[to]] thirteen.
+--- para Your turn: what happened next? | 90
+T Look at the graph and the table again. Write one paragraph in which you compare the two pictures. Describe only what you see, and keep your own opinion for Task 2.
+S The link between the pictures | **The graph and the table are closely linked:** … | 25
+S Two figures from the graph | **While** … **in 2005, …** · **By 2025,** … | 35
+S Two figures from the table | **This is reflected in** … · **, which** … | 30
+K At least two comparisons
+K No opinion
+K One sentence with “which” or an -ing form
+K At least 90 words
+M The graph and the table are closely linked: the more people bought their clothes online, the fewer clothes shops remained in the High Street. While only 5% of customers used the internet for this purpose in 2005, this figure had risen to 58% by 2025, overtaking the shops shortly before 2020. Over the same period, the proportion of people who went to a shop fell by more than half, from 88% to 31%. This is reflected in the table. Nine clothes shops closed, leaving only five, whereas cafés, of which there had been just four, grew to thirteen and became the most common kind of business in the street.
+--- rnew The passenger who was too tall for the coach | True / False / Not Given, Note completion, Multiple choice · 12 questions · 20 minutes | In the spring of 1827, a traveller set off from Marseille to Paris on foot. She had four legs, three cows and a yellow raincoat.
+rub Questions 1–4: write TRUE, FALSE or NOT GIVEN. Questions 5–9: complete the notes. Write ONE WORD AND/OR A NUMBER from the passage for each answer. Questions 10–12: choose the correct letter, A, B, C or D.
+post Which modern “celebrity animal” do you know? Why do people like such stories so much?
+---
+H Questions 1–4
+T The giraffe was a present from the ruler of Egypt to the King of France. :: TRUE :: Quà của <b>phó vương Ai Cập</b> tặng vua Pháp.
+T Most people in France had already seen a giraffe in a zoo. :: FALSE :: Hơn <b>ba trăm năm</b> châu Âu chưa thấy con nào.
+T The giraffe was ill during her winter in Marseille. :: NOT GIVEN :: Bài <b>không nói</b> nó có ốm hay không.
+T Geoffroy Saint-Hilaire rode to Paris on a horse. :: FALSE :: Ông <b>đi bộ</b> cùng nó.
+H Questions 5–9 · From Africa to Paris
+N On the ship, she put her neck through a hole in the [[deck]]. :: Đục một lỗ trên <b>deck</b>, boong tàu.
+N On the way, she drank the [[milk]] of three cows. :: Nó uống <b>milk</b> của ba con bò.
+N Against the cold and the rain, she wore a yellow [[coat]]. :: Mặc <b>coat</b>, áo khoác, màu vàng.
+N In Lyon, about [[30,000|30000]] people came to see her. :: Khoảng <b>30.000</b> người ra xem ở Lyon.
+N The whole walk took [[41|forty-one]] days. :: Đi bộ hết <b>41</b> ngày.
+H Questions 10–12
+C Why did the giraffe not go to Paris by sea? | The ship had been sold. | It would have been too dangerous. | The King did not want to pay for it. | She was afraid of the water. :: B :: Đường biển bị cho là <b>quá nguy hiểm</b>.
+C How did the people of Paris show their enthusiasm? | They changed the name of a street. | They gave her a crown. | They collected money for a second one. | They copied her in their clothes and their hair. :: D :: Họ <b>mặc và làm tóc</b> theo kiểu hươu cao cổ.
+C What does the writer find most touching? | the loyalty of the man who looked after her | the kindness of the King | the speed of the journey | the name that she was given later :: A :: Cảm động nhất là <b>sự trung thành</b> của người chăm sóc.
+---
+[A] What do you give a king who has everything? {{1 In the 1820s, the ruler of Egypt, Muhammad Ali, had a brilliant idea. He sent Charles X of France a giraffe.}} {{2 It was a present that nobody would forget, since no living giraffe had been seen in Europe for more than three hundred years.}} There was only one problem. She was in the Sudan, and the King was in Paris.
+[B] She travelled on the back of a camel, then down the Nile by boat, and finally across the Mediterranean. She was still young, but already too tall for the ship. {{5 So the sailors cut a hole in the deck, and for thirty-two days, her head looked out over the sea}}, while the rest of her stood safely below. {{6 Three cows came with her, because she drank nothing but milk, and plenty of it.}} At the end of October 1826, she arrived in Marseille, and as winter was coming, she stayed there until the spring.
+[C] How do you get a giraffe from Marseille to Paris? {{10 Another voyage, around Spain and along the Atlantic coast, was considered too dangerous.}} No coach was high enough. In the end, one of the most famous scientists in France, Étienne Geoffroy Saint-Hilaire, was asked for his opinion. He was fifty-five years old and not in the best of health. He came, he measured her, and he found that she’d grown by fifteen centimetres. {{4 Then he announced that she’d walk, and that he’d walk with her.}}
+[D] They set off on 20 May 1827, and it must have been the strangest procession that the country had ever seen. In front went the cows. Behind them came the giraffe with her keepers, and the professor. {{7 He’d had a coat made for her, in two parts and in yellow}}, and she had special shoes for the hard roads. People left their fields and their shops in order to watch. {{8 In Lyon, a crowd of about 30,000 people was waiting for her.}} At every stop, doors had to be found that were high enough, and every evening, somebody had to explain to an innkeeper what kind of guest was standing outside.
+[E] {{9 After forty-one days and almost nine hundred kilometres, they reached Paris.}} The King received her in July, and it’s said that she ate rose petals out of his hand. Then she moved into the botanical gardens, and Paris lost its head. More than a hundred thousand people came to see her in the first few months. That was about one in eight of the city’s inhabitants. {{11 Fabrics with brown spots became the fashion. Ladies wore their hair so high that some of them had to sit on the floor of their coaches.}} There were giraffe plates, giraffe wallpaper and a colour with the name “belly of the giraffe”.
+[F] Like every craze, it passed. After a few years, the crowds stayed away. A young novelist, Honoré de Balzac, even made fun of her. {{12 But one person didn’t leave. Atir, a man from the Sudan, had come with her all the way from Africa, and he looked after her for the rest of her life. He slept close to her, and every day, he climbed a ladder in order to brush her.}} When she died in January 1845, after almost eighteen years in Paris, he was still there.
+[G] You can visit her today. She stands on the staircase of a museum in La Rochelle, on the Atlantic coast, and looks down at the visitors with a friendly expression. During her lifetime, nobody seems to have given her a name. The newspapers just called her “the beautiful African”. The name by which we know her now, Zarafa, comes from the Arabic word for giraffe, and it was only given to her more than a hundred years later. She doesn’t seem to mind. She’s seen it all from above.
+--- rlex
+deck | noun | the floor of a ship | boong tàu | you walk on it when you’re on a ship | We had breakfast on the [[deck]], and the wind had my toast.
+procession | noun | a line of people or animals that walk slowly together | đoàn diễu hành | a long line of people walking | The [[procession]] stopped, because the mayor had lost a shoe.
+wallpaper | noun | paper with a pattern that covers the walls of a room | giấy dán tường | paper on your bedroom walls | The [[wallpaper]] was so colourful that we wore sunglasses in the kitchen.
+craze | noun | something that is suddenly very popular for a short time | cơn sốt, mốt nhất thời | everybody loves it, but not for long | The yo-yo [[craze]] at our school lasted exactly nine days.
+spot | noun | a small round area in a different colour | đốm, chấm | a leopard has hundreds of them | There’s a [[spot]] of paint on your nose.
+novelist | noun | a person who writes long stories | tiểu thuyết gia | a person who writes books | The [[novelist]] killed the gardener in chapter two and missed him in chapter five.
+botanical | adjective | connected with plants | thuộc về thực vật | with plants from all over the world | In the [[botanical]] gardens, there’s a flower that smells of old socks.
+innkeeper | noun | a person who runs a small hotel in the country | chủ quán trọ | he gives travellers a bed | The [[innkeeper]] had never rented a room to a bear before.
+petal | noun | one of the coloured parts of a flower | cánh hoa | a soft part of a rose | One [[petal]] fell into the soup, and the cook called it decoration.
+belly | noun | the front part of the body below the chest | bụng | your stomach is in there | The cat lay on its back and showed us its [[belly]].
+--- rtrans
+What do you give a king who has everything? :: Tặng gì cho một ông vua đã có đủ mọi thứ?|Một ông vua có đủ mọi thứ thì tặng gì cho bạn?|Vì sao ông vua nào cũng có đủ mọi thứ? :: who has everything: đã có mọi thứ.
+No living giraffe had been seen in Europe for more than three hundred years. :: Hơn ba trăm năm châu Âu chưa thấy con hươu cao cổ sống nào.|Ở châu Âu, hươu cao cổ sống được hơn ba trăm năm.|Ba trăm năm trước, châu Âu có rất nhiều hươu cao cổ. :: had been seen: đã được nhìn thấy.
+She was still young, but already too tall for the ship. :: Nó còn nhỏ nhưng đã quá cao so với con tàu.|Nó còn nhỏ nên vừa đúng với con tàu.|Con tàu còn mới nhưng đã quá cao. :: too tall for: quá cao so với.
+She drank nothing but milk, and plenty of it. :: Nó chỉ uống sữa, mà uống rất nhiều.|Nó không uống sữa, dù có rất nhiều.|Nó uống gì cũng được, trừ sữa. :: nothing but: chỉ … mà thôi.
+No coach was high enough. :: Chẳng có cỗ xe ngựa nào đủ cao.|Cỗ xe nào cũng quá cao.|Không có huấn luyện viên nào đủ giỏi. :: coach: ở đây là xe ngựa.
+He’d had a coat made for her. :: Ông đã cho may một chiếc áo khoác cho nó.|Ông đã tự tay may một chiếc áo khoác cho nó.|Nó đã may cho ông một chiếc áo khoác. :: have something made: thuê, nhờ người làm.
+Doors had to be found that were high enough. :: Phải tìm cho ra những cánh cửa đủ cao.|Phải đóng những cánh cửa quá cao lại.|Những cánh cửa cao đã bị mất. :: had to be found: phải tìm cho ra.
+Paris lost its head. :: Cả Paris phát cuồng.|Paris mất người đứng đầu.|Paris thấy đau đầu. :: lose your head: mất bình tĩnh, phát cuồng.
+That was about one in eight of the city’s inhabitants. :: Tức là khoảng một phần tám dân thành phố.|Tức là khoảng một trong tám thành phố.|Tức là mỗi người dân đến xem tám lần. :: one in eight: cứ tám người có một.
+Like every craze, it passed. :: Như mọi cơn sốt khác, rồi nó cũng qua.|Giống như mọi cơn sốt, nó cứ kéo dài mãi.|Ai cũng sốt khi nó đi ngang qua. :: pass: qua đi.
+He looked after her for the rest of her life. :: Ông chăm sóc nó tới hết đời nó.|Ông nhìn theo nó cho tới lúc nghỉ.|Ông nghỉ việc để sống với nó. :: look after: chăm sóc.
+She’s seen it all from above. :: Từ trên cao, nó đã thấy hết mọi chuyện.|Người ta nhìn nó từ trên cao xuống.|Nó chưa từng thấy gì ở bên trên. :: from above: từ trên cao.
+
+=== 36
+--- gram The last twelve questions | Essay grammar, one more time · 12 questions | This is the very last grammar page. Sit up straight, sharpen your pencil, and show us that two years were worth it!
+R Open | **It is often claimed that** … · I agree **to a large extent** · **On balance,** | I agree with this view **to a large extent**.
+R Argue | **The main reason is that** … · **, which** … · **This, in turn,** … | It saves time. **This, in turn,** saves money.
+R Be fair | **Admittedly,** · **While this may be true,** · **overlook the fact that** | **While this may be true,** it isn’t the whole story.
+R Shine | **Had** I … · **Only when** … **will** · **What matters is** … | **What matters is** the first step.
+It is often ___ that money makes people happy. :: claimed|claim|claiming :: It is often <b>claimed</b> that.
+I agree with this statement ___ a certain extent. :: to|in|by :: <b>to</b> a certain extent.
+The main reason is ___ nobody has enough time. :: that|because|of :: The reason is <b>that</b>.
+Children play outside less often, [[which]] is bad for their health. :: Nói về cả mệnh đề trước: <b>, which</b>.
+Exercise improves our sleep. This, in [[turn]], makes us more patient. (t…) :: This, in <b>turn</b>: điều này lại dẫn tới.
+[[Admittedly]], the plan would cost a lot of money. That said, it would pay for itself. (ADMIT) :: <b>Admittedly</b>, thừa nhận.
+This argument overlooks the ___ that many people live alone. :: fact|truth|reality :: overlook the <b>fact</b> that.
+Had I [[known]] about the strike, I’d have taken my bicycle. (know) :: Had + S + <b>V3</b>.
+Only when we listen to each other ___ solve the problem. :: can we|we can|we could :: Only when …: <b>can we</b>.
+Find the mistake: “Despite it is expensive, many people want it.” :: Despite|expensive|many :: Trước mệnh đề: <b>Although</b>.
+~What matters most is that everybody has a chance. :: What matters most is.
+~On balance, the benefits outweigh the drawbacks. :: On balance.
+--- build Build your writing – Should I keep it? | Step 2: sentences · Step 3: a very short essay | 📝 “People buy far more things than they need. To what extent do you agree?” The exam is over, so this one’s just for fun. Well, almost.
+Which introduction gives a clear position? :: I agree with this view to a large extent, as most of us only have to open a cupboard to find the evidence.|Some people agree with this, others don’t, and there are many different opinions in the world about buying things.|This essay is about things, and there are a lot of things to say about things. :: Nêu lập trường ngay từ đầu.
+The main reason is that buying has become ___ easy. :: far too|much more|very much :: <b>far too</b> + tính từ.
+My uncle owns eleven umbrellas, none of [[which]] he can ever find. :: none of <b>which</b>.
+Having [[bought]] a bread machine, he used it exactly once. (buy) :: <b>Having + V3</b>.
+Which sentence is fair to the other side? :: Admittedly, a new coat can make a grey day brighter.|People who like shopping for new coats are rather stupid.|Nobody could ever think that. :: Admittedly: thừa nhận ý bên kia.
+However, the pleasure ___ lasts longer than a week. :: rarely|rare|scarce :: Trạng từ trước động từ: <b>rarely</b>.
+Only when a cupboard no longer closes [[do]] we ask ourselves why. :: Only when …: đảo ngữ với <b>do</b>.
+In conclusion, we should think twice before we add ___ thing to our collection. :: another|other|more :: <b>another</b> + danh từ số ít.
+Find the mistake: “My aunt regrets to have thrown away her old records last year.” :: to have thrown|old|last year :: Tiếc việc đã làm: regret <b>having thrown</b>.
+~Most of us own things that we’ve never used. :: things that.
+~The best things in my life didn’t come in a box. :: the best things in my life.
+--- cloze Step 3 | Put the very short essay together · 12 gaps
+It is often [[claimed]] that people today own far more than they need. I agree with this view to a large [[extent]].
+The main [[reason]] is that buying has become far too easy. We press a button, and the next morning, a box is standing in front of the door. My uncle owns eleven umbrellas, none of [[which]] he can ever find. [[Having]] bought a bread machine, he used it exactly once. It now lives in the cellar, [[where]] it keeps a fondue set and two tents company.
+[[Admittedly]], a new coat can make a grey day brighter, and nobody should feel guilty about that. [[However]], the pleasure rarely lasts longer [[than]] a week, whereas the coat stays for ten years.
+In [[conclusion]], most of us could live very well with half of our things. Only [[when]] the cupboard no longer closes do we ask ourselves why we bought all this. We might as well ask a little [[earlier]].
+--- lnew The man who sleeps for a living | Note completion · 10 questions | He goes to work in pyjamas, and his boss is angry when he’s awake. Meet Oliver, who tests beds.
+rub Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+post Would you like to have Oliver’s job? What would be the best part, and what would be the worst?
+---
+H Oliver, bed tester
+H How he got the job
+N his profession before: [[baker]] :: Trước đây ông là <b>baker</b>, thợ làm bánh.
+N He saw the advertisement in a [[train]]. :: Ông thấy quảng cáo trên <b>train</b>.
+H A normal night
+N He goes to bed at [[10.30|10:30|half past ten|22.30|22:30]]. :: Lên giường lúc <b>10.30</b>.
+N not allowed before work: [[coffee]] and chocolate :: Cấm <b>coffee</b> và sô-cô-la.
+N A machine counts how often his body [[turns]] over. :: Máy đếm số lần ông <b>turns</b>, trở mình.
+N In the morning, he has to answer [[60|sixty]] questions. :: Sáng dậy phải trả lời <b>60</b> câu hỏi.
+H What he has learned
+N A good mattress should be changed after about [[eight|8]] years. :: Khoảng <b>eight</b> năm nên thay nệm.
+N Most people buy a [[pillow]] that’s too high. :: Người ta hay mua <b>pillow</b>, gối, quá cao.
+H His worst and his best night
+N worst: a bed that was filled with [[water]] :: Tệ nhất là giường <b>water</b>, nệm nước.
+N best: on the floor of his [[tent]] :: Ngon giấc nhất là trong <b>tent</b>, lều.
+---
+Ella: Most people get into trouble if they fall asleep at work. My guest gets into trouble if he doesn’t. Good morning, Oliver. How did you sleep?
+Oliver: Professionally, thank you.
+Ella: You test beds for a large company. How did that start?
+Oliver: I was a baker for fifteen years. I got up at two every morning, and I was tired for fifteen years. And then, one day, I was sitting in the train on my way home, and there was an advertisement above the window. “Do you love to sleep?” I nearly cried.
+Ella: So what does a normal working night look like?
+Oliver: I arrive at the laboratory at nine. It looks like a hotel room, except that there’s a window in the wall, and there are two people with a cup of tea behind it. I change into my pyjamas. The company gives me a fresh pair every night, always grey. At half past ten sharp, the light goes out.
+Ella: Are there any rules?
+Oliver: I mustn’t have any coffee after lunch. No chocolate, and that’s much harder for a baker. I’m not allowed to take a nap during the day, either. The results would be worthless.
+Ella: What do they measure while you’re asleep?
+Oliver: There’s a machine under the mattress that counts how often my body turns over. Thirty times is normal. If it’s sixty, the mattress is too firm or too soft. They also listen to my snoring. They’ve got recordings of it that are older than my daughter.
+Ella: And in the morning, you get a good breakfast and go home?
+Oliver: First, I’ve got to fill in a form with sixty questions. Does your back ache? Did the bed creak? What did you dream about? They stopped reading that last answer a long time ago.
+Ella: You must have slept in hundreds of beds. What can our listeners learn from you?
+Oliver: Don’t fall in love with your mattress. People keep theirs for twenty years. After eight or so, it’s finished, believe me. You can see a little valley in the middle, and you roll into it every night.
+Ella: Oh dear. I’ve got one of those valleys. Anything else?
+Oliver: The pillow. Nearly everybody buys one that’s too high, because it looks so lovely in the shop. Your head ought to be in line with your spine, as if you were standing. You’re not supposed to be looking at your feet all night.
+Ella: What was the worst night of your career?
+Oliver: Without doubt, the water bed. It wasn’t uncomfortable. But every time I moved, there was a wave, and then another one, and I dreamed that I was a fisherman. At four in the morning, I got seasick. That’s never happened to anybody else in that building.
+Ella: And the best night? Was it in one of those beds that cost as much as a car?
+Oliver: I’ve tested three of those, and they’re very nice. But to be honest, it wasn’t in the laboratory at all. I was camping with my daughter last summer, and it was raining. I was lying on the floor of our tent, with a shoe under my head. I’ve never slept so well in my life.
+Ella: What did your boss say about that?
+Oliver: I haven’t told him. He’d only want to build it.
+--- lex
+mattress | noun | the thick, soft part of a bed | nệm | the soft part of a bed | There’s something hard under my [[mattress]]. I hope it’s a pea.
+firm | adjective | quite hard, and not changing its shape easily | cứng, chắc | the opposite of soft | I like a [[firm]] bed, but this one’s a table.
+nap | noun | a short sleep during the day | giấc ngủ ngắn ban ngày | twenty minutes of sleep after lunch | The guard took a [[nap]], and the penguins took a walk.
+pyjamas | noun | the clothes that you wear in bed | đồ ngủ | trousers and a jacket for the night | He opened the door in his [[pyjamas]], and the whole class was standing there.
+creak | verb | to make a long, high noise when something moves | kêu cọt kẹt | old stairs do this | The stairs [[creak]], so nobody can steal biscuits at night.
+ache | verb | to hurt in a dull way for some time | đau âm ỉ | hurt, but not very strongly | My legs still [[ache]] from Monday’s dance lesson.
+seasick | adjective | feeling ill because of the movement of a boat | say sóng | ill on a ship | The captain was [[seasick]], but he blamed the soup.
+fisherman | noun | a man who catches fish | ngư dân, người đánh cá | he works with a net and a boat | The [[fisherman]] came home with one boot and no fish.
+uncomfortable | adjective | not pleasant to sit on, lie on or wear | không thoải mái, khó chịu | not nice to sit on | The chair was beautiful and terribly [[uncomfortable]].
+boss | noun | the person who tells you what to do at work | sếp | the person who pays you | My [[boss]] has a sign on her door that says “Maybe”.
+--- lmiss
+Gap 1 – “his profession before”. Why should you be careful? :: You need the old job, not the new one.|You need the name of the company.|You need the number of years. :: before: nghề cũ.
+Gap 3 – You’ll hear “at nine” and “half past ten”. Which one is his bedtime? :: the time when the light goes out|the time when he arrives|both of them :: Đến lúc chín giờ, ngủ lúc mười giờ rưỡi.
+Gap 4 – “not allowed: ___ and chocolate”. You need ___. :: something to eat or drink|a place|an activity in the laboratory :: Cùng nhóm với chocolate.
+Gap 5 – “how often he ___”. You need ___. :: a verb with -s|a plural noun|a past form :: he + V-s.
+Gap 6 – The recording mentions thirty, sixty times and sixty questions. Which one do you need? :: the number of questions|the number of turns on a normal night|the number of beds :: Câu hỏi trong phiếu.
+Gap 7 – “People keep theirs for twenty years.” Is this the answer? :: No, that’s what people do, not what they should do.|Yes, it’s the first number.|Yes, but only for cheap beds. :: should: nên, khác với thực tế.
+Gap 9 – “a bed that was filled with ___” :: something inside the bed|the name of a person|an adjective :: filled with + danh từ.
+Gap 10 – “To be honest, it wasn’t in the laboratory at all.” What comes next? :: the real answer|a joke about his boss|the worst night :: Sau lời phủ nhận là đáp án thật.
+--- lseg
+1 :: Why did Oliver love the advertisement? :: He’d been tired for years.|He wanted to travel by train.|He’d always wanted to build beds. :: He was tired for fifteen years.
+2 :: Who’s behind the window in the wall? :: two people who watch him|other guests of the hotel|his wife and his daughter :: two people with a cup of tea.
+3 :: Why isn’t he allowed to take a nap? :: It would spoil the results.|The company would have to pay him for it.|He’d be late for dinner. :: The results would be worthless.
+4 :: What does it mean if he turns over sixty times? :: Something is wrong with the mattress.|He’s slept very well.|The machine is broken. :: too firm or too soft.
+5 :: Which answer doesn’t interest the company any more? :: the one about his dreams|the one about his back|the one about the noise :: They stopped reading that last answer.
+6 :: What does Oliver say about old mattresses? :: They lose their shape.|They’re the most comfortable ones.|They can be repaired. :: a little valley in the middle.
+7 :: How should you lie on a pillow? :: with a straight neck|with your feet higher than your head|without moving at all :: in line with your spine.
+8 :: Why hasn’t he told his boss about the tent? :: His boss would try to copy it.|His boss doesn’t like camping.|He’s afraid that he’ll lose his job. :: He’d only want to build it.
+--- ldic
+Oliver :: I got up at two every morning, and I was [[tired]] for fifteen years.
+Oliver :: At half past ten [[sharp]], the light goes out.
+Oliver :: I’m not allowed to take a [[nap]] during the day, either.
+Oliver :: Did the bed [[creak]]?
+Oliver :: Don’t fall in love with your [[mattress]].
+Oliver :: It wasn’t [[uncomfortable]].
+Oliver :: At four in the morning, I got [[seasick]].
+Oliver :: I’ve never [[slept]] so well in my life.

@@ -29,8 +29,8 @@ CHARTS = {
  'seaweed': M(W('How seaweed is farmed', ('🧵', 'tiny plants are fixed to strings in a tank'), ('🚤', 'in autumn, the strings are taken out to sea and tied to long ropes'), ('🌊', 'the plants grow for 5 months, up to 2 metres long'), ('🪝', 'in spring, the ropes are lifted into a boat'), ('🚿', 'the seaweed is washed and cut into strips'), ('☀️', 'the strips are dried in the sun or in an oven'), ('📦', 'they are packed and sent to the shops')),
             L('Seaweed produced in Norland (in tonnes)', ['2005', '2010', '2015', '2020', '2025'], ('For food', [40, 60, 150, 320, 480]), ('For animal feed', [200, 210, 190, 160, 110]), ('For medicine', [10, 12, 25, 60, 140]), unit='')),
 }
-UNITS = {1: (31, 'Stepping back in time'), 6: (32, 'IT society'), 13: (33, 'Our relationship with nature'), 18: (34, 'Across the universe'), 25: (35, 'Food for the future')}
-LABEL = {31: 'Task 1 · A diagram in stages', 32: 'Task 2 · Do the advantages outweigh the disadvantages?', 33: 'Task 1 · Charts with many categories', 34: 'Task 2 · Two questions in one task', 35: 'Task 1 · A process and a chart together'}
+UNITS = {1: (31, 'Stepping back in time'), 6: (32, 'IT society'), 13: (33, 'Our relationship with nature'), 18: (34, 'Across the universe'), 25: (35, 'Food for the future'), 30: (36, 'Playing to win')}
+LABEL = {31: 'Task 1 · A diagram in stages', 32: 'Task 2 · Do the advantages outweigh the disadvantages?', 33: 'Task 1 · Charts with many categories', 34: 'Task 2 · Two questions in one task', 35: 'Task 1 · A process and a chart together', 36: 'Task 2 · Mixed question types'}
 SKIP = set()
 _l = lambda d, n: f'/ielts-listening-dang-{d}/bai-{n}/'
 _r = lambda n: f'/ielts-reading/bai-{n}/'
@@ -40,4 +40,8 @@ EXTRA = {1: [_r(14)], 2: [_r(2)], 3: [_r(42)], 4: [_c('c11t2p1')], 5: [_l(2, 17)
          13: [_c('c16t1p1')], 14: [_l(2, 25)], 15: [_c('c17t4p1')], 16: [_c('c12t8p2')], 17: [_l(2, 30)],
          18: [_c('c15t1p3')], 19: [_r(26)], 20: [_c('c10t3p3')], 21: [_r(37)], 22: ['/ielts-listening-full/test-2/'],
          23: [_c('c15t2p2')], 24: [_l(2, 27)],
-         25: [_c('c13t3p1')], 26: [_l(2, 14)], 27: [_c('c11t1p1')], 28: [_c('c12t6p1')], 29: ['/ielts-listening-full/test-1/']}
+         25: [_c('c13t3p1')], 26: [_l(2, 14)], 27: [_c('c11t1p1')], 28: [_c('c12t6p1')], 29: ['/ielts-listening-full/test-1/'],
+         30: [_c('c17t1p2')], 31: [_l(2, 28)], 32: [_l(2, 23)], 33: [_r(16)], 34: ['/ielts-listening-full/test-3/']}
+CHARTS['post'] = M(L('Letters and parcels delivered in Norland, 2005–2025 (millions)', [2005, 2010, 2015, 2020, 2025], ('Letters', [420, 360, 270, 180, 110]), ('Parcels', [40, 75, 140, 225, 290]), unit=''),
+                   T('Parcels that were sent back, by contents (%)', ['2015', '2025'], ('Clothes and shoes', 28, 41), ('Electronic goods', 12, 9), ('Books', 4, 3), ('Food', 1, 2)))
+EXTRA.update({35: [_c('c13t2p1')], 36: ['/ielts-listening-full/cam11-test-1/']})

@@ -1,0 +1,163 @@
+# 36 | Mock test 18, part 2 | trophy | Mock test 18: Writing (2 tasks, 60 minutes) and Speaking (3 parts) · the end of IELTS 7.0–7.5
+mins 20 40 30
+path Mock test 18, part 1: Listening and Reading | A complete Writing test and a complete Speaking test | Your four scores · a plan for the weeks before the real exam
+book Write down your four scores from Mock tests 16, 17 and 18 · Choose the one skill that you’ll practise every day until your exam
+app Speaking app: Part 2, all the stories of this course (choose your three best ones and tell them without notes)
+@page report | Writing Task 1 | Test – Writing Task 1 | 20 minutes · at least 150 words | Nobody writes letters any more, but the postman’s bag has never been heavier. Why? A graph, a table, 20 minutes. Go!
++ timer 20
++ write Test | Your report | 150 | chart=post
+<p>The graph below shows how many letters and parcels were delivered in Norland between 2005 and 2025. The table shows what percentage of the parcels were sent back in 2015 and 2025, by contents.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction and overview | | 60
+STEP The graph: letters and parcels | | 50
+STEP The table: what was sent back | | 40
+CHECK One introduction and one overview for both pictures | A word that links the graph and the table | More than, just under, almost: rounded figures | The word “respectively”, used once and correctly | At least 150 words
+MODEL
+The line graph illustrates how many letters and parcels were delivered in Norland over a period of twenty years, while the table gives the proportion of parcels that were returned in 2015 and 2025, according to what was inside.
+Overall, parcels replaced letters as the main part of the post. At the same time, customers became far more likely to send back clothes, whereas the figures for other goods hardly changed.
+In 2005, 420 million letters were delivered, compared with only 40 million parcels. The number of letters then fell continuously, and by 2025, it had dropped to 110 million, which is roughly a quarter of the original figure. Parcels, by contrast, grew slowly at first and then much faster. They overtook letters before 2020 and had reached 290 million by the end of the period.
+Not all of these parcels stayed with the customer. In 2025, 41% of those that contained clothes or shoes were returned, up from 28% ten years earlier. This was more than four times the figure for electronic goods, which fell slightly to 9%. Books and food were rarely sent back, at 3% and 2% respectively.
+@page write | Writing Task 2 | Test – Writing Task 2 | 40 minutes · at least 250 words | The last essay of the whole programme. Five minutes to think, thirty to write, five to check. You’ve done this before, and you can do it again!
++ timer 40
++ write Test | Your essay | 250
+<p>People today have to make too many choices in their daily lives, and this makes them unhappy.</p><p>To what extent do you agree or disagree?</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p><p>Write at least 250 words.</p>
+STEP Introduction with your position | | 45
+STEP Body 1: your main reason, with an example | | 90
+STEP Body 2: the other side, and your answer | | 80
+STEP Conclusion | | 35
+CHECK Your position is clear in the introduction and in the conclusion | One example that the reader can picture | The other side is taken seriously | Two or three topic words that only fit this subject | At least 250 words, and five minutes for the edit
+MODEL
+Anyone who wants to buy a tube of toothpaste today may find himself in front of forty different kinds. It is often claimed that this abundance makes us miserable. I agree to a certain extent, although I would argue that the problem is not choice itself, but the way in which we deal with it.
+Having to choose all the time is undoubtedly tiring. Every decision costs attention, and most of the decisions that fill our day are not worth it. What makes matters worse is the feeling that the perfect option must exist somewhere. My sister spent a whole evening trying to choose a film. She read reviews, compared ratings and asked her friends, and by the time she had made up her mind, it was midnight and she fell asleep during the opening credits. Had there been only three films, she would have enjoyed one of them.
+Having said that, I do not believe that fewer options would make everybody happier. Those who long for simpler times tend to forget what these were like. My grandmother could not choose her profession, and she was not asked whether she wanted to leave school at fourteen. For her, a wide range of choices would have meant freedom. When it comes to work, education or the person with whom we share our lives, no amount of choice can be too great. It is only in the supermarket, and on the sofa, that it becomes a burden.
+In conclusion, too many unimportant choices can indeed spoil our mood, but the answer is not to take them away. Only when we learn to decide quickly about small things will we have enough energy left for the big ones.
+@page speak | Speaking | Test – Speaking | Parts 1, 2 and 3 · about 14 minutes for each student | Your teacher is the examiner. Your partner listens and fills in the check list. Then change. Breathe in, smile, and tell a good story!
++ text
+<h3>Part 1 · 4 minutes</h3><p><b>Your home</b></p><ol class="cues"><li>How long have you been living in your present home?</li><li>What would you take with you if you had to move tomorrow?</li><li>Is there anything that you’d like to change about your home?</li></ol><p><b>Shopping</b></p><ol class="cues"><li>Do you prefer to shop online or in a real shop?</li><li>Have you ever sent something back? Why?</li><li>How long does it take you to choose a present for somebody?</li></ol>
++ text
+<h3>Part 2 · 3 minutes</h3><p>You have <b>one minute</b> to prepare and <b>one to two minutes</b> to speak.</p><p><b>Describe a decision that you made quickly and never regretted.</b></p><ul class="cues"><li>what you had to decide</li><li>when and where it happened</li><li>why you decided so quickly</li><li>and explain why you’ve never regretted it</li></ul>
++ timer
++ text
+<h3>Part 3 · 5 minutes</h3><ol class="cues"><li>Why do some people find it so difficult to make up their minds?</li><li>Should parents let their children make their own decisions from an early age?</li><li>To what extent does advertising influence what we choose?</li><li>Is it better to follow your feelings or to compare all the facts?</li><li>Do you think that computers will make important decisions for us in the future?</li></ol><h3>Check list for your partner</h3><ul class="cues"><li>Did he or she answer Part 1 in two or three natural sentences?</li><li>Did he or she speak for nearly two minutes in Part 2, with a beginning and an end?</li><li>Did you hear one sentence with “What … is …”, “Having …” or “If it hadn’t been for …”?</li><li>Did you hear a careful phrase such as “As far as I can tell, …” or “There’s every chance that …”?</li><li>Would you give this candidate a job? Tell your partner why!</li></ul>
+@hw
+@page tick | Review | The whole level in 40 sentences | Units 31 to 36 · 20 questions on words and grammar, 20 on formulas | From the cave of paintings to the last whistle: forty sentences, six Units. Show what has stayed!
++ set Words | Words and grammar of all six Units
+If it hadn’t been ___ the dog, nobody would have found the cave. :: for|of|by :: Unit 31: If it hadn’t been for.
+He took a lamp. [[Otherwise]], he would have got lost. (o…) :: Unit 31: Otherwise, nếu không thì.
+The handwriting was completely ___. :: illegible|unlegible|mislegible :: Unit 31: il- trước l.
+[[Having]] lost its roof, the house fell apart. (have) :: Unit 31: Having + V3.
+Shops are closing. This [[trend]] worries many people. (t…) :: Unit 32: this + danh từ.
+The screen is larger than ___ of my old phone. :: that|those|one :: Unit 32: that of.
+We need time and money, and the [[latter]] is easier to find. (l…) :: Unit 32: the latter, cái sau.
+There is ___ evidence that sleep helps us to learn. :: strong|heavy|high :: Unit 32: strong evidence.
+Much ___ I love you, I can’t eat this. :: as|like|that :: Unit 32: Much as + mệnh đề.
+The eggs are [[bound]] to hatch soon. (b…) :: Unit 33: be bound to.
+By 2050, the ice will have ___. :: melted|melting|melt :: Unit 33: By …: will have + V3.
+Nobody has seen an owl here for years. They’re on the verge of [[extinction]]. (EXTINCT) :: Unit 33: on the verge of extinction.
+It was the silence ___ surprised her most. :: that|what|whose :: Unit 34: It was … that.
+The fence prevents the cows from [[visiting]] us. (visit) :: Unit 34: prevent … from + V-ing.
+Not ___ the answer, she coughed. :: knowing|known|know :: Unit 34: Not + V-ing.
+She bought half a [[dozen]] eggs and dropped five of them. (d…) :: Unit 35: half a dozen.
+Add a ___ of salt, but not more than that. :: pinch|loaf|sheet :: Unit 35: a pinch of salt.
+We [[beat]] the other team by two goals. (b…) :: Unit 36: beat + đội, người.
+He ___ to have left the country. :: is said|says|has said :: Unit 36: be said to have + V3.
+~It was so cheap that I bought two. :: Unit 35: so … that.
++ set Formulas | Formulas of all six Units
+The diagram illustrates the process by ___ a dinosaur becomes a fossil. :: which|that|what :: Unit 31: the process by which.
+It was not until 1990 [[that]] the village was discovered. (t…) :: Unit 31: It was not until … that.
+Subsequently, the ship was [[moved]] to a museum. (move) :: Unit 31: was + V3.
+___, the machine is expensive. That said, it saves time. :: Admittedly|Provided|Otherwise :: Unit 32: Admittedly … That said, …
+For all its advantages, the method has one serious [[drawback]]. (d…) :: Unit 32: drawback, mặt hạn chế.
+On ___, I believe that the benefits outweigh the drawbacks. :: balance|scale|measure :: Unit 32: On balance.
+Hedgehogs fell from 60% to 20%, and the same was [[true]] of butterflies. (t…) :: Unit 33: the same was true of.
+The figures for foxes and crows were 48% and 52% ___. :: respectively|respectfully|both :: Unit 33: respectively, theo thứ tự.
+Snails were the only exception [[to]] this trend. :: Unit 33: an exception to.
+One reason for this development ___ in the cost of equipment. :: lies|lays|is lying :: Unit 34: The reason lies in.
+Critics say that space is too expensive. This [[overlooks]] the fact that it creates jobs. (o…) :: Unit 34: overlook the fact that.
+What matters most ___ that the money is spent wisely. :: is|are|be :: Unit 34: What … is.
+Once the mushrooms have been [[picked]], they are packed into boxes. (pick) :: Unit 35: Once … have been + V3.
+The bags are kept in the dark for two weeks, ___ which the mushrooms appear. :: after|during|until :: Unit 35: after which.
+The two pictures are linked: the more cafés took part, the [[less]] waste there was. (LITTLE) :: Unit 35: the more …, the less.
+It is often ___ that sport makes children healthier. :: claimed|claiming|claim :: Unit 36: It is often claimed that.
+I agree with this view to a large [[extent]]. (e…) :: Unit 36: to a large extent.
+Only when children learn to lose ___ enjoy the game. :: will they|they will|they do :: Unit 36: Only when …: đảo ngữ ở vế sau.
+~While this may be true, it is only half of the story. :: While this may be true, …
+~The benefits clearly outweigh the drawbacks. :: outweigh.
+@page write | Writing | Writing – Your second version | Your teacher’s feedback on Mock test 18 | Two hundred and fifty words, one very last time. Write the essay that you’d like to write on exam day!
++ set Step 1 | Read the feedback | ✅ What would you do?
+Your teacher wrote “Task 1: you described the graph and forgot the table.” ___ :: Plan both parts before you write.|Draw the table again.|Write more about the graph. :: Lập dàn ý cả hai hình trước.
+“Rounded figures!” 110 million is about a [[quarter]] of 420 million. (q…) :: 110/420: khoảng một phần tư.
+“Books and food: 3% and 2%.” Correct: Books and food were rarely sent back, at 3% and 2% [[respectively]]. (RESPECT) :: respectively đứng cuối.
+“By 2025, the figure <u>dropped</u> to 110 million.” Correct: By 2025, the figure [[had]] dropped to 110 million. (have) :: By + quá khứ: had + V3.
+“What is your position?” ___ :: Say it in the introduction and again in the conclusion.|Hide it in the second paragraph.|Ask the reader. :: Nêu rõ ở mở bài và kết bài.
+“Too general.” Which example can a reader picture? :: My sister needed a whole evening to choose a film.|Many people have many problems with choices.|Choices are everywhere nowadays. :: Ví dụ cụ thể, có người, có cảnh.
+“You laugh at the other side.” Which sentence takes it seriously? :: Those who disagree have a point: choice also means freedom.|Only old people want fewer choices.|This opinion is ridiculous. :: Công nhận điểm đúng của bên kia.
+“a wide <u>amount</u> of choices” Correct: a wide [[range]] of choices (r…) :: a wide range of.
+“Only when we decide quickly <u>we will have</u> time.” Correct: Only when we decide quickly ___ have time. :: will we|we do|we shall :: Only when …: đảo ngữ vế sau.
+“People <u>which</u> have too many options” Correct: People [[who|that]] have too many options :: Người: who.
+~I agree with this statement to a certain extent. :: to a certain extent.
+~The problem is not choice itself, but the way in which we deal with it. :: not …, but …
++ write Step 2 | Write the Task 2 essay again | 250
+<p>People today have to make too many choices in their daily lives, and this makes them unhappy. To what extent do you agree or disagree?</p><p>Write a better version of your own essay. Do not copy the sample answer.</p>
+STEP Introduction with your position | **It is often claimed that** … · **I agree / disagree to a large extent, because** … | 45
+STEP Body 1: your main reason | **The main reason is that** … · **Take** … **, for example.** · **As a result,** … | 90
+STEP Body 2: the other side | **Admittedly,** … · **However, this overlooks the fact that** … · **What matters is** … | 80
+STEP Conclusion | **On balance,** … · **Only when** … **will** … | 35
+CHECK Every correction from your teacher | The same position from the first line to the last | A new example | At least 250 words
+MODEL
+People like to complain that modern life offers them too much of everything. According to this view, we would be more content if we had fewer decisions to make. I largely disagree. What makes people unhappy is hardly ever the number of options, but the lack of good ones.
+The main reason is that choice allows us to live according to our own needs. Take a colleague of mine, who cannot eat bread. Twenty years ago, there was nothing for her in a normal shop, and she used to bring her own lunch to every party. Today, she can choose from a whole shelf. To others, this shelf may look ridiculous. To her, it means that she can sit at the table with everybody else. The same is true of jobs, courses and places to live: the more possibilities there are, the more likely it is that each of us will find one that fits.
+Admittedly, a long list of options can be tiring, and there are days when I would be grateful for a menu with one dish on it. However, this overlooks the fact that nobody forces us to read the whole list. We can ask a friend, buy the same jam every week or simply take the first thing that looks all right. In other words, those who suffer from too much choice still have one more option, namely to ignore it. Those who have no choice at all do not.
+On balance, I am convinced that a life with many decisions is better than a life in which others decide for us. Only when this freedom is gone will people notice how much it was worth.
+@dict The last day of all
+Student: So this is really the [[end]]? // Teacher: Of the course. Not of your English.
+Student: I’ve counted them. Thirty-six [[Days]]. // Teacher: I’ve counted them, too. Twice.
+Student: Have you still got my first [[essay]]? // Teacher: I keep it in a drawer.
+Student: Was it that [[bad]]? // Teacher: It was nine sentences about your cat.
+Student: The cat’s very [[proud]] of me now. // Teacher: So am I.
+Student: What if I [[forget]] everything in the exam? // Teacher: You won’t. Breathe, and read the question twice.
+Student: And if the examiner doesn’t [[smile]]? // Teacher: Then you smile.
+Student: What shall I do on the [[evening]] before? // Teacher: Nothing. Go for a walk, and go to bed.
+Student: May I keep the red [[pen]]? // Teacher: You’ve had it for two years.
+Student: If it hadn’t been for you, I’d have given [[up]]. // Teacher: If it hadn’t been for you, I’d have been bored.
+@listen Extra practice | Extra listening – The woman who writes your future | Sentence completion · 10 questions | “A great surprise is waiting for you.” Who writes the little pieces of paper inside fortune cookies? Listen once, as in the test.
+rub Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.
+post Write three messages for a fortune cookie. Would you like to find one of them yourself?
+pre “I used to write menus, and before that, …” Which job came first? :: the one after “before that”|the one before “before that”|both at the same time :: before that: việc xảy ra trước.
+pre The sentence in your book says “is not allowed to”. In the recording, you might hear ___. :: “That’s strictly forbidden.”|“That’s what I do best.”|“That’s quite useful.” :: Cách nói khác của cấm.
+pre The gap is after “no longer than ___ words”. You need ___. :: a number|a noun|a name :: Trước words: con số.
+---
+P Nina’s first job was writing for a [[newspaper]]. :: Ban đầu cô viết cho <b>newspaper</b>.
+P A message must not have more than [[twelve|12]] words. :: Tối đa <b>twelve</b> từ.
+P She never writes about illness or [[money]]. :: Không viết về bệnh tật hay <b>money</b>.
+P Her best ideas come to her on the [[bus]]. :: Ý hay đến khi ngồi trên <b>bus</b>.
+P Every message is tested by her [[neighbour|neighbor]]. :: Người thử câu là <b>neighbour</b>, hàng xóm.
+P Out of a hundred messages, about [[thirty|30]] are printed. :: Một trăm câu thì in khoảng <b>thirty</b> câu.
+P A man once married the woman who was sitting at the next [[table]]. :: Ông cưới người ngồi ở <b>table</b> bên cạnh.
+P Once, by mistake, a whole box of cookies contained only a [[recipe]]. :: Cả thùng bánh in nhầm <b>recipe</b>, công thức.
+P The worst message that she has ever written was about a [[fish]]. :: Câu dở nhất nói về <b>fish</b>, con cá.
+P At home, she eats the cookie, but she doesn’t read the [[paper|message]]. :: Cô ăn bánh mà không đọc <b>paper</b>, mảnh giấy.
+---
+Ella: You’ve finished your meal, you break open your cookie, and there it is: “Somebody is thinking of you.” Have you ever wondered who that somebody is? She’s sitting opposite me. Good morning, Nina.
+Nina: Good morning, Ella. Yes, it’s me. I think of you all, from nine to five.
+Ella: How does one become a writer of fortune cookies?
+Nina: By accident. I used to write menus for a restaurant, and before that, I worked for a newspaper, until it closed. One day, the owner of the restaurant ran out of cookies. I said, “I’ll write you some messages while you bake.” That was eleven years ago.
+Ella: Is it difficult? They’re so short.
+Nina: That’s exactly why it’s difficult. The paper’s tiny, so twelve words is the limit. I once had a beautiful sentence with thirteen. I still dream about it.
+Ella: Are there any rules?
+Nina: Two. First, nothing about illness. People are eating. And the second thing that’s strictly forbidden is money. You can’t tell somebody that he’ll be rich, because he’ll come back next year and ask you where it is.
+Ella: So what do you do if you can’t think of anything? Do you go for a walk?
+Nina: I’ve tried that, and I only get wet. My desk’s no good, either. No, I take the bus. Any bus, to the last stop and back. You sit behind two people, and after ten minutes, you know everything about life.
+Ella: And how do you know whether a message works?
+Nina: I read it to my neighbour. He’s eighty-four, and he doesn’t like anything. If he says, “Hm,” it’s good. If he laughs, it’s too silly. My husband used to help me, but he’s too polite.
+Ella: How many messages do you write in a week?
+Nina: A hundred or so. The company prints about thirty of them. The others live in a shoebox under my bed.
+Ella: Do people ever write to you?
+Nina: Oh yes. A man in Leeds got the message “Turn round. Happiness is closer than you think.” So he turned round, and there was a woman sitting at the next table with soup on her blouse. They’ve been married for six years. They sent me a photo.
+Ella: That’s wonderful! And has anything ever gone wrong?
+Nina: There was one box, two thousand cookies, and somebody at the printer’s had mixed up the files. So instead of my messages, people found the recipe. “Add three eggs and stir well.” One lady wrote that it was the best advice she’d ever been given.
+Ella: Is there a message that you’re ashamed of?
+Nina: There’s one that I wrote on a Friday afternoon. “The fish you don’t see sees you.” I’ve no idea what I meant. People still ask me about it.
+Ella: I’m going to think about that fish all day. Last question, Nina. When you’re in a restaurant yourself, and the cookies come …
+Nina: I eat mine at once. I love them. But I fold up the paper and put it in my pocket. I don’t want to know.
+Ella: You don’t want to know your future?
+Nina: I know who writes it.

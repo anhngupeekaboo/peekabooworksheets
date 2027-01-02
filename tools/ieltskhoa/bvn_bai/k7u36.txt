@@ -1,0 +1,494 @@
+=== 30
+--- use
+The [[tournament]] lasted for a week, and so did the rain. (t…) :: <b>tournament</b>: giải đấu.
+My ___ had longer arms, a better racket and a louder mother. :: opponent|spectator|pastime :: <b>opponent</b>: đối thủ.
+Two [[spectators]] fell asleep during the final. (SPECTATE) :: Chỉ người, số nhiều: đuôi <b>-or</b>.
+He shook hands with everybody, even with the dog. What ___! :: sportsmanship|defeat|cheating :: <b>sportsmanship</b>: tinh thần thể thao.
+It was a personal [[triumph]]. She’d finally parked the car. (t…) :: <b>a personal triumph</b>: thắng lợi của bản thân.
+After three hours, the king admitted [[defeat]] and asked for a sandwich. (d…) :: <b>admit defeat</b>: chấp nhận thua.
+Anybody who ___ in the exam will have to clean the windows. :: cheats|unwinds|competes :: <b>cheat in an exam</b>: gian lận khi thi.
+The snail was ___ from the race because it had started on Monday. :: disqualified|dropped|defeated :: <b>be disqualified from</b>: bị loại khỏi.
+My aunts are so [[competitive]] that they iron shirts for points. (COMPETE) :: Sau so cần tính từ: đuôi <b>-itive</b>.
+Watching other people work is a popular [[pastime]]. (p…) :: <b>a popular pastime</b>: thú vui phổ biến.
+He dropped out ___ the cooking course after the fire. :: of|from it|off :: <b>drop out of</b>: bỏ dở.
+~Gardening helps me to unwind after a strenuous day. :: unwind: thư giãn.
+--- gram The referee of your sentences | But for, those who, bound to, It was … who, whether · 12 questions | Your sentences are running onto the field. Who’s offside? Blow your whistle, and be fair!
+R Hypothetical | **But for** … · **If it hadn’t been for** … · **Otherwise** | **But for** the dog, I’d have won.
+R Link back | **those who** · **do so** · **the former / the latter** | **Those who** run fast arrive early.
+R Spotlight | **What** … **is** · **It was** … **who** · **did** + verb | **It was** the cook **who** scored.
+R Short clauses | **V3** … · **Having** + V3 … · **so** … **that** | **Beaten** by a child, he laughed.
+But ___ the wind, his hat would have finished first. :: for|of|to :: <b>But for</b>: nếu không có.
+The favourite is [[bound]] to win, unless he oversleeps again. (b…) :: <b>bound to</b>: chắc chắn sẽ.
+Tennis and chess are both exciting, but the ___ needs no shoes. :: latter|later|former one :: <b>the latter</b>: cái sau.
+It was my grandmother ___ caught the ball. :: who|which|whose :: It was … <b>who</b>.
+[[Having]] lost the map, the cyclists followed a milk van. (have) :: <b>Having</b> + V3.
+Take an umbrella. ___, you’ll look like me. :: Otherwise|Unless|Whether :: <b>Otherwise</b>: nếu không thì.
+He didn’t win, but he [[did]] wave to the camera. (do) :: <b>did</b> + V: nhấn mạnh.
+The pool was [[so]] cold that the ducks were wearing scarves. (s…) :: <b>so</b> … that.
+Find the mistake: “Cheered by the crowd, her shoe fell off.” :: her shoe|by|fell off :: Người được cổ vũ là cô ấy: <b>she lost her shoe</b>.
+Find the mistake: “Those which arrive late have to sing.” :: which|late|have :: Chỉ người: those <b>who</b>.
+~What we need is a faster horse. :: What we need is.
+~I don’t know whether the match has started. :: whether: liệu có.
+--- build Build your writing – A party for the whole world (your plan) | Step 2: sentences · Step 3: put the plan together | Your city would like to invite the whole world to a sports party. Who’s going to pay for the balloons?
+The task says, “Some people believe that it is a waste of public money for a city to host a major sporting event. To what extent do you agree or disagree?” Which type of question is it? :: an opinion question|two questions in one|a causes and solutions question :: To what extent: câu hỏi <b>ý kiến</b>.
+What does “host” mean here? :: to organise it in your own city|to win a medal|to watch it on television :: host: <b>đăng cai</b>.
+Before you choose your side, collect two [[arguments]] for each. (ARGUE) :: two + danh từ số nhiều.
+Which one is an argument AGAINST hosting? :: Huge stadiums are hardly used afterwards.|New train lines stay for decades.|The whole city celebrates together. :: Sân lớn bị <b>bỏ không</b>.
+“I largely agree” means that I agree, but not [[completely]]. (COMPLETE) :: Bổ nghĩa cho agree cần trạng từ.
+Which plan fits my position? :: my main reason / the other side and my answer|the history of the event / its winners|the food / the weather during the event :: Lý do của mình, rồi bác ý kia.
+The ___ claim that such events bring tourists. :: supporters|opponents|spectators of :: <b>supporters</b>: người ủng hộ.
+My example is a stadium [[that|which]] is now full of weeds. (t…) :: Mệnh đề quan hệ: <b>that</b>.
+~In my opinion, the money could be better spent. :: be better spent.
+~The bill is paid by those who live there. :: those who.
+--- cloze Step 3 | Put the plan together · 12 gaps
+This is an opinion question, so my [[position]] has to be clear from the start: I largely agree [[that]] the money is wasted.
+My main [[reason]] is the cost. A stadium for eighty thousand people is needed [[for]] two weeks, and the bill has to be paid for decades. As an [[example]], I can describe a pool in my region [[where]] only frogs have swum since the last competition.
+In Body 2, I’ll look at the [[other]] side. Supporters [[claim]] that such events create jobs and attract tourists. That’s true, but [[most]] of these jobs disappear as soon [[as]] the last medal has been handed out.
+In the [[conclusion]], I’ll say once more [[what]] I think, without adding anything new.
+--- para Your turn: put down that screen! (your plan) | 90
+T Some people think that parents should strictly limit the time that their children spend on video games. To what extent do you agree or disagree? Write your plan in full sentences.
+S The type of question and my position | **This is** … **. I** … **agree that** … | 25
+S Body 1: my main reason and an example | **My main reason is that** … **As an example,** … | 35
+S Body 2: the other side and my answer | **Opponents claim that** … **That may be true, but** … | 30
+K The type of question is named
+K One clear position
+K One argument of the other side, and an answer
+M This is an opinion question. I largely agree that parents should set a limit, although I do not think that games are bad in themselves. / My main reason is that children under twelve find it difficult to stop on their own. As an example, I can use my cousin, who once played through two meals and a birthday cake. / Opponents claim that games teach strategy and teamwork. That may be true, but an hour a day is enough to learn both, and the rest of the afternoon is still free for real friends.
+--- rnew Three people who went back | Matching statements, True / False / Not Given, Sentence completion · 12 questions · 20 minutes | In a race, there’s only one direction: forward. These three stories are about runners who turned round. None of them had planned it, and nobody has forgotten it!
+rub Questions 1–4: match each statement with the correct race, A, B or C. You may use any letter more than once. Questions 5–8: TRUE, FALSE or NOT GIVEN? Questions 9–12: complete the sentences. Write ONE WORD ONLY from the passage for each answer.
+post Would you have stopped? Be honest. What would your trainer have said?
+---
+H Questions 1–4
+P Match each statement with the correct race, A, B or C.
+N A. &nbsp;the race in Spain, 2012
+N B. &nbsp;the race in Melbourne, 1956
+N C. &nbsp;the race in Rio de Janeiro, 2016
+M The runner who went back still won the race. :: B :: Landy quay lại mà <b>vẫn về nhất</b>.
+M The two runners helped each other. :: C :: Người này đỡ người kia, rồi <b>đổi lại</b>.
+M A trainer said that he would have acted differently. :: A :: Huấn luyện viên nói ông thì <b>đã thắng luôn</b>.
+M The most important moment wasn’t filmed. :: B :: Máy quay chính <b>vừa tắt</b> để tiết kiệm phim.
+H Questions 5–8
+T Abel Mutai stopped because he was injured. :: FALSE :: Anh <b>tưởng đã về đích</b>.
+T Fernández Anaya and Mutai had been friends for years. :: NOT GIVEN :: Bài <b>không nói</b> hai người quen nhau trước đó.
+T Ron Clarke was able to go on running. :: TRUE :: Clarke <b>chạy tiếp</b> sau khi được đỡ dậy.
+T Both women ran in the final in Rio. :: FALSE :: D’Agostino <b>không chạy được</b> vì đầu gối.
+H Questions 9–12
+N Fernández Anaya used his [[hands]] to show Mutai the way. :: Anh ra hiệu bằng <b>hands</b>, tay.
+N Landy’s [[spikes]] had hurt the young runner’s arm. :: Đinh giày, <b>spikes</b>, làm xước tay Clarke.
+N Landy later became the [[governor]] of his state. :: Sau này ông làm <b>governor</b>, thống đốc.
+N D’Agostino left the track in a [[wheelchair]]. :: Cô rời sân trên <b>wheelchair</b>, xe lăn.
+---
+[A] On a cold day in December 2012, a cross-country race was coming to an end near the Spanish town of Burlada. Abel Mutai, a runner from Kenya who had won a medal at the London Olympics that summer, was far ahead of everybody else. Then, about ten metres before the line, he slowed down and stopped. {{5 He’d misunderstood the signs, and he thought that he’d already finished.}} The spectators shouted at him to go on, but he didn’t speak Spanish.
+[B] Behind him came Iván Fernández Anaya. He could simply have run past. Instead, he stayed behind Mutai, {{9 pointed to the line with his hands}} and almost pushed him over it. “He was the rightful winner,” he said later. “He’d created a gap that I couldn’t have closed.” {{3 His trainer, a former world champion, was proud of him and a little annoyed at the same time. He himself, he admitted, would have taken the victory.}} What Iván had done made him a better person, he said, but not a better athlete.
+[C] More than half a century earlier, on 10 March 1956, twenty-one thousand people were sitting in a stadium in Melbourne. They’d come to see John Landy run a mile in less than four minutes. He’d done it before, and he held the world record. In the third lap, a nineteen-year-old called Ron Clarke, who was running near the front, was pushed, stumbled and fell. Landy was right behind him. He jumped, {{10 but his spikes scraped the boy’s arm.}}
+[D] The others ran on. Landy stopped, turned round and walked back. He bent down and asked if Clarke was all right. {{7 Clarke said that he was fine, got up, and both of them set off after the others}}, who were now thirty or forty metres ahead. What happened next sounds like a bad film. {{1 Landy overtook one runner after another, and he won, in four minutes and four seconds.}} The world record was gone, of course. Nobody in the stadium talked about it.
+[E] {{4 There’s no proper film of the moment itself. The man behind the main camera had switched it off in order to save some film for the exciting finish.}} But nearly fifty years later, the city put up a statue of the two runners, and {{11 Landy, who by then was the governor of the state}}, used to say with a smile that he’d won other races, too.
+[F] The third story took place at the Olympic Games in Rio, on 16 August 2016. In the middle of the 5,000 metres, Nikki Hamblin from New Zealand tripped and fell, and Abbey D’Agostino from the United States fell over her. D’Agostino was on her feet first. Hamblin was still lying on the track when she felt a hand on her shoulder. “Get up,” said a voice. “We have to finish this.”
+[G] They’d never spoken before. A few steps later, D’Agostino’s knee gave way. {{2 Now it was Hamblin who waited, and who held out her hand.}} The American told her to run, and then she limped round the stadium for more than a mile, alone. At the finish, Hamblin was waiting for her, and the two embraced. {{12 D’Agostino was taken away in a wheelchair.}}
+[H] The judges decided that both of them should be allowed to run in the final. {{8 Hamblin did, and she came last. D’Agostino couldn’t even start, because something in her knee was torn.}} Ask anybody who won that final, and you’ll see them reach for their phone. Ask about the two who fell, and somebody will tell you the whole story, with shining eyes, and with both hands.
+--- rlex
+rightful | adjective | having the right to something | chính đáng, hợp pháp | the real owner is this | The [[rightful]] owner of the sandwich is standing behind you.
+gap | noun | an empty space between two things or people | khoảng cách, khoảng trống | the empty space where a tooth used to be | There’s a [[gap]] in the fence, and the whole farm knows it.
+stumble | verb | to nearly fall while you are walking or running | vấp, loạng choạng | what you do in the dark with a toy on the floor | The waiter [[stumbled]], and my soup arrived early.
+spike | noun | a sharp metal point | đinh nhọn (dưới giày) | a runner has these under his shoes | The [[spikes]] on his shoes were perfect for picking up leaves.
+lap | noun | one time round a track | vòng (chạy) | one time round the stadium | After one [[lap]], Dad asked whether there was a bus.
+governor | noun | the person who officially leads a state or region | thống đốc | the head of a state in America | The [[governor]] opened the bridge and then asked where it went.
+limp | verb | to walk with difficulty because one leg hurts | đi khập khiễng | walk like somebody with a bad foot | He [[limps]] only when there are dishes to wash.
+embrace | verb | to put your arms around somebody | ôm | what old friends do at the airport | The two cooks [[embraced]], and the soup burned.
+wheelchair | noun | a chair with wheels for people who cannot walk | xe lăn | a chair that can roll | Grandma’s [[wheelchair]] has a horn and a sticker that says “Sports model”.
+torn | adjective | damaged by being pulled apart | bị rách | like an old pair of jeans | His trousers were [[torn]], but his smile was perfect.
+--- rtrans
+Then, about ten metres before the line, he slowed down and stopped. :: Rồi cách vạch đích khoảng mười mét, anh chạy chậm lại và dừng.|Rồi khoảng mười mét sau vạch đích, anh chạy chậm lại và dừng.|Rồi trước vạch đích mười phút, anh đi chậm lại và dừng. :: before the line: trước vạch.
+The spectators shouted at him to go on, but he didn’t speak Spanish. :: Khán giả hét bảo anh chạy tiếp, nhưng anh không biết tiếng Tây Ban Nha.|Khán giả hét vì anh cứ chạy tiếp, nhưng anh không nói gì.|Khán giả gọi anh ra ngoài, nhưng anh không thích tiếng Tây Ban Nha. :: shout at somebody to go on: hét bảo ai đi tiếp.
+He could simply have run past. :: Anh đã có thể cứ thế chạy vượt qua.|Anh đơn giản là đã chạy vượt qua.|Anh có lẽ đã chạy từ trước rồi. :: could have + V3: đã có thể mà không làm.
+He’d created a gap that I couldn’t have closed. :: Anh ấy đã bỏ xa một khoảng mà tôi không thể nào rút ngắn được.|Anh ấy đã để một cánh cửa mà tôi không đóng lại được.|Anh ấy đã tạo ra một cái hố mà tôi không thể lấp đầy. :: close a gap: rút ngắn khoảng cách.
+He’d done it before, and he held the world record. :: Trước đó ông từng làm được, và ông đang giữ kỷ lục thế giới.|Trước đó ông làm xong rồi, và cầm một cái đĩa hát thế giới.|Ông làm việc đó sớm hơn, và muốn có kỷ lục thế giới. :: hold the record: giữ kỷ lục.
+He bent down and asked if Clarke was all right. :: Ông cúi xuống hỏi Clarke có sao không.|Ông cúi xuống hỏi có phải Clarke nói đúng không.|Ông ngồi xuống hỏi Clarke bên phải là ai. :: all right: ổn, không sao.
+What happened next sounds like a bad film. :: Chuyện xảy ra tiếp theo nghe cứ như một bộ phim dở.|Chuyện bên cạnh nghe như tiếng của một bộ phim dở.|Điều kế tiếp là một bộ phim có âm thanh dở. :: sounds like: nghe như.
+The world record was gone, of course. :: Dĩ nhiên, kỷ lục thế giới thế là tuột mất.|Dĩ nhiên, kỷ lục thế giới đã được lập.|Dĩ nhiên, chiếc đĩa của thế giới đã bị lấy cắp. :: be gone: mất rồi.
+D’Agostino was on her feet first. :: D’Agostino đứng dậy trước.|D’Agostino giẫm lên chân cô ấy trước.|D’Agostino về nhất bằng đôi chân của mình. :: be on your feet: đứng dậy.
+A few steps later, D’Agostino’s knee gave way. :: Được vài bước thì đầu gối D’Agostino khuỵu xuống.|Được vài bước thì D’Agostino nhường đường bằng đầu gối.|Vài bước sau, D’Agostino quỳ gối xin lỗi. :: give way: khuỵu, sụp.
+The American told her to run, and then she limped round the stadium for more than a mile, alone. :: Cô gái Mỹ bảo cô cứ chạy đi, rồi một mình khập khiễng hơn một dặm quanh sân.|Cô gái Mỹ bảo cô chạy, rồi cả hai cùng đi dạo hơn một dặm quanh sân.|Người Mỹ kể cho cô nghe về cuộc chạy, rồi cô nhảy quanh sân hơn một dặm. :: limp: đi khập khiễng; alone: một mình.
+Ask anybody who won that final, and you’ll see them reach for their phone. :: Hỏi bất kỳ ai xem người nào thắng trận chung kết đó, bạn sẽ thấy họ với lấy điện thoại.|Hỏi người đã thắng trận chung kết đó, bạn sẽ thấy họ đang gọi điện thoại.|Hỏi ai cũng thắng trận chung kết đó, rồi bạn sẽ với tới điện thoại của họ. :: reach for: với lấy (vì họ phải tra).
+=== 31
+--- use
+The cat’s [[strategy]] is to look hungry after every meal. (s…) :: <b>strategy</b>: chiến lược.
+Reading the instructions was a test of [[endurance]]. (ENDURE) :: <b>a test of endurance</b>: thử thách sức bền.
+After a [[gruelling]] day at the office, he lay down in the lift. (g…) :: <b>gruelling</b>: mệt nhoài.
+Her ___ questions about the missing cake made everybody nervous. :: relentless|unbeaten|nerve :: <b>relentless</b>: không ngừng, không buông tha.
+The speech was nerve-___, even for the microphone. :: racking|cutting|winning :: <b>nerve-racking</b>: căng thẳng, thót tim.
+The small green party is slowly gaining [[momentum]]. (m…) :: <b>gain momentum</b>: lấy đà.
+I’ll never [[surrender]]. Well, perhaps for chocolate. (s…) :: <b>surrender</b>: đầu hàng.
+In the family card game, my sister has been ___ since 2014. :: unbeaten|gruelling|relentless :: <b>unbeaten</b>: bất bại.
+Buying the last loaf was a [[strategic]] mistake. (STRATEGY) :: Trước danh từ cần tính từ: đuôi <b>-ic</b>.
+The two bakers are ___ it out for the title of “Best Bun”. :: battling|beating|playing :: <b>battle it out</b>: tranh tài.
+He talked [[relentlessly]] about his new shoes. (RELENTLESS) :: Bổ nghĩa cho talked cần trạng từ.
+~We surrendered to the smell of fresh bread. :: surrender to: đầu hàng trước.
+--- gram Win, beat or score? | win a match, beat a rival, by three goals to one · 12 questions | You can win a goldfish at a fair, but you can’t beat it. Well, you shouldn’t. Choose the right verb!
+R win | **win** + match, race, prize, medal | We **won** the match.
+R beat | **beat** + person, team, record | They **beat** us.
+R score, draw, lose | **score** a goal · **draw** with · **lose** to | We **lost to** a school team.
+R the result | **by** three goals **to** one · a narrow **defeat** | She won **by** two points.
+Our team of grandfathers ___ the students yesterday. :: beat|won|scored :: <b>beat</b> + đối thủ.
+Who [[won]] the egg-and-spoon race? The egg. (win) :: <b>win</b> + cuộc đua.
+They lost [[to]] a team that had only seven players. (t…) :: lose <b>to</b> + đối thủ.
+We lost ___ nine goals to nil, but the sun was shining. :: by|with|for :: <b>by</b> … goals.
+He [[scored]] a goal and hugged the wrong team. (score) :: <b>score a goal</b>: ghi bàn.
+Nobody had won, so the match ended in a [[draw]]. (d…) :: <b>a draw</b>: trận hòa.
+She broke the record, and then she ___ her own record again. :: beat|won|gained :: <b>beat a record</b>: phá kỷ lục.
+It was a [[narrow]] defeat: one point, and a very small one. (n…) :: <b>a narrow defeat</b>: thua sát nút.
+Find the mistake: “We won them three times last season.” :: won|times|last :: won them: phải là <b>beat</b> them.
+Find the mistake: “He scored with a goal after two minutes.” :: with|after|two :: <b>score a goal</b>, không có with.
+~They beat us by a single point. :: beat … by.
+~We drew with the best team in town. :: draw with: hòa với.
+--- build Build your writing – A party for the whole world (introduction and main reason) | Step 2: sentences · Step 3: introduction and Body 1 | No “things”, no “stuff” and no “very”. Call the stadium by its name, and call the bill by its size!
+“a very big sports thing” = “a major sporting [[event]]” (e…) :: <b>a major sporting event</b>: sự kiện thể thao lớn.
+“the city gets the games” = “the city ___ the games” :: hosts|makes|owns of :: <b>host the games</b>: đăng cai.
+“money that people pay to the state” = [[taxes]] (t…) :: <b>taxes</b>: thuế.
+Which introduction is the best one? :: Cities compete to host major sporting events. Critics call this a waste of public money, and I largely share this view.|Sport is very popular in all countries of the world, and people have always liked watching it since long ago.|In this essay, I will write about sports events and money, and after that I will write my conclusion. :: Chủ đề và <b>lập trường</b> rõ.
+The cost is often much [[higher]] than expected. (HIGH) :: much + so sánh hơn.
+“stadiums that nobody uses” = “[[empty]] stadiums” (e…) :: <b>empty</b>: bỏ trống.
+Which word fits? “The city is still paying ___ the loan.” :: off|out of|over :: <b>pay off a loan</b>: trả hết nợ.
+Which one is concrete? :: The velodrome was used for ten days and has been locked since then.|The buildings were not very good for the people of the city after that.|There are many bad sides, and everybody knows about them very well. :: Tên công trình, <b>thời gian</b>, kết quả.
+~The main reason is the enormous cost. :: The main reason is.
+~This means that schools have to wait. :: This means that.
+--- cloze Step 3 | Put introduction and Body 1 together · 12 gaps
+Every few years, cities from all over the world compete to [[host]] a major sporting event. Critics argue that this is a [[waste]] of public money. I largely share this [[view]], although I can understand the excitement.
+The main [[reason]] is the enormous cost. Stadiums, swimming pools and hotels for thousands of athletes have to be built [[within]] a few years, and in the end, the bill is nearly always [[higher]] than planned. This [[means]] that there is less money left [[for]] schools and hospitals. [[Take]] a city that builds a hall for indoor cycling, for [[instance]]. It is full for ten days. After that, the lights are switched [[off]], and all that remains is a loan that our children will still be paying [[back]].
+--- para Your turn: put down that screen! (introduction and main reason) | 110
+T Some people think that parents should strictly limit the time that their children spend on video games. To what extent do you agree or disagree? Write only the introduction and the paragraph with your main reason.
+S Introduction | … **Some people feel that** … **I largely share this view, although** … | 40
+S Main reason | **The main reason is that** … **This means that** … | 35
+S One concrete child | **Take** … **, for instance.** … | 35
+K My position in the introduction
+K At least five precise topic words
+K One concrete example
+M For many children, the day now ends with a controller in their hands. Some people feel that parents should set strict limits. I largely share this view, although I do not believe that games are harmful in themselves. / The main reason is that most games are designed in such a way that it is difficult to stop. This means that an adult often has to do it for the child. / Take a boy of nine who only wants to finish one more level, for instance. An hour later, he has missed dinner, his homework is still in his bag, and he is far too excited to fall asleep. If he knew from the start that the screen goes dark at seven, there would be neither tears nor arguments.
+--- rnew The strangest marathon of all | True / False / Not Given, Matching people, Note completion · 12 questions · 20 minutes | Dust, a car, rotten apples and a dog: the Olympic marathon of 1904 had everything, except water. Who arrived first, and who arrived at all?
+rub Questions 1–4: TRUE, FALSE or NOT GIVEN? Questions 5–8: match each statement with the correct runner, A–D. Questions 9–12: complete the notes. Write ONE WORD AND/OR A NUMBER from the passage for each answer.
+post Which of these runners would you invite to dinner? What would you ask him?
+---
+H Questions 1–4
+T The race started in the cool hours of the morning. :: FALSE :: Xuất phát <b>giữa trưa chiều</b>, khoảng 32 độ.
+T Most of the runners were trained marathon runners. :: FALSE :: Chỉ <b>vài người</b> từng chạy marathon.
+T The organisers were fined after the race. :: NOT GIVEN :: Bài <b>không nói</b> ban tổ chức có bị phạt.
+T Fewer than half of the men reached the finish. :: TRUE :: 32 người xuất phát, <b>14</b> người về đích.
+H Questions 5–8
+P Match each statement with the correct runner, A–D.
+N A. &nbsp;Fred Lorz
+N B. &nbsp;Thomas Hicks
+N C. &nbsp;Félix Carvajal
+N D. &nbsp;Len Tau
+M He lost his money before he reached the city. :: C :: Carvajal <b>thua sạch tiền</b> ở New Orleans.
+M He was given something dangerous by his own helpers. :: B :: Hicks được cho <b>strychnine</b> và rượu.
+M An animal made his way longer. :: D :: Len Tau bị <b>chó đuổi</b> lạc khoảng một dặm.
+M He won a famous race in the following year. :: A :: Lorz thắng marathon <b>Boston năm 1905</b>.
+H Questions 9–12 · The race in notes
+N The road was covered with thick [[dust]]. :: Đường đầy <b>dust</b>, bụi.
+N There was only one place with [[water]], after twelve miles. :: Chỉ một chỗ có <b>water</b>, nước.
+N Carvajal cut off the legs of his [[trousers]]. :: Anh cắt ống <b>trousers</b>, quần dài.
+N The winner needed more than [[three|3]] hours. :: Hơn <b>three</b>, ba, tiếng.
+---
+[A] The Olympic Games of 1904 took place in St Louis, in the middle of the United States, and the marathon was supposed to be the highlight. {{1 It started on 30 August, shortly after three in the afternoon. The temperature was over thirty degrees.}} Thirty-two men were waiting at the line. {{2 Only a handful of them had ever run a marathon before.}} The others were just brave, or nobody had told them how long it was.
+[B] The road led over seven hills, {{9 and it lay under a thick layer of dust.}} In front of the runners and behind them drove the cars of the doctors and the journalists, so that they had to breathe in and swallow whatever the wheels threw up. {{10 There was exactly one place where they could get water, a well about twelve miles from the start.}} This wasn’t a mistake. One of the organisers was curious to find out what happens to a body when it doesn’t get enough to drink. He found out.
+[C] Félix Carvajal, a tiny postman from Cuba, had collected the money for his journey by running around his island. {{5 In New Orleans, he lost all of it in a game of dice}}, and he had to walk and beg for lifts for the rest of the way. He arrived at the start in heavy shoes, a shirt with long sleeves and long trousers. {{11 Somebody found a pair of scissors and cut them off at the knee.}} On the way, he chatted with the spectators and practised his English. He hadn’t eaten for almost two days, so he helped himself to some apples by the road. They were rotten. He lay down with a terrible stomach ache, had a nap, got up again and finished fourth.
+[D] Len Tau, one of the first two black Africans who ever took part in the Olympics, was doing well until he met a large, angry dog. {{7 It chased him about a mile off the road.}} He came ninth. Many people believe that he’d have won a medal without it.
+[E] The first man in the stadium was Fred Lorz, a bricklayer from New York. The crowd roared. The daughter of the President was just going to put a wreath on his head when somebody shouted that this man had come by car. It was true. After nine miles, Lorz had had cramps, climbed into a car and waved to the others for eleven miles. Then the car broke down, and he ran the rest. It was only a joke, he said. Nobody laughed. He was banned for life, but he apologised, and the ban was lifted. {{8 A year later, he won the Boston Marathon, this time on foot.}}
+[F] The real winner was still out there. Thomas Hicks had wanted to lie down seven miles before the end, but his helpers didn’t let him. {{6 They gave him egg white, brandy and strychnine, which in those days was used as a medicine, and which today is known as rat poison.}} He began to see things that weren’t there. He believed that he still had twenty miles to go. In the last few minutes, two men held him up while his feet went on moving in the air. {{12 After nearly three and a half hours, he’d won.}} He’d lost about four kilos, and he needed four doctors before he could leave the stadium.
+[G] {{4 Fourteen of the thirty-two men finished the race.}} One had been found at the side of the road, almost dead, with his stomach full of dust. People seriously discussed whether the marathon should be given up altogether. It wasn’t. Today, there’s water every few kilometres, the road is closed to cars, and dogs are on a lead. But if you ever want to complain about a race, think of Félix, who had a stomach full of bad apples and was sorry that he’d missed a medal.
+--- rlex
+swallow | verb | to make food or drink go down your throat | nuốt | what you do after chewing | The dog [[swallowed]] the key, so we’re waiting.
+dice | noun plural | small cubes with one to six dots | xúc xắc | you throw them in board games | The [[dice]] are under the sofa, and so is Grandpa.
+beg | verb | to ask for something because you need it very much | xin, van nài | what a dog does next to the table | The dog [[begged]] so politely that we gave him a chair.
+chat | verb | to talk in a friendly way | tán gẫu | what neighbours do over the fence | They [[chatted]] for so long that the ice cream became soup.
+nap | noun | a short sleep during the day | giấc ngủ ngắn | a short rest after lunch | My uncle calls it thinking. We call it a [[nap]].
+chase | verb | to run after somebody in order to catch them | rượt đuổi | what a dog does to a cat | The goose [[chased]] the postman all the way to the next village.
+bricklayer | noun | a person whose job is to build walls | thợ xây | a worker who builds walls | The [[bricklayer]] built a wall around his lunch.
+wreath | noun | a ring of leaves or flowers | vòng hoa, vòng lá | some people hang it on the door at Christmas | The goat ate the winner’s [[wreath]] during the speech.
+cramp | noun | a sudden pain in a muscle | chuột rút | swimmers are afraid of it | He got a [[cramp]] in his thumb from too many messages.
+rat | noun | an animal like a large mouse | con chuột cống | a mouse’s big cousin | A [[rat]] lives behind the bakery, and it looks very happy.
+--- rtrans
+Thirty-two men were waiting at the line. :: Ba mươi hai người đang chờ ở vạch xuất phát.|Ba mươi hai người đang xếp hàng chờ mua vé.|Ba mươi hai người đang chờ điện thoại. :: the line: vạch xuất phát.
+The others were just brave, or nobody had told them how long it was. :: Những người khác chỉ có lòng can đảm, hoặc chẳng ai nói cho họ biết đường dài bao nhiêu.|Những người khác rất can đảm, hoặc không ai hỏi họ đã chạy bao lâu.|Những người khác thì sợ, hoặc chẳng ai cho họ biết đường ngắn thế nào. :: how long: dài bao nhiêu.
+This wasn’t a mistake. :: Đây không phải là sơ suất.|Đây đúng là một sai lầm.|Đây không phải là câu hỏi sai. :: nghĩa là họ cố ý.
+Somebody found a pair of scissors and cut them off at the knee. :: Có người tìm được cái kéo và cắt cụt quần tới đầu gối.|Có người tìm được hai cái kéo và bị đứt đầu gối.|Có người tìm thấy cái kéo nằm trên đầu gối anh. :: them: cái quần dài.
+He hadn’t eaten for almost two days, so he helped himself to some apples by the road. :: Gần hai ngày anh chưa ăn gì, nên anh tự hái mấy quả táo ven đường.|Anh ăn suốt gần hai ngày, nên anh nhặt táo giúp người ven đường.|Gần hai ngày anh chưa ăn táo, nên có người ven đường giúp anh. :: help yourself to: tự lấy (đồ ăn).
+He lay down with a terrible stomach ache, had a nap, got up again and finished fourth. :: Anh nằm xuống vì đau bụng dữ dội, chợp mắt một lát, dậy chạy tiếp và về thứ tư.|Anh nói dối là đau bụng, ngủ một giấc, dậy lần nữa và chạy bốn tiếng.|Anh nằm xuống vì đau lưng, ngủ tới sáng, rồi dậy lần thứ tư. :: have a nap: chợp mắt.
+Many people believe that he’d have won a medal without it. :: Nhiều người tin rằng nếu không có nó thì anh đã giành được huy chương.|Nhiều người tin rằng anh đã giành huy chương mà không cần ai giúp.|Nhiều người tin rằng anh thắng mà không lấy huy chương. :: would have + V3 without it: nếu không có (con chó).
+Then the car broke down, and he ran the rest. :: Rồi xe hỏng, và anh chạy bộ đoạn còn lại.|Rồi xe dừng, và anh đi nghỉ ngơi.|Rồi xe bị vỡ kính, và anh lái nốt đoạn đường. :: break down: hỏng; the rest: phần còn lại.
+He was banned for life, but he apologised, and the ban was lifted. :: Anh bị cấm thi đấu suốt đời, nhưng anh xin lỗi và lệnh cấm được gỡ bỏ.|Anh bị cấm sống ở đó, nhưng anh xin lỗi và được nâng lên cao.|Anh bị cấm suốt đời, và dù anh xin lỗi, lệnh cấm vẫn được giữ. :: lift a ban: gỡ lệnh cấm.
+He believed that he still had twenty miles to go. :: Ông tin là mình còn phải chạy hai mươi dặm nữa.|Ông tin là mình đã chạy được hai mươi dặm.|Ông tin là mình vẫn còn hai mươi dặm vé xe. :: still have … to go: còn phải đi.
+People seriously discussed whether the marathon should be given up altogether. :: Người ta nghiêm túc bàn xem có nên bỏ hẳn môn marathon hay không.|Người ta nghiêm túc bàn xem mọi người có nên chạy marathon cùng nhau.|Người ta tranh cãi xem ai nên bỏ cuộc trong cuộc marathon. :: give up altogether: bỏ hẳn.
+Today, there’s water every few kilometres, the road is closed to cars, and dogs are on a lead. :: Ngày nay cứ vài cây số lại có nước, đường cấm ô tô, và chó phải có dây dắt.|Ngày nay nước ngập vài cây số, đường gần ô tô, và chó dẫn đầu cuộc đua.|Ngày nay chỉ vài cây số có nước, ô tô đậu sát đường, và chó chạy tự do. :: on a lead: có dây dắt.
+=== 32
+--- use
+The [[referee]] whistled, and every dog in the park came running. (r…) :: <b>referee</b>: trọng tài.
+There’s ___ of you dancing with the vacuum cleaner. :: footage|scrutiny|integrity :: <b>footage</b>: đoạn phim ghi lại.
+The judge [[overturned]] the decision and then his coffee. (o…) :: <b>overturn a decision</b>: lật lại phán quyết.
+Was it an accident, or was it [[deliberate]]? (d…) :: <b>deliberate</b>: cố ý.
+She stepped on his cake [[deliberately]]. (DELIBERATE) :: Bổ nghĩa cho stepped cần trạng từ.
+My mother has a clear ___ in favour of the youngest. :: bias|dispute|footage :: <b>bias</b>: sự thiên vị.
+The two neighbours are having a [[dispute]] over an apple tree. (d…) :: <b>a dispute over</b>: cuộc tranh chấp về.
+The biscuit tin has come under close ___. :: scrutiny|integrity|deliberate :: <b>come under close scrutiny</b>: bị soi xét kỹ.
+He’s a man of [[integrity]]. He even returned the free pen. (i…) :: <b>a man of integrity</b>: người chính trực.
+Because of the fog, the boat race was called ___. :: off|out|down :: <b>call off</b>: hủy.
+A good teacher must be completely [[unbiased]]. (BIAS) :: Sau be cần tính từ: <b>un-</b> … <b>-ed</b>, không thiên vị.
+~The camera settled the dispute in seconds. :: settle a dispute: giải quyết tranh chấp.
+--- gram He is said to have cheated | It is said that, is said to + V, is believed to have + V3 · 12 questions | I’m not saying that the mayor ate the cake. I’m saying that he’s said to have eaten it. Spot the difference!
+R report, now | **It is said that** he lives alone. → He **is said to live** alone. | She **is believed to know** the answer.
+R report, before | **It is thought that** he left. → He **is thought to have left**. | They **are said to have paid**.
+R “was said” | They thought that he was rich. → He **was thought to be** rich. | It **was believed to be** lost.
+R careful words | **claimed** · **reported** · **rumoured** · **alleged** | He’s **rumoured to be** in love.
+It is ___ that the castle has a ghost with a cold. :: said|say|saying :: It is <b>said</b> that.
+The old cook is said [[to]] know 400 recipes. (t…) :: is said <b>to</b> + V.
+She is believed to [[have]] sold the painting last week. (h…) :: Việc đã xong: to <b>have</b> + V3.
+The thieves are thought to have ___ through the kitchen. :: escaped|escape|escaping :: to have + <b>V3</b>.
+Two hundred people are [[reported]] to be without electricity. (REPORT) :: are + V3: theo tin cho hay.
+It was widely [[believed]] that the Earth was flat. (BELIEF) :: It was + V3: <b>believed</b>.
+The singer is rumoured ___ married in secret last month. :: to have got|to getting|that she got :: Việc đã xong: <b>to have got</b>.
+He’s claimed to be the ___ man in the village. :: oldest|older|old :: So sánh nhất.
+Find the mistake: “She is said that she has eleven cats.” :: that she has|eleven|cats :: She is said <b>to have</b>.
+Find the mistake: “It is believe that he cheated.” :: believe|that|cheated :: It is <b>believed</b>.
+~The bridge is thought to be unsafe. :: is thought to be.
+~He is said to have won by accident. :: is said to have + V3.
+--- build Build your writing – A party for the whole world (the other side and my answer) | Step 2: sentences · Step 3: name it, doubt it, answer it | “But think of the tourists!” Be polite, take the argument off the chair, and carry it outside!
+Which sentence names the other side fairly? :: It is often claimed that such events attract thousands of tourists.|Some silly people think that tourists will come.|Nobody believes that tourists are useful. :: Nêu công bằng, <b>không chê bai</b>.
+At first [[sight]], this sounds convincing. (s…) :: <b>at first sight</b>: thoạt nhìn.
+However, this [[ignores]] the fact that other visitors stay away. (IGNORANT) :: Cần động từ số ít: <b>ignores</b>.
+There is ___ evidence that the tourists come back. :: little|few|a few of :: <b>little</b> + không đếm được.
+Ordinary travellers avoid a city that is crowded and [[expensive]]. (EXPENSE) :: Sau is cần tính từ.
+One city got a new airport. It doesn’t [[follow]] that every city needs one. (f…) :: It does not <b>follow</b> that: không có nghĩa là.
+What does a city really need? :: trains and parks that people use every day|an even bigger party|eighty thousand seats :: Thứ người dân <b>dùng hằng ngày</b>.
+The same jobs could be created ___ building a stadium. :: without|unless|despite of :: <b>without</b> + V-ing.
+~Supporters point out that new jobs are created. :: point out that.
+~This is true of very few cities. :: be true of.
+--- cloze Step 3 | Put Body 2 together · 12 gaps
+It is often [[claimed]] that a major event pays for itself, [[because]] thousands of visitors come and spend their money. At first [[sight]], this seems reasonable. [[However]], it ignores the [[fact]] that many ordinary tourists stay away at the same time. They [[avoid]] the crowds and the high prices. There is also [[little]] evidence that new visitors come back [[later]].
+Supporters also [[point]] out that the host city gets new roads and railways. That is [[true]], but these could be built [[without]] a stadium, and they would probably be cheaper. [[What]] a city needs is trains that run every day, and not a party that is over after two weeks.
+--- para Your turn: put down that screen! (the other side and my answer) | 90
+T Some people think that parents should strictly limit the time that their children spend on video games. To what extent do you agree or disagree? Write only the paragraph that answers the other side.
+S Name it fairly | **It is often claimed that** … **At first sight,** … | 30
+S Knock it down | **However, this ignores the fact that** … | 35
+S Land on your side | **What children really need is** … | 25
+K The other side is named fairly
+K One clear answer, explained
+K My side has the last word
+M It is often claimed that video games prepare children for the future, since they teach them to solve problems quickly. At first sight, this sounds convincing, and some games are certainly clever. / However, this ignores the fact that the same skills can be learned from a chessboard, a toolbox or a tree, and without a screen that keeps them awake. There is also little evidence that a good player is a good pupil. / What children really need is variety. An hour in front of the screen and three hours outside is a fair deal.
+--- lex
+restless | adjective | not able to stay still or be quiet | bồn chồn, không yên | like children before a holiday | The baby was [[restless]], so the whole street was awake.
+groan | verb | to make a long low sound because you’re unhappy or in pain | rên rỉ, than vãn | what pupils do when they hear “test” | Everybody [[groaned]] when Dad picked up his guitar.
+sofa | noun | a long soft seat for two or more people | ghế sofa | you watch TV on it | There’s a whole lost city under our [[sofa]].
+lacrosse | noun | a game in which players catch and throw a ball with small nets on sticks | môn bóng vợt | a team sport with nets on sticks | He plays [[lacrosse]], and he also uses the net for spaghetti.
+softly | adverb | in a quiet or gentle way | nhẹ nhàng | not loudly, not hard | She closed the door [[softly]], and then she fell over the bucket.
+janitor | noun | a person who looks after a building and cleans it | người trông nom tòa nhà | he has the keys to the whole school | The [[janitor]] knows who put the cow in the library.
+peach | noun | a soft round fruit with yellow and red skin | quả đào | a sweet fruit with a large stone | He bit into the [[peach]], and the peach bit back.
+sheet | noun | a flat piece of paper | tờ (giấy) | one piece of paper | The whole plan fitted on one [[sheet]], with a lot of empty space.
+bounce | verb | to hit the ground and come up again | nảy | what a rubber ball does | The egg didn’t [[bounce]]. We’ve learned something.
+elbow | noun | the joint in the middle of your arm | khuỷu tay | your arm bends here | Take your [[elbow]] out of my soup, please.
+--- lmiss
+Question 1 – “James Naismith had ___ days to invent a new game.” What kind of word is missing? :: a number|a name|a place :: Trước days: con số.
+Question 2 – “They only did exercises and ___.” Which word is likely? :: marching|football|swimming outdoors :: Hoạt động trong phòng tập.
+Question 3 – “When they played football indoors, they broke the ___.” What breaks easily? :: windows|walls|shoes :: Thứ dễ vỡ trong nhà.
+Question 4 – “knocked a ___ off a larger one”. The two things are ___. :: the same kind of thing|two people|two teams :: one thay cho danh từ cùng loại.
+Question 5 – “He asked for boxes, ___ he was given baskets.” Which word is missing? :: but|so|because :: Hai ý trái nhau.
+Question 6 – “about three metres above the floor”. In the recording, you may hear “___”. :: three metres high|three metres long|three metres away :: above the floor = <b>high</b>.
+Question 8 – “Somebody had to climb a ___.” What can you climb? :: a ladder|a river|a question :: Vật để trèo.
+Question 10 – “sold for more than four ___ dollars”. The answer is a word like ___. :: million|marching|May :: Từ chỉ số lượng lớn.
+--- lseg
+1 :: What was the problem with this class? :: Nobody could teach them.|They were too tired.|They didn’t have a gym. :: Two teachers had already given up.
+2 :: What should the new game be like? :: It should be safe.|It should be played in the snow.|It should only take a few minutes. :: that doesn’t hurt anybody.
+3 :: How much time did Naismith have left? :: hardly any|two weeks|a month :: On the last evening but one, he was sitting at his desk, and he’d got nothing.
+4 :: What did he learn from the old game? :: Strength isn’t everything.|Stones are dangerous.|Small children always win. :: It was much better to throw softly, in a high curve.
+5 :: Why did he use baskets? :: There were no boxes.|They were the right colour.|His students had asked for them. :: He hadn’t got any.
+6 :: How did the students feel at first? :: They expected to be bored again.|They were excited about the baskets.|They were afraid of the ball. :: Huh! Another new game!
+6 :: How many goals were there in the first game? :: one|nine|none at all :: The first game of basketball ended one nil.
+7 :: How did the game become known? :: The students taught it to others.|It was shown on television.|Naismith wrote a book about it. :: When they went home for Christmas, they took the game with them.
+--- ldic
+Lecturer :: Most of us need longer to choose a [[sofa]].
+Lecturer :: They tried a softer version, and the students [[laughed]] at it.
+Lecturer :: Then he remembered a game from his [[childhood]] in Canada.
+Lecturer :: Now, [[imagine]] the scene.
+Lecturer :: Nobody knew how to play, everybody was running in all [[directions]], and the baskets still had a bottom.
+Lecturer :: Naismith laughed and said that “Naismith ball” would [[kill]] any game.
+Lecturer :: Naismith never became [[rich]].
+Lecturer :: So be careful what you throw away this [[weekend]].
+=== 33
+--- use
+Yesterday I was a [[novice]] at baking. Today I’m a novice with a burnt hand. (n…) :: <b>novice</b>: người mới bắt đầu.
+An ___ dancer never looks at her feet. :: accomplished|accomplishing|accomplishment :: <b>accomplished</b>: tài giỏi.
+With great [[dedication]], the cat watched the fridge all night. (DEDICATE) :: Sau great cần danh từ: đuôi <b>-ion</b>.
+My [[intuition]] says that there’s a cake behind this door. (i…) :: <b>intuition</b>: trực giác.
+We ___ a few problems, but not a flying goat. :: anticipated|excelled|outperformed :: <b>anticipate a problem</b>: lường trước vấn đề.
+He [[excels]] at finding the most comfortable chair. (EXCEL) :: Chủ ngữ số ít: thêm <b>-s</b>.
+Grandma’s bicycle ___ my car every morning. :: outperforms|anticipates|excels :: <b>outperform</b>: làm tốt hơn.
+It was a [[flawless]] landing, at the wrong airport. (FLAW) :: Trước danh từ cần tính từ: đuôi <b>-less</b>.
+All that piano practice has paid ___. The neighbours have moved. :: off|out|up :: <b>pay off</b>: được đền đáp.
+Climbing into bed after such a day is a real [[accomplishment]]. (ACCOMPLISH) :: Sau a real cần danh từ: đuôi <b>-ment</b>.
+The dog found the sausage [[intuitively]]. (INTUITION) :: Bổ nghĩa cho found cần trạng từ.
+~Her dedication to her work is remarkable. :: dedication to: sự tận tâm với.
+--- gram Although, despite, only when | although + clause, despite + noun, whereas, only when … will · 12 questions | Although it rained, in spite of the rain, whereas the sun … Choose the right link, and keep your sentence dry!
+R although | **although** / **even though** + clause, no “but” | **Although** it’s old, it works.
+R despite | **despite** / **in spite of** + noun / V-ing | **Despite** the noise, she slept.
+R whereas | S + V, **whereas** S + V | He runs, **whereas** I sit.
+R only … + inversion | **Only when** S + V **will / do / should** S + V | **Only when** it stops **will** I go.
+___ he’d trained for a year, he lost against a schoolgirl. :: Although|Despite|In spite of :: <b>Although</b> + mệnh đề.
+[[Despite]] the rain, the barbecue wasn’t called off. (D…) :: <b>Despite</b> + danh từ.
+In [[spite]] of his short legs, he reached the top shelf. (s…) :: in <b>spite</b> of + danh từ.
+My sister loves mountains, ___ I prefer a flat sofa. :: whereas|despite|in spite :: <b>whereas</b>: trong khi.
+Despite ___ lost, they were in a wonderful mood. :: being|they were|were :: despite + <b>V-ing</b>.
+Only when the cake is gone ___ he smile again. :: will|he will|does he :: Only when …, <b>will</b> + S + V.
+Even [[though]] it was midnight, somebody was mowing the lawn. (t…) :: even <b>though</b>: mặc dù.
+Only if everybody helps [[can]] we win. (c…) :: Only if …, đảo ngữ: <b>can</b> we.
+Find the mistake: “Although he was tired, but he went on.” :: but|tired|went on :: although không đi với <b>but</b>.
+Find the mistake: “Despite of the snow, the bus was on time.” :: of|snow|on time :: <b>despite</b> không có of.
+~Although it is expensive, it is worth it. :: Although + mệnh đề.
+~Only then did I understand the joke. :: Only then did + S + V.
+--- build Build your writing – A party for the whole world (one more reason and the conclusion) | Step 2: sentences · Step 3: the last reason, the conclusion and the edit | The party’s over, the balloons are tired, and somebody has to write the last sentence. Make it a good one!
+What is ___, many residents have to leave their homes for the new buildings. :: more|many|much :: <b>What is more</b>: hơn nữa.
+As a [[result]], rents go up in the whole district. (r…) :: <b>As a result</b>: kết quả là.
+In conclusion, [[although]] I love a great party, I believe that it should not be paid for by everybody. (a…) :: <b>although</b> + mệnh đề.
+Which sentence doesn’t belong in the conclusion? :: Another problem is the traffic.|I largely agree with the critics.|On the whole, the cost is too high. :: Ý <b>mới</b> không để ở kết bài.
+Only when a city has good schools ___ it think about a stadium. :: should|it should|must to :: Only when …, <b>should</b> + S + V.
+Which last sentence is the strongest? :: A party lasts for two weeks, but a debt lasts for a generation.|That is what I think about sports events.|Sports events are good and bad. :: Ngắn, cụ thể, <b>đối nhau</b>.
+Edit: “Many people has lost their homes.” has = [[have]] (have / has) :: people: số nhiều.
+Edit: “The government spend too much.” spend = ___ :: spends|spending|spent of :: government số ít: thêm <b>-s</b>.
+~On the whole, the damage outweighs the benefit. :: outweigh: nhiều hơn.
+~The money should be spent more wisely. :: be spent wisely.
+--- cloze Step 3 | Put the end together · 12 gaps
+What is [[more]], a major event can do real harm to the people who live there. Whole streets are sometimes pulled [[down]], and rents go [[up]] in the rest of the city. As a [[result]], families who have lived there for generations can no longer [[afford]] their homes.
+In [[conclusion]], although I enjoy these weeks in [[front]] of the television as much as anybody [[else]], I largely agree that they are a waste of public [[money]]. Only [[when]] a city has good schools, trains and hospitals [[should]] it think about a new stadium. A party lasts for two weeks, [[but]] a debt may last for a generation.
+--- para Your turn: put down that screen! (the end) | 80
+T Some people think that parents should strictly limit the time that their children spend on video games. To what extent do you agree or disagree? Write one more reason and the conclusion. Then edit for three minutes.
+S One more reason | **What is more,** … **As a result,** … | 35
+S Conclusion: both sides | **In conclusion, although** … **, I believe that** … | 25
+S The last sentence | **Only when** … **will** … | 20
+K The same position as in my introduction
+K No new idea in the conclusion
+K Every verb has been checked
+M What is more, a family that fights about a screen every evening hardly talks about anything else. As a result, children learn to hide their games instead of sharing them, and dinner becomes a battlefield. / In conclusion, although games can be clever and sociable, I believe that parents should set clear limits. Only when children have learned to stop by themselves will these rules no longer be needed. Until then, somebody has to find the off button.
+--- lex
+drum | noun | a round musical instrument that you hit | cái trống | you hit it to make music | We gave him a [[drum]] for his birthday, and then we moved.
+chant | verb | to shout or sing the same words again and again | hô vang, hát đồng thanh | what fans do together in a stadium | The children [[chanted]] “Ice cream!” until the bus stopped.
+hoarse | adjective | having a rough voice, for example because you’ve shouted too much | khản giọng | how your voice is after a concert | After three hours of karaoke, he was [[hoarse]], and we were happy.
+goalkeeper | noun | the player who stands in the goal | thủ môn | the only player who may use his hands | Our [[goalkeeper]] catches everything, above all colds.
+sneeze | verb | to blow air out of your nose suddenly | hắt hơi | what you do when there’s pepper in the air | He [[sneezed]], and the candles went out.
+pitch | noun | the field where football is played | sân bóng | twenty-two players run around on it | A cow was standing on the [[pitch]], and she didn’t want to be replaced.
+foul | noun | an action that is against the rules of a game | lỗi, pha phạm lỗi | you get a free kick for it | Taking the last chip is a [[foul]] in our house.
+boo | verb | to shout because you don’t like something | la ó | the opposite of clapping and cheering | Somebody [[booed]], and it was the singer’s mother.
+sweat | verb | to have water on your skin because you’re hot | đổ mồ hôi | what your body does in a sauna | I [[sweat]] when I think about the stairs.
+recording | noun | sounds that have been stored so that you can listen to them | bản ghi âm | you can play it again and again | The [[recording]] proves that Dad snores in three languages.
+--- lmiss
+Question 1 – “Why did Omar choose this topic?” Option C says “his father”. What might you hear? :: My dad works at weekends, too.|I’ve always hated football.|It was on the list. :: Nghe về <b>người cha</b>.
+Question 2 – “What did Ella believe at first?” The words “at first” tell you that she ___. :: changed her mind|was the first speaker|was right :: at first: lúc đầu (sau đó <b>đổi ý</b>).
+Question 3 – “Nearly everything stayed the same except the crowd.” Another word for “except” is ___. :: only … was different|also|because of :: except: <b>ngoại trừ</b>.
+Question 4 – “sounding too certain”. Which word is too certain? :: proved|probably|suggests :: proved: <b>đã chứng minh</b>.
+Question 5 – “What will they do first?” They may mention ___ first ideas that they’ve given up. :: one or two|no|fifty :: Thường có ý bị <b>bỏ</b> trước.
+Question 6 – “in ___ European countries”. You’re listening for ___. :: a number|a name|a colour :: Trước danh từ số nhiều: con số.
+Question 8 – “The biggest change was in the behaviour of the ___.” Who could it be? :: a group of people|a month|a rule :: behaviour of + <b>người</b>.
+Question 10 – “It’s the man with the ___.” What does a referee carry? :: a whistle|a racket|a tray :: Vật trọng tài mang theo.
+--- lseg
+1 :: What do we learn about Omar? :: He doesn’t play football well.|He watches every match in the stadium.|He writes for a sports newspaper. :: I can’t even kick a ball.
+2 :: How did Ella join the project? :: Omar called her.|The professor asked her.|She read about it in a newspaper. :: he phoned me and said
+4 :: Why did Ella think that the visitors lose? :: They arrive tired.|They don’t know the rules.|Their bus is often late. :: and then they’re tired.
+7 :: Why was 2020 a good year for this question? :: Only one thing had changed.|There were more buses.|Everybody was watching at home. :: The same teams, the same buses and the same grass.
+13 :: What happened to the home teams in empty stadiums? :: They were given more yellow cards.|They ran faster.|They asked for new referees. :: the home teams suddenly got twenty-six per cent more of them.
+15 :: How can a crowd influence a referee? :: It makes him doubt what he’s seen.|It tells him the exact rules.|It pays for his ticket. :: You start to wonder whether they’re right.
+19 :: Why does the professor tell them to be careful? :: Other things were different, too.|The numbers were lost.|The study was done in another language. :: And they hadn’t trained together for weeks.
+23 :: What did Omar think of the joke? :: He didn’t want it in the talk.|He laughed until he cried.|He had heard it on television. :: I told her to keep it to herself.
+--- ldic
+Professor :: That’s a [[lovely]] title.
+Omar :: I could hear the [[birds]].
+Professor :: Both of these sound [[reasonable]].
+Omar :: They’d also counted the fouls and the [[yellow]] cards.
+Ella :: It seems that the referees were treating them [[differently]].
+Professor :: But I’d be a little [[careful]].
+Ella :: We’ll write “[[suggests]]”.
+Omar :: But people fall [[asleep]] when they see a table.
+=== 34
+--- gram The essay grammar of Unit 36 | It is claimed that, although, is said to, win and beat · 14 questions | Fourteen questions, one whistle. This is the final of Unit 36, and your grammar is the favourite!
+R The other side | **It is often claimed that** … **However, this ignores the fact that** … | **It is claimed that** rats are clever.
+R Careful reports | S + **is said to** + V · **is believed to have** + V3 | He **is said to have left**.
+R Contrast | **although** + clause · **despite** + noun · **Only when** … **will** … | **Despite** the cold, we swam.
+R Sport | **win** a match · **beat** a person · **lose to** · **by** two goals | We **beat** them **by** one goal.
+It is often ___ that money spoils sport. :: claimed|claiming|claim :: It is <b>claimed</b> that.
+However, this [[ignores]] the fact that athletes have to eat. (IGNORANT) :: Cần động từ số ít: <b>ignores</b>.
+The old boxer is said to ___ been afraid of spiders. :: have|has|had :: is said to <b>have</b> + V3.
+[[Although]] he’s short, he’s the best basketball player in town. (A…) :: <b>Although</b> + mệnh đề.
+___ her broken finger, she finished the concert. :: Despite|Although|Whereas :: <b>Despite</b> + danh từ.
+They [[beat]] us so badly that we asked for their autographs. (beat) :: <b>beat</b> + đối thủ, quá khứ không đổi.
+He lost ___ his own daughter, and he’s never been prouder. :: to|by|against with :: <b>lose to</b>: thua ai.
+Only when the music stopped [[did]] we notice the smoke. (d…) :: Only when …, <b>did</b> + S + V.
+But [[for]] the goalkeeper, we would have lost by ten goals. (f…) :: <b>But for</b>: nếu không có.
+Those ___ shout the loudest are not always right. :: who|which|whose :: those <b>who</b>.
+Find the mistake: “There are little evidence for this theory.” :: are|for|theory :: evidence không đếm được: There <b>is</b>.
+Find the mistake: “She is believed that she lives in Rome.” :: that she lives|Rome|is :: She is believed <b>to live</b>.
+~What a child needs is time to play. :: What … is.
+~It does not follow that everybody can win. :: It does not follow that.
+--- build Build your writing – Sport without sweat? (one more essay) | Step 2: sentences · Step 3: a very short essay | Ten players are sitting on ten chairs, and eighty thousand people are screaming. Is that sport? You decide!
+The task says, “Some people believe that competitive video gaming should be recognised as a real sport. To what extent do you agree or disagree?” What do you have to do? :: give my opinion and reasons|describe a video game|find causes and solutions :: To what extent: câu hỏi <b>ý kiến</b>.
+Which introduction is the best one? :: Professional gamers now fill whole stadiums. In my view, however, this does not turn gaming into a sport.|Video games are very popular today, and there are many different kinds of them in the shops and online.|In this essay, I will talk about video games, and I will also talk about many kinds of sport. :: Chủ đề và <b>lập trường</b>.
+It is often [[claimed]] that gamers train as hard as athletes. (CLAIM) :: It is + V3: <b>claimed</b>.
+At first ___, this argument seems fair. :: sight|look|eye :: <b>at first sight</b>: thoạt nhìn.
+However, chess players train hard, too, and nobody calls them [[athletes]]. (ATHLETIC) :: Chỉ người, số nhiều.
+What makes an activity a sport is ___. :: physical effort|a large audience|a lot of money :: <b>physical effort</b>: dùng sức cơ thể.
+Despite [[requiring]] quick fingers, gaming takes place on a chair. (require) :: despite + <b>V-ing</b>.
+In conclusion, ___ I admire their skill, I would call it a game and not a sport. :: although|despite|but :: <b>although</b> + mệnh đề.
+~They deserve respect, but not a medal for running. :: deserve respect.
+~A large crowd alone does not make a sport. :: A large crowd alone.
+--- cloze Step 3 | Put the short essay together · 12 gaps
+Professional gamers fill whole stadiums today, and some of them earn [[more]] than football players. In my [[view]], however, this does not turn video gaming [[into]] a real sport.
+The main reason is that sport, as most people understand the word, has to do [[with]] the body. A swimmer or a dancer pushes it to its [[limits]], [[whereas]] a gamer hardly leaves his chair.
+It is often [[claimed]] that gamers train for ten hours a day and need great concentration. This is certainly [[true]]. However, it does not [[follow]] that they are athletes. Surgeons and pianists need the same qualities, and nobody gives [[them]] a gold medal at the Olympics.
+In conclusion, [[although]] I admire the skill of these players, I do not think that gaming should be recognised [[as]] a sport. It is a fascinating game, and that should be enough.
+--- rnew The woman who wasn’t in the box | Multiple choice, True / False / Not Given, Sentence completion · 12 questions · 20 minutes | Everybody knows the game with the hotels, the railways and the jail. But who invented it? For forty years, the answer was printed in the box, and it was wrong!
+rub Questions 1–4: choose the correct letter, A, B, C or D. Questions 5–8: TRUE, FALSE or NOT GIVEN? Questions 9–12: complete the sentences. Write ONE WORD ONLY from the passage for each answer.
+post Should Lizzie Magie’s name be printed in every box today? What would you write next to it?
+---
+H Questions 1–4
+C What does the writer say about the story in the box? | It’s too long. | It’s nice but false. | It’s still printed today. | It was written by a salesman. :: B :: Một câu chuyện dễ thương nhưng <b>không có thật</b>.
+C Why did Lizzie Magie’s game have two sets of rules? | One was for children. | She couldn’t decide which one was better. | Players should compare two kinds of world. | The patent office had asked for it. :: C :: Người chơi tự <b>so sánh</b> hai kiểu xã hội.
+C Why was she pleased to sell her rights? | She hoped that her message would be heard. | She needed the money for her house. | She’d never liked the game. | She’d been offered a job. :: A :: Bà tin rằng <b>ý tưởng</b> của mình sẽ tới với cả nước.
+C How did the truth become known? | Darrow admitted it. | A reporter wrote a book. | Magie’s children went to court. | A professor looked for evidence in another quarrel. :: D :: Giáo sư Anspach <b>lần tìm nguồn gốc</b> khi bị kiện.
+H Questions 5–8
+T Magie received her patent more than thirty years before Darrow’s game became famous. :: TRUE :: Bằng cấp năm <b>1904</b>, game của Darrow nổi vào giữa thập niên 1930.
+T Darrow learned the game at somebody’s house. :: TRUE :: Ông học trong một <b>bữa tối</b> được mời.
+T Parker Brothers were enthusiastic from the start. :: FALSE :: Năm 1934 họ <b>từ chối</b>.
+T Magie’s gravestone was paid for by the game company. :: NOT GIVEN :: Bài chỉ nói bia mộ <b>không nhắc</b> tới trò chơi.
+H Questions 9–12
+N Lizzie Magie earned her living as a [[stenographer]]. :: Bà làm <b>stenographer</b>, người ghi tốc ký.
+N People in Atlantic City used the names of their own [[streets]]. :: Họ đặt tên các ô theo <b>streets</b>, phố của họ.
+N Before it sold the game, the company was almost [[bankrupt]]. :: Công ty suýt <b>bankrupt</b>, phá sản.
+N A newspaper printed a [[photo]] of Magie with her old board. :: Báo đăng <b>photo</b>, ảnh, của bà.
+---
+[A] You know the board. There’s a jail in one corner, there are railways and hotels, and there’s always an uncle who wants to be the bank. For many years, you could also read the story of its birth in the box. A poor salesman called Charles Darrow, who had lost his job in the Great Depression, had sat down at his kitchen table in the 1930s, and out came a game that made him a millionaire. {{1 It was a lovely story. The only problem was that it wasn’t true.}}
+[B] The real one begins thirty years earlier with a woman called Elizabeth Magie, whom everybody knew as Lizzie. {{9 She worked as a stenographer}}, wrote poems and stories, and had already invented a part for typewriters. She was unmarried, she’d bought her own house, and she was angry about one thing in particular: a few people owned the land, and all the others had to pay them rent until the end of their days.
+[C] She could have written a book about it. Instead, she drew a square with a path around the edge. {{5 In 1903, she asked for a patent for her “Landlord’s Game”, and in January 1904, she was given it.}} There were properties to buy, there were railways, and there was a corner with the words “Go to Jail”. {{2 But there were two sets of rules. In the first one, everybody was rewarded whenever somebody made money. In the other one, you had to crush all your opponents. People were supposed to play both versions and find out for themselves which world they’d rather live in.}}
+[D] They found out, and they preferred crushing. The game was never a great success in the shops, but students, teachers and whole families copied it by hand and passed it on, and everybody changed a little something. {{10 In Atlantic City, a group of Quakers gave the squares the names of their own streets.}} They taught it to their friends, the friends taught it to others, and {{6 one evening in 1932, somebody invited Charles Darrow to dinner.}} He liked the game so much that he asked his hosts to write down the rules for him.
+[E] Darrow had it drawn nicely, sold it in a few shops and offered it to the game company Parker Brothers. {{7 In 1934, they turned it down. It was too complicated, they said, and it took too long.}} A few months later, when they’d heard how well it was selling, they changed their minds. {{11 The company was nearly bankrupt, and the game saved it.}} Darrow became rich. When a journalist asked him how he’d done it, he said that it had been a complete accident.
+[F] But the company’s lawyers had noticed that there was another patent. In 1935, the boss himself went to see Lizzie Magie, who was now almost seventy. {{3 She sold him her rights for five hundred dollars, and she was happy, because she thought that her ideas about land and justice would finally reach the whole country.}} Only when she saw the finished box did she understand. In January 1936, she showed a reporter her old board. {{12 The photo in the newspaper shows an elderly lady with white hair and a very cool look in her eyes.}} Hardly anybody noticed it.
+[G] The truth came out because of a quarrel about something else. In 1973, a professor of economics in California called Ralph Anspach invented a game against big companies, and he gave it the name “Anti-Monopoly”. Parker Brothers took him to court. {{4 Anspach began to dig for the origins of their game, and he found people who had played it long before Darrow’s famous dinner.}} The quarrel lasted for ten years, and it went all the way to the highest court in the country. In the end, he was allowed to keep his name.
+[H] So the best-known game about greed was invented by somebody who wanted to warn us about it, and the player who got the money was the one who hadn’t invented it. Lizzie Magie would probably have said that this was exactly her point. She died in 1948, and her gravestone doesn’t say a word about the game. But the next time your uncle takes your last banknote with a smile, you can tell him about the other set of rules. He won’t like it.
+--- rlex
+jail | noun | a place where criminals are locked up | nhà tù | another word for prison | The mouse in the cage thinks that the cat’s in [[jail]].
+salesman | noun | a man whose job is to sell things | người bán hàng (nam) | he wants you to buy a vacuum cleaner | The [[salesman]] sold my aunt a boat. She lives on a mountain.
+millionaire | noun | a person who has at least a million | triệu phú | a very rich person | He’s a [[millionaire]], but only in the board game.
+stenographer | noun | a person who writes down quickly what other people say | người ghi tốc ký | she writes as fast as you speak | The [[stenographer]] even wrote down the cough.
+typewriter | noun | a machine for writing before there were computers | máy đánh chữ | it goes “clack, clack, ping!” | The parrot learned to speak from a [[typewriter]].
+unmarried | adjective | not having a husband or a wife | chưa kết hôn | single | He’s [[unmarried]], and his cat has asked him to keep it that way.
+crush | verb | to press something so hard that it breaks, or to beat somebody completely | nghiền nát, đè bẹp | what a heavy book does to a biscuit | Somebody sat on the bag and [[crushed]] our crisps.
+bankrupt | adjective | having no money left to pay what you owe | phá sản | like a firm that can’t pay its bills | The umbrella shop went [[bankrupt]] in the desert.
+greed | noun | the wish to have more than you need | lòng tham | it makes you take the fourth piece of cake | It wasn’t hunger. It was pure [[greed]], with cream on top.
+banknote | noun | a piece of paper money | tờ tiền giấy | money that you can fold | She found a [[banknote]] in her old coat and a mouse in the other pocket.
+--- rtrans
+You know the board. :: Bạn biết bàn cờ ấy rồi.|Bạn biết ông chủ ấy rồi.|Bạn biết tấm bảng đen ấy rồi. :: the board: bàn cờ (của trò chơi).
+The only problem was that it wasn’t true. :: Khổ nỗi là nó không có thật.|Vấn đề duy nhất là nó quá đúng.|Chỉ có người này là không trung thực. :: wasn’t true: không có thật.
+She could have written a book about it. :: Lẽ ra bà có thể viết một cuốn sách về chuyện đó.|Bà đã viết được một cuốn sách về chuyện đó.|Bà có lẽ đang đọc một cuốn sách về chuyện đó. :: could have + V3: đã có thể mà không làm.
+Instead, she drew a square with a path around the edge. :: Thay vào đó, bà vẽ một hình vuông có đường đi chạy quanh mép.|Thay vào đó, bà đi dạo quanh một quảng trường có lối nhỏ.|Thay vào đó, bà kéo một cái hộp vuông dọc theo con đường. :: drew: vẽ; square: hình vuông.
+They found out, and they preferred crushing. :: Họ đã nhận ra, và họ thích đè bẹp nhau hơn.|Họ đã tìm ra, và họ thích bị đè bẹp hơn.|Họ đi ra ngoài, và họ thích chen lấn hơn. :: prefer + V-ing: thích hơn.
+Darrow had it drawn nicely, sold it in a few shops and offered it to the game company Parker Brothers. :: Darrow thuê người vẽ nó cho đẹp, bán ở vài cửa hàng rồi chào bán cho công ty Parker Brothers.|Darrow tự tay vẽ nó rất đẹp, mua nó ở vài cửa hàng rồi tặng cho công ty Parker Brothers.|Darrow thích vẽ, mở vài cửa hàng rồi xin vào làm ở công ty Parker Brothers. :: have something drawn: thuê người vẽ.
+It was too complicated, they said, and it took too long. :: Họ nói nó quá rắc rối và chơi quá lâu.|Họ nói nó quá rắc rối và hộp quá dài.|Họ nói nó khá dễ nhưng chơi hơi lâu. :: take too long: mất quá nhiều thời gian.
+A few months later, when they’d heard how well it was selling, they changed their minds. :: Vài tháng sau, khi nghe nói nó bán chạy thế nào, họ đổi ý.|Vài tháng sau, khi nghe nói nó được bán rẻ, họ đổi chỗ.|Vài tháng sau, khi họ bán được nó, họ nghe lời khuyên. :: sell well: bán chạy; change your mind: đổi ý.
+Hardly anybody noticed it. :: Hầu như chẳng ai để ý tới.|Hầu như ai cũng để ý tới.|Có người khó khăn lắm mới thấy. :: hardly anybody: hầu như không ai.
+Parker Brothers took him to court. :: Parker Brothers kiện ông ra tòa.|Parker Brothers đưa ông tới sân bóng.|Parker Brothers mời ông làm luật sư. :: take somebody to court: kiện.
+In the end, he was allowed to keep his name. :: Cuối cùng, ông được phép giữ cái tên của mình.|Cuối cùng, ông phải đổi sang một cái tên khác.|Cuối cùng, ông giữ được công ty của mình. :: be allowed to keep: được giữ.
+He won’t like it. :: Chú ấy sẽ không thích đâu.|Chú ấy không muốn chơi đâu.|Chú ấy sẽ không giống thế. :: won’t like: sẽ không thích.
