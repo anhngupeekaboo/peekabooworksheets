@@ -317,7 +317,7 @@
   "unit": "A1",
   "title": "Part 2 · Discussion",
   "page": 3,
-  "url": "/peekabooworksheets/noidung/slides/ket-a-2026-a1/part-2.mp4",
+  "url": "/peekabooworksheets/noidung/slides/ket-a-2026-a1/part-2.mp4?v=2",
   "lines": [
    {
     "speaker": "Miss Lily",
@@ -341,19 +341,23 @@
    },
    {
     "speaker": "Ben",
-    "text": "There are five options. Let’s talk about them and choose the best one."
+    "text": "There are five options. Alright, let’s start with riding a bike."
    },
    {
     "speaker": "Ben",
-    "text": "Alright, let’s start with riding a bike."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Do you like it?"
+    "text": "What do you think?"
    },
    {
     "speaker": "Anna",
-    "text": "Yes, I do. It’s easy, and it’s good exercise."
+    "text": "I like it because it’s easy and cheap, and it’s good exercise."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s good for the environment, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "I often ride my bike with my dad."
    },
    {
     "speaker": "Anna",
@@ -361,19 +365,27 @@
    },
    {
     "speaker": "Ben",
-    "text": "I like it, too. But it can be dangerous when the roads are busy."
+    "text": "I like it, too, but it’s tiring, and it can be dangerous when the roads are busy."
    },
    {
     "speaker": "Ben",
-    "text": "What about going by train?"
+    "text": "Let’s talk about going by train."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
    },
    {
     "speaker": "Anna",
-    "text": "I think it’s fun."
+    "text": "I think it’s comfortable."
    },
    {
     "speaker": "Anna",
-    "text": "We can see the countryside, and we can walk around on the train."
+    "text": "We can see the countryside and walk around on the train."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can read, sleep or play cards, too."
    },
    {
     "speaker": "Anna",
@@ -381,59 +393,55 @@
    },
    {
     "speaker": "Ben",
-    "text": "Yes, but trains are sometimes late, and they can be noisy."
+    "text": "Yes, I do."
    },
    {
     "speaker": "Ben",
-    "text": "What about going by plane?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "It’s fast, so it’s good for long journeys."
-   },
-   {
-    "speaker": "Anna",
-    "text": "But it’s very expensive."
+    "text": "But it’s sometimes late, and the station is far from my home."
    },
    {
     "speaker": "Ben",
-    "text": "You’re right. Do you like going by boat?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "I’m not sure."
-   },
-   {
-    "speaker": "Anna",
-    "text": "The sea is beautiful, but sometimes I feel ill on a boat."
+    "text": "How about going by plane?"
    },
    {
     "speaker": "Ben",
-    "text": "I love the fresh air on a boat, but boats are slow."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Now, what about going by bus?"
+    "text": "Do you like it?"
    },
    {
     "speaker": "Anna",
-    "text": "I like it because I can listen to music or talk to my friends."
+    "text": "Yes, it’s fast and exciting, and we can see the clouds."
    },
    {
     "speaker": "Anna",
-    "text": "But buses are sometimes crowded."
-   },
-   {
-    "speaker": "Ben",
-    "text": "OK, we have talked about all five ways of travelling."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Which one is the best for our class trip?"
+    "text": "But it’s very expensive, and we have to wait a long time at the airport."
    },
    {
     "speaker": "Anna",
-    "text": "I think the train is the best because it’s comfortable, and we can see the countryside."
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I like it, but some people are frightened, and we can’t take many bags."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What about going by boat?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I think it’s great because the sea is beautiful."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can enjoy the fresh air and take nice photos."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s different from other ways, too."
    },
    {
     "speaker": "Anna",
@@ -441,7 +449,51 @@
    },
    {
     "speaker": "Ben",
-    "text": "Yes, I agree. It’s cheaper than a plane and faster than a boat."
+    "text": "I’m not sure. It’s slow, and some people feel ill."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Let’s talk about the last one, going by bus."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s cheap, and we can listen to music and talk to our friends."
+   },
+   {
+    "speaker": "Anna",
+    "text": "But we have to wait at the bus stop."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I like it, too, but it’s slow, and it stops many times."
+   },
+   {
+    "speaker": "Ben",
+    "text": "So, which one is the best?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I think the train is the best because it’s comfortable, and we can enjoy the countryside together."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s cheaper than a plane, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, I agree. We can walk around, and we don’t feel tired."
    },
    {
     "speaker": "Ben",
@@ -967,7 +1019,7 @@
   "unit": "A2",
   "title": "Part 2 · Discussion",
   "page": 3,
-  "url": "/peekabooworksheets/noidung/slides/ket-a-2026-a2/part-2.mp4",
+  "url": "/peekabooworksheets/noidung/slides/ket-a-2026-a2/part-2.mp4?v=2",
   "lines": [
    {
     "speaker": "Miss Lily",
@@ -987,23 +1039,27 @@
    },
    {
     "speaker": "Ben",
-    "text": "Our teacher wants us to choose an activity for our summer holiday."
+    "text": "Our teacher wants us to choose an activity for the school holiday."
    },
    {
     "speaker": "Ben",
-    "text": "There are five options. Let’s talk about them and choose the best one."
+    "text": "There are five options. Alright, let’s start with going sailing."
    },
    {
     "speaker": "Ben",
-    "text": "Alright, let’s start with going sailing."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Do you like it?"
+    "text": "What do you think?"
    },
    {
     "speaker": "Anna",
-    "text": "Yes, I do. It’s exciting, and we can enjoy the sea and the wind."
+    "text": "I think it’s exciting."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can enjoy the sea and the wind, and we can learn a new skill."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can see small islands, too."
    },
    {
     "speaker": "Anna",
@@ -1011,79 +1067,63 @@
    },
    {
     "speaker": "Ben",
-    "text": "I’m not sure. It can be dangerous when it’s very windy, and it’s expensive."
+    "text": "I like it, too, but it’s expensive, and it’s dangerous when it’s very windy."
    },
    {
     "speaker": "Ben",
-    "text": "What about going camping?"
+    "text": "Let’s talk about going camping."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
    },
    {
     "speaker": "Anna",
-    "text": "I like it because we can cook outside and look at the stars."
+    "text": "I love it!"
    },
    {
     "speaker": "Anna",
-    "text": "Do you agree?"
-   },
-   {
-    "speaker": "Ben",
-    "text": "Yes, it’s great fun."
-   },
-   {
-    "speaker": "Ben",
-    "text": "But there are too many insects, and it’s cold at night."
-   },
-   {
-    "speaker": "Ben",
-    "text": "What about kite surfing?"
+    "text": "We can cook outside and look at the stars, and we can be with our friends all day."
    },
    {
     "speaker": "Anna",
-    "text": "It looks exciting, but it’s very difficult."
+    "text": "It’s cheap, too. Do you agree?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, I do. But there are too many insects, and it’s cold at night."
+   },
+   {
+    "speaker": "Ben",
+    "text": "How about kite surfing? Do you like it?"
    },
    {
     "speaker": "Anna",
-    "text": "We need lots of lessons."
-   },
-   {
-    "speaker": "Ben",
-    "text": "You’re right. Do you like going cycling?"
+    "text": "It looks exciting, and it makes us strong."
    },
    {
     "speaker": "Anna",
-    "text": "Yes, I love it. It’s good exercise, and we can see beautiful places."
+    "text": "But it’s very difficult, and we need lots of lessons."
    },
    {
     "speaker": "Anna",
-    "text": "And you?"
+    "text": "I’ve never tried it. What about you?"
    },
    {
     "speaker": "Ben",
-    "text": "Me too, but it’s tiring, and it’s too hot in the summer."
+    "text": "I like being in the sea, but we can hurt ourselves."
    },
    {
     "speaker": "Ben",
-    "text": "Now, what about visiting castles?"
+    "text": "What about going cycling? What do you think?"
    },
    {
     "speaker": "Anna",
-    "text": "I think it’s interesting. We can learn about history and take great photos."
-   },
-   {
-    "speaker": "Ben",
-    "text": "That’s true, but it’s a bit boring for me."
-   },
-   {
-    "speaker": "Ben",
-    "text": "OK, we have talked about all five activities."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Which one is the best for our holiday?"
+    "text": "It’s easy for everyone, and it’s good exercise."
    },
    {
     "speaker": "Anna",
-    "text": "I think camping is the best because it’s cheap, and we can be with our friends all day."
+    "text": "We can see beautiful places, and it’s good for the environment, too."
    },
    {
     "speaker": "Anna",
@@ -1091,7 +1131,51 @@
    },
    {
     "speaker": "Ben",
-    "text": "Yes, I agree. It’s easier than kite surfing."
+    "text": "Yes, you’re right. But it’s tiring, and it’s too hot in the summer."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Let’s talk about the last one, visiting castles."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Castles look amazing."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can learn about history, hear interesting stories and take great photos."
+   },
+   {
+    "speaker": "Anna",
+    "text": "I like old places. What about you?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I’m not sure. It’s a bit boring, and the tickets cost money."
+   },
+   {
+    "speaker": "Ben",
+    "text": "So, which one is the best?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I think camping is the best because it’s cheap, and we can cook together."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s more fun than staying in a hotel."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, I agree. We can tell stories at night, and everyone can help."
    },
    {
     "speaker": "Ben",
@@ -1649,7 +1733,7 @@
   "unit": "B1",
   "title": "Part 2 · Discussion",
   "page": 3,
-  "url": "/peekabooworksheets/noidung/slides/ket-b-2026-b1/part-2.mp4",
+  "url": "/peekabooworksheets/noidung/slides/ket-b-2026-b1/part-2.mp4?v=2",
   "lines": [
    {
     "speaker": "Miss Lily",
@@ -1669,27 +1753,23 @@
    },
    {
     "speaker": "Ben",
-    "text": "Our teacher wants us to choose a place to visit in our city this weekend."
+    "text": "Our teacher wants us to choose a place to go with our class."
    },
    {
     "speaker": "Ben",
-    "text": "There are five options. Let’s talk about them and choose the best one."
+    "text": "There are five options. Alright, let’s start with the library."
    },
    {
     "speaker": "Ben",
-    "text": "Alright, let’s start with the library."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Do you like going there?"
+    "text": "What do you think?"
    },
    {
     "speaker": "Anna",
-    "text": "Yes, I do."
+    "text": "I like it because it’s quiet and free."
    },
    {
     "speaker": "Anna",
-    "text": "There are lots of interesting books, and it’s a good place to study."
+    "text": "It has lots of interesting books, and it’s a good place to study."
    },
    {
     "speaker": "Anna",
@@ -1697,75 +1777,27 @@
    },
    {
     "speaker": "Ben",
-    "text": "I think it’s a bit boring because we can’t talk there."
+    "text": "I like books, too, but we can’t talk or eat there, and it closes early."
    },
    {
     "speaker": "Ben",
-    "text": "What about a café?"
+    "text": "Let’s talk about a café."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
    },
    {
     "speaker": "Anna",
-    "text": "It’s nice to sit and chat there."
+    "text": "I think it’s comfortable."
    },
    {
     "speaker": "Anna",
-    "text": "But some cafés are expensive and noisy."
-   },
-   {
-    "speaker": "Ben",
-    "text": "You’re right. Do you like going to a park?"
+    "text": "We can sit and chat, have a cold drink and listen to music."
    },
    {
     "speaker": "Anna",
-    "text": "Yes, I love it. It’s quiet and green, and we can have a picnic."
-   },
-   {
-    "speaker": "Anna",
-    "text": "Do you agree?"
-   },
-   {
-    "speaker": "Ben",
-    "text": "Me too. But we can’t go when it rains."
-   },
-   {
-    "speaker": "Ben",
-    "text": "What do you think about the sports centre?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "It’s great. We can play basketball and get fit there."
-   },
-   {
-    "speaker": "Ben",
-    "text": "That’s true, but we have to pay, and it’s busy after school."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Now, what about the cinema?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "I like it because the screen is really big, and the sound is amazing."
-   },
-   {
-    "speaker": "Anna",
-    "text": "And you?"
-   },
-   {
-    "speaker": "Ben",
-    "text": "I like it, too, but the tickets cost a lot."
-   },
-   {
-    "speaker": "Ben",
-    "text": "OK, we have talked about all five places."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Which one is the best for us?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "I think the park is the best because it’s free, and we can enjoy the fresh air."
+    "text": "I like the cakes there."
    },
    {
     "speaker": "Anna",
@@ -1773,7 +1805,99 @@
    },
    {
     "speaker": "Ben",
-    "text": "Yes, I agree. It’s more fun than the library."
+    "text": "Yes, but it’s expensive, and it’s noisy and crowded at the weekend."
+   },
+   {
+    "speaker": "Ben",
+    "text": "How about a park? Do you like it?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, I do. It’s quiet and green, and we can enjoy the fresh air."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can have a picnic, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I like it, too, but there are insects, and we can’t go when it rains."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What about the sports centre?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can play basketball, get fit and meet new friends."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s fun, and we can go there in any weather, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, you’re right. But we have to pay, and it’s busy after school."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Let’s talk about the last one, the cinema."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s exciting because the screen is really big, and the sound is amazing."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can eat popcorn, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "But the tickets cost a lot."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I like new films, but we can’t talk, and it’s too dark."
+   },
+   {
+    "speaker": "Ben",
+    "text": "So, which one is the best?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I think the park is the best because it’s free, and there is space for everyone."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can play games, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, I agree. We can bring some food and have fun together."
    },
    {
     "speaker": "Ben",
@@ -2359,7 +2483,7 @@
   "unit": "B2",
   "title": "Part 2 · Discussion",
   "page": 3,
-  "url": "/peekabooworksheets/noidung/slides/ket-b-2026-b2/part-2.mp4",
+  "url": "/peekabooworksheets/noidung/slides/ket-b-2026-b2/part-2.mp4?v=2",
   "lines": [
    {
     "speaker": "Miss Lily",
@@ -2379,23 +2503,27 @@
    },
    {
     "speaker": "Ben",
-    "text": "Our teacher wants us to choose an activity for our free afternoon on Friday."
+    "text": "Our teacher wants us to choose an activity for our free time."
    },
    {
     "speaker": "Ben",
-    "text": "There are five options. Let’s talk about them and choose the best one."
+    "text": "There are five options. Alright, let’s start with going shopping."
    },
    {
     "speaker": "Ben",
-    "text": "Alright, let’s start with going shopping."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Do you like it?"
+    "text": "What do you think?"
    },
    {
     "speaker": "Anna",
-    "text": "Yes, I do. We can look at new clothes and buy presents."
+    "text": "I think it’s fun."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can look at new clothes, try things on and buy presents for our friends."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s nice to walk around together."
    },
    {
     "speaker": "Anna",
@@ -2403,79 +2531,35 @@
    },
    {
     "speaker": "Ben",
-    "text": "Not really. I get tired quickly, and the shops are too crowded."
+    "text": "I’m not sure."
    },
    {
     "speaker": "Ben",
-    "text": "What about playing computer games?"
+    "text": "The shops are too crowded, and we can spend too much money."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Let’s talk about playing computer games."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
    },
    {
     "speaker": "Anna",
-    "text": "It’s great fun, and we can play with friends online."
+    "text": "They’re great fun."
    },
    {
     "speaker": "Anna",
-    "text": "But it’s bad for our eyes."
-   },
-   {
-    "speaker": "Ben",
-    "text": "I agree, and we don’t get any exercise."
-   },
-   {
-    "speaker": "Ben",
-    "text": "What do you think about playing sport?"
+    "text": "We can play with friends online, and we can play when it rains."
    },
    {
     "speaker": "Anna",
-    "text": "I think it’s healthy. It makes us strong, and we sleep better."
+    "text": "They help us think fast, too."
    },
    {
     "speaker": "Anna",
-    "text": "Do you agree?"
-   },
-   {
-    "speaker": "Ben",
-    "text": "Yes, you’re right. But it can be tiring, and it’s difficult when it rains."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Do you like listening to music?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "Yes, I love it. It helps us relax, and we can do it anywhere."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Me too. But it’s hard to study at the same time."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Now, what about reading books?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "I like it because we can learn new things and enjoy exciting stories."
-   },
-   {
-    "speaker": "Anna",
-    "text": "And you?"
-   },
-   {
-    "speaker": "Ben",
-    "text": "I like it, but some books are too long."
-   },
-   {
-    "speaker": "Ben",
-    "text": "OK, we have talked about all five activities."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Which one is the best for our class?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "I think playing sport is the best because we can work in a team and make new friends."
+    "text": "I like playing with my brother."
    },
    {
     "speaker": "Anna",
@@ -2483,7 +2567,103 @@
    },
    {
     "speaker": "Ben",
-    "text": "Yes, I agree. It’s healthier than playing computer games."
+    "text": "Yes, but they’re bad for our eyes, and we can forget our homework."
+   },
+   {
+    "speaker": "Ben",
+    "text": "How about playing sport? Do you like it?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, I do. It makes us strong, and we sleep better."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can work in a team and make new friends, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I like it, too, but it’s tiring, and it’s difficult when it rains."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What about listening to music?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "It helps us relax, and we can do it anywhere."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s free, and we can learn new words."
+   },
+   {
+    "speaker": "Anna",
+    "text": "I listen to English songs every day."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, I do."
+   },
+   {
+    "speaker": "Ben",
+    "text": "But it’s hard to study at the same time, and loud songs are bad for our ears."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Let’s talk about the last one, reading books."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s quiet, and we can enjoy exciting stories."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s good for our English, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "I read a story every night."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I like it, but some books are too long, and we do it alone."
+   },
+   {
+    "speaker": "Ben",
+    "text": "So, which one is the best?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I think playing sport is the best because it’s healthy, and we can play together."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, I agree. We can make new friends and have fun in a team."
    },
    {
     "speaker": "Ben",
@@ -2985,7 +3165,7 @@
   "unit": "C1",
   "title": "Part 2 · Discussion",
   "page": 3,
-  "url": "/peekabooworksheets/noidung/slides/ket-c-2026-c1/part-2.mp4?v=2",
+  "url": "/peekabooworksheets/noidung/slides/ket-c-2026-c1/part-2.mp4?v=3",
   "lines": [
    {
     "speaker": "Miss Lily",
@@ -3009,15 +3189,11 @@
    },
    {
     "speaker": "Ben",
-    "text": "There are five options. Let’s talk about them and choose the best one."
+    "text": "There are five options. Alright, let’s start with playing sport."
    },
    {
     "speaker": "Ben",
-    "text": "Alright, let’s start with playing sport."
-   },
-   {
-    "speaker": "Ben",
-    "text": "What do you think about it?"
+    "text": "What do you think?"
    },
    {
     "speaker": "Anna",
@@ -3025,35 +3201,11 @@
    },
    {
     "speaker": "Anna",
-    "text": "It keeps us healthy, and we learn to work in a team."
+    "text": "It keeps us healthy, and we can make friends and learn to work in a team."
    },
    {
     "speaker": "Anna",
-    "text": "Do you agree?"
-   },
-   {
-    "speaker": "Ben",
-    "text": "Yes, I do. But it’s tiring, and we can hurt ourselves."
-   },
-   {
-    "speaker": "Ben",
-    "text": "What about reading books?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "I like it because we can learn new things and relax at the same time."
-   },
-   {
-    "speaker": "Ben",
-    "text": "That’s true, but some long books are boring."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Do you like cooking a meal?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "Yes, I love it. It’s useful, and we can help our parents."
+    "text": "I play badminton with my friends."
    },
    {
     "speaker": "Anna",
@@ -3061,47 +3213,23 @@
    },
    {
     "speaker": "Ben",
-    "text": "I like it, too."
+    "text": "I like it, too, but it’s tiring, and we can hurt ourselves."
    },
    {
     "speaker": "Ben",
-    "text": "But it takes a long time, and we must be careful with hot things."
+    "text": "Let’s talk about reading books."
    },
    {
     "speaker": "Ben",
-    "text": "What about having a healthy breakfast?"
+    "text": "What do you think?"
    },
    {
     "speaker": "Anna",
-    "text": "It’s important because it gives us energy, so we can study better."
+    "text": "I like it because we can relax and learn new things."
    },
    {
     "speaker": "Anna",
-    "text": "But we have to get up early."
-   },
-   {
-    "speaker": "Ben",
-    "text": "You’re right. Now, what do you think about making new friends?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "It’s nice to have someone to talk to, and we can share our hobbies."
-   },
-   {
-    "speaker": "Anna",
-    "text": "But it’s difficult if you’re shy."
-   },
-   {
-    "speaker": "Ben",
-    "text": "OK, we have talked about all five activities."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Which one is the best for our club?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "I think playing sport is the best because we can make friends and feel less worried about school."
+    "text": "We can learn new words and do it anywhere, too."
    },
    {
     "speaker": "Anna",
@@ -3109,7 +3237,103 @@
    },
    {
     "speaker": "Ben",
-    "text": "Yes, I agree. It’s more exciting than reading books."
+    "text": "Yes, but some long books are boring, and we do it alone."
+   },
+   {
+    "speaker": "Ben",
+    "text": "How about cooking a meal?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you like it?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, I love it! It’s useful, and we can help our parents."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s cheaper than a restaurant, and we can eat with our family, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I like it, too, but it takes a long time, and we must be careful with hot things."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What about having a healthy breakfast?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s important because it gives us energy, and we can study better."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s easy to make, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "I have eggs and milk every morning."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, you’re right."
+   },
+   {
+    "speaker": "Ben",
+    "text": "But we have to get up early, and there’s no time on school days."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Let’s talk about the last one, making new friends."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s nice because we have someone to talk to, and we can share our hobbies."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can learn about other people and feel happier, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I like it, but it takes time, and it’s difficult if you’re shy."
+   },
+   {
+    "speaker": "Ben",
+    "text": "So, which one is the best?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I think playing sport is the best because everyone can join in, and we feel less worried about school."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, I agree. It’s healthy, and we can play together every week."
    },
    {
     "speaker": "Ben",
@@ -3699,7 +3923,7 @@
   "unit": "C2",
   "title": "Part 2 · Discussion",
   "page": 3,
-  "url": "/peekabooworksheets/noidung/slides/ket-c-2026-c2/part-2.mp4",
+  "url": "/peekabooworksheets/noidung/slides/ket-c-2026-c2/part-2.mp4?v=2",
   "lines": [
    {
     "speaker": "Miss Lily",
@@ -3723,19 +3947,23 @@
    },
    {
     "speaker": "Ben",
-    "text": "There are five options. Let’s talk about them and choose the best one."
+    "text": "There are five options. Alright, let’s start with a museum."
    },
    {
     "speaker": "Ben",
-    "text": "Alright, let’s start with a museum."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Do you like going there?"
+    "text": "What do you think?"
    },
    {
     "speaker": "Anna",
-    "text": "Yes, I do. We can see old things and learn about history."
+    "text": "I think it’s interesting."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can see old things and learn about history, and it’s good when it rains."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can take interesting photos, too."
    },
    {
     "speaker": "Anna",
@@ -3743,75 +3971,27 @@
    },
    {
     "speaker": "Ben",
-    "text": "I think it’s a bit boring because we have to be quiet."
+    "text": "I’m not sure. We have to be quiet, and we can’t touch anything."
    },
    {
     "speaker": "Ben",
-    "text": "What about the cinema?"
+    "text": "Let’s talk about the cinema."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
    },
    {
     "speaker": "Anna",
-    "text": "It’s fun because the screen is big, and we can eat popcorn."
+    "text": "I love it!"
    },
    {
     "speaker": "Anna",
-    "text": "Do you agree?"
-   },
-   {
-    "speaker": "Ben",
-    "text": "Yes, but the tickets and the popcorn cost a lot, and we can’t talk."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Do you like going to a park?"
+    "text": "We can watch new films on a big screen and eat popcorn."
    },
    {
     "speaker": "Anna",
-    "text": "Yes, I love it. We can ride our bikes and enjoy the fresh air."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Me too. But it’s too hot at midday."
-   },
-   {
-    "speaker": "Ben",
-    "text": "What do you think about a café?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "It’s comfortable, and we can talk to our friends."
-   },
-   {
-    "speaker": "Anna",
-    "text": "But it’s very noisy at the weekend."
-   },
-   {
-    "speaker": "Ben",
-    "text": "That’s true. Now, what about a swimming pool?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "Swimming is very good exercise, and it’s great when the weather is hot."
-   },
-   {
-    "speaker": "Anna",
-    "text": "And you?"
-   },
-   {
-    "speaker": "Ben",
-    "text": "I like it, too, but there are too many people, and it can be dangerous."
-   },
-   {
-    "speaker": "Ben",
-    "text": "OK, we have talked about all five places."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Which one is the best for our class?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "I think the park is the best because it’s free, and we can have a picnic."
+    "text": "It’s good when it rains, too."
    },
    {
     "speaker": "Anna",
@@ -3819,7 +3999,95 @@
    },
    {
     "speaker": "Ben",
-    "text": "Yes, I agree. It’s more relaxing than the cinema."
+    "text": "Yes, but the tickets cost a lot, and we can’t talk for two hours."
+   },
+   {
+    "speaker": "Ben",
+    "text": "How about a park? Do you like it?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, I do."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can ride our bikes, enjoy the fresh air and have a picnic."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s free, and it’s good for our health, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I like it, too, but there are insects, and it’s too hot at midday."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What about a café? What do you think?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s comfortable."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can have a drink, listen to music and talk to our friends."
+   },
+   {
+    "speaker": "Anna",
+    "text": "I like drinking orange juice there."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, but it’s expensive, and it’s very noisy at the weekend."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Let’s talk about the last one, a swimming pool."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s great when the weather is hot, and it’s very good exercise."
+   },
+   {
+    "speaker": "Anna",
+    "text": "We can learn to swim and play water games, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I like it, but there are too many people, and we have to buy a ticket."
+   },
+   {
+    "speaker": "Ben",
+    "text": "So, which one is the best?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I think the park is the best because we can do many things there, and we don’t need any money."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, I agree. Everyone can bring some food and play games together."
    },
    {
     "speaker": "Ben",
@@ -4514,7 +4782,7 @@
   "unit": "A1",
   "title": "Part 3 · Collaborative task",
   "page": 5,
-  "url": "/peekabooworksheets/noidung/slides/pet-a-2026-a1/part-3.mp4",
+  "url": "/peekabooworksheets/noidung/slides/pet-a-2026-a1/part-3.mp4?v=2",
   "lines": [
    {
     "speaker": "Miss Lily",
@@ -4534,91 +4802,171 @@
    },
    {
     "speaker": "Anna",
-    "text": "There are six options. Let’s talk about them and choose the best one."
+    "text": "There are six options. Alright, let’s start with rock climbing."
    },
    {
     "speaker": "Anna",
-    "text": "Alright, let’s start with rock climbing."
+    "text": "What do you think?"
    },
    {
-    "speaker": "Anna",
+    "speaker": "Ben",
     "text": "I think it’s very exciting."
    },
    {
     "speaker": "Ben",
-    "text": "I agree, but it could be dangerous for beginners, and some people are afraid of heights."
+    "text": "It would make them stronger, and they could learn to trust each other."
    },
    {
     "speaker": "Ben",
-    "text": "What do you think about cycling?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "It’s easy, and most people have a bike."
-   },
-   {
-    "speaker": "Anna",
-    "text": "However, it’s not a new activity for them."
+    "text": "I watched a video about it, and everyone looked so happy."
    },
    {
     "speaker": "Ben",
-    "text": "That’s a good point. How about swimming?"
-   },
-   {
-    "speaker": "Ben",
-    "text": "It’s fun when it’s hot."
+    "text": "What about you?"
    },
    {
     "speaker": "Anna",
-    "text": "True, but some of them might not be able to swim."
+    "text": "I like it, too, but it could be dangerous for beginners, and they would need special equipment."
    },
    {
     "speaker": "Anna",
-    "text": "What about basketball?"
+    "text": "Let’s talk about cycling. What do you think?"
    },
    {
     "speaker": "Ben",
-    "text": "Everyone can play together, and they can learn teamwork."
+    "text": "It’s easy, and it’s good exercise."
    },
    {
     "speaker": "Ben",
-    "text": "But it isn’t really a new activity, either."
+    "text": "Most people have a bike, and they could visit a place near the city, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
    },
    {
     "speaker": "Anna",
-    "text": "You’re right. Rafting looks amazing, doesn’t it?"
+    "text": "Yes, but it isn’t a new activity for them, and it’s tiring in hot weather."
    },
    {
     "speaker": "Anna",
-    "text": "It would be a real adventure."
+    "text": "How about swimming? Would they enjoy it?"
    },
    {
     "speaker": "Ben",
-    "text": "Yes, but they would need a guide, and it might be expensive."
+    "text": "I think so."
    },
    {
     "speaker": "Ben",
-    "text": "Then there’s camping. They could cook outside and tell stories at night."
+    "text": "It’s fun when it’s hot, and it’s cheap and good for their health."
+   },
+   {
+    "speaker": "Ben",
+    "text": "However, some of them might not be able to swim."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What’s your opinion?"
    },
    {
     "speaker": "Anna",
-    "text": "I love that idea!"
+    "text": "I agree with you."
    },
    {
     "speaker": "Anna",
-    "text": "It can be cold at night, but it’s cheap, and it’s something new for everyone."
-   },
-   {
-    "speaker": "Ben",
-    "text": "So, which one is the best?"
-   },
-   {
-    "speaker": "Ben",
-    "text": "I’d say camping."
+    "text": "The pool is crowded at weekends, and it isn’t very special."
    },
    {
     "speaker": "Anna",
-    "text": "I agree. They would have a great time together."
+    "text": "What about basketball? Do you like that idea?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, everyone can play together, and they can learn teamwork."
+   },
+   {
+    "speaker": "Ben",
+    "text": "It’s free, and they could play in the park, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "That’s true, but they might get hurt, and they would need a court."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Let’s talk about rafting. What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "It looks amazing, and it would be a real adventure."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They would have to work as a team, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "I’d love to try it one day."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I’m not sure. They would need a guide, and it might be expensive."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about the last one, camping?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I love that idea! They could cook outside and tell stories at night."
+   },
+   {
+    "speaker": "Ben",
+    "text": "It’s cheap, too, but it can be cold at night."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, and they would have to carry heavy bags."
+   },
+   {
+    "speaker": "Anna",
+    "text": "So, which one would be the best?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I think it’s camping because it’s something new, and everyone can join in."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They don’t need any special skills."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, I do."
+   },
+   {
+    "speaker": "Anna",
+    "text": "They would have a great time together, and they would remember it for a long time."
    },
    {
     "speaker": "Anna",
@@ -5262,7 +5610,7 @@
   "unit": "A2",
   "title": "Part 3 · Collaborative task",
   "page": 5,
-  "url": "/peekabooworksheets/noidung/slides/pet-a-2026-a2/part-3.mp4",
+  "url": "/peekabooworksheets/noidung/slides/pet-a-2026-a2/part-3.mp4?v=2",
   "lines": [
    {
     "speaker": "Miss Lily",
@@ -5282,95 +5630,171 @@
    },
    {
     "speaker": "Anna",
-    "text": "There are six options. Let’s talk about them and choose the best one."
+    "text": "There are six options. Alright, let’s start with listening to music."
    },
    {
     "speaker": "Anna",
-    "text": "Alright, let’s start with music."
-   },
-   {
-    "speaker": "Anna",
-    "text": "It’s relaxing, and it’s free."
+    "text": "What do you think?"
    },
    {
     "speaker": "Ben",
-    "text": "I agree, but he might forget to study."
+    "text": "I think it’s relaxing. It’s free, and he can do it anywhere."
    },
    {
     "speaker": "Ben",
-    "text": "What about a healthy breakfast?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "That’s important because it gives him energy."
-   },
-   {
-    "speaker": "Anna",
-    "text": "However, it only helps in the morning."
+    "text": "I often listen to music when I feel tired."
    },
    {
     "speaker": "Ben",
-    "text": "Good point. Do you think going swimming is a good idea?"
+    "text": "What about you?"
    },
    {
     "speaker": "Anna",
-    "text": "Yes, he’ll sleep well after it."
+    "text": "I like it, too, but he might forget to study, and some music is too loud."
    },
    {
     "speaker": "Anna",
-    "text": "But the pool may be far away from his house."
+    "text": "Let’s talk about having a healthy breakfast."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
    },
    {
     "speaker": "Ben",
-    "text": "That’s true. He could read a book and forget his worries."
-   },
-   {
-    "speaker": "Anna",
-    "text": "I’m not sure about that."
-   },
-   {
-    "speaker": "Anna",
-    "text": "He’s already reading a lot for his exams!"
-   },
-   {
-    "speaker": "Anna",
-    "text": "How about a walk in the park?"
+    "text": "In my opinion, it’s very useful."
    },
    {
     "speaker": "Ben",
-    "text": "I like that idea. He’d get some fresh air, and it doesn’t take long."
-   },
-   {
-    "speaker": "Anna",
-    "text": "Yes, although it depends on the weather."
-   },
-   {
-    "speaker": "Anna",
-    "text": "And what about cooking with friends?"
+    "text": "It would give him energy and help him concentrate, and it’s quick."
    },
    {
     "speaker": "Ben",
-    "text": "It sounds fun, but it takes a lot of time before an exam."
+    "text": "He could have eggs, bread and some fruit."
    },
    {
     "speaker": "Ben",
-    "text": "So, which one is the best?"
-   },
-   {
-    "speaker": "Anna",
-    "text": "I think walking in the park is the best because it’s easy and free."
-   },
-   {
-    "speaker": "Anna",
     "text": "Do you agree?"
    },
    {
-    "speaker": "Ben",
-    "text": "Yes, I agree. It will help him relax, and then he can study better."
+    "speaker": "Anna",
+    "text": "Yes, but he has to get up earlier, and it’s not enough on its own."
+   },
+   {
+    "speaker": "Anna",
+    "text": "How about swimming? Would it help him?"
    },
    {
     "speaker": "Ben",
-    "text": "So, let’s choose a walk in the park!"
+    "text": "I think so. It’s good exercise, and he would sleep well after it."
+   },
+   {
+    "speaker": "Ben",
+    "text": "He would feel less worried, and it would be a good break from his books, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What’s your opinion?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "That’s a good point, but the pool may be far away, and he has to pay."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about reading a book?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you like that idea?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, it’s quiet, and he could forget his worries and learn new things."
+   },
+   {
+    "speaker": "Ben",
+    "text": "However, he’s already reading a lot for his exams."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, and it would make his eyes tired."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about walking in the park?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "It’s easy and free, and he could enjoy the fresh air."
+   },
+   {
+    "speaker": "Ben",
+    "text": "It doesn’t take long, so he would still have time to study."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I like it, but it depends on the weather, and he might feel bored alone."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about the last one, cooking with friends?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "It would be fun, and he could talk about his problems."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could eat something nice and laugh together, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, but it takes a lot of time, and he has to clean the kitchen."
+   },
+   {
+    "speaker": "Anna",
+    "text": "So, which one would be the best?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I think it’s walking in the park because it’s good for his body and his mind."
+   },
+   {
+    "speaker": "Ben",
+    "text": "He could go with a friend, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, I do. He would feel calm, and then he could study better."
+   },
+   {
+    "speaker": "Anna",
+    "text": "So, let’s choose walking in the park!"
    },
    {
     "speaker": "Miss Lily",
@@ -6022,7 +6446,7 @@
   "unit": "B1",
   "title": "Part 3 · Collaborative task",
   "page": 5,
-  "url": "/peekabooworksheets/noidung/slides/pet-b-2026-b1/part-3.mp4",
+  "url": "/peekabooworksheets/noidung/slides/pet-b-2026-b1/part-3.mp4?v=2",
   "lines": [
    {
     "speaker": "Miss Lily",
@@ -6042,79 +6466,179 @@
    },
    {
     "speaker": "Anna",
-    "text": "They’re going to a city by the sea."
+    "text": "They want to visit a city by the sea."
    },
    {
     "speaker": "Anna",
-    "text": "There are six options. Let’s talk about them and choose the best one."
+    "text": "There are six options. Alright, let’s start with the train."
    },
    {
     "speaker": "Anna",
-    "text": "Alright, let’s start with the train."
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I think it’s comfortable."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could enjoy the view, and the tickets aren’t too expensive."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could bring some snacks and listen to music, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What about you?"
    },
    {
     "speaker": "Anna",
-    "text": "It’s comfortable, and they can enjoy the view."
-   },
-   {
-    "speaker": "Ben",
-    "text": "I agree. It’s slower than a plane, but the tickets aren’t too expensive."
-   },
-   {
-    "speaker": "Ben",
-    "text": "How about going by plane?"
+    "text": "I like it, too, but it’s sometimes late, and they would have to book early."
    },
    {
     "speaker": "Anna",
-    "text": "It’s the fastest way, but it costs a lot, and it’s only a short holiday."
-   },
-   {
-    "speaker": "Ben",
-    "text": "That’s right. Going by boat would be a great experience, wouldn’t it?"
+    "text": "Let’s talk about going by plane."
    },
    {
     "speaker": "Anna",
-    "text": "Maybe, but it’s slow, and some people feel ill on a boat."
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "It’s the fastest way, and it’s exciting."
+   },
+   {
+    "speaker": "Ben",
+    "text": "It’s good for long journeys, and they would have more time at the beach, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
    },
    {
     "speaker": "Anna",
-    "text": "What about the bus?"
-   },
-   {
-    "speaker": "Ben",
-    "text": "It’s cheap, and there are lots of buses every day."
-   },
-   {
-    "speaker": "Ben",
-    "text": "However, it can be crowded."
+    "text": "Yes, but it costs a lot, and they would have to wait at the airport."
    },
    {
     "speaker": "Anna",
-    "text": "True. What do you think about going by bike?"
-   },
-   {
-    "speaker": "Ben",
-    "text": "It’s healthy, but the city might be too far away!"
-   },
-   {
-    "speaker": "Ben",
-    "text": "If they go by car, they can stop anywhere they like."
+    "text": "How about going by boat?"
    },
    {
     "speaker": "Anna",
-    "text": "Yes, but they need someone to drive, and it’s not good for the environment."
+    "text": "Would they enjoy it?"
    },
    {
     "speaker": "Ben",
-    "text": "OK, so which way is the best?"
+    "text": "I think so. They could see the sea and enjoy the fresh air."
    },
    {
     "speaker": "Ben",
-    "text": "I think it’s the train."
+    "text": "It would be a great experience, and they could take beautiful photos."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What’s your opinion?"
    },
    {
     "speaker": "Anna",
-    "text": "I agree. They can talk and relax on the way."
+    "text": "I’m not sure. It’s slow, and some people feel ill."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It depends on the weather, too."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about going by bus?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you like that idea?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, it’s cheap and easy to book, and there are lots of buses every day."
+   },
+   {
+    "speaker": "Ben",
+    "text": "However, there might be a lot of traffic."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, and it’s crowded and not very comfortable."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Let’s talk about going by bike."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "It’s healthy and free, and it’s good for the environment."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could stop and look at interesting places, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I like cycling, but the city is too far, and they couldn’t carry much."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about the last one, going by car?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could stop anywhere they like and carry lots of bags."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could leave at any time and listen to their favourite songs, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, but petrol is expensive, and they need someone to drive."
+   },
+   {
+    "speaker": "Anna",
+    "text": "So, which one would be the best?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I think it’s the train because they could relax and talk together, and it isn’t too expensive."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could walk around, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, I do. They would see beautiful places, and they wouldn’t feel tired."
    },
    {
     "speaker": "Anna",
@@ -6758,7 +7282,7 @@
   "unit": "B2",
   "title": "Part 3 · Collaborative task",
   "page": 5,
-  "url": "/peekabooworksheets/noidung/slides/pet-b-2026-b2/part-3.mp4",
+  "url": "/peekabooworksheets/noidung/slides/pet-b-2026-b2/part-3.mp4?v=2",
   "lines": [
    {
     "speaker": "Miss Lily",
@@ -6774,102 +7298,198 @@
    },
    {
     "speaker": "Anna",
-    "text": "We need to choose a birthday activity for a girl and her friends."
+    "text": "We need to choose an activity for a girl’s birthday."
    },
    {
     "speaker": "Anna",
-    "text": "There are six options. Let’s talk about them and choose the best one."
+    "text": "She wants to celebrate with her friends."
    },
    {
     "speaker": "Anna",
-    "text": "Alright, let’s start with the cinema."
+    "text": "There are six options. Alright, let’s start with the cinema."
    },
    {
     "speaker": "Anna",
-    "text": "Everyone likes films."
+    "text": "What do you think?"
    },
    {
     "speaker": "Ben",
-    "text": "Yes, but they can’t talk during the film."
+    "text": "I think it’s a good idea because everyone likes films."
    },
    {
     "speaker": "Ben",
-    "text": "What do you think about cooking a meal together?"
+    "text": "It’s comfortable, and they could eat popcorn."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could choose a funny film for her birthday, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What about you?"
    },
    {
     "speaker": "Anna",
-    "text": "I really like that idea."
+    "text": "I like it, too, but they can’t talk during the film, and the tickets cost a lot."
    },
    {
     "speaker": "Anna",
-    "text": "They can make a birthday cake, and it’s cheap."
-   },
-   {
-    "speaker": "Ben",
-    "text": "I agree, but they have to clean the kitchen after that!"
-   },
-   {
-    "speaker": "Ben",
-    "text": "What about going shopping?"
+    "text": "Let’s talk about cooking a meal together."
    },
    {
     "speaker": "Anna",
-    "text": "They could choose a present together, but it might be boring for some people."
+    "text": "What do you think?"
    },
    {
     "speaker": "Ben",
-    "text": "That’s true. They could go to a swimming pool."
+    "text": "It would be fun because everyone can help."
    },
    {
     "speaker": "Ben",
-    "text": "It’s great when it’s hot."
+    "text": "They could make a birthday cake, and it’s cheap."
+   },
+   {
+    "speaker": "Ben",
+    "text": "My friends and I made pizza last year, and it was great."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
    },
    {
     "speaker": "Anna",
-    "text": "Yes, but it depends on the weather."
+    "text": "Yes, but it takes a long time, and they would have to clean the kitchen."
    },
    {
     "speaker": "Anna",
-    "text": "How about visiting a theme park?"
+    "text": "How about going shopping? Would they enjoy it?"
    },
    {
     "speaker": "Ben",
-    "text": "That would be very exciting!"
+    "text": "I think so. They could choose a present and try on clothes together."
+   },
+   {
+    "speaker": "Ben",
+    "text": "However, it might be boring for some people."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What’s your opinion?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I agree with you."
+   },
+   {
+    "speaker": "Anna",
+    "text": "The shops are crowded, and they might spend too much money."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about a swimming pool?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you like that idea?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, it’s great when it’s hot."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could play water games, and it’s good exercise."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They would feel relaxed after a busy week, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "That’s true, but some friends can’t swim, and it depends on the weather."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Let’s talk about visiting a theme park."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "It would be very exciting!"
    },
    {
     "speaker": "Ben",
     "text": "They could go on lots of rides and take funny photos."
    },
    {
-    "speaker": "Anna",
-    "text": "You’re right. It’s quite expensive, but a birthday is a special day."
-   },
-   {
-    "speaker": "Anna",
-    "text": "And the last one is a walk in the countryside."
+    "speaker": "Ben",
+    "text": "My cousin had her birthday there, and she loved it."
    },
    {
     "speaker": "Ben",
-    "text": "It’s relaxing and free, but it isn’t very special."
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I love that idea, but it’s quite expensive, and they might wait a long time."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about the last one, walking in the countryside?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
    },
    {
     "speaker": "Ben",
-    "text": "So, which one is the best?"
+    "text": "It’s relaxing and free, and they could enjoy the fresh air."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could have a picnic, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "However, it’s tiring. Do you agree?"
    },
    {
     "speaker": "Anna",
-    "text": "I think the theme park is the best because everyone would have fun."
+    "text": "Yes, and it isn’t very special for a birthday."
    },
    {
     "speaker": "Anna",
+    "text": "So, which one would be the best?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I think it’s the theme park because there is something for everyone."
+   },
+   {
+    "speaker": "Ben",
+    "text": "It’s more exciting than the other activities, too."
+   },
+   {
+    "speaker": "Ben",
     "text": "Do you agree?"
    },
    {
-    "speaker": "Ben",
-    "text": "Yes, definitely! They would remember that day for a long time."
+    "speaker": "Anna",
+    "text": "Yes, I do."
    },
    {
-    "speaker": "Ben",
+    "speaker": "Anna",
+    "text": "They would laugh a lot, and she would never forget that day."
+   },
+   {
+    "speaker": "Anna",
     "text": "So, let’s choose the theme park!"
    },
    {
@@ -7514,7 +8134,7 @@
   "unit": "C1",
   "title": "Part 3 · Collaborative task",
   "page": 5,
-  "url": "/peekabooworksheets/noidung/slides/pet-c-2026-c1/part-3.mp4",
+  "url": "/peekabooworksheets/noidung/slides/pet-c-2026-c1/part-3.mp4?v=2",
   "lines": [
    {
     "speaker": "Miss Lily",
@@ -7534,98 +8154,174 @@
    },
    {
     "speaker": "Anna",
-    "text": "There are six options. Let’s talk about them and choose the best one."
+    "text": "There are six options. Alright, let’s start with the restaurant kitchen."
    },
    {
     "speaker": "Anna",
-    "text": "Alright, let’s start with the restaurant kitchen."
-   },
-   {
-    "speaker": "Anna",
-    "text": "Students could learn how to cook there."
+    "text": "What do you think?"
    },
    {
     "speaker": "Ben",
-    "text": "Yes, but it’s hot and busy, and it could be dangerous."
+    "text": "I think it’s exciting."
    },
    {
     "speaker": "Ben",
-    "text": "What about the animal clinic?"
+    "text": "The students could learn how to cook, and they would work in a team."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could cook at home for their families, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What about you?"
    },
    {
     "speaker": "Anna",
+    "text": "I like it, too, but it’s hot and busy, and it could be dangerous."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Let’s talk about the animal clinic."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
     "text": "It’s great for students who love animals."
    },
    {
-    "speaker": "Anna",
-    "text": "However, some of them might be afraid of dogs."
+    "speaker": "Ben",
+    "text": "They could help to look after them and learn about a vet’s job."
    },
    {
     "speaker": "Ben",
-    "text": "That’s true. How about the library?"
+    "text": "My friend wants to be a vet, and she would love it."
    },
    {
     "speaker": "Ben",
-    "text": "It’s quiet and safe."
+    "text": "Do you agree?"
    },
    {
     "speaker": "Anna",
-    "text": "I agree, but it might be a little boring."
+    "text": "Yes, but some students might be afraid of dogs, and it’s sad when animals are ill."
    },
    {
     "speaker": "Anna",
-    "text": "What do you think about a primary school?"
+    "text": "How about the library? Would they enjoy it?"
    },
    {
     "speaker": "Ben",
-    "text": "I like that idea."
+    "text": "I think so. It’s quiet and safe, and they could meet different people."
+   },
+   {
+    "speaker": "Ben",
+    "text": "However, it might be a little boring."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What’s your opinion?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I agree with you."
+   },
+   {
+    "speaker": "Anna",
+    "text": "It’s not very active, and there are few things to do."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about a primary school?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Do you like that idea?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "Yes, I do."
    },
    {
     "speaker": "Ben",
     "text": "They could read stories and play with the children, and they would learn how to be patient."
    },
    {
-    "speaker": "Anna",
-    "text": "Yes, although it can be noisy."
+    "speaker": "Ben",
+    "text": "Children are funny, too. Do you agree?"
    },
    {
     "speaker": "Anna",
-    "text": "And what about the hairdresser’s?"
+    "text": "That’s true, but it’s noisy, and children don’t always listen."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Let’s talk about the hairdresser’s."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
    },
    {
     "speaker": "Ben",
-    "text": "It’s interesting, but they couldn’t cut anyone’s hair."
+    "text": "It’s interesting, and they could meet lots of people and learn about style."
    },
    {
     "speaker": "Ben",
-    "text": "They would only clean the floor!"
-   },
-   {
-    "speaker": "Anna",
-    "text": "You’re right. On the farm, they would get lots of fresh air."
+    "text": "They could learn how to talk to customers, too."
    },
    {
     "speaker": "Ben",
-    "text": "True, but they’d have to get up very early, and it’s hard work."
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I’m not sure. They couldn’t cut anyone’s hair, and they would stand all day."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about the last one, the farm?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
    },
    {
     "speaker": "Ben",
-    "text": "So, which place is the best?"
+    "text": "They could enjoy the fresh air and learn about animals and plants."
+   },
+   {
+    "speaker": "Ben",
+    "text": "It’s good exercise, too. Do you agree?"
    },
    {
     "speaker": "Anna",
-    "text": "I think the primary school is the best because students can really help there."
+    "text": "Yes, but it’s hard work, and they would have to get up very early."
    },
    {
     "speaker": "Anna",
+    "text": "So, which one would be the best?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I think it’s the primary school because the students can really help there."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They would have fun with the children, too."
+   },
+   {
+    "speaker": "Ben",
     "text": "Do you agree?"
    },
    {
-    "speaker": "Ben",
-    "text": "Yes, I agree. They’d have fun with the children, too."
+    "speaker": "Anna",
+    "text": "Yes, I do. They would learn useful skills, and every day would be different."
    },
    {
-    "speaker": "Ben",
+    "speaker": "Anna",
     "text": "So, let’s choose the primary school!"
    },
    {
@@ -8262,7 +8958,7 @@
   "unit": "C2",
   "title": "Part 3 · Collaborative task",
   "page": 5,
-  "url": "/peekabooworksheets/noidung/slides/pet-c-2026-c2/part-3.mp4",
+  "url": "/peekabooworksheets/noidung/slides/pet-c-2026-c2/part-3.mp4?v=2",
   "lines": [
    {
     "speaker": "Miss Lily",
@@ -8278,71 +8974,175 @@
    },
    {
     "speaker": "Anna",
-    "text": "Let’s start with sport. Lots of teenagers play sport, so it’s easy to write about."
-   },
-   {
-    "speaker": "Ben",
-    "text": "Yes, but the penfriend might not be interested in it."
-   },
-   {
-    "speaker": "Ben",
-    "text": "What about TV and video games?"
+    "text": "We need to choose a topic for a teenager who is writing to a new penfriend."
    },
    {
     "speaker": "Anna",
+    "text": "There are six options. Alright, let’s start with sport."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I think it’s easy to write about because lots of teenagers play sport."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could talk about their favourite teams, and it’s a good way to start a letter, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "What about you?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I like it, too, but the rules are hard to explain, and the penfriend might not be interested in it."
+   },
+   {
+    "speaker": "Anna",
+    "text": "Let’s talk about TV and video games."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "It would be fun to read about."
+   },
+   {
+    "speaker": "Ben",
     "text": "They might like the same games, and then they could play online together."
    },
    {
     "speaker": "Ben",
-    "text": "That’s a good point."
+    "text": "My friend told me about a game with players from many countries."
    },
    {
     "speaker": "Ben",
-    "text": "What do you think about music?"
+    "text": "Do you agree?"
    },
    {
     "speaker": "Anna",
-    "text": "I think it’s a great topic because people listen to music all over the world."
+    "text": "Yes, but some people don’t play games, and they may not know the same programmes."
+   },
+   {
+    "speaker": "Anna",
+    "text": "How about music? Would it be interesting?"
    },
    {
     "speaker": "Ben",
-    "text": "I agree. And they could write about food."
+    "text": "I think so."
    },
    {
     "speaker": "Ben",
-    "text": "Every country has different dishes."
-   },
-   {
-    "speaker": "Anna",
-    "text": "Yes, and the teenager could send a photo of a traditional meal."
-   },
-   {
-    "speaker": "Anna",
-    "text": "How about clothes and fashion?"
+    "text": "People listen to music all over the world, and they could share their favourite songs."
    },
    {
     "speaker": "Ben",
-    "text": "It’s OK, but I don’t think everybody is interested in fashion."
-   },
-   {
-    "speaker": "Anna",
-    "text": "You’re right. The last one is places and travel."
-   },
-   {
-    "speaker": "Anna",
-    "text": "The penfriend would learn about a new country."
+    "text": "They could learn about new singers, too."
    },
    {
     "speaker": "Ben",
-    "text": "That’s really interesting! Maybe the penfriend would like to visit it one day."
+    "text": "What’s your opinion?"
    },
    {
     "speaker": "Anna",
-    "text": "So, shall we choose places and travel?"
+    "text": "That’s a good point, but it’s hard to describe a song, and they might like different singers."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about food? Do you like that idea?"
    },
    {
     "speaker": "Ben",
-    "text": "Yes, I agree. It would be the most interesting topic to read about."
+    "text": "Yes, I do."
+   },
+   {
+    "speaker": "Ben",
+    "text": "There are different dishes in every country, and the teenager could send a photo of a traditional meal."
+   },
+   {
+    "speaker": "Ben",
+    "text": "It’s easy to write about, too."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, but it’s difficult to explain a recipe, and it would make the penfriend hungry!"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Let’s talk about clothes and fashion."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could share photos and learn about traditional clothes."
+   },
+   {
+    "speaker": "Ben",
+    "text": "However, fashion changes quickly. What about you?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "I agree with you. Not everybody is interested in it."
+   },
+   {
+    "speaker": "Anna",
+    "text": "What about the last one, places and travel?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "What do you think?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I love that idea!"
+   },
+   {
+    "speaker": "Ben",
+    "text": "The penfriend would learn about a new country and might want to visit it one day."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, but it takes a long time to write, and they need good photos."
+   },
+   {
+    "speaker": "Anna",
+    "text": "So, which topic would be the most interesting?"
+   },
+   {
+    "speaker": "Ben",
+    "text": "I think it’s places and travel because there are lots of things to say."
+   },
+   {
+    "speaker": "Ben",
+    "text": "They could write about beaches, mountains and festivals."
+   },
+   {
+    "speaker": "Ben",
+    "text": "Do you agree?"
+   },
+   {
+    "speaker": "Anna",
+    "text": "Yes, I do. It’s useful, and it’s more interesting than the other topics."
+   },
+   {
+    "speaker": "Anna",
+    "text": "So, let’s choose places and travel!"
    },
    {
     "speaker": "Miss Lily",
