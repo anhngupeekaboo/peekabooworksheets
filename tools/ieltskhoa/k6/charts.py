@@ -17,10 +17,11 @@ CHARTS = {
            ('First year', [22, 28, 35, 44]), ('Second year', [31, 38, 45, 52]), ('Final year', [40, 38, 30, 21]), ('Postgraduates', [55, 54, 56, 55])),
 }
 UNITS = {1: (25, 'Getting higher qualifications'), 6: (26, 'Colour my world'), 11: ('25 + 26', 'Review'), 13: (27, 'A healthy life'), 18: (28, 'Art and the artist'), 23: ('27 + 28', 'Review'), 25: (29, 'Cities on the move'), 30: (30, 'Law and order'), 35: ('25 – 30', 'Final test')}
-LABEL = {25: 'Task 1 · Line graphs over time'}
+LABEL = {25: 'Task 1 · Line graphs over time', 26: 'Task 2 · How true is this statement?'}
 SKIP = set()
 _l = lambda d, n: f'/ielts-listening-dang-{d}/bai-{n}/'
 _r = lambda n: f'/ielts-reading/bai-{n}/'
 _c = lambda s: f'/ielts-cambridge/{s}/'
 F = '/ielts-listening-full/'
-EXTRA = {1: [_l(2, 20)], 2: [_l(2, 31)], 3: [_c('c10t2p2')], 4: [_c('c13t1p2')], 5: [_l(6, 4)]}
+EXTRA = {1: [_l(2, 20)], 2: [_l(2, 31)], 3: [_c('c10t2p2')], 4: [_c('c13t1p2')], 5: [_l(6, 4)],
+         6: [_l(4, 11)], 7: [_l(2, 9)], 8: [_c('c10t3p2')], 9: [_r(39)], 10: [_l(3, 17)]}
