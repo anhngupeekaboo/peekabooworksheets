@@ -2,7 +2,8 @@
 import os
 N = int(os.environ.get('KHOA', '4'))
 C = {4: dict(slug='ielts-55-day', name='IELTS 5.5–6.0', dir='k4'),
-     5: dict(slug='ielts-60-day', name='IELTS 6.0–6.5', dir='k5')}[N]
+     5: dict(slug='ielts-60-day', name='IELTS 6.0–6.5', dir='k5'),
+     6: dict(slug='ielts-65-day', name='IELTS 6.5–7.0', dir='k6')}[N]
 SLUG, NAME, DIR = C['slug'], C['name'], C['dir']
 
 # giọng đọc thêm của hai khóa này: đủ giọng Anh, Úc, New Zealand, Bắc Mỹ

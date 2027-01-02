@@ -1,0 +1,166 @@
+# 5 | Unit 25 Challenge: Getting higher qualifications | fighting | Writing Task 1 (full report) · Use of English, Unit 25
+nomatch 1
+mins 5 5 15 45 20
+path Everything from Day 1 to Day 4 | Formula challenge · a full line-graph report in 20 minutes · Speaking Part 1 without notes · better words, higher band | Unit 26: Colour my world · “How true is this statement?” essays
+book Check Workbook Unit 1 (pages 6–11) · Copy your three best sentences of today into your notebook
+app Speaking app: Part 1, five minutes, no notes (2 topics, 6 questions)
+@flash key words of Unit 25
+old undergraduate, tuition fees, scholarship, eligible, prestigious, dissertation, persevere, aspire, vacancy, reference, transferable, ingenious, outwit, overwhelming, composure, sceptical
+@use sail through | to pass a test or finish something very easily | She sailed through the exam and was home before lunch. | vượt qua dễ dàng
+She’s clever. She’ll sail ___ the test. :: through|over|off|past :: Phrasal verb <b>sail through</b>: vượt qua dễ dàng.
+You’re not eligible ___ a grant, I’m afraid. :: for|of|to|with :: <b>eligible for</b> + danh từ.
+Two thousand people applied ___ the job. :: for|to|at|on :: <b>apply for</b> a job.
+Don’t lose your ___ when the camera breaks. :: composure|composed|reference|scholarship :: <b>lose your composure</b>: mất bình tĩnh.
+He got away with it because the letter was ___. :: anonymous|anonymously|anonymity|eligible :: Sau was cần tính từ: <b>anonymous</b>.
+The ___ of this new lock is amazing. :: ingenuity|ingenious|ingeniously|prestigious :: Sau The cần danh từ: <b>ingenuity</b>.
+With a little ___, you’ll learn to juggle. :: perseverance|persevere|persevering|persevered :: Sau a little cần danh từ: đuôi <b>-ance</b>.
+It was hard to hide my ___ when he described his diet of cake. :: scepticism|sceptical|sceptic|sceptically :: Sau my cần danh từ: đuôi <b>-ism</b>.
+There is one [[vacant]] seat in the front row. (VACANCY) :: Trước danh từ seat cần tính từ.
+Her [[aspiration]] is to win a medal for her country. (ASPIRE) :: Sau Her cần danh từ số ít: đuôi <b>-ation</b>.
+@page 123 | Writing Task 1 | Formula challenge – Lines that rise, fall and cross | 15 questions against the clock | Two teams, one graph and no calculators. The first hand on the table may answer!
++ chart chart=degree
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula.
+The graph ___ four regions in terms of education. :: compares|compare|is compared :: The graph: động từ số ít.
+Between 1985 and 1995, the figure for the City ___ by eight points. :: rose|has risen|had risen :: Giai đoạn đã xong: quá khứ đơn.
+By 2015, the North [[had overtaken|had passed]] the Coast. (overtake) :: By + năm: had + V3.
+Since 1985, the figure for the North [[has risen]] by forty points. (rise) :: Since tới nay: hiện tại hoàn thành.
+There has been a sharp increase ___ the number of graduates. :: in|of|at :: an increase in.
+In 2025, the Islands had by [[far]] the lowest percentage. :: by far + so sánh nhất.
+From 12% to 52%: the figure more than ___. :: quadrupled|doubled|halved :: Hơn gấp bốn.
+24% is twice [[as]] high as 12%. :: twice as … as.
+Neither the Coast [[nor]] the Islands reached 40%. :: Neither … nor.
+The figure fell slightly before ___ again. :: rising|rise|rose :: before + V-ing.
+Is this correct? “Overall, the figures rised.” :: No: “rose”.|Yes.|No: “risen”. :: rise, rose, risen.
+Which sentence belongs in the overview? :: All four figures rose, but at very different speeds.|In 2005, the North was at 30%.|I like graphs with four lines. :: Ý chính, không có con số.
+“It rose slowly.” = “There was a [[slow]] rise.” (SLOWLY) :: Trước danh từ: tính từ.
+~Both regions saw a sharp rise after 1995. :: Both + số nhiều.
+~The most striking change took place in the North. :: take place.
+@page write | Writing test | Writing test – A full Task 1 report | 20 minutes to write, then work with a partner | Three minutes to look, fifteen to write, two to check. Pens ready?
++ timer 20
++ chart chart=jobs
++ write Test | Your report | 150 | chart=jobs
+<p>The graph shows the percentage of students at Norbury University who had a part-time job, by year of study, between 1995 and 2025.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction | | 25
+STEP Overview | | 35
+STEP Body 1: the first group | | 50
+STEP Body 2: the second group | | 40
+CHECK An overview without figures | Two groups, not four | Two strong superlatives | Every verb is in the right tense | At least 150 words
+MODEL
+The graph compares students in different years of study at Norbury University in terms of how many of them had a part-time job over a period of thirty years, starting in 1995.
+Overall, working while studying became more and more common among younger students, whereas the opposite was true for those in their final year. Postgraduates were the group with by far the highest percentage for most of the period, and their figure hardly changed.
+Both first-year and second-year students saw a steady rise. In 1995, only 22% of the first-years had a job, which was the lowest figure of all, but this percentage had doubled to 44% by 2025. Second-year students followed a similar pattern, rising from 31% to 52%.
+By contrast, the figure for final-year students fell from 40% to 21%. They had been in second place in 1995 but finished last, and the steepest fall took place after 2015. The proportion of postgraduates with a job remained stable at around 55%, so by the end of the period, second-year students had almost caught up with them.
+@page speak | Speaking Part 1 | Speaking – Better words, higher band | Study, work and exams | The idea is the same. The words are not. Can you hear the difference?
++ upgrade From band 6.5 to band 7
+I want to be a vet. => I **aspire to become** a vet.
+I got money for my studies because I was good. => I **won a scholarship**.
+He didn’t stop, although it was hard. => He **persevered**, although it was hard.
+I was very nervous, and I forgot everything. => The feeling was **overwhelming**, and **my mind went blank**.
+I don’t really believe that. => I’m rather **sceptical about** that.
+At my school, we did funny things to the teachers. => We **used to play pranks on** our teachers, and we usually **got away with** it.
++ aime Part 1: Five minutes, no notes
+Q Would you like to study something else one day?
+A Definitely,| but not before I’ve slept for a year. // I’m quite interested| in learning how to build boats.
+I I’ve always been curious| about languages that nobody speaks any more. // At the moment, I’m a bit tired| of exams and deadlines.
+M What attracts me| is that there would be nothing at stake. // I’d do it| just for the pleasure of it.
+E My neighbour went back to college| after she had retired, and she’s never been happier. // If I had the money,| I’d start tomorrow.
+S **Definitely,** but not before I’ve slept for a year. I’ve always been curious about languages that nobody speaks any more, and **what attracts me** is that there would be nothing at stake. **My neighbour** went back to college after she had retired, and she’s never been happier. She used to hate homework, and now she asks for more.
+Q What was the most useful thing that you learned at school?
+A Probably| how to ask for help. // It wasn’t a subject,| but a person who taught me that.
+I I used to think| that asking questions was a sign of weakness. // For years,| I had simply pretended to understand.
+M Then I noticed| that half of the class was just as lost as I was. // It made my life| so much easier.
+E I remember| putting my hand up in a physics lesson, with a very red face. // By the end of the year,| I had become the person that others asked.
+S **Probably** how to ask for help. **I used to think** that asking questions was a sign of weakness, so for years, I had simply pretended to understand. **I remember** putting my hand up in a physics lesson, with a very red face. **Then I noticed** that half of the class was just as lost as I was. By the end of the year, I had become the person that others asked.
+@hw
+@page quiz | Vocabulary | Unit 25 Test | Words, grammar and report sentences · 20 questions | Twenty questions, no resit!
++ set Test | Unit 25
+The money that you pay for your courses: tuition [[fees]]. :: học phí.
+A person who teaches at a university is a ___. :: lecturer|candidate|recruiter :: giảng viên.
+A university that everybody admires is ___. :: prestigious|anonymous|eligible :: danh giá.
+She [[graduated]] in 2007. She was ninety-five. (graduate) :: in 2007: quá khứ đơn.
+Since then, several people ___ her record. :: have broken|broke|had broken :: Since then: hiện tại hoàn thành.
+By the time I arrived, the lecture [[had started|had begun]]. (start) :: By the time + quá khứ: had + V3.
+I applied ___ an internship at a zoo. :: for|to|on :: apply for.
+He’s capable [[of]] doing it alone. :: capable of.
+There is a great demand ___ nurses. :: for|of|in :: a demand for.
+A skill that is useful in many jobs is a ___ skill. :: transferable|vacant|harmless :: dùng được cho nhiều nghề.
+I’ve fallen [[behind]] with my work. :: fall behind: tụt lại.
+My grandfather ___ live on a boat. :: used to|was used to|would be :: Trạng thái trong quá khứ.
+She’s used to [[sleeping]] in a tent. (sleep) :: be used to + V-ing.
+They dressed as movers. Nobody recognised their [[disguise]]. (d…) :: bộ cải trang.
+He played a ___ on his brother. :: prank|joke of|hindrance :: play a prank on.
+There’s nothing at ___. It’s only a game. :: stake|risk of|stage :: at stake.
+He doesn’t believe it. He’s [[sceptical]]. (SCEPTICISM) :: Sau is cần tính từ.
+It’s ___ highest mountain in the region, after Mount Orm. :: the second|second|the two :: the second highest.
+~She persevered until she had finished her dissertation. :: until + had + V3.
+~There was a slight fall in the number of candidates. :: a fall in.
+@page spell | Vocabulary | Use of English – Unit 25 | Collocations and word families from Day 1 to Day 4 · 20 questions | A night guard, a library and a very strange student. Look at the words around each gap!
++ mcz The student who came at night
+Mr Abel has been the night guard of our university library for twenty years. He took the job because he was interested {1} silence, he says, and because nobody else had applied {2} it.
+One winter, he noticed that somebody was sitting in the law section every night, long after closing time. It was an old man in a good coat. He wasn’t doing anybody any {3}. He read, made notes and left at five. Mr Abel should have sent him away. Instead, {4} of curiosity, he brought him a cup of tea.
+It turned out that the man used to {5} the city’s most famous judge. He had sent hundreds of people to prison, and since he had retired, he had been unable to sleep. “I left school at fourteen,” he said. “Later, I {6} a scholarship, and I’ve always felt that I only got it by luck. I want to find {7} if I was right about all those people.”
+Mr Abel didn’t lose his {8}. He thought for a while, and then he fetched a second chair. He had been a prisoner himself, a long time {9}. The judge didn’t remember him.
+They’ve been reading together ever {10}. In June, they’re both going to sit their first exam.
+- in|for|on|at :: <b>interested in</b>.
+- for|to|on|with :: <b>apply for</b>.
+- harm|harmless|harmful|prank :: <b>do somebody harm</b>: làm hại ai.
+- out|from|because|by :: <b>out of curiosity</b>: vì tò mò.
+- be|being|been|was :: <b>used to</b> + động từ nguyên mẫu.
+- won|made|did|took part :: <b>win a scholarship</b>.
+- out|up|in|off :: <b>find out</b>: tìm ra, biết được.
+- composure|anxiety|reference|vacancy :: <b>lose your composure</b>: mất bình tĩnh.
+- ago|before that|since|for :: Quá khứ tính tới nay: <b>ago</b>.
+- since|after that|until|by then :: <b>ever since</b>: từ đó tới nay.
++ wform The worst interview in the world
+Every year, our town gives a prize for the worst job interview. It is not a very [[=PRESTIGE>prestigious]] prize, but it is popular. This year’s winner is an [[ASPIRE>aspiring]] chef called Lea.
+She had applied to a famous restaurant and had prepared well. [[PUNCTUAL>Punctuality]] is important in a kitchen, so she arrived an hour early. She was terribly [[ANXIETY>anxious]]. To calm down, she went for a walk and came back through the wrong door.
+“Are you one of the new [[INTERNSHIP>interns]]?” asked a woman with a clipboard. Lea nodded. Ten minutes later, she was holding a huge dog, and somebody was filming her. It took her a while to understand that she was in a TV advert for pet food. It was an [[OVERWHELM>overwhelming]] experience, and the dog was hungry.
+Another person would have run away. Lea showed great [[PERSEVERE>perseverance]] and, above all, [[INGENIOUS>ingenuity]]. She took some herbs out of her bag, mixed them into the dog’s dinner and tasted it. The whole team fell silent.
+The restaurant gave the job to somebody else. But the head of the pet food company had watched her [[CURIOSITY>curiously]] from the corner, and he didn’t hesitate. Lea is now head of [[RECRUIT>recruitment]] and recipes there. Her food is completely [[HARM>harmless]], although the dog has put on six kilos.
+- Trước danh từ chef cần tính từ: đuôi <b>-ing</b>.
+- Chủ ngữ của is cần danh từ: đuôi <b>-ity</b>.
+- Sau terribly cần tính từ: đuôi <b>-ious</b>.
+- Chỉ người, số nhiều sau one of the.
+- Trước danh từ experience cần tính từ: đuôi <b>-ing</b>.
+- Sau great cần danh từ: đuôi <b>-ance</b>.
+- Nối với perseverance bằng and nên cần danh từ.
+- Bổ nghĩa cho động từ watched cần trạng từ: đuôi <b>-ly</b>.
+- Sau of cần danh từ: đuôi <b>-ment</b>.
+- Sau is cần tính từ, không gây hại: đuôi <b>-less</b>.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write the report again | A good report is never finished. It’s only handed in!
++ chart chart=jobs
++ set Step 1 | Check your report | ✅ What would you do?
+Your report begins: “The graph shows the percentage of students at Norbury University who had a part-time job.” ___ :: Change the words. It’s copied.|Perfect. Keep it.|Add your own opinion. :: Câu chép đề không được tính.
+Your overview says: “Overall, 44% of the first-years had a job.” ___ :: Take out the figure and name the trend.|Add two more figures.|Move it to the title. :: Overview không có con số.
+You wrote “By 2025, this figure has doubled.” The graph ends in 2025, and you write in the past. Change it to “[[had doubled]]”. :: By + năm: had + V3.
+You wrote “the percentage of first-year students have risen”. Change “have” to “[[has]]”. :: The percentage là số ít.
+You have four body paragraphs, one for every line. ___ :: Put similar lines together in one paragraph.|Good. Add a fifth one.|Delete all of them. :: Gộp thành hai nhóm.
+You wrote “the most highest figure”. Take out the word “[[most]]”. :: highest đã là so sánh nhất.
+You wrote “a fall of the number”. Change “of” to “[[in]]”. :: a fall in.
+You used “rose” five times. Which word is NOT a good replacement? :: flew up|climbed|increased :: flew up không hợp văn phong báo cáo.
+“Maybe the students needed more money.” ___ :: Delete it. The graph doesn’t give reasons.|Add a second reason.|Write it in the overview. :: Task 1 không đoán lý do.
+~Each paragraph should begin with the main pattern. :: Ý chính trước, số liệu sau.
+~Check that every figure matches the graph. :: Soát lại số liệu.
++ write Step 2 | Write the report again | 150 | chart=jobs
+<p>The graph shows the percentage of students at Norbury University who had a part-time job, by year of study, between 1995 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write a better version of your own report. Do not copy the sample answer.</p>
+STEP Introduction | **The line graph illustrates how** … **over a period of** … | 25
+STEP Overview | **Overall,** … **, although** … · **The most striking change was** … | 35
+STEP Body 1 | **Both** … **and** … · **By 2025, this figure had** … · **while** … | 50
+STEP Body 2 | **By contrast,** … **fell from** … **to** … · … **remained** … | 40
+CHECK Every correction from your teacher | No copied sentences | An overview without figures | At least 150 words
+MODEL
+The line graph illustrates how the proportion of students at one university who worked during their studies changed between 1995 and 2025. Four groups are compared, from first-year students to postgraduates.
+Overall, part-time work became increasingly common at the beginning of a degree and much less common at the end of it. The most striking change was among final-year students, who moved from second place to last.
+In 1995, just over a fifth of first-year students had a job. The figure climbed steadily and had reached 44% by 2025, which means that it had doubled. Second-year students started at a higher level, 31%, and were the second largest group from 2005 on, when they equalled the final-years at 38%. At the end, more than half of them were working.
+Final-year students went in the opposite direction. Their figure fell slowly at first, from 40% to 30% in 2015, before dropping to 21%. Postgraduates, on the other hand, remained almost unchanged at around 55%, by far the highest percentage until 2015.
+@dict The smallest graph in the world
+Teacher: Tell me about your [[graph]], please. // Student: It has one line.
+Teacher: And what does the line [[show]]? // Student: How much I studied this week.
+Teacher: It starts at [[zero]]. // Student: Yes. On Monday, I bought a pen.
+Teacher: Then it [[remains]] stable. // Student: I was looking for the pen.
+Teacher: There’s a sharp [[rise]] on Thursday. // Student: That was the night before the test.
+Teacher: It looks quite [[dramatic]]. // Student: My mother was sitting next to me.
+Teacher: And after that, it [[falls]] again. // Student: Very quickly, yes.
+Teacher: Give me an [[overview]] in one sentence. // Student: Overall, I prefer football.
+Teacher: That’s the best overview I’ve ever [[heard]]. // Student: Does that mean I’ve passed?
+Teacher: No. But it was very [[clear]].

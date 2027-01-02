@@ -1,0 +1,481 @@
+=== 1
+--- use
+An [[undergraduate]] is still working on his or her first degree. (GRADUATE) :: <b>undergraduate</b>: sinh viên đại học.
+The ___ spoke so quietly that only the first row woke up. :: lecturer|lecture|scholarship :: <b>lecturer</b>: giảng viên.
+An old friend of my mother’s acts [[as]] my mentor. :: <b>act as a mentor</b>: làm người hướng dẫn.
+Rising tuition ___ are a big problem for poor families. :: fees|bills|prices :: <b>tuition fees</b>: học phí.
+He [[won]] a scholarship and called everybody he knew. (w…) :: <b>win a scholarship</b>: giành học bổng.
+You’re only ___ to apply if you live in this town. :: eligible|aspiring|prestigious :: <b>eligible to do</b>: đủ điều kiện.
+It is one of the most [[prestigious]] awards in music. (PRESTIGE) :: <b>prestigious</b>: danh giá.
+Ancient Greek is no longer [[on]] the syllabus. :: <b>on the syllabus</b>: có trong chương trình.
+She has to ___ her dissertation by Friday at noon. :: submit|persevere|aspire :: <b>submit a dissertation</b>: nộp luận văn.
+Please don’t hand [[in]] your homework with pizza on it. :: <b>hand in</b>: nộp bài.
+Despite all the problems, she ___ and finished the course. :: persevered|fell behind|handed in :: <b>persevere</b>: kiên trì.
+As a child, he [[aspired]] to become a lighthouse keeper. (ASPIRATION) :: <b>aspire to do</b>: khao khát.
+--- gram Past simple, present perfect, past perfect | When? Since when? Before what? · 12 questions | “She has won a medal in 1988.” Oh dear. A date needs the past simple. Look for the little time words!
+R Finished time | **V2 / did** · yesterday, in 2007, two years ago, when … | She **graduated** in 2007.
+R Up to now | **have / has + V3** · since, for, so far, yet, over the last ten years | She **has given** six talks so far.
+R Before another past | **had + V3** · by 1995, by the time, already, until then | By 1995, it **had doubled**.
+My uncle ___ university at the age of sixty. :: started|has started|had been starting :: at the age of sixty: việc đã xong.
+Nobody [[has found]] (find) the missing library book so far. :: so far: hiện tại hoàn thành.
+By the time the bus came, we ___ all our sandwiches. :: had eaten|have eaten|eat :: By the time + quá khứ: <b>had + V3</b>.
+When [[did]] you hand in your essay? (do) :: When hỏi quá khứ: <b>did</b>.
+Over the last five years, fees ___ by a third. :: have risen|rose|had risen :: Over the last five years: tính tới nay.
+Until 2010, the college [[had had]] only one computer. (have) :: Until + mốc quá khứ: had + V3, V3 của have là <b>had</b>.
+It’s the first time I ___ a lecture about cheese. :: have heard|hear|heard :: It’s the first time + hiện tại hoàn thành.
+He was nervous because he [[had never spoken]] (never / speak) in public. :: Trước một lúc trong quá khứ.
+Find the mistake: “She has left school three weeks ago.” :: has left|weeks|school :: ago: <b>left</b>.
+Find the mistake: “He has lived here since ten years.” :: since|lived|here :: Khoảng thời gian: <b>for</b> ten years.
+~Three students have dropped out since September. :: since + mốc thời gian.
+~The lecture had already begun when I arrived. :: had already + V3.
+--- build Build your writing – Foreign students in Ardley (the introduction) | Step 2: sentences · Step 3: two introductions | Three colleges, forty years. First read the title, the axis and the key. Then say it all in your own words!
+C {"kind":"line","title":"Foreign students at three colleges in Ardley, 1985–2025","x":[1985,1995,2005,2015,2025],"series":[["Art College",[200,250,400,700,950]],["Music College",[450,460,440,450,455]],["Engineering College",[300,600,900,850,700]]],"unit":""}
+What does the vertical axis show? :: the number of students|the percentage of students|the age of the students :: Trục đứng là số người, không có %.
+So which word do you need: “the ___ of foreign students”? :: number|percentage|amount :: Đếm được: <b>number</b>.
+The graph [[covers]] a period of forty years. (cover) :: The graph: động từ số ít.
+It compares three colleges in [[terms]] of the number of foreign students. (t…) :: <b>in terms of</b>: về mặt.
+“between 1985 and 2025” is the same as “___”. :: over a period of forty years|at forty years|since forty years :: <b>over a period of</b>.
+Which sentence is only a copy of the title? :: The graph shows foreign students at three colleges in Ardley.|The graph compares how many students came from abroad.|The graph gives information about students from other countries. :: Chép tựa đề.
+“foreign students” = “students who came from [[abroad]]” (a…) :: <b>from abroad</b>: từ nước ngoài.
+Find the mistake: “The graph illustrates how did the numbers change.” :: did|graph|numbers :: shows how + câu thường: how the numbers <b>changed</b>.
+~The graph compares three colleges over forty years. :: compare … over.
+~It shows how many students came from other countries. :: how many + danh từ + động từ.
+--- cloze Step 3 | Put two introductions together · 12 gaps
+The line [[graph]] compares three colleges in Ardley in terms [[of]] how [[many]] students they had from other [[countries]]. The figures are [[given]] for every ten [[years]] between 1985 [[and]] 2025.
+The graph [[illustrates]] how the [[number]] of students from abroad [[changed]] at the Art, Music and Engineering Colleges of Ardley over a [[period]] of forty years. In total, [[three]] lines can be compared.
+--- para Your turn: evening classes in Tilburn (the introduction) | 60
+C {"kind":"line","title":"People in Tilburn who take an evening class, 1985–2025 (%)","x":[1985,1995,2005,2015,2025],"series":[["Languages",[4,7,11,15,16]],["Cooking",[9,8,8,9,9]],["Computer skills",[2,9,17,12,5]]],"unit":"%"}
+T Look at the graph. Write two different introductions, and then two facts: one with “in” and one with “by”.
+S Introduction 1 | **The graph compares** … **in terms of** … | 20
+S Introduction 2 | **The line graph illustrates how** … | 20
+S Two facts | **In 1985,** … · **By 2005,** … **had** … | 20
+K You wrote “percentage” or “proportion”, not “number”
+K Your two introductions have different verbs
+K One verb is in the past perfect
+M The graph compares three kinds of evening class in Tilburn in terms of how popular they were between 1985 and 2025. / The line graph illustrates how the proportion of people who learned languages, cooking or computer skills after work changed over a period of forty years. / In 1985, cooking was the most popular class, with 9%. By 2005, computer skills had risen to 17% and had overtaken both of the others.
+--- rnew The new boy was eighty-four | True / False / Not Given, Note completion · 12 questions · 20 minutes | On the first day of school, a great-grandfather sat down between children of six. He wasn’t a visitor. He had come to learn!
+rub Questions 1–6: TRUE, FALSE or NOT GIVEN. Questions 7–12: complete the notes. Choose ONE WORD ONLY from the passage for each answer.
+post What would you learn if nobody could laugh at you?
+---
+H Questions 1–6
+T Maruge had been to school for a few years as a child. :: FALSE :: Ông <b>chưa từng</b> được tới trường.
+T Parents in Kenya no longer had to pay for primary school after 2003. :: TRUE :: Chính phủ cho học tiểu học <b>miễn phí</b>.
+T Maruge knew his exact date of birth. :: FALSE :: Không có giấy tờ, tuổi chỉ là <b>ước chừng</b>.
+T His teacher was younger than his oldest child. :: NOT GIVEN :: Bài <b>không nói</b> tuổi cô giáo.
+T He had never travelled by plane before he went to New York. :: TRUE :: Đó là <b>lần bay đầu tiên</b> của ông.
+T He left school for good when he moved to a home for old people. :: FALSE :: Chẳng bao lâu sau, ông <b>lại ghi danh</b>.
+H Questions 7–12 · Kimani Maruge
+N Why he wanted to read: he didn’t trust what others told him about the [[Bible|bible]] :: Muốn tự đọc <b>Bible</b>.
+N Who helped him to study: two of his [[grandchildren]] :: Hai <b>grandchildren</b> học cùng trường.
+N 2005: became head [[boy]] of his school :: Được bầu làm head <b>boy</b>.
+N 2005: made a [[speech]] in New York about free education :: Đọc <b>speech</b> ở New York.
+N 2008: lived in a [[camp]] four kilometres from the school :: Sống trong <b>camp</b> cách trường 4 km.
+N 2011: a [[film]] about his life came out :: Một bộ <b>film</b> về ông.
+---
+[A] On 12 January 2004, a new term began at a primary school near the town of Eldoret, in the west of Kenya. Among the six-year-olds who were waiting to have their names written down stood an old man with a walking stick. The teachers thought that he had brought one of his grandchildren. He hadn’t. Kimani Maruge wanted to start school himself. He was eighty-four.
+[B] At least, that was what he believed. {{3 There were no papers to prove his age, and he could only guess that he had been born around 1920.}} {{1 As a child, he had never had the chance to sit in a classroom.}} There was work to do, and there was no money. In the 1950s, he had fought against the British, who ruled Kenya at the time. Later, he had worked on the land, and he had become a father, a grandfather and a great-grandfather, all without being able to write his own name.
+[C] Then something changed. {{2 In 2003, the government announced that from now on, primary school would be free for everybody.}} Most people understood this to mean every child. Maruge had listened more carefully. Everybody was everybody. {{7 He wanted to read the Bible for himself, he explained, because he wasn’t sure that people had always told him the truth about it}}, and he wanted to be able to count his own money.
+[D] His desk was too small, and his hearing was no longer perfect, but he persevered. {{8 Two of his thirty grandchildren went to the same school, and they helped him to prepare for his tests.}} The other pupils soon got used to him. {{9 In 2005, they even had him as their head boy}}, which meant that he looked after the new children. He must have been the only head boy in the world who could tell them what their country had been like before their grandparents were born.
+[E] His story travelled quickly. The people who collect world records put him in their book as the oldest person ever to start primary school. {{5 In September 2005, he got on a plane for the first time in his life and flew to New York.}} World leaders had come together there at the United Nations. {{10 Maruge made a speech about the millions of children who still couldn’t go to school because their families had no money.}} Nobody in the room could say that he didn’t know what he was talking about.
+[F] The hardest test was still to come. At the beginning of 2008, there was terrible violence in the country after an election. {{11 Maruge lost everything he owned and had to move into a camp, four kilometres from his school. He still went to his lessons every day.}} Later that year, he was brought to a home for old people in the capital. That should have been the end of his school days. {{6 But within a short time, he had put his name down at a primary school nearby and was sitting in a classroom again.}}
+[G] Kimani Maruge died in August 2009, before he could take his final exams. {{12 Two years later, a film about him, “The First Grader”, was shown in cinemas around the world.}} In a way, he had already passed. Before him, people in his village used to say that learning is for the young. Nobody can say that any more without thinking of an old man with a stick who put up his hand.
+--- rlex
+term | noun | one part of the school year | học kỳ | a part of the school year | The summer [[term]] starts in April.
+walking stick | phrase | a stick that helps you to walk | gậy chống | it helps you to walk | My grandfather lost his [[walking stick]] and bought an umbrella instead.
+prove | verb | to show that something is true | chứng minh | show that it’s true | Can you [[prove]] that you were at home last night?
+rule | verb | to have power over a country | cai trị | have power over | A young queen [[ruled]] the island for sixty years.
+announce | verb | to tell everybody officially | thông báo | make public | They will [[announce]] the winner at nine.
+hearing | noun | the ability to hear | thính giác | the ability to hear | The dog is old, but his [[hearing]] is excellent.
+look after | phrasal verb | to take care of somebody | chăm sóc | take care of | Who will [[look after]] the fish while we are away?
+violence | noun | actions that hurt people | bạo lực | hurting people | The film is full of [[violence]], so don’t show it to children.
+election | noun | a day when people vote for a leader | cuộc bầu cử | choosing a leader | She won the [[election]] by three votes.
+nearby | adverb | not far away | gần đó | close, not far | We found a small café [[nearby]].
+--- rtrans
+He hadn’t. Kimani Maruge wanted to start school himself. :: Không phải vậy. Chính Kimani Maruge muốn bắt đầu đi học.|Không phải vậy. Kimani Maruge muốn tự mở một ngôi trường.|Ông chưa làm. Kimani Maruge muốn con mình bắt đầu đi học. :: himself: chính ông.
+There were no papers to prove his age. :: Không có giấy tờ nào chứng minh tuổi của ông.|Giấy tờ cho thấy tuổi của ông không đúng.|Ông không muốn đưa giấy tờ chứng minh tuổi ra. :: prove: chứng minh.
+As a child, he had never had the chance to sit in a classroom. :: Hồi nhỏ, ông chưa từng có cơ hội ngồi trong lớp học.|Hồi nhỏ, ông không bao giờ chịu ngồi yên trong lớp học.|Khi có con, ông không còn thời gian tới lớp học nữa. :: have the chance to: có cơ hội.
+All without being able to write his own name. :: Tất cả những điều đó mà không biết viết tên mình.|Tất cả những điều đó vì không ai biết tên ông.|Tất cả đều không thể viết đúng tên của ông. :: without being able to: mà không thể.
+Most people understood this to mean every child. :: Đa số mọi người hiểu điều này là mọi trẻ em.|Hầu hết trẻ em đều hiểu điều này nghĩa là gì.|Đa số mọi người hiểu rằng đứa trẻ nào cũng xấu tính. :: understand this to mean: hiểu điều này là.
+He wasn’t sure that people had always told him the truth about it. :: Ông không chắc người ta luôn nói thật với mình về nó.|Ông không chắc mình đã luôn nói thật với mọi người về nó.|Ông chắc rằng không ai biết sự thật về nó. :: tell somebody the truth: nói thật với ai.
+The other pupils soon got used to him. :: Các học sinh khác sớm quen với ông.|Các học sinh khác trước đây hay lợi dụng ông.|Các học sinh khác sớm chán chuyện của ông. :: get used to: quen với.
+His story travelled quickly. :: Câu chuyện của ông lan đi rất nhanh.|Chuyến đi của ông diễn ra rất nhanh.|Ông kể chuyện đi đường rất nhanh. :: a story travels: câu chuyện lan truyền.
+Nobody in the room could say that he didn’t know what he was talking about. :: Không ai trong phòng có thể nói rằng ông không hiểu điều mình đang nói.|Không ai trong phòng hiểu được ông đang nói về chuyện gì.|Mọi người trong phòng đều nói rằng ông không biết gì cả. :: Hai lần phủ định: ông hiểu rất rõ.
+The hardest test was still to come. :: Thử thách khó nhất vẫn còn ở phía trước.|Bài kiểm tra khó nhất đã qua rồi.|Bài thi khó nhất thì vẫn chưa ai làm được. :: still to come: còn ở phía trước.
+Maruge lost everything he owned. :: Maruge mất hết mọi thứ mình có.|Maruge quên hết những gì mình nợ.|Maruge trả lại mọi thứ cho người chủ. :: own: sở hữu.
+That should have been the end of his school days. :: Đáng lẽ những ngày đi học của ông đã kết thúc ở đó.|Ông nên nghỉ học vào cuối những ngày đó.|Đó phải là ngày cuối cùng trong tuần ở trường ông. :: should have been: đáng lẽ đã là.
+
+=== 2
+--- use
+We have a [[vacancy]] for a cook who can also sing. (VACANT) :: <b>vacancy</b>: vị trí trống.
+The third ___ forgot his own name. :: candidate|vacancy|internship :: <b>candidate</b>: ứng viên.
+She impressed the [[recruiter]] with a very short answer. (RECRUIT) :: <b>recruiter</b>: nhà tuyển dụng.
+He did an ___ at a radio station and made the tea. :: internship|intern|interview :: <b>do an internship</b>: đi thực tập.
+Could you write me a [[reference]], please? (REFER) :: <b>reference</b>: thư giới thiệu.
+Solving problems is a [[transferable]] skill. (TRANSFER) :: <b>transferable</b>: dùng được cho nhiều nghề.
+On this course, you’ll get a lot of ___ experience. :: hands-on|handed-in|second-hand :: <b>hands-on experience</b>: kinh nghiệm thực tế.
+Please be [[punctual]]. The train won’t wait. (PUNCTUALITY) :: <b>punctual</b>: đúng giờ.
+They offered him the job, but he turned it [[down]]. :: <b>turn down</b>: từ chối.
+It took them six months to ___ the vacancy. :: fill|close|cover :: <b>fill a vacancy</b>: tuyển được người.
+She’d love to, but she isn’t [[eligible]] for the grant. (ELIGIBILITY) :: <b>eligible</b>: đủ điều kiện.
+--- gram Dependent prepositions | interested in, apply for, capable of · 12 questions | You dream OF a holiday, you pay FOR it, and then you complain ABOUT the weather. Every word has its own little friend!
+R of | capable **of** · aware **of** · proud **of** · a lack **of** · the advantage **of** | a **lack of** sleep
+R for | responsible **for** · suitable **for** · apply **for** · a demand **for** · a reason **for** | There’s no **reason for** panic.
+R in | interested **in** · involved **in** · succeed **in** · specialise **in** · an increase **in** | She **specialises in** knees.
+R on · from · at | depend **on** · concentrate **on** · an effect **on** · benefit **from** · good **at** | Plants **benefit from** rain.
+Is everybody aware ___ the new rules? :: of|for|in :: aware <b>of</b>.
+She’s responsible [[for]] the night shift. :: responsible <b>for</b>.
+What was the reason ___ the delay? :: for|of|from :: a reason <b>for</b>.
+He succeeded [[in]] fixing the lift without any tools. :: succeed <b>in</b>.
+There has been a slight increase ___ the price of tea. :: in|of|at :: an increase <b>in</b>.
+I can’t concentrate [[on]] my work when you whistle. :: concentrate <b>on</b>.
+The whole town benefits ___ the new bridge. :: from|by|of :: benefit <b>from</b>.
+A lack [[of]] sleep makes people hungry. :: a lack <b>of</b>.
+Find the mistake: “This film is not suitable to children.” :: to|film|suitable :: suitable <b>for</b>.
+Find the mistake: “She’s very good in remembering names.” :: in|very|names :: good <b>at</b> + V-ing.
+~He is capable of sleeping through an earthquake. :: capable of + V-ing.
+~There is a growing demand for evening classes. :: a demand for.
+--- build Build your writing – Foreign students in Ardley (features and groups) | Step 2: sentences · Step 3: two groups | One line climbs, one goes up and down, and one is asleep. Which ones belong together?
+C {"kind":"line","title":"Foreign students at three colleges in Ardley, 1985–2025","x":[1985,1995,2005,2015,2025],"series":[["Art College",[200,250,400,700,950]],["Music College",[450,460,440,450,455]],["Engineering College",[300,600,900,850,700]]],"unit":""}
+Which line hardly moved? The [[Music]] College. :: Luôn quanh 450.
+Which college had the most foreign students in 2025? :: the Art College|the Music College|the Engineering College :: 950 người.
+In which year did the Engineering College reach its highest number? [[2005]] :: 900 người.
+Which fact is a main feature? :: The Art College moved from last to first place.|The Music College had 440 students in 2005.|The Art College had 250 students in 1995. :: Thứ hạng thay đổi.
+Which two belong together? :: the two colleges that changed a lot|the two colleges with long names|the first and the last in the list :: Nhóm theo mức thay đổi.
+Both the Art College ___ the Engineering College had more students at the end than at the beginning. :: and|or|but :: both … <b>and</b>.
+By 2025, the Art College [[had passed|had overtaken]] the Engineering College. (pass) :: By + năm: <b>had + V3</b>.
+Find the mistake: “There was an increase of the number of foreign students.” :: of the number|was|foreign :: an increase <b>in</b> the number.
+~The number of music students hardly changed. :: hardly + động từ.
+~The other two colleges saw much greater changes. :: the other two + số nhiều.
+--- cloze Step 3 | Put the two groups together · 12 gaps
+[[Both]] the Art College and the Engineering College [[saw]] great changes. The Art College had [[only]] 200 foreign students in 1985, but this [[figure]] rose sharply after 1995 and [[reached]] 950 in 2025. At the Engineering College, there was a rapid increase [[in]] the first twenty years, [[from]] 300 to 900, which was [[followed]] by a slow fall.
+By [[contrast]], the Music College hardly changed at [[all]]. It always had [[about]] 450 students from abroad, [[neither]] many more nor many fewer.
+--- para Your turn: evening classes in Tilburn (features and groups) | 70
+C {"kind":"line","title":"People in Tilburn who take an evening class, 1985–2025 (%)","x":[1985,1995,2005,2015,2025],"series":[["Languages",[4,7,11,15,16]],["Cooking",[9,8,8,9,9]],["Computer skills",[2,9,17,12,5]]],"unit":"%"}
+T Put the three lines into two groups. Write the pattern of each group first, and then the most important figures.
+S Group 1: big changes | **Both** … **and** … **saw** … · … **from** … **to** … | 45
+S Group 2: no change | **By contrast,** … **hardly** … | 25
+K Two groups, not three
+K The pattern comes before the figures
+K You used “from … to” and “an increase in” or “a rise in”
+M Both languages and computer skills saw great changes, but not in the same way. The percentage of people in a language class grew steadily, from 4% in 1985 to 16% in 2025. Computer skills shot up from 2% to 17% in only twenty years. After that, there was an equally sharp fall, and the figure ended at 5%. / By contrast, the popularity of cooking hardly changed. In every year, between 8% and 9% of the people took a cooking class.
+--- rnew The university in the living room | True / False / Not Given, Short-answer questions · 12 questions · 20 minutes | A box of chemicals arrives by post, and your professor is on television at breakfast. Welcome to your first lecture!
+rub Questions 1–6: TRUE, FALSE or NOT GIVEN. Questions 7–12: answer the questions. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.
+post Could you study for six years at your kitchen table? What would be the hardest part?
+---
+H Questions 1–6
+T The existing universities supported the plan from the beginning. :: FALSE :: Các trường khác cho đó là chuyện <b>tầm thường</b>.
+T There were more applications than places in the first year. :: TRUE :: <b>42.000</b> đơn cho 25.000 chỗ.
+T All the first students had good school results. :: FALSE :: Hơn 30% <b>không đủ</b> điều kiện vào trường khác.
+T Most of the first students were women. :: NOT GIVEN :: Bài <b>không nói</b> tỉ lệ nam nữ.
+T The first lessons were delayed for some students because of a strike. :: TRUE :: <b>Bưu điện đình công</b> nên bài tới trễ.
+T The chemistry programme of 1985 was popular because it was brilliant. :: FALSE :: Người ta bật tivi sớm để <b>chờ buổi hòa nhạc</b>.
+H Questions 7–12
+N In which month of 1971 did the first students begin? [[January]] :: Tháng <b>January</b>.
+N How many of the first students were in prison? [[22|twenty-two]] :: Có <b>22</b> người.
+N What did students receive for practical work at home? [[experiment kits|kits]] :: Nhận <b>experiment kits</b>.
+N Which piece of clothing were the TV lecturers famous for? [[ties|wide ties|their ties|a tie]] :: Nổi tiếng vì <b>wide ties</b>.
+N What did a mathematician cut down on television? [[a tree|tree|a tall tree|tall tree]] :: Ông đốn <b>a tree</b>.
+N In which year was the last course programme shown? [[2006]] :: Năm <b>2006</b>.
+---
+[A] In the 1960s, going to university in Britain was still something for a small group of young people. If you had left school at fifteen to work in a factory, or if you had three children at home, nobody was going to send you a prospectus. The prime minister of the time, Harold Wilson, had a strange idea: if people couldn’t come to the university, the university should come to them, through the air.
+[B] Hardly anybody was enthusiastic. His own ministers worried about the cost. {{1 The old universities found the whole thing rather vulgar.}} A degree from a television set? You might as well award diplomas for watching football! But Wilson had put the right person in charge. Jennie Lee, the daughter of a Scottish miner, was capable of driving any room full of men to despair. She turned down every compromise. It would be a real university with real exams, she insisted, or it wouldn’t exist at all.
+[C] {{2 By August 1970, around 42,000 people had applied for 25,000 places at the new Open University.}} {{7 In January 1971, the first of them opened their books.}} {{3 More than 30 per cent would not have been eligible for a place anywhere else}}, because they didn’t have the right school certificates. They were teachers, drivers, nurses and housewives. {{8 Twenty-two of them were in prison}}, where there was, at least, plenty of time to read.
+[D] It was a difficult start. {{5 In the same month, the workers of the post office went on strike, and some students had to wait for weeks for their first books.}} When the parcels finally came, they were worth waiting for. {{9 Science students were sent experiment kits, so that they could do the practical work at home.}} All over the country, kitchen tables turned into laboratories, and families learned not to drink from any glass that was standing around.
+[E] The lectures were on television and radio, usually at times when nobody else wanted to be on the air. Thousands of people got up before dawn to learn about the inside of an atom and then went to work. {{10 The lecturers became famous, too, not for their jokes but for their very wide ties.}} Some of them did wonderful things. {{11 In 1978, a mathematician stood beside a tall tree that was being cut down. He had worked out exactly where the top would land, and it crashed to the ground just a few centimetres from his shoes.}}
+[F] The biggest audience of all was an accident. On a Saturday in July 1985, millions of people had switched on their televisions early so as not to miss the start of Live Aid, one of the largest concerts in history. {{6 What they got first was a programme called “Carbonyl Chemistry”.}} Nobody knows how many of them are still able to explain it, but no other lecture of the university was ever watched by so many.
+[G] {{12 The last course programme was broadcast in 2006.}} By then, the Internet had taken over, and nobody had to get up at dawn any more. More than two million people have studied at the Open University since that first winter, which makes it one of the largest in Europe. The idea that many had laughed at has been copied all over the world. Its students are often older than other students, and more tired, but they have something that no timetable can give you. They really want to be there.
+--- rlex
+prospectus | noun | a small book about a school or university | tập giới thiệu trường | a book about a university | The [[prospectus]] shows a lake. There is no lake.
+in charge | phrase | responsible for something | phụ trách | responsible, the boss | Who is [[in charge]] of the music tonight?
+compromise | noun | an agreement in which both sides give up something | sự thỏa hiệp | meeting in the middle | We made a [[compromise]]: his music, but very quietly.
+insist | verb | to say firmly that something must happen | khăng khăng | say it firmly | My aunt [[insists]] on paying for everybody.
+certificate | noun | a paper that says that you have passed an exam | chứng chỉ, bằng | an official paper | The [[certificate]] is hanging in the bathroom.
+on strike | phrase | not working, as a protest | đình công | refusing to work | The bus drivers are [[on strike]], so we walked.
+parcel | noun | something in a box that is sent by post | bưu kiện | a package | There’s a [[parcel]] for you, and it’s moving.
+dawn | noun | the time when the sun comes up | bình minh | very early morning | The fishermen leave at [[dawn]].
+switch on | phrasal verb | to make a machine start working | bật lên | turn on | Could you [[switch on]] the light, please?
+audience | noun | all the people who watch or listen to something | khán giả | the people who watch | The [[audience]] laughed in the wrong places.
+--- rtrans
+Going to university in Britain was still something for a small group of young people. :: Ở Anh, học đại học khi đó vẫn là chuyện của một nhóm nhỏ người trẻ.|Ở Anh, các nhóm nhỏ người trẻ khi đó vẫn đang trên đường tới trường đại học.|Ở Anh, người trẻ khi đó vẫn thích học đại học theo nhóm nhỏ. :: something for: chuyện dành cho.
+Nobody was going to send you a prospectus. :: Sẽ chẳng ai gửi cho bạn tập giới thiệu trường.|Không ai muốn đọc tập giới thiệu trường của bạn.|Người ta sắp gửi cho bạn một tập giới thiệu trường. :: be going to: sắp, sẽ.
+Hardly anybody was enthusiastic. :: Hầu như không ai hào hứng.|Hầu như ai cũng hào hứng.|Người làm việc chăm chỉ thì hào hứng. :: hardly anybody: hầu như không ai.
+You might as well award diplomas for watching football! :: Vậy thì thà phát bằng cho việc xem bóng đá còn hơn!|Bạn cũng có thể vừa nhận bằng vừa xem bóng đá!|Bạn có thể nhận giải thưởng bóng đá nhờ có bằng! :: might as well: thà … còn hơn, nói mỉa.
+She turned down every compromise. :: Bà từ chối mọi sự thỏa hiệp.|Bà chấp nhận mọi sự thỏa hiệp.|Bà vặn nhỏ mọi lời hứa hẹn. :: turn down: từ chối.
+It would be a real university with real exams, she insisted, or it wouldn’t exist at all. :: Bà khăng khăng: hoặc là một đại học thật với kỳ thi thật, hoặc là không có gì cả.|Bà khăng khăng rằng một đại học thật thì không cần có kỳ thi.|Bà không tin rằng trường đại học này có kỳ thi thật. :: … or it wouldn’t exist: nếu không thì thôi.
+When the parcels finally came, they were worth waiting for. :: Khi bưu kiện cuối cùng cũng tới, thật đáng công chờ đợi.|Khi bưu kiện cuối cùng tới, mọi người hết muốn chờ.|Bưu kiện cuối cùng có giá trị hơn mọi cái trước. :: be worth V-ing: đáng để.
+All over the country, kitchen tables turned into laboratories. :: Khắp cả nước, bàn bếp biến thành phòng thí nghiệm.|Khắp cả nước, phòng thí nghiệm được trang bị bàn bếp.|Khắp cả nước, người ta đem bàn bếp tới phòng thí nghiệm. :: turn into: biến thành.
+Usually at times when nobody else wanted to be on the air. :: Thường vào những giờ không ai khác muốn phát sóng.|Thường vào lúc không ai muốn ra ngoài hít thở không khí.|Thường vào lúc không ai khác được lên máy bay. :: on the air: lên sóng.
+The biggest audience of all was an accident. :: Lượng khán giả đông nhất lại là do tình cờ.|Khán giả đông nhất đã gặp một tai nạn.|Vụ tai nạn lớn nhất có rất nhiều khán giả. :: be an accident: tình cờ mà có.
+By then, the Internet had taken over. :: Tới lúc đó, Internet đã thay thế rồi.|Từ lúc đó, Internet mới bắt đầu xuất hiện.|Lúc đó, Internet đã bị người ta bỏ rơi. :: take over: tiếp quản, thay thế.
+The idea that many had laughed at has been copied all over the world. :: Ý tưởng từng bị nhiều người cười nhạo đã được học theo khắp thế giới.|Cả thế giới đã cười ý tưởng mà nhiều người chép lại.|Ý tưởng làm nhiều người vui cười đã lan khắp thế giới. :: laugh at: cười nhạo.
+
+=== 3
+--- use
+They played a [[prank]] on the head teacher and hid his bicycle in a tree. (p…) :: <b>play a prank on</b>: chơi khăm.
+Don’t worry, the dog is completely ___. :: harmless|harmful|anonymous :: <b>harmless</b>: vô hại.
+She opened the box out of [[curiosity]]. (CURIOUS) :: <b>out of curiosity</b>: vì tò mò.
+What an ___ idea! Why did nobody think of it before? :: ingenious|ineligible|anxious :: <b>ingenious</b>: tài tình.
+The fox [[outwitted]] the hunters again. (OUTWIT) :: <b>outwit</b>: thắng bằng mưu.
+He came to the party ___ as a fridge. :: disguised|dismantled|rehearsed :: <b>disguised as</b>: cải trang thành.
+The workers had to [[dismantle]] the stage after the concert. (take apart) (d…) :: <b>dismantle</b>: tháo rời.
+The police got an ___ phone call at midnight. :: anonymous|ingenious|overnight of :: <b>anonymous</b>: ẩn danh.
+He lied to everybody and got [[away]] with it. :: <b>get away with</b>: không bị phạt.
+The [[undergraduates]] painted a line across the bridge. (GRADUATE) :: <b>undergraduates</b>: sinh viên đại học.
+It took a year, but the student club ___ and finished the boat. :: persevered|aspired|outwitted :: <b>persevere</b>: kiên trì.
+--- gram Used to, would, be used to | then, now, normal · 12 questions | I used to hate coffee. Now I’m used to drinking five cups a day. My doctor isn’t used to it yet!
+R used to + V | past habit or state, not true now · **didn’t use to** · **Did** you **use to** … ? | There **used to be** a zoo here.
+R would + V | repeated action in the past, **not** a state | On Sundays, we **would bake** bread.
+R be used to + V-ing | normal for me | She **is used to working** at night.
+R get used to + V-ing | becoming normal | You’ll soon **get used to the noise**.
+I ___ be afraid of the dark. :: used to|would|am used to :: Trạng thái trong quá khứ: <b>used to</b>.
+After dinner, my aunt [[would|used to]] tell us stories about pirates. (w…) :: Hành động lặp lại: <b>would</b>.
+Nurses are used to ___ at night. :: working|work|worked :: be used to + <b>V-ing</b>.
+Did you [[use]] to walk to school? :: Sau did: <b>use to</b>.
+It took him a month to ___ used to his new glasses. :: get|be getting|make :: <b>get</b> used to.
+We [[didn’t|did not]] use to have a television. (not) :: Phủ định: <b>didn’t</b> use to.
+Which one is about now? :: I’m used to eating late.|I used to eat late.|I would eat late. :: <b>be used to</b>: hiện đã quen.
+I’ll never get used to [[getting]] up at four. (get) :: get used to + <b>V-ing</b>.
+Find the mistake: “There would be a forest behind our house.” :: would be|behind|our :: Trạng thái: <b>used to be</b>.
+Find the mistake: “I’m not used to drive such a big car.” :: drive|such|car :: be used to + <b>driving</b>.
+~My grandfather used to be a famous wrestler. :: used to + V.
+~You will soon get used to the cold water. :: get used to + danh từ.
+--- build Build your writing – Foreign students in Ardley (the body) | Step 2: sentences · Step 3: two body paragraphs | “It went up” is a sentence without muscles. By how much? By when? Compared with what?
+C {"kind":"line","title":"Foreign students at three colleges in Ardley, 1985–2025","x":[1985,1995,2005,2015,2025],"series":[["Art College",[200,250,400,700,950]],["Music College",[450,460,440,450,455]],["Engineering College",[300,600,900,850,700]]],"unit":""}
+The Engineering College had by [[far]] the highest number in 2005. :: <b>by far</b> + so sánh nhất: 900 so với 440.
+Between 1985 and 2005, its number ___, from 300 to 900. :: tripled|doubled|halved :: Gấp ba: <b>tripled</b>.
+In 1985, the Engineering College had the ___ highest number of foreign students. :: second|first|third :: 450, <b>300</b>, 200.
+In 2005, it had [[twice]] as many foreign students as the Music College. (2 ×) :: Khoảng gấp đôi: 900 và 440.
+The number rose to 900 before ___ to 700. :: falling|fall|fell :: before + <b>V-ing</b>.
+The Art College started slowly, but [[from]] then on, its number shot up. :: <b>from then on</b>: từ đó trở đi.
+In 2025, the Art College had 950 foreign students, by far the ___ number of all. :: highest|most high|higher :: So sánh nhất.
+Find the mistake: “The Art College had the most lowest number in 1985.” :: most lowest|number|had :: <b>the lowest</b>.
+~The Art College saw the greatest increase of all. :: see an increase.
+~The number tripled before falling slightly. :: before + V-ing.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+The Art College saw [[by]] far the greatest change. In 1985, it had the [[lowest]] number of foreign students, only 200. The figure [[doubled]] in the first twenty years, and [[from]] then on, it shot up [[until]] it reached 950. The Engineering College started with 300 and had [[three]] times as [[many]] in 2005, [[when]] it was in first place. After that, the number [[fell]] to 700.
+The Music College, on the other [[hand]], had the highest number at the [[beginning]] and the lowest at the end, [[although]] its own figure had hardly changed.
+--- para Your turn: evening classes in Tilburn (the body) | 90
+C {"kind":"line","title":"People in Tilburn who take an evening class, 1985–2025 (%)","x":[1985,1995,2005,2015,2025],"series":[["Languages",[4,7,11,15,16]],["Cooking",[9,8,8,9,9]],["Computer skills",[2,9,17,12,5]]],"unit":"%"}
+T Write the two body paragraphs for this graph. Use exact figures, two strong superlatives and “before” or “after” + V-ing.
+S Body 1: big changes | **By far the greatest change** … · **, when it** … · **before** … **-ing** | 60
+S Body 2: no change | **By contrast,** … **had been the most popular** … | 30
+K Two superlatives (by far the highest, the second highest …)
+K One sentence has “when”, “before” or “after”
+K All your figures are correct
+M By far the greatest change was in computer skills. Only 2% of the people took such a course in 1985, but this figure rose quickly and reached 17% in 2005, when computer skills were the most popular class of all. It then fell to 5%. Languages grew more slowly, from 4% to 11% in the first twenty years, before reaching 16% in 2025, by far the highest percentage in that year. / By contrast, cooking, which had been the most popular class at the beginning, hardly changed. After falling slightly to 8%, it returned to 9% and ended in second place.
+--- lex
+take apart | phrasal verb | to separate something into its pieces | tháo ra | dismantle | He can [[take apart]] a clock in two minutes.
+poster | noun | a large printed notice on a wall | áp phích | a big notice | There was a [[poster]] of a smiling potato on the wall.
+toaster | noun | a machine that makes bread brown | máy nướng bánh mì | it makes toast | Our [[toaster]] has two speeds: cold and black.
+hairdryer | noun | a machine that dries your hair | máy sấy tóc | it dries your hair | The [[hairdryer]] makes more noise than wind.
+choir | noun | a group of people who sing together | dàn hợp xướng | a group of singers | She sings in a [[choir]] on Mondays.
+term | noun | one part of the school year | học kỳ | a part of the school year | The course lasts one [[term]].
+oil | noun | a thick liquid that makes machines run well | dầu | machines need it | There’s [[oil]] on your nose.
+sandals | noun | light, open shoes for summer | dép xăng-đan | open summer shoes | He wears [[sandals]] even in the snow.
+engineer | noun | a person who designs or repairs machines | kỹ sư | a machine expert | The [[engineer]] looked at the bridge and went pale.
+frighten | verb | to make somebody afraid | làm sợ | scare | Nothing can [[frighten]] my grandmother.
+--- lmiss
+Gap 1 – “how to repair small ___” :: a plural noun|a verb|a number :: Sau small: danh từ số nhiều.
+Gap 2 – the old poster has the wrong day. Which words will help you? :: “It used to be on …”|“I love …”|“My name is …” :: used to be: ngày cũ, không viết.
+Gap 3 – “6.30 to ___”. “A quarter to nine” is ___. :: 8.45|9.15|9.45 :: 9 giờ kém 15.
+Gap 4 – “A term is twelve weeks, but …” What comes next? :: the real answer|the same number|the price :: Sau but là thông tin đúng.
+Gap 5 – you need the price for ___. :: a student|a pensioner|a child :: Người gọi là sinh viên.
+Gap 6 – “in the old ___ behind the college” :: a place|a person|a day :: Sau old, sau in the: nơi chốn.
+Gap 8 – “strong ___” goes with “wear”. :: shoes|tea|arms :: wear + đồ mặc, mang.
+Gap 10 – “used to work as a ___” :: a job|a city|a year :: work as a + nghề.
+--- lseg
+1 :: What does the caller think that the course is about? :: food|music|art :: Is it about cooking?
+3 :: What’s wrong with the caller’s toaster? :: It throws out the bread.|It has no plug.|It is too slow. :: My toaster has been throwing bread at me.
+4 :: Why did the day change? :: Another group needed the building.|The teacher is busy on Tuesdays now.|There were far too few students on Tuesdays. :: the choir needed the building.
+8 :: How long is the course compared with a term? :: a little shorter|a little longer|just as long :: A term is twelve weeks, but this course only takes ten.
+10-12 :: Why does the caller pay less? :: because he’s a student|because he has no job or toaster|because he’s ten weeks late :: I’m an undergraduate at the university.
+14 :: Why don’t they use a classroom any more? :: They made the carpet dirty.|It was too cold in winter.|It was too far from the main gate. :: there was oil on the carpet for a year.
+16 :: What was too big last year? :: a washing machine|a suitcase|a radio :: somebody came with a washing machine.
+22 :: What does the teacher say about toasters? :: They can’t scare him.|They can’t fly.|They’re too loud. :: a toaster can’t frighten you.
+--- ldic
+Nam :: I’ve seen a [[poster]] for a course called “Take it apart!”
+Clerk :: You learn how small machines work, and how to [[repair]] them.
+Clerk :: It used to be on Tuesdays, but the [[choir]] needed the building.
+Clerk :: You’d start at half past six and finish at a [[quarter]] to nine, with a short break for tea.
+Clerk :: Just bring your student [[card]] on the first evening.
+Clerk :: Just [[follow]] the noise.
+Clerk :: But please, nothing bigger than a [[suitcase]].
+Clerk :: You need [[strong]] shoes.
+
+=== 4
+--- use
+His exam [[anxiety]] disappeared after the first question. (ANXIOUS) :: <b>exam anxiety</b>: nỗi lo thi cử.
+The noise in the hall was ___, so we covered our ears. :: overwhelming|composed|sceptical :: <b>overwhelming</b>: choáng ngợp.
+Concentrate, please! There’s a holiday at [[stake]]. (s…) :: <b>at stake</b>: đang bị đe dọa, được mất.
+Heavy rain ___ the work on the roof. :: hindered|rehearsed|resat :: <b>hinder</b>: cản trở.
+The pilot kept her [[composure]] and landed on the lake. (COMPOSED) :: <b>keep your composure</b>: giữ bình tĩnh.
+The actors ___ the scene forty times. :: rehearsed|resat|handed in :: <b>rehearse</b>: tập dượt.
+He failed by one point, so he has to [[resit]] the exam. (take again) (r…) :: <b>resit</b>: thi lại.
+I’m ___ about diets that promise miracles. :: sceptical|eligible|punctual :: <b>sceptical about</b>: hoài nghi.
+Let’s get down [[to]] work. We’ve only got an hour. :: <b>get down to</b>: bắt tay vào.
+The last chapter of the [[syllabus]] was about snails. (s…) :: <b>syllabus</b>: đề cương môn học.
+She’s always ___. You can set your watch by her. :: punctual|vacant|anonymous :: <b>punctual</b>: đúng giờ.
+--- gram Two ways to say one thing | rose sharply = a sharp rise · 12 questions | “It rose sharply.” “There was a sharp rise.” Same story, different clothes. And different clothes make your report look good!
+R Verb + adverb | rose **sharply** · fell **slightly** · grew **steadily** · changed **dramatically** | Fees **rose sharply**.
+R Adjective + noun | a **sharp rise in** · a **slight fall in** · **steady growth in** · a **dramatic change in** | There was **a sharp rise in** fees.
+R How much? | rose **by** 10% = a rise **of** 10% | It fell **by half**. A fall **of 50%**.
+R No change | remained **stable / unchanged** · stood **at** · levelled **off** | It **remained stable** at 40%.
+The price of bread rose ___. :: sharply|sharp|sharpness :: Bổ nghĩa cho động từ: trạng từ.
+There was a [[slight]] fall in June. (SLIGHTLY) :: Trước danh từ: tính từ.
+There was a steady growth ___ the number of visitors. :: in|of|by :: growth <b>in</b>.
+It fell [[by]] ten per cent, from 50 to 45. :: fall <b>by</b> + lượng giảm.
+There was a rise ___ three degrees. :: of|by|in :: a rise <b>of</b> + lượng tăng.
+The figure changed [[dramatically]]. (DRAMATIC) :: Bổ nghĩa cho changed: trạng từ.
+The number remained ___ at around 300. :: stable|stably|stability :: remain + <b>tính từ</b>.
+After 2015, the figure [[levelled|leveled]] off. (stopped changing) (LEVEL) :: <b>level off</b>: chững lại.
+Find the mistake: “There was a dramatically fall in prices.” :: dramatically|was|prices :: a <b>dramatic</b> fall.
+Find the mistake: “The figure stood by 30% in 2010.” :: by|figure|stood :: stand <b>at</b>.
+~There was a sharp rise in the price of tea. :: Tính từ + danh từ + in.
+~The temperature fell slightly during the night. :: Động từ + trạng từ.
+--- build Build your writing – Foreign students in Ardley (the overview) | Step 2: sentences · Step 3: overview and tense check | Close your eyes for a second. What do you still see? That’s your overview!
+C {"kind":"line","title":"Foreign students at three colleges in Ardley, 1985–2025","x":[1985,1995,2005,2015,2025],"series":[["Art College",[200,250,400,700,950]],["Music College",[450,460,440,450,455]],["Engineering College",[300,600,900,850,700]]],"unit":""}
+Add all three colleges together. The total number of foreign students ___. :: more than doubled|hardly changed|fell by half :: 950 rồi thành 2.105.
+Which college is the exception? The [[Music]] College. :: Hai trường kia thay đổi nhiều.
+Which sentence is an overview? :: Overall, the town attracted more and more students from abroad.|The Art College had 400 foreign students in 2005.|The graph has three lines and two axes. :: Xu hướng chung, không có số.
+The most [[striking]] change was at the Art College. (STRIKE) :: <b>striking</b>: nổi bật.
+It had been last in 1985, but it ___ first in 2025. :: was|has been|had been :: In 2025: quá khứ đơn.
+By 1995, the Engineering College [[had doubled]] its number of foreign students. (double) :: By + năm: <b>had + V3</b>.
+Overall, the number of foreign students rose at two colleges, ___ it remained stable at the third. :: while|during|because of :: while + câu: trong khi.
+Find the mistake: “By 2005, the number has reached 900.” :: has reached|By|number :: By + năm trong quá khứ: <b>had reached</b>.
+~There was a dramatic increase at the Art College. :: Tính từ + danh từ.
+~The Music College was the only exception. :: the only exception.
+--- cloze Step 3 | Put the overview and the last paragraph together · 12 gaps
+[[Overall]], the three colleges attracted more and [[more]] students from abroad, [[although]] the growth was not the [[same]] everywhere. The most [[striking]] change was at the Art College, which [[moved]] from last place to [[first]].
+The Engineering College had reached [[its]] highest number [[by]] 2005. After that, there was a gradual [[fall]]. The Music College was the only [[exception]], as its figure remained [[stable]] over the whole period.
+--- para Your turn: evening classes in Tilburn (the overview) | 65
+C {"kind":"line","title":"People in Tilburn who take an evening class, 1985–2025 (%)","x":[1985,1995,2005,2015,2025],"series":[["Languages",[4,7,11,15,16]],["Cooking",[9,8,8,9,9]],["Computer skills",[2,9,17,12,5]]],"unit":"%"}
+T Write the overview for this graph (two or three sentences, no figures). Then write one sentence with a verb + adverb, and one with an adjective + noun.
+S Overview | **Overall,** … **, although** … · **The most striking** … | 40
+S Two ways to say it | … **rose steadily** · **There was a sharp** … **in** … | 25
+K No figures in the overview
+K You named the trend and the exception
+K “rose steadily” and “a steady rise”: both forms are in your text
+M Overall, evening classes became more popular in Tilburn, although this was not true for all of them. The most striking development was in computer skills, which went from last place to first and back again, while cooking hardly changed. / The percentage of people in language classes rose steadily over the whole period. In computer skills, there was a sharp rise until 2005, which was followed by an equally sharp fall.
+--- lex
+fault | noun | if it’s your fault, you caused the problem | lỗi | responsibility for a mistake | It’s not my [[fault]] that the cake is flat.
+fill in | phrasal verb | to write the missing information | điền vào | complete a form | Please [[fill in]] both sides of the form.
+economics | noun | the study of money and trade | kinh tế học | the study of money | She teaches [[economics]] and is always broke.
+locked | adjective | closed with a key, so that nobody can get in or out | bị khóa, bị nhốt | not open | The gate was [[locked]], so we climbed over it.
+press | verb | to push something with your finger | bấm, nhấn | push | Don’t [[press]] the red button!
+recite | verb | to say something aloud from memory | đọc thuộc lòng | say by heart | He can [[recite]] the whole menu.
+formula | noun | a group of letters and numbers that shows a rule | công thức | a rule in maths | There’s a [[formula]] for everything except love.
+witness | noun | a person who signs or confirms something official | người làm chứng | somebody who saw it | The [[witness]] at our wedding lost the rings.
+calculator | noun | a small machine for doing maths | máy tính bỏ túi | it does your sums | My [[calculator]] says that we’re poor.
+explain | verb | to make something clear | giải thích | make clear | Can you [[explain]] this joke to me?
+--- lmiss
+Gap 2 – a student number. What can it have? :: letters and numbers|only words|a question mark :: Có cả chữ và số.
+Gap 3 – the clerk says two subjects. Which one do you need? :: the one that he missed|the one that he passed|both of them :: Môn bị lỡ.
+Gap 4 – “wasn’t it?” “No, …” What do you do? :: wait for the correction|write the first month|leave the gap empty :: Người nói sửa lại sau No.
+Gap 5 – “locked in a ___” needs ___. :: a small place|a colour|a feeling :: in a + nơi kín.
+Gap 6 – “He said twenty minutes. In the end, …” The answer is ___. :: the second time|twenty minutes|both :: In the end: rốt cuộc.
+Gap 8 – “they’re painting the hall”. So the exam is ___. :: in another place|in the hall|at night :: Hội trường không dùng được.
+Gap 9 – “a calculator and one ___” :: a singular noun|a plural noun|an adverb :: one + danh từ số ít.
+Gap 10 – “a letter from the ___” :: a person|a place|a date :: letter from: thư của người nào đó.
+--- lseg
+1-2 :: What does the clerk think when he says that it wasn’t his fault? :: She has heard that many times.|She believes every word of his story.|She is shocked by his story. :: It never is.
+6-7 :: Which exam did he pass? :: economics|statistics|both of them :: I passed economics in May.
+11 :: Why had he got up so early? :: He wanted to arrive on time.|He wanted to study a little more.|He couldn’t sleep because of the noise. :: because I wanted to be punctual for once.
+13 :: What did he do in the lift? :: He said his formulas aloud.|He slept until the door opened.|He taught the dog a trick. :: I recited all my formulas to an old lady with a dog.
+14-15 :: Why can’t he come on the fourteenth? :: He’ll be at a wedding.|He has another exam that day.|He’ll be on holiday in Wales. :: I’m a witness at a wedding that day.
+18 :: Why does the clerk mention the ground floor? :: because he won’t need a lift|because it’s warmer|because it’s being painted :: so you won’t need a lift.
+20-21 :: Why can he bring a dictionary? :: English isn’t his first language.|He’s a bad speller.|Everybody can. :: My first language is Welsh.
+24-25 :: What do we learn about the engineer? :: He and Daniel have become friends.|He works at the exam office.|He broke the lift. :: He’s going to be at the wedding, too.
+--- ldic
+Daniel :: It really wasn’t my [[fault]].
+Clerk :: Let’s [[fill]] in the form together.
+Daniel :: No, I was [[locked]] in a lift.
+Daniel :: I pressed the [[button]], it went up two floors, and then everything stopped.
+Daniel :: I [[recited]] all my formulas to an old lady with a dog.
+Daniel :: I’m a [[witness]] at a wedding that day.
+Clerk :: That’s the last one [[before]] summer.
+Clerk :: I’ll need a letter that [[explains]] what happened.
+
+=== 5
+--- gram The report grammar of Unit 25 | Tenses, prepositions, superlatives, two ways to say it · 14 questions | Fourteen questions. By the time you finish, you will have earned a biscuit!
+R In, by, since | **In 2005**, it **was** · **By 2005**, it **had been** · **Since 2005**, it **has been** | **By 2015**, it **had overtaken** the others.
+R Prepositions | an increase **in** · a rise **of** 5% · rose **by** 5% · stood **at** 5% | a fall **in** sales **of** 5%
+R Superlatives | **by far the** highest · **the second** highest · **one of the** lowest + plural | **by far the lowest** figure
+R Then and now | **used to** + V · **would** + V · **be used to** + V-ing | Students **used to spend** more time in the library.
+In 1995, the figure ___ at 40%. :: stood|has stood|had stood :: In 1995: quá khứ đơn.
+By 2010, this number [[had fallen]] to twelve. (fall) :: By + năm: <b>had + V3</b>.
+Since 2010, six new courses ___. :: have been added|were added|had been added :: Since: tính tới nay, bị động.
+There was a fall [[in]] the number of candidates. :: a fall <b>in</b>.
+The number rose ___ 200, from 300 to 500. :: by|of|at :: rise <b>by</b> + lượng tăng.
+It was by far [[the]] most popular course. :: by far <b>the</b> + so sánh nhất.
+Chemistry was the second ___ popular subject. :: most|more|much :: the second <b>most</b> popular.
+It was one of the smallest [[colleges]] in the country. (college) :: one of the + số nhiều.
+Students ___ write everything by hand. Now they type. :: used to|are used to|get used to :: Thói quen cũ.
+They’re used to [[studying]] online. (study) :: be used to + <b>V-ing</b>.
+Find the mistake: “The figure has doubled by 2005.” :: has doubled|by|figure :: <b>had doubled</b>.
+Find the mistake: “There was a steadily growth in fees.” :: steadily|There|fees :: Trước danh từ: <b>steady</b>.
+~The figure rose slightly before falling to 20%. :: before + V-ing.
+~It had been the most popular course until 2005. :: had been … until.
+--- build Build your writing – Paper or screen? | Step 2: sentences · Step 3: a very short report | Here is a small graph with two lines. Somewhere in the middle, they meet. That’s where the story is!
+C {"kind":"line","title":"Books borrowed per student at Norbury University library, 2005–2025","x":[2005,2010,2015,2020,2025],"series":[["Paper books",[24,22,15,8,5]],["E-books",[0,1,6,14,19]]],"unit":""}
+The graph compares paper books and e-books in terms of how many each student [[borrowed]]. (borrow) :: Quá khứ: <b>borrowed</b>.
+What is the overview? :: E-books replaced paper books.|Each student borrowed 24 books in 2005.|Paper is made of wood. :: Ý chính, không có số.
+Between 2015 and 2020, the two lines [[crossed]]. (cross) :: 2015: 15 và 6; 2020: 8 và 14.
+In 2005, students borrowed no e-books ___. :: at all|by far|so far :: no … <b>at all</b>: hoàn toàn không.
+By 2020, e-books [[had overtaken]] paper books. (overtake) :: By + năm: <b>had + V3</b>.
+The number of paper books fell ___ 24 to only 5. :: from|by|of :: fall <b>from</b> … to.
+There was a [[steady]] fall in the number of paper books. (STEADILY) :: Trước danh từ: tính từ.
+The total was 24 in 2005 and 24 in 2025. So students borrowed ___ books as before. :: just as many|far more|far fewer :: 5 + 19 = 24: nhiều bằng trước.
+~E-books had become more popular than paper books by 2020. :: By + năm: had + V3.
+~The total number of books was the same at the end. :: the same.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The graph [[compares]] paper books and e-books in terms of how many of them each student borrowed [[between]] 2005 and 2025.
+[[Overall]], students moved from paper [[to]] the screen, but they did not borrow [[fewer]] books. In 2005, every student borrowed 24 paper books and no e-books at [[all]]. This number [[fell]] steadily and stood [[at]] only five in 2025. By contrast, there [[was]] a sharp rise [[in]] the number of e-books after 2010. By 2020, they [[had]] overtaken paper books, and in 2025, each student borrowed 19 of [[them]].
+--- rnew The longest exam in the world | Note completion, Short-answer questions · 12 questions · 20 minutes | Three days and two nights in a tiny room, with your own food and one brush. And you think that your exam is hard?
+rub Questions 1–7: complete the notes. Choose ONE WORD ONLY from the passage for each answer. Questions 8–12: answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer.
+post Is it fair if one exam decides about your whole life?
+---
+H Questions 1–7 · The examinations of the Chinese emperors
+N Who could take part: in theory, almost any [[man]] with enough learning :: Về lý thuyết, gần như mọi đàn ông có học: <b>man</b>.
+N In each cell: two [[boards]], which served as a desk, a bench and a bed :: Hai tấm ván: <b>boards</b>.
+N What candidates brought: ink, brushes, a pot, a blanket and [[food]] :: Tự mang <b>food</b>.
+N What they were given: official [[paper]] with a seal :: Được phát <b>paper</b> có đóng dấu.
+N At the gate: [[guards]] searched their clothes and bags :: <b>Guards</b> lục soát.
+N Some hid texts on their [[underwear]]. :: Chép bài lên <b>underwear</b>.
+N One famous [[handkerchief]] has ten thousand tiny characters on it. :: Chiếc <b>handkerchief</b> có mười nghìn chữ.
+H Questions 8–12
+N What was covered, so that nobody knew who had written the answers? [[the name|name|names|their names|the names]] :: Che <b>the name</b> của thí sinh.
+N Who wrote every paper again in their own handwriting? [[clerks|official clerks]] :: Các <b>clerks</b> chép lại.
+N In the provinces, how many candidates out of a hundred passed? [[one|about one|only one]] :: Trăm người đậu khoảng <b>one</b>.
+N Which European country used the idea for its own officials from 1855? [[Britain|Great Britain]] :: Nước <b>Britain</b>.
+N In which year were the examinations ended? [[1905]] :: Chấm dứt năm <b>1905</b>.
+---
+[A] Most people remember their hardest exam for the rest of their lives. It may have lasted two hours, or perhaps three. Now imagine that it takes three days and two nights, and that you are not allowed to leave the room, not even to sleep. For centuries, this was how young men in China tried to become officials of the emperor. There was a great deal at stake. If they passed, their whole family would be respected. If they failed, they could try again three years later, and again, and again.
+[B] The idea was surprisingly modern. In many countries, important jobs simply went to the sons of important fathers. {{1 In China, almost any man who had studied enough was eligible, at least in theory.}} In practice, of course, you needed money for teachers and for years without work. Women were not admitted at all. Still, there are stories of whole villages that put their coins together so that one clever boy could study.
+[C] The largest examination centre, in Nanjing, had more than twenty thousand cells. They stood in long rows, like boxes in a post office. {{2 Each of them contained two boards. In the daytime, one was the desk and the other was the bench. At night, you pushed them together, and you had a bed, if you were not very tall.}} {{3 Candidates brought everything else themselves: brushes, ink, a pot, a blanket and enough food for three days.}} {{4 Only the paper was provided, and it carried an official seal.}} When the gates had been locked, nobody went in or out.
+[D] Naturally, some people tried to get away with a little help. {{5 At the entrance, guards searched every bag and every coat}}, and some were said to cut open the bread. Even so, ingenious ways were found. {{6 Students wrote whole books in tiny characters on their underwear.}} {{7 In a museum in the United States, you can see a handkerchief with ten thousand characters on it.}} You have to admire the person who made it. In the time that it took, he could probably have learned the text by heart.
+[E] The examiners weren’t stupid, either. What if one of them recognised the writing of his own nephew? {{8 For that reason, the name on every paper was covered.}} And that wasn’t enough for them. {{9 Clerks copied every single text by hand, so that the examiner never saw the original.}} Universities today are proud of their anonymous marking, but the officials of the emperor had been doing it for hundreds of years. All the same, the chances were terrible. {{10 In the provinces, about one candidate in a hundred passed.}} Many kept trying until their hair was grey.
+[F] The system had its critics. Everybody studied the same old books and wrote the same kind of essay, and there was no place for new ideas. But travellers from Europe were impressed. {{11 In 1855, Britain began to choose its own officials by examination}}, and before long, other countries did the same. {{12 In China itself, the examinations were ended in 1905, after about thirteen hundred years.}} So the next time you sit at a small desk and your mind goes blank, think of the men in the cells. They would have given a lot for your chair, your window and your lunch break.
+--- rlex
+official | noun | a person who works for a government | quan chức | somebody in the government | The [[official]] stamped my passport twice.
+emperor | noun | a man who rules over many countries or a very large one | hoàng đế | a kind of king | The [[emperor]] had a room only for his hats.
+theory | noun | “in theory” means that something should be true | lý thuyết | not in real life | In [[theory]], the train arrives at six.
+admit | verb | to allow somebody to enter or join | nhận vào, cho vào | let somebody in | Children under ten are not [[admitted]].
+cell | noun | a very small room | phòng nhỏ, xà lim | a tiny room | The monk’s [[cell]] had one window.
+blanket | noun | a thick cover for your bed | cái chăn | it keeps you warm at night | The dog has stolen my [[blanket]].
+seal | noun | an official mark on a document | con dấu | an official stamp | The letter had a red [[seal]].
+search | verb | to look carefully through something | lục soát, tìm kiếm | look through | They [[searched]] my bag and found a sandwich.
+character | noun | a letter or sign in writing | chữ, ký tự | a written sign | The name has only two [[characters]].
+critic | noun | a person who says what is wrong with something | người chỉ trích | somebody who doesn’t like it | The plan has more [[critics]] than friends.
+--- rtrans
+Most people remember their hardest exam for the rest of their lives. :: Hầu hết mọi người nhớ kỳ thi khó nhất của mình suốt quãng đời còn lại.|Hầu hết mọi người nghỉ ngơi sau kỳ thi khó nhất đời mình.|Nhiều người chỉ nhớ phần còn lại của kỳ thi khó nhất. :: for the rest of their lives: suốt đời còn lại.
+There was a great deal at stake. :: Có rất nhiều thứ để được hoặc mất.|Có một thỏa thuận rất lớn được ký.|Có rất nhiều món bò để ăn. :: at stake: được mất.
+Important jobs simply went to the sons of important fathers. :: Việc quan trọng cứ thế rơi vào tay con trai của những người cha quan trọng.|Con trai của những người cha quan trọng phải đi làm những việc đơn giản.|Cha giao cho con trai mình những công việc quan trọng trong nhà. :: go to somebody: thuộc về ai.
+Women were not admitted at all. :: Phụ nữ hoàn toàn không được nhận vào.|Phụ nữ không thừa nhận điều gì cả.|Không phải phụ nữ nào cũng được nhận. :: not … at all: hoàn toàn không.
+They stood in long rows, like boxes in a post office. :: Chúng đứng thành hàng dài, như những ô hộp trong bưu điện.|Người ta xếp hàng dài để gửi hộp ở bưu điện.|Chúng cao như những thùng hàng chất ở bưu điện. :: in long rows: thành hàng dài.
+Only the paper was provided, and it carried an official seal. :: Chỉ có giấy là được phát, và trên giấy có con dấu chính thức.|Chỉ có một tờ giấy, và quan chức mang nó đi đóng dấu.|Giấy không được phát, nên ai cũng phải tự mang con dấu. :: be provided: được cung cấp.
+When the gates had been locked, nobody went in or out. :: Khi cổng đã khóa, không ai được vào hay ra.|Trước khi cổng khóa, không ai vào hay ra.|Khi không còn ai vào hay ra, người ta khóa cổng. :: had been locked: đã khóa trước đó.
+Naturally, some people tried to get away with a little help. :: Dĩ nhiên, vài người thử nhờ trợ giúp mà mong không bị phạt.|Dĩ nhiên, vài người thử chạy trốn với một chút giúp đỡ.|Theo lẽ tự nhiên, người ta tìm cách giúp đỡ nhau một chút. :: get away with: làm mà không bị phạt.
+He could probably have learned the text by heart. :: Có lẽ anh ta đã có thể học thuộc lòng bài đó rồi.|Có lẽ anh ta đã học thuộc lòng bài đó rồi.|Có lẽ anh ta không thể học thuộc lòng bài đó. :: could have + V3: đã có thể nhưng không làm.
+What if one of them recognised the writing of his own nephew? :: Lỡ một người trong số họ nhận ra chữ viết của cháu mình thì sao?|Chuyện gì xảy ra nếu cháu của một người trong số họ biết viết?|Nếu một người nhận ra cháu mình thì phải viết gì? :: What if: lỡ … thì sao.
+Many kept trying until their hair was grey. :: Nhiều người cứ thi mãi cho tới khi tóc bạc.|Nhiều người ngừng thi khi tóc đã bạc hết.|Nhiều người cố giữ cho tóc không bạc. :: keep V-ing: cứ tiếp tục.
+There was no place for new ideas. :: Không có chỗ cho ý tưởng mới.|Chỗ nào cũng có ý tưởng mới.|Không có ý tưởng mới về địa điểm. :: no place for: không có chỗ cho.

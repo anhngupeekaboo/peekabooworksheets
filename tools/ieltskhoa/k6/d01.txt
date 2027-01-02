@@ -1,0 +1,240 @@
+# 1 | The oldest student in the room | cheer | Complete 6.5–7.5 SB pages 8, 17 and 115 (Starting off; Key grammar: past simple, present perfect, past perfect) · Destination B2 pages 20–23 (Unit 3)
+mins 12 8 25 25 20
+path The course before: both views at a higher band, processes and plans | 12 new words · past simple, present perfect and past perfect · the introduction for a line graph · Speaking Part 1: Study and work | Listening: a form at a graduate fair · choose and group the main features of a graph
+book Complete 6.5–7.5 SB page 17 (Key grammar, exercises 1–3) · Destination B2 pages 20–23 · Ask one person over fifty: “What would you study if you went back to university?”
+app Speaking app: Part 1, Study and work (3 questions, about 25 seconds each)
+@flash university life
+undergraduate | noun | a student who is studying for a first degree | sinh viên đại học | The undergraduates at the back were asleep by ten past nine. | People on campus | 🧑‍🎓 | graduate v = tốt nghiệp · postgraduate n = học viên sau đại học | an undergraduate degree = bằng đại học · a third-year undergraduate = sinh viên năm ba
+lecturer | noun | a person who teaches at a university | giảng viên | Our lecturer once talked for an hour to the wrong class. | People on campus | 👨‍🏫 | lecture n, v = bài giảng, giảng bài | a guest lecturer = giảng viên thỉnh giảng · a senior lecturer = giảng viên chính
+mentor | noun | an experienced person who gives you advice over a long time | người hướng dẫn | Every new student gets a mentor and a map. | People on campus | 🧭 | mentoring n = việc kèm cặp | act as a mentor = làm người hướng dẫn · a trusted mentor = người dẫn dắt đáng tin
+tuition fees | noun | the money that you pay for your courses | học phí | She paid her tuition fees by painting other people’s fences. | Getting in | 💳 | tuition n = việc giảng dạy | pay tuition fees = đóng học phí · rising tuition fees = học phí ngày càng tăng
+scholarship | noun | money that a good student is given for his or her studies | học bổng | He won a scholarship for playing the world’s smallest trumpet. | Getting in | 🏅 | scholar n = học giả | win a scholarship = giành được học bổng · a full scholarship = học bổng toàn phần
+eligible | adjective | allowed to have or do something, because you meet the conditions | đủ điều kiện | You are eligible for a free bus ticket if you are over sixty-five or a dog. | Getting in | ✅ | eligibility n = sự đủ điều kiện · ineligible adj = không đủ điều kiện | be eligible for a grant = đủ điều kiện nhận trợ cấp · be eligible to apply = đủ điều kiện nộp đơn
+prestigious | adjective | admired by many people because it is very good | danh giá | It is a prestigious university with terrible coffee. | Getting in | 🏛️ | prestige n = uy tín | a prestigious award = giải thưởng danh giá · a highly prestigious university = trường đại học rất danh giá
+syllabus | noun | the list of topics in a course | đề cương môn học | The word “fun” does not appear in the syllabus. | The work | 📑 | syllabuses pl = các đề cương | on the syllabus = có trong chương trình học · follow a syllabus = học theo đề cương
+dissertation | noun | a long piece of writing at the end of a degree | luận văn | My dissertation was about ducks, and so were my dreams. | The work | 📘 | - | write a dissertation on = viết luận văn về · submit a dissertation = nộp luận văn
+hand in | phrasal verb | to give your work to a teacher | nộp bài | He handed in his essay with a jam stain and an apology. | The work | 📤 | - | hand in an essay = nộp bài luận · hand in your notice = nộp đơn xin nghỉ việc
+persevere | verb | to go on trying although it is difficult | kiên trì | If you persevere with the violin, the neighbours will move away. | The long road | 🧗 | perseverance n = sự kiên trì | persevere with your studies = kiên trì học tập · persevere despite problems = kiên trì bất chấp khó khăn
+aspire | verb | to have a strong wish to become or do something | khao khát | At seven, she aspired to become a bus. | The long road | 🌟 | aspiration n = khát vọng · aspiring adj = đang nuôi mộng | aspire to become a vet = khao khát trở thành bác sĩ thú y · aspire to a better life = khao khát cuộc sống tốt hơn
+@use fall behind | to make slower progress than other people | I was ill for two weeks, and I fell behind with my reading. | tụt lại phía sau
+She ___ a scholarship and danced in the library. :: won|earned of|made|beat :: Cụm hay dùng: <b>win a scholarship</b>.
+Are first-year students eligible ___ a grant? :: for|of|at|with :: <b>be eligible for</b> + danh từ.
+Is Shakespeare still ___ the syllabus? :: on|at|by|of :: Cụm cố định: <b>on the syllabus</b>.
+He decided to persevere ___ his studies. :: with|to|by|at :: <b>persevere with</b> something.
+Her greatest ___ is to run a school for circus animals. :: aspiration|aspire|aspiring|aspired :: Sau greatest cần danh từ: đuôi <b>-ation</b>.
+It takes talent, luck and a lot of ___. :: perseverance|persevere|persevering|persevered :: Sau a lot of cần danh từ: đuôi <b>-ance</b>.
+An ___ actor serves the best coffee in town. :: aspiring|aspiration|aspire|aspires :: Trước danh từ actor cần tính từ: <b>aspiring</b>, đang nuôi mộng thành.
+The ___ of the university attracts students from everywhere. :: prestige|prestigious|prestigiously|prestiges :: Sau The cần danh từ: <b>prestige</b>.
+He missed the deadline, so he was [[ineligible]] for the prize. (ELIGIBLE) :: Mang nghĩa phủ định: tiền tố <b>in-</b>.
+After her first degree, she became a [[postgraduate]] student. (GRADUATE) :: Học tiếp sau đại học: tiền tố <b>post-</b>.
+@page gram | Vocabulary + Grammar | Grammar – Three ways to look back | past simple, present perfect, past perfect | “I lost my keys.” “I’ve lost my keys.” Which person is still standing outside in the rain?
++ drill
+* Finished, or still connected to now? | **past simple**: finished time (in 2007, last year, ago, when) · **present perfect**: up to now (since, for, so far, yet, recently) | She **graduated** in 2007. She **has given** three talks since then. | Look for the time word first. It decides for you!
+He ___ his degree three years ago. :: finished|has finished|had finished :: ago: thời gian đã xong, dùng quá khứ đơn.
+Fees [[have risen]] (rise) every year since 2010. :: since + mốc, kéo dài tới nay: hiện tại hoàn thành.
+When ___ university? :: did you leave|have you left|had you left :: Hỏi When về quá khứ: did.
+So far, only four students [[have handed]] (hand) in their essays. :: So far: cho tới lúc này.
+“I’ve lost my student card.” What do we know? :: The card is still missing.|The card was found.|It happened last year. :: Hiện tại hoàn thành: kết quả còn tới bây giờ.
+Find the mistake: “I have seen my lecturer in the sauna yesterday.” :: have seen|lecturer|sauna :: yesterday đi với quá khứ đơn: I saw.
+She [[was]] (be) a nurse for thirty years. Now she studies law. :: Việc đã kết thúc: quá khứ đơn.
+She ___ a nurse for thirty years, and she still loves it. :: has been|was|had been :: still: tới nay vẫn còn.
+Find the mistake: “This is the first time I tried Greek.” :: tried|first|Greek :: This is the first time + hiện tại hoàn thành: I have tried.
+~The library has been closed since last Monday. :: since + hiện tại hoàn thành.
+* The past before the past | **had + V3** = it happened first · by the time, already, before, after, until then | By the time the lecture **began**, all the biscuits **had disappeared**. | Two things in the past? The earlier one wears a “had”!
+When I arrived, the exam ___. :: had already started|has already started|already starts :: Kỳ thi bắt đầu trước khi tôi tới.
+She [[had never used]] (never / use) a computer before she went back to university. :: Trước một mốc trong quá khứ: had never used.
+He failed because he ___ the wrong chapter. :: had read|has read|reads :: Đọc nhầm chương trước, trượt sau.
+By 1995, the college [[had opened]] (open) three new libraries. :: By + mốc quá khứ: had + V3.
+“When I came in, the class left.” “When I came in, the class had left.” When was the room empty? :: in the second sentence|in the first sentence|in both :: had left: cả lớp đã đi trước khi tôi vào.
+Find the mistake: “After she has passed the test, she bought a tuba.” :: has passed|bought|After :: Chuyện trong quá khứ: After she had passed.
+They were tired because they [[had been]] (be) awake all night. :: Thức cả đêm trước đó.
+I recognised him at once, although we ___ for forty years. :: hadn’t met|haven’t met|don’t meet :: Tính tới một lúc trong quá khứ.
+Do we need “had” here? “She opened the door, sat down and began to read.” :: No, the actions are in the right order.|Yes, in every verb.|Yes, before “began”. :: Kể đúng thứ tự thì chỉ cần quá khứ đơn.
+~He had already handed in his essay by noon. :: had already + V3.
+* The three tenses in a graph | **In 1995**, it **was** … · **By 2005**, it **had risen** to … · **Since 1985**, it **has doubled** | In 1985, 12% had a degree. **By 2005**, this figure **had reached** 30%. | In, by, since: three little words, three tenses!
+Between 1985 and 1995, the figure ___ slightly. :: fell|has fallen|had fallen :: Khoảng thời gian đã xong: quá khứ đơn.
+By 2005, the proportion [[had doubled]] (double). :: By + năm trong quá khứ: had + V3.
+Since 1985, the number of students ___ steadily. :: has grown|grew|had grown :: Since … tới nay: has grown.
+In 2015, the two lines [[met]] (meet) at 44%. :: In + năm: quá khứ đơn.
+The graph ends in 2010. Which verb can’t you use? :: has risen|rose|had risen :: Số liệu dừng ở quá khứ nên không dùng hiện tại hoàn thành.
+Find the mistake: “By the end of the period, the figure has fallen to 9%.” (1950–1990) :: has fallen|end|figure :: Giai đoạn đã kết thúc: had fallen.
+The number of libraries fell after it [[had reached]] (reach) a peak in 1998. :: Đạt đỉnh trước, giảm sau.
+Over the last ten years, fees ___ twice. :: have been raised|were raised|had been raised :: Over the last ten years: tính tới nay.
+Until 1995, the figure for the islands [[had not changed|hadn’t changed]] (not change). :: Until + mốc quá khứ: had not + V3.
+~By 2015, the North had overtaken the Coast. :: By + năm: had + V3.
+* MIX
+I ___ to Professor Lund last night. He’s ninety and learning Korean. :: spoke|have spoken|had spoken :: last night: quá khứ đơn.
+He [[has been learning|has learnt|has learned]] (learn) Korean since his eightieth birthday. :: since: còn tiếp tục tới nay.
+Before that, he ___ languages boring. :: had found|has found|finds :: Trước một mốc quá khứ.
+Have you chosen your topic [[yet]]? (the word at the end of a question) :: yet trong câu hỏi.
+Find the mistake: “When have you started your dissertation?” :: have you started|dissertation|your :: When did you start …?
+The bell rang, and everybody ___ up. :: stood|has stood|had stood :: Hai việc nối tiếp nhau.
+The room was quiet because the children [[had gone]] (go) home. :: Về trước, yên sau.
+Which question can you ask a famous writer who is dead? :: How many books did she write?|How many books has she written?|How many books has she been writing? :: Người đã mất: quá khứ đơn.
+It’s two years ___ I last opened a book. :: since|ago|for :: It’s two years since.
+By the time we found the room, the lecture [[had finished|had ended]]. (finish) :: By the time + quá khứ: had + V3.
+~She has not missed a single lecture so far. :: so far: cho tới nay.
+~He had dropped out before the course ended. :: Bỏ học trước khi khóa học kết thúc.
+@page idea | Writing Task 1 | Writing Task 1 – The first two lines of a report | Read the graph, change the words, start the clock | Four lines, forty years and only twenty minutes. Where do your eyes go first?
++ chart chart=degree
++ text
+<div class="pv"><b>📝 The question for this Unit</b><p>The graph shows the percentage of young adults with a university degree in four regions of Norland between 1985 and 2025.</p><p><b>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</b></p></div>
++ drill
+* Read the graph before you write | Who? · What is counted? · Where? · When? · In which unit? | **Who?** adults aged 25–34 · **What?** a degree · **When?** 1985–2025 · **Unit:** per cent | Read the title, the two axes and the key. Thirty seconds, no pen!
+What is measured here? :: a percentage|a number of people|an amount of money :: Đơn vị là phần trăm.
+Who is included in the figures? :: people between 25 and 34|all adults|students under 25 :: Chỉ nhóm 25–34 tuổi.
+The graph covers a period of [[40|forty]] years. (1985–2025) :: 2025 trừ 1985.
+How many regions are compared? [[Four|4]]. :: Bốn đường là bốn vùng.
+What does the horizontal axis show? :: the years|the regions|the percentages :: Trục ngang: năm.
+Which region had the highest figure in 1985? The [[City]]. :: City: 28%.
+“12% in the North and 12% in the Islands.” Does that mean the same number of people? :: No, one region may have more people.|Yes, always.|Yes, in every graph. :: Phần trăm không phải số người.
+Which line hardly moves? :: Islands|North|City :: Islands chỉ dao động từ 9% tới 12%.
+What can’t you learn from this graph? :: why people went to university|when the figures rose|which region was first :: Đồ thị không nói lý do.
+~The graph covers a period of forty years. :: cover a period of.
+* Change the words of the title | shows → compares / illustrates / gives information about · between 1985 and 2025 → over a period of 40 years · with a degree → who had completed a university course | The graph **compares** four regions of Norland **in terms of** how many young adults had completed a degree. | Change the verb, the order and the time. Keep the names!
+Which verb does NOT fit? “The graph ___ the changes.” :: says|shows|illustrates :: Đồ thị không nói: dùng shows, illustrates, compares.
+The graph gives information [[about|on]] four regions. :: information about / on.
+“between 1985 and 2025” = “___ a period of forty years” :: over|at|since :: over a period of.
+“young adults” = “people [[aged]] 25 to 34” (AGE) :: people aged + số tuổi.
+Which words should you NOT change? :: Norland|shows|young adults :: Tên riêng giữ nguyên.
+The graph compares four regions in ___ of education. :: terms|words|points :: in terms of: về mặt.
+Find the mistake: “The graph illustrate how the figures changed.” :: illustrate|figures|changed :: The graph là số ít: illustrates.
+The graph shows [[how]] the proportion changed. (h…) :: shows how + câu.
+Find the mistake: “between 1985 to 2025” :: to|between|1985 :: between … and …, from … to ….
+~It compares four regions over a period of forty years. :: compare … over a period of.
+* Number, percentage or proportion? | the **number** of + people (12,000) · the **percentage / proportion** of + people (12%) · the **amount** of + money, time | **The proportion of** young adults with a degree **was** highest in the City. | Look at the unit on the axis. Then choose the noun!
+The axis shows 0–60%. So you write “the ___ of young adults”. :: proportion|number|amount :: Phần trăm: proportion / percentage.
+The [[number]] of students rose from 4,000 to 9,000. (n…) :: Số lượng đếm được: number.
+The ___ of time that students spend online has grown. :: amount|number|figures :: Không đếm được: amount.
+The percentage of graduates [[was]] higher in the City. (be) :: The percentage of … là số ít.
+The [[figure]] for the North was 12%. (another word for “number”) (f…) :: the figure for + tên.
+Find the mistake: “The number of young people with a degree rose to 52%.” :: number|rose|degree :: Có %: percentage / proportion.
+Which one is correct? :: 12 per cent of the people|12 percentage of the people|12 per cents of people :: số + per cent of.
+It rose from 12% to 19%, which is a rise of seven ___. :: percentage points|per cents|numbers :: Hiệu hai phần trăm: percentage points.
+Find the mistake: “The amount of libraries has fallen.” :: amount|libraries|has :: Đếm được: the number of.
+~The figure for the islands was much lower. :: the figure for.
+* MIX
+The introduction of a Task 1 report has ___. :: one or two sentences|five sentences|no verbs :: Một hoặc hai câu là đủ.
+Should you copy the question? :: No, the copied words are not counted.|Yes, it saves time.|Yes, but only the verbs. :: Câu chép từ đề không được tính.
+The graph [[compares]] the North with three other regions. (COMPARISON) :: Động từ số ít.
+Which is the best introduction? :: The graph compares how many young adults held a degree in four regions.|This graph is very interesting and beautiful.|In my opinion, education is important. :: Nêu nội dung, không ý kiến.
+Where does your opinion go in Task 1? :: nowhere|in the introduction|at the end :: Task 1 không có ý kiến riêng.
+The four regions are the North, the Coast, the City ___ the Islands. :: and|or|but :: Liệt kê.
+In 1985, the percentage in the City was [[higher]] than in the North. (HIGH) :: So sánh hơn.
+How long should you spend on the introduction? :: about two minutes|about ten minutes|half of the time :: Khoảng hai phút.
+The figures are given [[for]] five different years. :: be given for.
+Which time expression is right for this graph? :: every ten years between 1985 and 2025|every day|during the last century :: Số liệu cách nhau 10 năm.
+~The graph shows how the situation changed over forty years. :: shows how + câu.
+~There were large differences between the four regions. :: differences between.
++ write Step 3 | Write two introductions for the same graph | 60
+<p>The graph shows the percentage of young adults with a university degree in four regions of Norland between 1985 and 2025.</p><p>Write the introduction twice. Use different verbs, different word orders and different time expressions.</p>
+STEP Introduction 1 | **The graph compares** … **in terms of** … **between** … **and** … | 30
+STEP Introduction 2 | **The line graph illustrates how** … **over a period of** … | 30
+CHECK Two different verbs | Two different time expressions | No copied sentences | No numbers and no opinion yet
+MODEL
+The graph compares four regions of Norland in terms of how many people aged 25 to 34 had completed a university course. The figures are given for every ten years between 1985 and 2025.
+The line graph illustrates how the proportion of young graduates changed in the North, the Coast, the City and the Islands of Norland over a period of forty years, starting in 1985.
+@page speak | Speaking Part 1 | Speaking Part 1 – Study and work | Answer, explain, and choose the right past | “What do you study?” “Economics.” Silence. Please say a little more, or the examiner will fall asleep!
++ pron The tiny words: ’ve, ’s, ’d | In natural English, have, has and had almost disappear. But they’re still there, like a small insect in your ear. | Say the sentence without the small word, then with it. Can your partner hear the difference?
+I’ve been at **college** for **two** years.
+She’s **changed** her **mind** three times.
+I’d **never** heard of **economics** before.
+We’d **finished** before the **bell** rang.
+I’ve **always** wanted to **work** with **animals**.
++ aime Part 1: Study and work
+Q Do you work, or are you a student?
+A I’m a second-year undergraduate,| and I also work on Saturdays. // At the moment,| I’m still at school, but not for much longer.
+I I’m studying biology| at a small college near the coast. // I’ve been there| since last September.
+M What I like most| is that we spend half of our time outdoors. // To be honest,| it’s harder than I had expected.
+E For instance,| last month we counted crabs for three days. // Before I started,| I’d never looked at a crab for more than a second.
+S **I’m a second-year undergraduate.** I’m studying biology at a small college near the coast, and **what I like most** is that we spend half of our time outdoors. **For instance,** last month we counted crabs for three days. **Before I started,** I’d never looked at a crab for more than a second. Now I even recognise some of them.
+Q Why did you choose this subject?
+A It was almost| an accident. // I’ve been interested in it| ever since I was a child.
+I I had applied for law| because my parents liked the idea. // My biology teacher| was the person who changed my mind.
+M I realised| that I’d rather be in a boat than in a courtroom. // It suited me| much better.
+E I remember| visiting an open day and staying in the aquarium until it closed. // If I hadn’t gone there,| I’d be a very unhappy lawyer now.
+S **It was almost an accident.** I had applied for law because my parents liked the idea, but then I went to an open day and stayed in the aquarium until it closed. **I realised** that I’d rather be in a boat than in a courtroom. **If I hadn’t gone there,** I’d be a very unhappy lawyer now.
+Q What would you like to do in the future?
+A Ideally,| I’d like to work in a national park. // I haven’t quite decided yet,| but I have two ideas.
+I I aspire to a job| where I can be useful and get muddy. // I might do a master’s degree first,| if I win a scholarship.
+M The main reason is| that I can’t sit at a desk for more than an hour. // I’d like to do something| that my grandchildren will be proud of.
+E My cousin does exactly that,| and she has never complained about a Monday. // Compared with my friends,| who all want to be rich, I’m rather easy to please.
+S **Ideally,** I’d like to work in a national park. **The main reason is** that I can’t sit at a desk for more than an hour. **My cousin does exactly that,** and she has never complained about a Monday. **I haven’t quite decided yet,** though. I might do a master’s degree first, if I win a scholarship.
++ set Practice | The right past in a natural answer · 11 questions
+I’ve been at this college ___ last September. :: since|for|from :: since + mốc thời gian.
+I’ve been interested in animals ever [[since]] I was a child. :: ever since: từ khi.
+It’s harder than I ___ expected. :: had|have|was :: Mong đợi trước đó: had expected.
+Before I started, I’d never [[heard]] of Norbury. (hear) :: had never + V3.
+Which answer is the most natural? :: I’m in my second year, and I love it.|I am a student of the university studying.|Student. :: Tự nhiên và đủ ý.
+I had applied ___ law, but I changed my mind. :: for|to|on :: apply for.
+If I [[hadn’t|had not]] gone there, I’d be a lawyer now. (not) :: Điều kiện trái với quá khứ.
+What I like most ___ that we work outdoors. :: is|are|it’s :: What I like most is that.
+Ideally, I’d like [[to work]] (work) abroad for a year. :: would like to do.
+~I haven’t decided what to do yet. :: haven’t … yet.
+~It suited me much better than law. :: suit somebody: hợp với ai.
+@hw
+@page spell | Vocabulary | Vocabulary review – The student who was ninety-five | 12 new words · three ways to look back | Some of her classmates were seventy years younger than she was. Who was helping whom?
++ cloze Part A | Complete the text
+When Nola Ochs went back to university, she was not a typical [[undergraduate]]. She was ninety-four years old. A visitor might easily have taken her for a guest [[lecturer]].
+Nola had taken her first college class in 1930. Then she had married a farmer and brought up four sons. Much later, after the death of her husband, she began to take one course here and one course there. It wasn’t a [[prestigious]] university, only a small college near the farm. But the points added up, and in the end, she needed just thirty more to be [[eligible]] for a degree.
+So, in 2006, she moved a hundred miles from home, into a small flat on the campus of a university in Kansas. Like every other student, she had [[tuition fees]] to think about, a [[syllabus]] to follow and essays to [[hand in]]. It would have been easy to [[fall behind]]. She didn’t. And if a history student needed a [[mentor]] who remembered the 1930s, there was one in the next seat.
+In May 2007, at the age of ninety-five, she received her degree. Her granddaughter Alexandra, who was twenty-one, graduated on the same day. Newspapers all over the world wanted to know the secret. Perhaps there isn’t one. You simply have to [[persevere]], one page after another.
+Nola didn’t stop there. Three years later, when most people of ninety-eight [[aspire]] to nothing more than a comfortable chair, she finished a master’s degree. So if your essay or your [[dissertation]] looks like a mountain tonight, think of Nola and turn the next page. You don’t even need a [[scholarship]] for that.
++ set Part B | Choose or write
+The money that you pay for your courses: tuition [[fees]]. :: học phí.
+Nola was ___ for a degree because she had enough points. :: eligible|prestigious|aspiring :: đủ điều kiện.
+A long piece of writing at the end of a degree is a [[dissertation]]. (d…) :: luận văn.
+I was ill, and I fell [[behind]] with my work. :: fall behind: tụt lại.
+Has everybody ___ in the homework? :: handed|given|brought :: hand in: nộp bài.
+She moved to the campus in 2006. Before that, she [[had lived]] (live) on a farm. :: Trước mốc quá khứ: had + V3.
+Nola ___ her first degree in 2007. :: received|has received|had received :: in 2007: quá khứ đơn.
+Several people [[have broken]] (break) her record since then. :: since then: tính tới nay.
+By the time she was 98, she ___ two degrees. :: had earned|has earned|earns :: By the time + quá khứ: had + V3.
+An experienced person who gives you advice is a [[mentor]]. (m…) :: người hướng dẫn.
+~She had never lived on a campus before. :: had never + V3.
+~He won a scholarship to a prestigious university. :: win a scholarship.
+@partc
+It takes [[perseverance]] to learn an instrument. (PERSEVERE) :: Sau takes cần danh từ: đuôi <b>-ance</b>.
+What are your [[aspirations]] for the next five years? (ASPIRE) :: Chủ ngữ của are cần danh từ số nhiều: <b>-ations</b>.
+People under eighteen are [[ineligible]] for this prize. (ELIGIBLE) :: Mang nghĩa phủ định: tiền tố <b>in-</b>.
+There is a lot of [[prestige]] in winning this race. (PRESTIGIOUS) :: Sau a lot of cần danh từ.
+An [[aspiring]] young writer sent me forty poems. (ASPIRE) :: Trước danh từ writer cần tính từ: đuôi <b>-ing</b>.
+He is writing his dissertation ___ the history of soup. :: on|over|at|by :: viết luận văn về: <b>on</b>.
+A guest ___ from Brazil will speak today. :: lecturer|lecture|undergraduate|syllabus :: <b>a guest lecturer</b>.
+She persevered ___ the course, although she was exhausted. :: with|on|at|to :: <b>persevere with</b>.
+He ___ in his notice and opened a cheese shop. :: handed|gave of|put|left :: <b>hand in your notice</b>: nộp đơn nghỉ việc.
+She received a full ___, so she paid nothing. :: scholarship|scholar|fee|syllabus :: <b>a full scholarship</b>: học bổng toàn phần.
+@page write | Writing | Writing – Where do students study? | The introduction for a new graph | In 2000, they sat in a hall with four hundred other people. Where do they sit now? Look at the lines!
++ chart chart=study
++ set Step 1 | Read the graph, then change the words | 📝 “The graph shows how many hours a week students at Norbury University spent on three ways of studying between 2000 and 2025.”
+What does the vertical axis show? :: hours a week|per cent of students|the years :: Trục đứng: số giờ mỗi tuần.
+The graph covers [[25|twenty-five]] years. :: 2025 trừ 2000.
+So which word do you need? “the ___ of time that students spent …” :: amount|number|percentage :: time không đếm được: amount.
+It compares lectures, the library and [[online]] study. :: Ba cách học trong hình.
+The figures are given every [[five|5]] years. :: 2000, 2005, 2010…
+“spent on three ways of studying” = “how students ___ their study time” :: organised|lost|bought :: organise time: sắp xếp thời gian.
+Find the mistake: “The graph compare three ways of studying.” :: compare|ways|studying :: The graph: compares.
+Which sentence does NOT belong in the introduction? :: Lectures are often boring.|The graph covers twenty-five years.|The graph compares three ways of studying. :: Đó là ý kiến riêng.
+By 2020, online study [[had overtaken|had passed]] (overtake) lectures. :: By + năm trong quá khứ: had + V3.
+In 2000, students ___ 18 hours a week in lectures. :: spent|have spent|had spent :: In 2000: quá khứ đơn.
+~The graph compares three different ways of studying. :: compare + danh từ.
+~It shows how study habits changed over the years. :: shows how + câu.
++ write Step 2 | Write two introductions and three facts | 90 | chart=study
+<p>Write two different introductions for the graph. Then write three sentences about it: one with “in”, one with “by” and one with “since” or “between”.</p>
+STEP Introduction 1 | **The graph compares** … **in terms of** … | 25
+STEP Introduction 2 | **The line graph illustrates how** … **over a period of** … | 25
+STEP Three facts, three tenses | **In 2000,** … · **By 2020,** … **had** … · **Between** … **and** … | 40
+CHECK Two different introductions | One verb in the past perfect | “hours a week”, not “per cent” | No opinion
+MODEL
+The graph compares lectures, library work and online study in terms of how many hours a week students at Norbury University spent on them from 2000 to 2025.
+The line graph illustrates how the study habits of students at one university changed over a period of twenty-five years. Three different ways of studying are shown.
+In 2000, students spent 18 hours a week in lectures and only one hour studying online. By 2020, online study had overtaken both of the other activities. Between 2000 and 2020, the time in the library fell from 11 hours to just three.
+@dict The wrong professor
+Student: Good morning, Professor. We’re all very [[nervous]]. // Woman: So am I, dear.
+Student: You? How long have you [[been]] teaching here? // Woman: I haven’t. I arrived on Monday.
+Student: Oh! And where did you work [[before]]? // Woman: On a farm. I had forty cows.
+Student: And now you’re a [[lecturer]]? // Woman: No. Now I’m a first-year student.
+Student: But you’re sitting at the teacher’s [[desk]]. // Woman: It had the only soft chair.
+Student: How old are you, if I may [[ask]]? // Woman: Seventy-nine. Did you bring the book?
+Student: No, I [[forgot]] it. // Woman: Then sit here, next to me.
+Student: Who’s that man at the [[door]]? // Woman: Oh dear. I think that’s the professor.
