@@ -1,4 +1,5 @@
 """Tài liệu in KET C2 Prepare Day 16-20 (ket-c-2026-in/dayNN/): đề Test 1, Dictation Test 1, đề Test 2, Handout Test 2, đáp án.
+Day 21-25: đề Test 5, Handout Writing và Dictation Test 4, đáp án (dữ liệu: in_test5.py).
 python3 tools/ket-c2-lop/in_a4.py [16 17 ...]
 Chữ Test 1 lấy từ build16.py … build20.py, Handout Test 2 từ test2.json, đề Test 2 từ in_de.py.
 Mỗi tài liệu là một dãy khối, trình duyệt đo và xếp vào các trang A4, rồi ghi HTML tĩnh + PDF (đóng logo chìm)."""
@@ -10,6 +11,9 @@ OUT = ROOT / 'ket-c-2026-in'
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT / 'tools'))
 from in_a4_khoi import *
 from in_de import DE, GAP
+import in_test5
+for _n, _d in in_test5.de().items(): DE[_n] = {5: _d}
+phan = lambda n: (n - 16) % 5 + 1
 T2 = json.load(open(HERE / 'test2.json', encoding='utf-8'))
 
 
@@ -56,6 +60,8 @@ def bangkey(ten, k): return b(f'<h4>{ten}</h4><div class="ks">' + ''.join(f'<spa
 
 
 def dapan(n):
+    if n > 20:
+        return [dau('k', 'Test 5', f'Reading and Listening Part {phan(n)}'), bangkey('Reading', DE[n][5]['kr']), bangkey('Listening', DE[n][5]['kl'])]
     h = T2[str(n)]; r = []
     for no in (1, 2):
         D = DE[n][no]
@@ -71,9 +77,13 @@ def dapan(n):
 
 
 def tailieu(n):
-    p = n - 15
+    p = phan(n)
     ten = f'Reading and Listening Part {p}'
     diem = lambda no: f'<span>Reading <s></s>/{len(DE[n][no]["kr"])}</span><span>Listening <s></s>/{len(DE[n][no]["kl"])}</span>'
+    if n > 20:
+        return [
+            dict(f='de-test-5', t='Đề Test 5', s=ten, pill='TEST 5', h1='Test 5', b=test(n, 5), sc=diem(5), a='5'),
+            dict(f='dap-an', t='Đáp án Test 5', s=ten, pill='KEY', h1='Answer key', b=dapan(n), sc=None, a='')]
     d = DE[n]['d']
     return [
         dict(f='de-test-1', t='Đề Test 1', s=ten, pill='TEST 1', h1='Test 1', b=test(n, 1), sc=diem(1), a='1'),
@@ -105,7 +115,7 @@ def dung(days):
                 d = OUT / f'day{n}' / x['f']; d.mkdir(parents=True, exist_ok=True)
                 pdf = f'Peekaboo_KET-C2_Day{n}_{x["f"]}.pdf'
                 lg = '<img src="../../../assets/home/logo.png" alt="Peekaboo">'
-                hd1 = f'<header class="hd">{lg}<div><small>KET C2 · DAY {n}</small><h1>{x["h1"]}</h1><p>{x["s"] if x["f"] != "dap-an" else "Reading and Listening Part " + str(n - 15)}</p></div><em>{x["pill"]}</em></header>' + ('' if x['sc'] is None else f'<div class="inf"><span class="w">Name <s></s></span><span>Class <s></s></span><span>Date <s></s></span>{x["sc"]}</div>')
+                hd1 = f'<header class="hd">{lg}<div><small>KET C2 · DAY {n}</small><h1>{x["h1"]}</h1><p>{x["s"] if x["f"] != "dap-an" else "Reading and Listening Part " + str(phan(n))}</p></div><em>{x["pill"]}</em></header>' + ('' if x['sc'] is None else f'<div class="inf"><span class="w">Name <s></s></span><span>Class <s></s></span><span>Date <s></s></span>{x["sc"]}</div>')
                 hd2 = f'<header class="hd sm">{lg}<div><small>KET C2 · DAY {n} · {x["h1"]}</small></div><em>{x["pill"]}</em></header>'
                 ft = '<footer class="ft"><span>PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</span><span class="no"></span></footer>'
                 s = f'''<!DOCTYPE html>
@@ -141,16 +151,13 @@ def hub(n):
     X = tailieu(n)
     row = lambda i, x, boo: f'<div class="ls ws-row"><img src="../../theme/boo/{boo}.png" alt=""><div><span>{x["t"]}</span><small>{x["s"]}</small></div><p><a href="{x["f"]}/">Xem, in</a><a class="p" href="{x["f"]}/Peekaboo_KET-C2_Day{n}_{x["f"]}.pdf" download>PDF</a></p></div>'
     au = lambda t, src: f'<div class="ls ws-row au"><img src="../../theme/boo/listen.png" alt=""><div><span>{t}</span><audio controls preload="none" src="{src}"></audio></div></div>'
-    s = f'''<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>KET C 2026 · Day {n} · Tài liệu in · PEEKABOO</title><link rel="icon" href="../../prepare-2026/assets/logo-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../theme/ws.css?v=1">
-<style>.y26{{display:inline-block;margin-left:8px;background:#8b8f9c;color:#fff;border-radius:99px;padding:3px 12px;font:800 14px Nunito,sans-serif;vertical-align:middle}}.ws-row{{flex-wrap:wrap}}.ws-row>div{{min-width:0}}.ws-row p{{display:flex;gap:8px;margin:0 0 0 auto}}.ws-row p a{{font:800 15px/1 Nunito,sans-serif;padding:12px 16px;border-radius:99px;border:2px solid #17977a;color:#0f6e59;background:#fff;text-decoration:none;white-space:nowrap}}.ws-row p a.p{{background:#17977a;color:#fff}}.au audio{{display:block;width:min(420px,100%);margin-top:6px}}.au>div{{flex:1}}</style></head>
-<body class="ws"><header class="ws-top"><div class="ws-in"><div class="ws-bar"><a class="ws-logo" href="../../"><img src="../../assets/home/logo.png" alt="Peekaboo English Center"></a></div>
-<div class="ws-hero"><div class="ws-txt"><span class="ws-pill">KET C · DAY {n}</span><span class="y26">2026</span><h1>Day {n} · Tài liệu in</h1><p>Reading and Listening Part {n - 15}</p></div><img class="ws-boo" src="../../theme/boo/ket.png" alt=""></div></div></header>
-<main class="ws-in ws-main">
-<h2 class="ws-h">Test 1</h2>
+    if n > 20:
+        pdf = lambda f, t, boo, m: f'<div class="ls ws-row"><img src="../../theme/boo/{boo}.png" alt=""><div><span>{t}</span><small>{m}</small></div><p><a class="p" href="{f}/Peekaboo_KET-C2_Day{n}_{f}.pdf" download>PDF</a></p></div>'
+        than = '\n'.join(['<h2 class="ws-h">Handout Test 5</h2>', row(1, X[0], 'read'), au('File nghe Test 5', f'../../ket-c-2026-day{n}-test5/audio/full.mp3'), '<h2 class="ws-h">Handout Writing và Dictation</h2>']
+                         + [pdf(f'handout-{h}', f'Handout {h}', 'gram' if h == 3 else 'read', t) for h, t in in_test5.WORD[n]]
+                         + ['<h2 class="ws-h">Giáo viên</h2>', row(2, X[1], 'match'), pdf('dap-an-handout', 'Đáp án Handout', 'match', 'Dictation và bài mẫu Writing')])
+    else:
+        than = f'''<h2 class="ws-h">Test 1</h2>
 {row(1, X[0], 'read')}
 {row(2, X[1], 'gram')}
 {au('File nghe Test 1', f'../../ket-c-2026-day{n}-lop/audio/full.mp3')}
@@ -159,7 +166,17 @@ def hub(n):
 {row(4, X[3], 'gram')}
 {au('File nghe Test 2', 'test-2.mp3')}
 <h2 class="ws-h">Giáo viên</h2>
-{row(5, X[4], 'match')}
+{row(5, X[4], 'match')}'''
+    s = f'''<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>KET C 2026 · Day {n} · Tài liệu in · PEEKABOO</title><link rel="icon" href="../../prepare-2026/assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../theme/ws.css?v=1">
+<style>.y26{{display:inline-block;margin-left:8px;background:#8b8f9c;color:#fff;border-radius:99px;padding:3px 12px;font:800 14px Nunito,sans-serif;vertical-align:middle}}.ws-main .ws-row{{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}}.ws-main .ws-row>div{{flex:1 1 150px;min-width:0}}.ws-row p{{display:flex;gap:8px;margin:0 0 0 auto}}.ws-row p a{{font:800 15px/1 Nunito,sans-serif;padding:12px 16px;border-radius:99px;border:2px solid #17977a;color:#0f6e59;background:#fff;text-decoration:none;white-space:nowrap}}.ws-row p a.p{{background:#17977a;color:#fff}}.au audio{{display:block;width:min(420px,100%);margin-top:6px}}.au>div{{flex:1}}</style></head>
+<body class="ws"><header class="ws-top"><div class="ws-in"><div class="ws-bar"><a class="ws-logo" href="../../"><img src="../../assets/home/logo.png" alt="Peekaboo English Center"></a></div>
+<div class="ws-hero"><div class="ws-txt"><span class="ws-pill">KET C · DAY {n}</span><span class="y26">2026</span><h1>Day {n} · Tài liệu in</h1><p>Reading and Listening Part {phan(n)}</p></div><img class="ws-boo" src="../../theme/boo/ket.png" alt=""></div></div></header>
+<main class="ws-in ws-main">
+{than}
 <p class="ws-foot">PEEKABOO ENGLISH CENTER · Hotline 0888 545 159</p>
 </main><script src="../../lookup/lookup.js" defer></script></body></html>'''
     (OUT / f'day{n}/index.html').write_text(s, encoding='utf-8')
@@ -167,4 +184,6 @@ def hub(n):
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True); (OUT / 'in.css').write_text(CSS, encoding='utf-8')
-    dung([int(x) for x in sys.argv[1:]] or [16, 17, 18, 19, 20])
+    ngay = [int(x) for x in sys.argv[1:]] or list(range(16, 26))
+    if max(ngay) > 20: in_test5.word(OUT)
+    dung(ngay)
