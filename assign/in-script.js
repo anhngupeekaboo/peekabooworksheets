@@ -44,6 +44,7 @@
   function xep(ds) {
     var m = document.createElement('div'), dau = dauTrang(), do1 = document.createElement('div'), K = [], tot = null;
     ds.forEach(function (d) { K = K.concat(khoi(phan(d))); }); m.className = 'pk-is do'; K.forEach(function (k) { do1.append(k); }); m.append(dau, do1); document.body.appendChild(m);
+    if (do1.querySelector('.kin')) return xepKin(m, dau, do1, K);
     var cho = CAO - 80;   /* đầu trang: logo 52px, kẻ vàng và khoảng cách */
     for (var f = 13; f >= 10.5; f -= 0.5) (do1.querySelector('table') ? [1] : [1, 2]).forEach(function (c) {   /* script có bảng (AIME): luôn 1 cột */
       m.style.fontSize = f + 'pt'; do1.style.width = c === 1 ? '' : '89mm';
@@ -58,6 +59,36 @@
       t.append(dauTrang(), ct); m.append(t);
     }
     return m;
+  }
+  /* script có khối class "kin" (bảng AIME nhiều ý): dàn kín trang, không để trang trống nửa dưới.
+     Đầu trang chỉ ở trang 1; chia khối vào ít trang nhất và đều nhất, rồi mỗi trang tự phóng cỡ chữ (9.2 đến 12.8pt) và giãn ô cho vừa kín */
+  function xepKin(m, dau, do1, K) {
+    m.style.fontSize = '10pt';
+    var H = K.map(function (k) { return k.offsetHeight; }), N = K.length, dinh = dau.offsetHeight + 10, tot = [[0, 0, -1]];
+    for (var j = 1; j <= N; j++) {
+      tot[j] = null;
+      if (j < N && (K[j - 1].dau || K[j - 1].querySelector('.ml') && !/end of the test/.test(K[j - 1].textContent))) continue;   /* tiêu đề, lời dẫn đi cùng khối sau */
+      for (var i = j - 1, h = 0; i >= 0; i--) {
+        h += H[i]; var cho = CAO - (i ? 0 : dinh);
+        if (h > cho * 1.17 && j - i > 1) break;
+        if (!tot[i]) continue;
+        var t = [tot[i][0] + 1, tot[i][1] + Math.pow(1 - h / cho, 2), i];
+        if (!tot[j] || t[0] < tot[j][0] || t[0] === tot[j][0] && t[1] < tot[j][1]) tot[j] = t;
+      }
+    }
+    var cat = []; for (j = N; j > 0; j = tot[j][2]) cat.unshift([tot[j][2], j]);
+    do1.remove(); dau.remove();
+    cat.forEach(function (c, n) {
+      var tr = document.createElement('div'), b = document.createElement('div'), cho = CAO - 4; tr.className = 'tr'; b.style.display = 'flow-root';
+      if (!n) tr.append(dau); K.slice(c[0], c[1]).forEach(function (k) { b.append(k); }); tr.append(b); m.append(tr);
+      if (!n) cho -= dinh;
+      var cao = function () { return b.getBoundingClientRect().height; }, lo = 8, hi = 12.8, x;
+      for (x = 0; x < 9; x++) { var g = (lo + hi) / 2; b.style.fontSize = g + 'pt'; if (cao() <= cho) lo = g; else hi = g; }
+      b.style.fontSize = lo + 'pt';
+      var o = b.querySelectorAll('.aw td'), dat = function (v) { o.forEach(function (e) { e.style.setProperty('padding-top', v + 'px', 'important'); e.style.setProperty('padding-bottom', v + 'px', 'important'); }); };
+      for (x = 5; x < 18; x += 0.5) { dat(x); if (cao() > cho) { dat(x > 5 ? x - 0.5 : 4); break; } }
+    });
+    m.remove(); m.className = 'pk-is'; m.style.fontSize = ''; m.trang = cat.length; return m;
   }
   function dauTrang() {
     var dau = document.createElement('div'), img = new Image(), o = document.createElement('div'), b = document.createElement('b'), sp = document.createElement('span');
