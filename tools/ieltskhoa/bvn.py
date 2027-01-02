@@ -130,7 +130,8 @@ DE = {4: {1: ('R', 'How baby talk gives infant brains a boost', 'cambridge/c13t3
           13: ('R', 'Aspirin', 'reading/bai-5'), 14: ('L', 'Mindfulness', 'listening-dang-2/bai-24'), 15: ('R', 'The secret of staying young', 'cambridge/c14t4p1'),
           16: ('R', 'Mental health', 'reading/bai-31'), 17: ('L', 'Health club customer research', 'listening-dang-2/bai-3'),
           18: ('R', 'Neuroaesthetics', 'cambridge/c11t2p3'), 19: ('L', 'Children’s literature', 'listening-dang-4/bai-5'), 20: ('R', 'Artificial artists', 'cambridge/c13t1p3'),
-          21: ('R', 'Prehistoric cave art', 'reading/bai-47'), 22: ('L', 'An advertising conference', 'listening-dang-4/bai-10')}}
+          21: ('R', 'Prehistoric cave art', 'reading/bai-47'), 22: ('L', 'An advertising conference', 'listening-dang-4/bai-10'),
+          23: ('R', 'The intersection of health sciences and geography', 'cambridge/c12t7p2'), 24: ('L', 'An inspiring person', 'listening-dang-5/bai-6')}}
 _kho = {x['p'].replace('/ielts-', '', 1).strip('/'): x for x in json.load(open(os.path.join(HERE, 'kho.json'), encoding='utf-8'))}
 for _k in DE:
     for _n, (_c, _t, _u) in DE[_k].items(): assert _kho[_u]['k'] == _c, (_k, _n, _u)

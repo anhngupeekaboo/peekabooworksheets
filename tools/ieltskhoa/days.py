@@ -25,7 +25,7 @@ for d in DAYS:
     u = d['unit'][0]
     for x in d['cls']:
         if x.get('bank'):
-            us = [(a, K.LABEL[a], bank[a]) for a in sorted(bank)]; x['blocks'][0] = {'b': 'bank', 'title': 'Formulas of this course', 'units': us}
+            us = [(a, K.LABEL[a], bank[a]) for a in sorted(z for z in bank if isinstance(z, int))]; x['blocks'][0] = {'b': 'bank', 'title': 'Formulas of this course', 'units': us}
             x['sub'] = f'{sum(len(f) for *_, f in us)} formulas so far · {len(x["blocks"][1]["qs"])} questions'
     for b in drills(d):
         if d['day'] in K.SKIP: continue

@@ -1,0 +1,321 @@
+# 23 | Review of Units 27 and 28 | plan | Complete 6.5–7.5 SB pages 50–51 (Vocabulary and grammar review, Units 3 and 4)
+nomatch 1
+mins 6 4 20 7 33 20
+path “To what extent do you agree?” · a full essay in 40 minutes | A reading with True/False/Not Given, a flow-chart and a table · Formula bank · repair a weak report on two pictures · Speaking Parts 2 and 3 | Mock test 14: Listening, Task 2 and Speaking in class
+book Complete 6.5–7.5 SB pages 50–51 · Read your corrected report (Day 17) and essay (Day 22) again
+app Speaking app: Part 2, a person who helped you to feel better
+@flash words that get lost
+old diagnose, symptom, recuperate, chronic, outcome, alleviate, setback, incentive, evoke, captivate, craftsmanship, ephemeral, prolific, versatile, mundane, notorious
+@use pull through | to get better after a serious illness or a very difficult time | The doctors were worried, but he pulled through and asked for pancakes. | qua khỏi, vượt qua (bệnh nặng, khó khăn)
+The old dog was very ill, but he pulled ___. :: through|over|off|out :: Phrasal verb <b>pull through</b>: qua khỏi.
+She’s recuperating ___ a knee operation. :: from|of|by|with :: <b>recuperate from</b>: hồi phục sau.
+The lift is notorious ___ stopping between two floors. :: for|of|with|by :: <b>notorious for</b> + V-ing: khét tiếng vì.
+The smell of fresh bread evokes ___ of my childhood. :: memories|memorise|memorable|souvenirs :: evoke <b>memories</b>: gợi lại ký ức.
+He was ___ with a broken heart and a broken toe. :: diagnosed|prescribed|alleviated|captivated :: <b>be diagnosed with</b>: được chẩn đoán mắc.
+Agatha wrote sixty-six detective novels. She was extremely ___. :: prolific|mundane|ephemeral|chronic :: viết rất nhiều: <b>prolific</b>.
+A free breakfast is a strong ___ to come early. :: incentive|outcome|setback|symptom :: <b>incentive to</b> + V: động lực để.
+The chair is old, but look at the ___! Every leg was made by hand. :: craftsmanship|craftsman|crafty|craft fair :: tay nghề khéo léo: <b>craftsmanship</b>.
+The [[diagnosis]] took a whole week, and then it was only a cold. (DIAGNOSE) :: Sau The cần danh từ: đuôi <b>-sis</b>.
+He gave a [[captivating]] talk about socks. (CAPTIVATE) :: Trước danh từ talk cần tính từ: đuôi <b>-ing</b>.
+@read Reading | Reading – The man who drew his way out of bed | True/False/Not Given, Flow-chart completion, Table completion · 12 questions | A soldier with a pencil falls ill, looks at his bedside table and has an idea that is still at work in hospitals today.
+qtitle Questions 1–5
+ptitle The man who drew his way out of bed
+rub Questions 1–5: write TRUE, FALSE or NOT GIVEN. Questions 6–12: choose ONE WORD ONLY from the passage for each answer.
+post What would you draw if you had to stay in bed for three months? Why?
+pre A “ward” is ___. :: a large room with beds in a hospital|a kind of medicine|a wooden frame :: phòng bệnh nhiều giường.
+pre A “reproduction” of a painting is ___. :: a copy of it|the person who painted it|its price :: bản sao.
+pre In a flow-chart, the steps come ___. :: in the order of time|in alphabetical order|in any order :: Theo trình tự thời gian.
+---
+T In the war, Hill’s first drawings were made for an exhibition. :: FALSE :: Chúng cho quân đội biết <b>vị trí của đối phương</b>. {1}
+T When Hill fell ill, there was no drug that could cure him. :: TRUE :: Thời đó <b>chưa có thuốc</b> chữa bệnh này. {2}
+T Hill paid for his stay in the sanatorium himself. :: NOT GIVEN :: Bài <b>không nói</b> ai trả tiền. {3}
+T At first, Hill drew the faces of the other patients. :: FALSE :: Ông vẽ <b>đồ vật quanh giường</b>. {4}
+T The first people he taught at Midhurst had been in the war. :: TRUE :: Học trò đầu tiên là <b>lính bị thương</b>. {5}
+H Questions 6–9 · How one idea travelled
+N While he’s drawing, Hill forgets his [[worries|worry]]. :: Khi vẽ, ông quên đi <b>worries</b>.
+N ⬇ The sanatorium introduces a new kind of treatment and asks Hill to [[teach]]. :: Ông được mời <b>teach</b>.
+N ⬇ He gives the method a name and explains it in a [[book]]. :: Ông viết một cuốn <b>book</b>.
+N ⬇ With the help of the Red Cross, pictures reach almost 200 hospitals, and there’s a waiting [[list]]. :: Các bệnh viện phải ghi tên vào waiting <b>list</b>.
+H Questions 10–12 · Something for everybody
+R <table class="qt2"><thead><tr><th>Who?</th><th>What did they do?</th><th>Good to know</th></tr></thead><tbody><tr><th>patients who could sit up</th><td>drew and painted</td><td>this kept the mind and the [[fingers|finger]] busy</td></tr><tr><th>patients who were very weak</th><td>looked at a picture in their ward</td><td>sometimes, a [[speaker]] came and talked about it</td></tr><tr><th>children at home</th><td>learned to draw with Hill</td><td>he had a programme on [[television|TV]]</td></tr></tbody></table> :: Cả đầu óc lẫn <b>fingers</b> đều bận rộn. ;; Có <b>speaker</b> tới nói chuyện về bức tranh. ;; Ông dạy vẽ trên <b>television</b>.
+---
+In the First World War, Adrian Hill’s pencil was a kind of weapon. He belonged to a group of scouts. {{1 They had to get as close to the enemy as possible, and his job was to draw the positions that he saw, so that the officers knew what was waiting for them.}} In 1917, a new museum in London heard about his talent and commissioned him to record what was happening in France and Belgium. He came back with 180 drawings in pen and ink: ruined villages, broken trees and men who were too exhausted to look up.
+Twenty years later, he had an enemy that nobody could draw. In 1938, he was diagnosed with tuberculosis, a disease of the lungs which killed thousands of people every year. {{2 Today, it can be treated with drugs. In those days, there weren’t any.}} What the doctors prescribed instead was rest, fresh air and a great deal of patience. Hill was sent to a sanatorium in Midhurst, in the south of England. Patients often stayed in such places for many months, and for most of that time, there was nothing to look at except the ceiling.
+An artist can only look at a ceiling for so long. Hill reached for his pencil. {{4 He couldn’t go out and find a beautiful view, so he drew whatever stood next to his bed.}} These were mundane little things, but that didn’t matter. What mattered was the effect. {{6 As long as he was drawing, he forgot his worries}}, and he was convinced that this helped him to recuperate. Illness, he realised, isn’t only a problem of the body. {{10 Somebody who draws has no time to be afraid, because both the mind and the fingers are busy.}}
+In 1939, while he was still at Midhurst, the sanatorium introduced occupational therapy, which means that patients were given something useful to do. {{7 Hill was invited to teach drawing and painting.}} {{5 His first pupils were soldiers who had come home with injuries}}, and later, other patients joined them. Hardly any of them were artists, and some were rather reluctant at first. Yet many found that an hour with a box of paints alleviated what no doctor could reach.
+A good idea needs a name. In 1942, Hill began to call his method “art therapy”. As far as we know, nobody had used the expression before. {{8 Three years later, he described his experiences in a book}} with a title like a football match: “Art Versus Illness”.
+But what about patients who were too weak to hold a brush? They could still look. Together with the British Red Cross, Hill helped to set up a kind of library for pictures. Hospitals couldn’t borrow the originals, of course, but they could have good reproductions of famous paintings, which hung in the ward for a while and then moved on to the next one. {{11 If people wanted to know more, they could even book a speaker, who came and talked about the picture.}} {{9 By 1950, nearly two hundred hospitals were taking part, and others had to put their names on a waiting list.}}
+Hill himself pulled through. {{12 In the nineteen fifties, a whole generation of British children knew him from television, where he showed them how to draw.}} Most of them had no idea that the friendly man with the pencil had once been a soldier and a patient. He died in 1977, at the age of eighty-two. Today, art therapists work in hospitals, schools and prisons all over the world. Nobody would claim that a drawing can replace a medicine. But it has no side effects, and you can hang it on the wall afterwards.
+@bank All the Writing formulas of this course live here. Choose one, say your own sentence, then tap to check.
+You want to introduce a chart and a table together. :: The bar chart shows …, while the table gives information about …|There are two pictures, one and two|The pictures are about the numbers :: Unit 27: bar chart … while the table ….
+You want to say that the difference is large. :: considerably higher than|a little bit higher than|more higher than :: Unit 27: considerably / far + so sánh hơn.
+Formula: Drivers were nowhere [[near]] as active as teachers. (n…) :: Unit 27: nowhere near as … as.
+You want one sentence for both pictures. :: This trend is also reflected in the table.|The table is under the chart.|Look at the table, please. :: Unit 27: be reflected in.
+Formula: Sitting time rose [[by]] four hours to ten. :: Unit 27: by + phần chênh lệch.
+You want to begin with a group, not with a picture. :: Among people under 30, …|The chart shows that …|In picture number one, … :: Unit 27: mở đoạn bằng nhóm.
+You want to introduce the opinion in the question. :: Some people feel that …|I feel some people …|People are feeling :: Unit 28: Some people feel that.
+You want to open your strongest argument. :: The main reason why I disagree is that …|Firstly, it is a reason.|My first paragraph is about … :: Unit 28: The main reason why I … is that.
+Formula: This is [[because]] visitors also need hotels and restaurants. (b…) :: Unit 28: giải thích lý do.
+You want an example that the reader can picture. :: Take the city of Bilbao as an example.|There are examples.|An example is an example. :: Unit 28: Take … as an example.
+You want to answer the critics. :: However, this ignores the fact that …|Critics are always wrong.|However, no. :: Unit 28: this ignores the fact that.
+You want to end without losing your position. :: In conclusion, while …, I am convinced that …|In conclusion, maybe yes, maybe no.|In conclusion, this was my essay. :: Unit 28: kết luận giữ lập trường.
+@page tick | Writing Task 1 + 2 | Writing – Two pictures, one clear mind | Reports with two pictures · essays with one position | A weak report is like a soup without salt. Everything is in it, and nobody wants a second spoon. Let’s add some salt!
++ text
+<h3>Three questions before you hand anything in</h3><ul class="cues"><li><b>Report:</b> does the overview speak about <b>both</b> pictures?</li><li><b>Essay:</b> would a stranger know your opinion after the introduction, and is it still the same at the end?</li><li><b>Both:</b> does every paragraph have one job and at least one link word that isn’t “and”?</li></ul>
++ drill
+* Report: one story from two pictures | same groups + same years = **compare them in one paragraph** · who changed in **both** pictures? · who doesn’t fit? | “**Among office workers,** breaks became longer, **and** three times as many people went for a walk.” | Two pictures are a couple. Let them dance together
+The chart shows who goes for a walk. The table shows the length of the break. What’s the link? :: A longer break gives people time to walk.|People who walk eat more soup.|There is no link between them. :: Nghỉ dài hơn thì có thời gian đi bộ.
+Drivers lost thirty minutes of their break. Their walks probably became [[rarer]]. (RARE) :: So sánh hơn: rarer.
+Which overview speaks about both pictures? :: Overall, most groups had longer breaks and walked more often, whereas the opposite was true of drivers.|Overall, office workers walked more often.|Overall, there is a chart, and there is a table. :: Nói cả hai hình.
+The figure for office workers more than [[tripled]], from 12% to 38%. (× 3) (t…) :: Hơn gấp ba.
+Body 1: “the chart”. Body 2: “the table”. What’s the problem? :: The reader has to find the link alone.|It’s too long.|There are too many numbers in it. :: Không thấy mối liên hệ.
+In 2005, drivers had by far the [[longest]] breaks. (LONG) :: by far the + so sánh nhất.
+“This trend is also ___ in the table.” :: reflected|reflecting|reflection :: be reflected in.
+Teachers’ breaks remained almost the [[same]]. (s…) :: gần như giữ nguyên.
+Which sentence belongs in the introduction? :: The chart shows how many employees walk after lunch, while the table gives the length of their breaks.|Drivers were the big losers of the period.|I go for a walk every day. :: Giới thiệu hai hình.
+~The opposite was true of drivers. :: The opposite was true of.
+* Essay: one position, two reasons, one answer | introduction: opinion + two reasons → Body 1: reason + **This is because** + example → Body 2: reason + critics + **However** → conclusion | “**Critics may say that** art is a luxury. **However, this ignores the fact that** it creates work.” | Your opinion is the red line. Don’t lose it on the way
+Which position is clear? :: I largely disagree with this view.|There are two sides to everything.|This is an interesting question. :: Lập trường rõ.
+Another argument [[against]] this idea is that it would cost too much. (a…) :: an argument against.
+“Critics may say that it is expensive.” What must come next? :: your answer to the critics|a new topic|the conclusion at once :: Phải trả lời ý phản đối.
+However, this ignores the [[fact]] that many people can’t afford a ticket. (f…) :: ignore the fact that.
+Your introduction says “I agree completely”, and your conclusion says “I partly agree”. What will the examiner think? :: The position isn’t consistent.|The writer is polite.|The essay is too short. :: Lập trường phải nhất quán.
+Without subsidies, many theatres [[would]] have to close. (will / would) :: Giả định: would.
+Which one is a real example? :: In my town, the swimming pool closed, and now children learn to swim far too late.|Many things are very good for many people.|For example, examples are useful. :: Ví dụ cụ thể.
+Cheap tickets [[lead]] to larger audiences. (l…) :: lead to.
+The conclusion should ___. :: repeat the position in new words|begin a new argument|ask the examiner a question :: Nhắc lại bằng từ khác.
+~I am convinced that art belongs to everybody. :: belong to.
+* Small words, big points | **due to / because of** + noun · **because** + sentence · **so that** + can · **make** an effort · **do** harm · **take** part · **have** an effect | “It closed **due to** a flood.” “It closed **because** the cellar was under water.” | Little mistakes are like little stones in your shoe
+The concert was cancelled ___ the storm. :: because of|because|so that :: because of + danh từ.
+He lowered his voice so [[that]] nobody could hear him. :: so that + could.
+Sugar ___ a lot of harm to your teeth. :: does|makes|has :: do harm.
+Exercise has a positive [[effect]] on our mood. (e…) :: have an effect on.
+Find the mistake: “The museum closed due to there was no money.” :: due to|closed|no :: Trước câu: because.
+Find the mistake: “The train is considerably more cheaper than a taxi.” :: more|considerably|than :: cheaper đã là so sánh hơn.
+Three hundred people ___ part in the trial. :: took|made|did :: take part in.
+The more you practise, the [[easier]] it gets. (EASY) :: The more …, the + so sánh hơn.
+Which one means “not the same, but nearly”? :: not quite as high as|just as high as|nowhere near as high as :: not quite as: gần bằng.
+~She takes the stairs in order to stay fit. :: in order to + V.
+* MIX
+The bar chart shows habits, [[while]] the table shows times. (w…) :: while: trong khi.
+Find the mistake: “I am agree with this statement.” :: am|with|this :: I agree, không có am.
+“___ the long queue, everybody stayed cheerful.” :: Despite|Although|Because :: Despite + cụm danh từ.
+Which one belongs in an essay and not in a report? :: I am convinced that …|The figure rose by …|As can be seen in the table, … :: Ý kiến chỉ có trong Task 2.
+Office workers had [[slightly]] longer breaks than shop staff in 2025. (SLIGHT) :: Trước so sánh hơn cần trạng từ.
+Find the mistake: “The number of people who walks has risen.” :: walks|has|number :: people who walk.
+The mistake resulted [[in]] a lot of extra work. :: result in.
+“The former group” means ___. :: the one that I mentioned first|the one that I mentioned last|the older people :: the former: cái nhắc trước.
+We should spend more money on prevention, so as [[to]] save lives. :: so as to + V.
+How many position sentences does a strong essay have? :: two: one at the beginning and one at the end|none at all|one in every line :: Mở bài và kết bài.
+~Overall, people with longer breaks walked more often. :: Overall, không số liệu.
+~Of course, nobody wants to close a hospital. :: Of course, nhượng bộ.
++ write Step 3 | Repair a band 5.5 report | 100 | chart=lunch
+<p>The chart and the table show what employees in Holmby did in their lunch break and how long it lasted in 2005 and 2025. Rewrite the main part of this report so that it is stronger.</p><p><i>“In the chart, office workers is 12 and then 38. Teachers was 20 and 24. Shop staff are 15 and 33. Drivers 30 and 11. In the table, office workers is 30 and 45 minutes, teachers 35 and 36, shop staff 25 and 40. The drivers were 50 and then 20, it is not fair for them.”</i></p>
+STEP An overview that speaks about both pictures | **Overall,** … **, whereas the opposite was true of** … | 25
+STEP The groups with more time | **Among** … **, and** … · **This is also reflected in the table** · **by** + difference | 45
+STEP The group that doesn’t fit | **Drivers, on the other hand,** … · **by far the** … · **had fallen to** … | 30
+CHECK No opinion: “not fair” is out | The same group in one sentence, not in two paragraphs | Plural groups, plural verbs | By for the difference, to for the result
+MODEL
+Overall, most employees had more time for lunch at the end of the period and went for a walk more often, whereas the opposite was true of drivers.
+The most striking change took place among office workers. Their break became fifteen minutes longer, and the proportion of those who walked after lunch more than tripled, from 12% to 38%. A similar trend can be seen among shop staff, who gained the same amount of time. The figures for teachers, by contrast, remained almost the same in both pictures.
+Drivers, on the other hand, had by far the longest breaks in 2005. Twenty years later, their fifty minutes had shrunk to only twenty, and just one in nine still went for a walk.
+@page speak | Speaking Part 2 and 3 | Speaking – Somebody who made you feel better | Part 2 in two minutes · Part 3 about health and art | In Part 2, you tell your story. In Part 3, you talk about the whole world. Take a deep breath in between!
++ cue Describe a person who helped you to feel better when you were ill or sad
+P who this person is :: I’d like to talk about my neighbour,| who is eighty-one and plays the trombone. // The person who comes to mind| is my old sports teacher.
+P when and why you needed help :: This was three winters ago,| when I was recuperating from an operation. // I’d just failed an important exam,| and I didn’t want to see anybody.
+P what he or she did :: Every afternoon at four,| she knocked on my wall. // He didn’t give me any advice.| He simply brought soup.
+L explain why it helped you
+A Looking back,| it was the routine that did me good. // I think it helped| because nobody asked me how I felt.
+I It was unusual, it was loud, and it was only for me. // There’s something comforting| about a person who just turns up.
+M What I appreciated most| was her sense of humour. // I’m rather proud,| so I would never have asked for help.
+E Since then, I’ve always visited friends| who are stuck at home. // I still can’t hear a trombone| without feeling better.
+S **I’d like to talk about** my neighbour, who is eighty-one and plays the trombone. Until three winters ago, we’d hardly exchanged more than “good morning”, mostly because I needed my sleep, and she needed her practice.
+**This changed when** I came home from hospital with my leg in plaster. I lived on the fourth floor, there was no lift, and my friends were all at work. On the second day, somebody knocked on my wall, and then a voice asked, “Any requests?”
+**From then on,** I had a private concert every afternoon at four. I wrote the title of a song on a piece of paper and pushed it under my door. She could play almost anything, although it didn’t always sound like the original. One day, I asked for silence as a joke, and she played that, too. It lasted three minutes, and then she bowed. I could hear it through the wall.
+**Looking back, I think it helped because** it gave every day a shape. I wasn’t waiting for my leg any more. I was waiting for four o’clock. **What I appreciated most** was that she never asked me how I felt. She just turned up, and that was enough.
++ aime Part 3: Health and art
+Q Do you think that art can really help people who are ill?
+A I’m convinced that it can,| although it will never replace a doctor. // To some extent, yes,| especially if they have to stay in bed for weeks.
+I It gives patients something to do| and something to look forward to. // A picture can take your mind off the pain| for an hour or two.
+M If I were in hospital,| I’d rather look at a landscape than at a white wall. // I can only speak for myself,| but music has always alleviated my headaches.
+E In some hospitals, for instance,| musicians walk from room to room. // A friend of mine painted her own plaster,| and half of the nurses signed it.
+S **I’m convinced that it can,** although it will never replace a doctor. Being ill is often boring, and boredom makes every pain feel worse. **In some hospitals, for instance,** musicians walk from room to room and play whatever the patients ask for. **If I were in hospital,** I’d certainly rather have a cello at my bed than a television.
+Q Why do so many people know what is good for them and still not do it?
+A I suspect that it’s because| the reward comes so late. // For most people,| habits are simply stronger than knowledge.
+I You can see the chocolate now,| but you can’t see your heart in thirty years. // It takes a lot of stamina| to change a daily routine.
+M I’m no exception:| my running shoes still look brand new. // I tend to begin on Monday| and give up on Wednesday.
+E If doctors prescribed a partner instead of a pill,| it might work better. // My uncle only started to walk| when he got a dog.
+S **I suspect that it’s because** the reward comes so late. You can see the chocolate in front of you, but you can’t see your heart in thirty years. **I’m no exception:** my running shoes still look brand new. What helps is an incentive that works today. **My uncle only started to walk** when he got a dog, because a dog doesn’t accept excuses.
+@hw
+@page spell | Vocabulary + Grammar | Review – The patient in room twelve | 12 key words · grammar of Units 27 and 28 | Mr Pell has been in bed for three weeks, and he hates the picture on the wall. Then somebody gives him a brush!
++ cloze Part A | Complete the text
+Mr Pell had broken his leg on a banana skin, and his [[recovery]] was taking for ever. Three weeks in bed had turned him into the most difficult patient in the hospital. “The soup is cold,” he told the nurse, “and that [[portrait]] over there is staring at me.”
+It was true. The old painting [[depicted]] a former director of the hospital, who looked as if he had just eaten a lemon. “I can’t [[thrive]] under that face,” Mr Pell complained.
+The nurse, who had a [[remedy]] for everything, put a box of paints on his bed. “Then make something better,” she said. He was [[reluctant]] at first. He hadn’t touched a brush since school. But the afternoon was long, and at four o’clock, he painted a small yellow bird on the plaster on his leg.
+The next day, the boy in room nine wanted one, too. By Friday, every patient on the floor had a bird, a fish or a dragon, and nobody asked for a second [[dose]] of painkillers. Mr Pell had forgotten to complain. Even his [[posture]] had changed: he was sitting up as straight as a king.
+When he went home, the hospital [[commissioned]] a [[mural]] from him for the entrance hall. It’s eleven metres long, and it is [[renowned]] in the whole town. If you look carefully, you’ll find the old director in it. He’s holding a banana, and he’s almost smiling. The artist says that the likeness is purely [[accidental]].
++ set Part B | Old words and grammar, new sentences
+Cycling to work is ___ cheaper than driving. :: considerably|very|more :: considerably + so sánh hơn.
+My second attempt was nowhere [[near]] as good as my first. :: nowhere near as … as.
+They closed the gallery ___ a flood in the cellar. :: owing to|because|so that :: owing to + danh từ.
+She left early [[so]] as not to miss the last bus. :: so as not to + V.
+The new rule resulted ___ a lot of confusion. :: in|from|to :: result in + kết quả.
+The [[more]] you complain, the less people listen. (MANY) :: The more …, the less ….
+Who is going to look ___ your fish while you’re in hospital? :: after|for|up :: look after: chăm sóc.
+Did you [[make]] a decision, or did you throw a coin? (make / do) :: make a decision.
+It took her a year to get ___ the shock. :: over|by|off :: get over: vượt qua.
+He [[did]] a great job with the poster. (make / do) :: do a great job.
+~She stood up in order to see the stage better. :: in order to + V.
+~The pain wore off after an hour. :: wear off.
+@partc
+The injection was almost [[painless]]. (PAIN) :: Sau was cần tính từ nghĩa là không đau: đuôi <b>-less</b>.
+He made a [[remarkable]] recovery and danced at his own party. (REMARK) :: Trước danh từ recovery cần tính từ: đuôi <b>-able</b>.
+We need fresh ideas and a little more [[creativity]]. (CREATE) :: Sau a little more cần danh từ: đuôi <b>-ity</b>.
+There is no [[scientific]] proof that the tea works. (SCIENCE) :: Trước danh từ proof cần tính từ: đuôi <b>-ific</b>.
+The ticket price has been the same since the [[foundation]] of the museum. (FOUND) :: Sau the cần danh từ: đuôi <b>-ation</b>.
+He spoke with great ___ about his stamp collection. :: enthusiasm|enthusiastic|enthusiastically|enthuse :: Sau great cần danh từ: <b>enthusiasm</b>.
+The medicine is ___ on the market in most countries. :: available|valuable|able|avoidable :: có bán: <b>available</b>.
+She has the ___ to become a great surgeon. :: potential|possibility of|outcome|posture :: <b>have the potential to</b> + V.
+I can’t ___ the difference between the copy and the original. :: tell|say|speak|talk :: <b>tell the difference</b>: phân biệt được.
+The exhibition is well ___ a visit. :: worth|worthy|worthless|value :: <b>well worth a visit</b>: rất đáng ghé.
+@page write | Writing | Writing – Repair an essay | From a band 5.5 essay to a strong one · 240 words | The writer had good ideas and very little time. Find the holes, then build the essay again!
++ text
+<h3>The task</h3><p>Famous paintings belong to everybody. Therefore, private collectors should not be allowed to buy them. To what extent do you agree or disagree?</p><h3>The essay</h3><p>I am agree with this. But some people disagree, and I also think that they are right.</p><p>Firstly, the painting are for everybody. If a rich man buys it, nobody can see it. It is in his house due to he has a lot of money. Museums are good. In museums there are many people.</p><p>Secondly, the collectors pay very much money, and the artist get the money, and museums have not enough money. Collectors say that they take care of the paintings.</p><p>In conclusion, I am agree and I am not agree. It depends.</p>
++ set Step 1 | Find what’s wrong | 🔍 Be the examiner! Read the essay again and check it line by line.
+“I am agree … and I also think that they are right.” What’s the biggest problem? :: The position isn’t clear.|The sentence is too long.|There is no example in it. :: Lập trường không rõ.
+“I <u>am agree</u> with this.” Correct: I [[agree]] with this. :: agree là động từ.
+“the painting <u>are</u> for everybody” Correct: the [[paintings]] are for everybody :: Số nhiều.
+“<u>due to</u> he has a lot of money” Correct: [[because]] he has a lot of money :: Trước câu: because.
+“the artist <u>get</u> the money” Correct: the artist [[gets]] the money :: Số ít: -s.
+“museums <u>have not enough money</u>” Correct: museums ___. :: don’t have enough money|haven’t money enough|not have enough money :: Phủ định với don’t.
+“Museums are good. In museums there are many people.” What’s missing? :: a reason and an example|a question mark|a few more short sentences :: Thiếu giải thích và ví dụ.
+“Collectors say that they take care of the paintings.” What should the writer do next? :: answer them with “However, …”|agree and stop|change the topic :: Trả lời ý phản đối.
+Which sentence is a better beginning for Body 2? :: Another argument for this rule is that prices have got out of control.|Secondly, number two.|The collectors, they pay. :: Câu chủ đề rõ.
+A strong conclusion [[repeats]] the position in new words. (r…) :: Nhắc lại lập trường.
+~A painting in a safe does not speak to anybody. :: speak to.
+~Collectors should lend their treasures to museums. :: lend something to.
++ write Step 2 | Write the essay again | 240
+<p>Famous paintings belong to everybody. Therefore, private collectors should not be allowed to buy them. To what extent do you agree or disagree?</p><p>Choose one position and keep it. Write about 240 words.</p>
+STEP Introduction: the view, your position, two reasons | **Some people feel that** … · **I largely disagree with this view, because** … **and** … | 45
+STEP Body 1: your main reason | **The main reason why I** … **is that** … · **This is because** … · **For instance,** … | 80
+STEP Body 2: another reason and the critics | **Another argument against** … · **Critics may say that** … · **However, this ignores the fact that** … | 80
+STEP Conclusion | **In conclusion, while** … **, I am convinced that** … · **should** … | 35
+CHECK The same opinion from the first line to the last | One example that the reader can picture | The critics get an answer | No “I am agree”
+MODEL
+Some people feel that famous works of art should never end up in private hands. I can understand this wish, but I largely disagree with such a rule, because collectors play a vital role in the art world and because there are better ways to share their treasures.
+The main reason why I disagree is that many artists could not have survived without private buyers. Museums tend to buy works which are already acclaimed. Collectors, by contrast, often take a risk when nobody else is interested. This is because they follow their own taste and do not have to ask a committee. Several museums that we enjoy today would be half empty if somebody had not first hung those pictures above a sofa.
+Another argument against the rule is that it would be almost impossible to put into practice. Who decides when a painting is famous, and on what day? Critics may say that a masterpiece in a safe is lost to the public. However, this ignores the fact that a large number of collectors already lend their paintings to exhibitions. Governments could encourage this by offering them lower taxes as an incentive. In this way, the public would see more art, and nobody would have to be forced.
+In conclusion, while I agree that great paintings should be seen by as many people as possible, I am convinced that a ban would do more harm than good. Collectors should be rewarded for opening their doors instead.
+@dict The new portrait
+Woman: Is that [[supposed]] to be me? // Man: Yes, madam. Don’t you like it?
+Woman: I’ve got three [[eyes]]! // Man: You moved.
+Woman: And where’s my [[nose]]? // Man: I’m saving it for later.
+Woman: My husband paid for a [[portrait]], not a puzzle. // Man: He said, “Make it interesting.”
+Woman: What’s this [[green]] thing? // Man: That’s your mood.
+Woman: I was perfectly [[calm]]! // Man: That was before I started.
+Woman: How much [[longer]] will it take? // Man: About ten minutes, or two years.
+Woman: I’d like to see the [[manager]]. // Man: You’re looking at him.
+Woman: Then give me the [[brush]]. // Man: Madam, what are you doing?
+Woman: I’m painting you a [[moustache]]. // Man: Now it’s art!
+@read 20 | Reading 1 | Test – Reading Passage 1 | True / False / Not Given, Flow-chart completion, Table completion · 13 questions · 20 minutes | This is the Reading part of Mock test 14. Do the three passages one after the other: 60 minutes, no dictionary.
+qtitle Questions 1–6
+ptitle A sheet of paper, rolled up
+rub Questions 1–6: write TRUE, FALSE or NOT GIVEN. Questions 7–13: choose ONE WORD ONLY from the passage for each answer.
+post Did you finish Passage 1 in 20 minutes? Which question took too long?
+pre The answer is FALSE if the passage ___. :: says the opposite|says nothing about it|uses other words :: Bài nói ngược lại.
+---
+T Before 1816, doctors had no way of listening to a patient’s heart. :: FALSE :: Họ <b>áp tai trực tiếp</b> lên ngực. {1}
+T The patient in 1816 had been sent home by another doctor. :: NOT GIVEN :: Bài <b>không nhắc</b> tới bác sĩ khác. {2}
+T Laennec heard the young woman’s heart better than he had expected. :: TRUE :: Ông <b>ngạc nhiên và vui</b> vì nghe rõ hơn. {3}
+T Laennec bought his first wooden instruments from a flute maker. :: FALSE :: Ông <b>tự làm</b> chúng. {4}
+T His book was soon read outside France. :: TRUE :: Sách được <b>dịch</b> và lan khắp châu Âu. {5}
+T Every doctor welcomed the new instrument at once. :: FALSE :: Nhiều bác sĩ <b>ngần ngại</b> trong nhiều thập kỷ. {6}
+H Questions 7–10 · How the stethoscope was born
+N Laennec is too [[embarrassed]] to put his ear on the patient’s chest. :: Ông thấy <b>embarrassed</b>, ngại.
+N ⬇ He remembers a game in which children sent sounds through a piece of [[wood]]. :: Trẻ em nghe qua một khúc <b>wood</b>.
+N ⬇ He rolls up some paper and hears the [[heart]] very clearly. :: Nghe rõ tiếng <b>heart</b>.
+N ⬇ He works on a better version and gives it a name with the [[Greek]] word for “chest”. :: Tên lấy từ tiếng <b>Greek</b>.
+H Questions 11–13 · From one ear to two
+R <table class="qt2"><thead><tr><th>Instrument</th><th>What it looked like</th><th>Good or bad?</th></tr></thead><tbody><tr><th>Laennec’s model</th><td>a cylinder in parts, twenty-five centimetres long</td><td>a doctor could carry it in his [[hat]]</td></tr><tr><th>the models of the 1850s</th><td>for two ears</td><td>at first, their [[sound]] was worse</td></tr><tr><th>today’s stethoscope</th><td>soft tubes</td><td>in films, it’s the [[symbol]] of a doctor</td></tr></tbody></table> :: Nhiều bác sĩ cất nó trong <b>hat</b>. ;; Lúc đầu, <b>sound</b> không bằng loại một tai. ;; Nó là <b>symbol</b> của nghề bác sĩ.
+---
+René Laennec was a small, thin man who was often ill himself. He spoke Greek, he wrote poems, and he played the flute, which he also carved with his own hands. All of this, as it turned out, would make him a better doctor.
+In 1816, he was working at a hospital in Paris. {{1 If doctors wanted to know what was going on inside a chest in those days, they tapped on it with their fingers, or they simply put an ear on it.}} Neither method was perfect. {{7 One day, a young woman with the symptoms of a heart disease came to see him. She was rather heavy, so tapping told him nothing. And to lay his head on the chest of a young lady was out of the question. He was far too embarrassed.}}
+Then he remembered something. {{8 If you scratch one end of a long piece of wood with a pin, somebody who holds the other end to his ear will hear it clearly.}} It’s said that he had seen children play this game in a courtyard not long before. Whether this is true or not, we don’t know. What we do know is what he did next, because he wrote it down. He took several sheets of paper, rolled them up as tightly as he could and placed one end of the roll on the patient’s chest and the other on his ear. {{3 He was, in his own words, both surprised and pleased.}} {{9 He could hear the beating of the heart much more clearly than he’d ever heard it with his naked ear.}}
+Paper doesn’t last, however, so he went to work. {{4 A man who can make a flute can also make other things with a hole in them, and he carved the first instruments himself.}} He tried out different materials and finally chose a hollow cylinder of wood, about twenty-five centimetres long, which could be taken apart. {{10 He called it a stethoscope, from the Greek words for “chest” and “look at”}}, and some of his friends thought that it didn’t need a name at all. {{11 Since it was no longer than a big candle, many doctors later carried it under their top hat.}}
+For the next three years, Laennec listened. He compared the sounds of living patients with what he found when they had died, and he gave each noise a name. In 1819, he published everything in two thick volumes. {{5 The work was translated into English only two years later, and soon, doctors from half of Europe travelled to Paris to learn from him.}}
+{{6 Not everybody was convinced. Well into the eighteen fifties, a good number of physicians were reluctant to use the new tool.}} They didn’t like the fact that it put a distance between them and the patient. As late as 1885, a professor of medicine declared that anyone who has ears to hear should use his ears, and not a stethoscope.
+Laennec’s instrument was made for one ear. {{12 In the eighteen fifties, several inventors built versions for both, but it took a while before their sound was as good as that of the simple wooden tube.}} Later, soft tubes made it more comfortable, and so it has stayed. {{13 In every film, it only takes a stethoscope around somebody’s neck, and we know that this is the doctor. Few objects have become such a clear symbol of a profession.}}
+The inventor himself didn’t live to see any of this. In 1826, his cough became worse, and he asked his nephew to listen to his chest. The young man heard the signs of tuberculosis, which his uncle had described so precisely in his own book. Laennec died that summer, at the age of only forty-five. He left his nephew his papers, his watch and his stethoscope. The last of these, he said, was the best part of it all.
+@read 20 | Reading 2 | Test – Reading Passage 2 | Matching headings, Sentence completion, Choose TWO letters · 13 questions · 20 minutes | How long do you look at a masterpiece? Scientists stood next to the pictures and counted.
+qtitle Questions 1–6
+ptitle Twenty-seven seconds
+rub The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–G. There are more headings than you need.
+post How long do you usually look at a picture in a museum? Do you read the label first?
+pre Read the headings before the passage, because they ___. :: show you the main ideas|contain the answers to all questions|are easier to translate :: Tiêu đề cho biết ý chính.
+---
+H List of headings
+N i. &nbsp;One picture for a whole hour
+N ii. &nbsp;A new use for the same few seconds
+N iii. &nbsp;Why museums should be free
+N iv. &nbsp;Tired feet and aching backs
+N v. &nbsp;A watch in the gallery
+N vi. &nbsp;The painter who hated visitors
+N vii. &nbsp;In defence of the quick look
+N viii. &nbsp;Less to see, more to remember
+M Paragraph B :: v :: Nhà nghiên cứu <b>bấm giờ</b> khách xem tranh. {1}
+M Paragraph C :: ii :: Thời gian như cũ, nhưng giờ có người <b>chụp hình</b>. {2}
+M Paragraph D :: iv :: Bảo tàng làm người ta <b>mỏi chân, mỏi lưng</b>. {3}
+M Paragraph E :: i :: Một người xem <b>một bức tranh suốt một giờ</b>. {4}
+M Paragraph F :: viii :: Trưng <b>ít tác phẩm</b> hơn để nhớ nhiều hơn. {5}
+M Paragraph G :: vii :: Tác giả <b>bênh vực</b> việc xem lướt. {6}
+H Questions 7–11
+P Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.
+N Most of the time in front of a painting was often spent on the [[label]]. :: Đọc <b>label</b>, bảng ghi chú.
+N In Chicago, about one visitor in [[three]] took a photo of himself or herself with a work of art. :: 35%, tức khoảng một trên <b>three</b>.
+N Gilman proved his point with a series of [[photographs|photos]]. :: Ông dùng loạt <b>photographs</b>.
+N Slow Art Day takes place once a year, in [[spring]]. :: Vào <b>spring</b>, mùa xuân.
+N After looking slowly, the visitors usually have [[lunch]] together. :: Sau đó họ ăn <b>lunch</b> và nói chuyện.
+H Questions 12–13
+P Which TWO statements does the writer make about looking at art? Choose TWO letters, A–E, in alphabetical order.
+N A. &nbsp;A quick walk can help you to find your favourite picture.
+N B. &nbsp;Photos should be forbidden in museums.
+N C. &nbsp;Nobody can enjoy a museum for more than an hour.
+N D. &nbsp;You needn’t feel guilty if you leave out most of the pictures.
+N E. &nbsp;Visitors today are less intelligent than in 2001.
+P Answers: [[A]] and [[D]] :: Đi lướt như <b>làm quen ở bữa tiệc</b>, để tìm ra bức mình thích. ;; Không ai bắt bạn <b>xem hết</b>.
+---
+[A] You’ve travelled halfway around the world, you’ve queued for an hour, and there it is at last: the picture that you’ve known since childhood. You look at it. You read the sign. You look at it again. And then, if you’re like most of us, you walk on. How long has all this taken?
+[B] {{1 Jeffrey and Lisa Smith wanted to know it exactly.}} In 2001, they published what they had found out at the Metropolitan Museum in New York. They had observed people in front of six masterpieces and secretly measured the time. The average was 27.2 seconds. Many didn’t even need that long, because a few very patient visitors had pushed the number up. {{7 And it got worse. A good part of those seconds belonged not to the painting at all but to the label next to it.}}
+[C] Fifteen years later, they repeated the study at the Art Institute of Chicago, with nine famous works and 456 visitors. In the meantime, the smartphone had been invented. Surely, they thought, our patience must have shrunk? It hadn’t. This time, the average was 28.6 seconds. {{2 What had changed was what people did in this short time.}} {{8 Some 35 per cent of them turned their back on the painting, smiled and took a picture of themselves with it.}} The researchers even invented a word for such a photo: an “arty”.
+[D] Why don’t we stay longer? One answer is more than a century old. In 1916, Benjamin Ives Gilman, who worked for a museum in Boston, described a condition that he called “museum fatigue”. {{9 As proof, he published a number of photographs.}} They show a gentleman with a moustache who is trying to see what is in the glass cases. {{3 He bends, he kneels, he stretches his neck, and the longer you look at him, the more your own back hurts.}} The problem, Gilman said, wasn’t the visitor. It was the furniture. Later studies have added hard floors, long distances and, above all, repetition. After about half an hour, our interest begins to fade, no matter how great the masterpieces are.
+[E] {{4 In June 2008, an American businessman called Phil Terry tried an experiment on himself. He went to an exhibition in New York, chose one abstract painting and looked at it for a full hour.}} He had expected to be bored, and he wasn’t. The following summer, he did it again with four friends, and then with groups in several countries. This is how Slow Art Day began. {{10 It’s held every spring, and more than two hundred museums and galleries now take part.}} The rules are simple. Look at five works for ten minutes each. {{11 Then have lunch with the others and talk about what you’ve seen.}} No expert is needed. Most people notice things in minute eight that they’d missed in minutes one to seven.
+[F] {{5 Some museums have drawn their own conclusions. They show fewer works in each room, and they put benches where there used to be another cabinet.}} When Princeton University built its new art museum, it included three small rooms in which there are never more than three works. You can’t hurry through a room like that. There’s nothing to hurry to.
+[G] Does this mean that twenty-seven seconds are a disgrace? I don’t think so. {{6 I like to walk through a museum quickly first}}, {{12 as if I were at a party where I don’t know anybody. I nod here and there, I shake a few hands, and sooner or later, I meet somebody I’d like to talk to. Without the quick walk, I’d never have found that picture.}} {{13 And the hundred others? They’ll still be there next year. Nobody has ever been given a prize for seeing them all.}} So go ahead and rush past the masterpieces if you like. Just promise me one thing: when one of them says hello, stop, sit down and put your phone away.
+@read 20 | Reading 3 | Test – Reading Passage 3 | Matching information, Yes / No / Not Given, Summary completion · 14 questions · 20 minutes | The last passage: an old lady, a damp church wall and the worst restoration in the world. Or was it the best?
+qtitle Questions 1–5
+ptitle The most loved mistake in Spain
+rub The passage has seven paragraphs, A–G. Which paragraph contains the following information? You may use any letter more than once.
+post Should the town restore the old picture or keep the new one? Why?
+pre In “Yes / No / Not Given”, you have to find ___. :: the writer’s opinion|the writer’s address|facts that everybody knows :: Tìm quan điểm của người viết.
+---
+M the physical reason why the painting needed help :: B :: Tường <b>ẩm</b> nên lớp sơn bong ra. {1}
+M how the income from visitors was used :: E :: Tiền vé trả lương và giúp <b>nhà dưỡng lão</b>. {2}
+M a first theory which turned out to be wrong :: C :: Lúc đầu người ta nghĩ là có <b>kẻ phá hoại</b>. {3}
+M the effect of the affair on the health of the person who caused it :: D :: Bà <b>không ăn được</b> và sụt cân. {4}
+M a comparison between the value of two kinds of fame :: G :: So sánh bức tranh <b>hoàn hảo bị quên</b> với bức tranh hỏng được yêu. {5}
+H Questions 6–9 · YES, NO or NOT GIVEN
+Y The original painting was one of the great masterpieces of Spanish art. :: NO :: Tác giả nói nó <b>khá bình thường</b>. {6}
+Y Cecilia Giménez had bad intentions. :: NO :: Bà làm vì <b>yêu bức tranh</b>. {7}
+Y Journalists should have spoken to Cecilia before they wrote about her. :: NOT GIVEN :: Bài <b>không bàn</b> việc nhà báo có hỏi bà hay không. {8}
+Y The people on the Internet laughed without thinking of the person behind the picture. :: YES :: Tác giả trách mạng xã hội <b>quên mất con người thật</b>. {9}
+H Questions 10–14
+P Complete the summary. Choose ONE WORD ONLY from the passage for each answer.
+P In 2012, an amateur painter tried to save a picture in a church. When she left for a [[holiday]], it wasn’t finished. Soon, the whole world was laughing at it. But instead of staying away, [[tourists|tourist]] came in large numbers. A centre was opened, an [[opera]] was written, and the picture was printed on souvenirs such as [[mugs|mug]]. Cecilia received almost [[half]] of the profit from these things. :: Bà để tranh khô rồi đi <b>holiday</b>. ;; <b>Tourists</b> kéo tới. ;; Một vở <b>opera</b> hài. ;; In lên <b>mugs</b> và áo thun. ;; 49%, gần một <b>half</b>.
+---
+[A] When I was nine, I wanted to give my grandmother a surprise. She had a small china dog with a scratch on its nose, and I owned a black pen. I can still see her face. So when I read about Cecilia Giménez, I knew on whose side I was.
+[B] Borja is a quiet town in the north-east of Spain. On a hill above it, there’s an old church, and on one of its walls, there was a portrait of Christ, no larger than a sheet of newspaper. A professor of art from Zaragoza had painted it during his holidays and given it to the town as a present. {{6 He noted himself that it had only taken him two hours, and the critics agree that it was nothing special.}} {{1 But the wall was damp, and year after year, a little more of the paint fell off.}} {{7 This hurt one woman in particular. Cecilia was eighty-one, she’d come to this church all her life, and she liked to paint landscapes. In the summer of 2012, she took her brushes and started to put it right.}} She worked in broad daylight, and she always said that the priest knew about it.
+[C] {{10 Then she went away for a two-week holiday. The picture had to dry, she explained later, and she’d planned to finish it afterwards.}} She never got the chance. {{3 When somebody noticed the face on the wall, which was now round and furry and had two dark spots for eyes, the officials believed that the church had been vandalised.}} A photo appeared on the Internet. Within days, half of the planet had seen it, and it had a new name: “Monkey Christ”.
+[D] {{9 People who had never heard of Borja made jokes from morning till night. I laughed, too, I admit. What hardly anybody asked was how all this felt to an old lady in a small town where everyone knows everyone.}} {{4 Cecilia took to her bed. She couldn’t eat, and she lost six kilos.}} There was talk of bringing in experts and of covering the picture up.
+[E] And then something happened that nobody had planned. {{11 The tourists came.}} They came from Japan, from Brazil and from the next village, and they weren’t only there to laugh. Before the affair, about six thousand people a year had visited the place. A few years later, it was more than fifty thousand. The church began to sell tickets. {{2 The income paid the salaries of two guides, and it supported old people who couldn’t afford their place in the town’s retirement home.}} Restaurants that had been half empty were suddenly full.
+[F] The town stopped being ashamed. In 2016, it opened a small centre that tells the whole story. {{12 There’s even a comic opera about it}}, which was performed in Las Vegas in 2023. {{13 You can buy the famous face on T-shirts and mugs}}, {{14 and according to a contract with the town, 49 per cent of the profit from such products went to Cecilia}}, who wanted to use it to help people with the same illness as her son. Visitors asked her for her autograph. She exhibited twenty-eight of her own paintings, and this time, people came to look at them. When she died in December 2025, at the age of ninety-four, the mayor himself announced the news.
+[G] Was it a good restoration? Of course not. It was probably the worst in the world, and no museum should learn from it. {{5 But let’s compare. A correct little painting, which a few dozen people walked past on a Sunday, had been slowly dying on a damp wall for decades. Its ruined twin has made the whole world smile and has paid for somebody’s dinner. I know which of the two I’d rather have on my conscience.}} As for my grandmother, she kept the dog with the black nose on her shelf until the end. She told every visitor who had done it, and she never let anybody clean it.
