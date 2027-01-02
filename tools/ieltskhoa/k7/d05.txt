@@ -1,0 +1,177 @@
+# 5 | Unit 31 Challenge: Stepping back in time | wow | Writing Task 1 (full report, a diagram in stages) · Use of English, Unit 31 · Workbook Unit 5
+nomatch 1
+mins 5 5 15 50 15
+path Everything from Day 1 to Day 4 | Formula challenge · a full report on a diagram in 20 minutes · Speaking Part 2 and a short Part 3 · better words, higher band | Unit 32
+book Check Workbook Unit 5 (pages 30–35) · Copy your three best sentences of today into your notebook
+app Speaking app: Part 2, one full card, and Part 3, History and the past (4 questions)
+@flash key words of Unit 31
+old excavate, unearth, decipher, prehistoric, era, remnant, intact, sediment, embedded, specimen, speculate, ingenuity, misconception, plausible, tentative, conclusive
+@use piece together | to understand a story or a situation by putting together many small facts | The police pieced together what had happened to the cake. | chắp nối (thông tin) để hiểu ra
+It took years to piece ___ the story of the old ship. :: together|apart|up with|along :: Phrasal verb <b>piece together</b>: chắp nối thông tin.
+We can only ___ about what it was used for. :: speculate|decipher|unearth|excavate :: <b>speculate about</b>: phỏng đoán.
+The tradition dates ___ to the Middle Ages. :: back|down|up|off :: <b>date back to</b>: có từ.
+An old map came ___ light in the library. :: to|into the|at|by :: <b>come to light</b>.
+The bones were embedded ___ the rock. :: in|to|at|by :: <b>embedded in</b>: gắn chặt trong.
+But ___ the dog, they would never have found the cave. :: for|of|with|from :: <b>But for</b>: nếu không nhờ.
+The stairs have been worn ___ by thousands of feet. :: away|apart of|along|over :: <b>wear away</b>: mài mòn.
+That sounds like a perfectly ___ explanation. :: plausible|tentatively|plausibility|embedded :: Trước danh từ cần tính từ: <b>plausible</b>.
+There has been a lot of [[speculation]] about his death. (SPECULATE) :: Sau a lot of cần danh từ: đuôi <b>-tion</b>.
+The [[excavation]] of the site will take ten years. (EXCAVATE) :: Sau The và trước of cần danh từ.
+@page 123 | Writing Task 1 | Formula challenge – Eight stages, one story | 15 questions against the clock | Two teams, one village and a very large amount of sand. Dig fast!
++ chart chart=sand
++ set Game | Fast and correct | 🏁 Teams take turns. One point for the answer, one more point for a new sentence with the same formula.
+The process consists [[of]] eight stages. :: consist of.
+The villagers cut down the trees, ___ the sand unprotected. :: leaving|leaves|left by :: , + V-ing: kết quả.
+Once the houses had been [[buried]], the families left. (BURY) :: had been + V3.
+It was not ___ 1990 that the village was seen again. :: until|by|since that :: It was not until … that.
+In contrast [[to]] the storms, the grass grew slowly. :: in contrast to.
+Just as one storm hid the village, [[so]] another one uncovered it. (s…) :: just as …, so ….
+Which sentence belongs in the overview? :: Both people and nature played a part in the process.|In 1650, 300 people lived there.|The museum is small. :: Nhìn chung, không chi tiết.
+This was followed by the ___ of the walls. :: discovery|discovered|discover :: followed by + danh từ.
+If they [[had]] left the trees alone, the sand would have stayed where it was. :: Câu điều kiện loại 3.
+Find the mistake: “Burying under sand, the village was forgotten.” :: Burying|sand|forgotten :: Buried: nghĩa bị động.
+The houses were ___ covered by grass. :: subsequently|prior to|in the meantime of :: subsequently: sau đó.
+Prior [[to]] the storms, the wind had already moved a lot of sand. :: prior to.
+Having [[been]] hidden for centuries, the walls were almost intact. :: Having been + V3.
+~The story can be divided into three phases. :: be divided into.
+~The wind blew the sand inland, burying the houses. :: , burying.
+@page write | Writing test | Writing test – A diagram in 20 minutes | 20 minutes to write, then work with a partner | Three minutes to look, fifteen to write, two to check. Name your phases before you pick up your pen!
++ timer 20
++ write Test | Your report | 160 | chart=wreck
+<p>The diagram shows how a trading ship came to lie under a car park and how it was later brought to a museum.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write at least 150 words.</p>
+STEP Introduction | | 30
+STEP Overview | | 35
+STEP Body 1 | | 50
+STEP Body 2 | | 45
+CHECK All eight stages | An overview with phases and one contrast | Two or three results with -ing | The past simple and the passive | No opinion, no extra facts
+MODEL
+The diagram illustrates how a trading ship that sank in 1100 was gradually covered by mud and buildings, and how it was recovered more than nine centuries later.
+Overall, the story consists of eight stages, which fall into three phases: the loss of the ship, the time when the town grew above it, and its rescue. While it lay unnoticed for hundreds of years, the last phase took place within a short time.
+The process began in 1100, when the ship went down at the mouth of a river. It soon filled with mud, which kept the air out and protected the wood. By 1600, the river had become narrower, allowing people to build on the new land. In 1850, a factory was constructed directly above the ship, but this made way for a car park in 1975.
+It was not until 2020 that a radar picture revealed the shape of a ship. The ground was then opened, and the wood was kept wet throughout the work. In contrast to the mud, which had preserved the ship without any help, people needed five years to dry it before it could be shown in a museum.
+@page speak | Speaking Part 2 and 3 | Speaking – Better words, higher band | One full card and a short Part 3 | The idea is the same. The words are not. Can you hear the difference?
++ upgrade From band 6.5 to band 7
+They found an old city. => They **unearthed** an old city.
+Many people think that, but it’s wrong. => It’s a **common misconception**.
+We don’t know, so we can only guess. => We can only **speculate about** it.
+Nothing was broken. => It was completely **intact**.
+Because of my grandfather, I love history. => **If it hadn’t been for** my grandfather, I’d never have got into history.
+We’re not sure yet. => The evidence is **far from conclusive**.
++ cue Describe a person from the past whom you would like to have met
+P who this person was :: I’d like to have met Marie Curie,| who was born in Poland and worked in France. // The person I’ve chosen isn’t famous at all. She’s my great-grandmother.
+P how you learned about this person :: I first came across her in a comic book| when I was about nine. // I only know her from three photos| and a great many stories.
+P what you would have asked this person :: I’d have asked her| what she ate on the days when nothing worked. // I’d have loved to know| if she’d ever wanted to run away.
+L explain why you would like to have met this person
+A What impresses me most| is that she never gave up. // She did things| that nobody expected a woman to do at that time.
+I She had to do her research in an old shed| with a leaking roof,| and she still won the Nobel Prize twice.
+M If I’d met her, I’d probably have been too shy to speak. // I think it would have shown me| that great people have cold feet, too.
+E Her notebooks are still kept in special boxes,| because they’re radioactive even today. // In one of the photos,| my great-grandmother is standing on a tractor in a party dress.
+S **The person that I’d like to have met is** Marie Curie. She was born in Poland, she worked in France, and she won the Nobel Prize twice, in two different subjects. I first came across her in a comic book when I was about nine.
+**What impresses me most is that** she never gave up. She didn’t have a proper laboratory, so she did her research in an old shed with a leaking roof. In winter, it was freezing in there. She stirred huge pots with an iron bar that was almost as tall as she was. **If it hadn’t been for** her stubbornness, we’d know far less about radioactivity today.
+**If I’d had the chance to meet her, I wouldn’t have asked about** science, because I’d have understood only every tenth word. I’d have asked her what she did on the days when nothing worked. Did she shout? Did she bake a cake? **We can only speculate.**
+Her notebooks are still kept in special boxes, because they’re radioactive even today. **I find that** rather beautiful, in a dangerous way. Some people really do leave a trace.
++ aime Part 3: People from the past
+Q Why do we remember some people and forget others?
+A Partly because of what they did,| and partly because somebody wrote it down. // I suspect| that luck plays a larger role than we think.
+I If nobody tells your story, it disappears,| no matter how clever you were. // Until recently, it was mostly rich men| who decided what was worth writing down.
+M So history isn’t the whole past.| It’s the part that has survived. // That’s why I find ordinary letters and diaries so invaluable.
+E We know the names of hundreds of kings,| but not the person who invented bread. // And I know| whom I’d rather thank.
+S **Partly because of** what they did, **and partly because** somebody wrote it down. If nobody tells your story, it disappears, no matter how clever you were. Until recently, it was mostly rich men who decided what was worth writing down. **So history isn’t the whole past. It’s** the part that has survived. We know the names of hundreds of kings, but not the person who invented bread. **And I know whom I’d rather** thank.
+Q Are famous people from history good role models for children?
+A They can be,| as long as we don’t turn them into saints. // Yes and no.| It depends on how we tell their stories.
+I Children need to hear about the mistakes as well. // If somebody seems perfect,| you can’t learn anything from them except that you’re not.
+M What really encourages a child| is to see how often these people failed. // I’d also choose a few who aren’t kings or soldiers.
+E My son’s hero is a man| who wanted to find the South Pole first and came second. // “But he wrote a better diary,” my son says,| and he’s got a point.
+S **They can be, as long as** we don’t turn them into saints. If somebody seems perfect, you can’t learn anything from them except that you’re not. **What really encourages a child is to** see how often these people failed. **My son’s hero, for instance,** is a man who wanted to reach the South Pole first and came second. “But he wrote a better diary,” my son says, **and he’s got a point.**
+@hw
+@page quiz | Vocabulary | Unit 31 Test | Words, grammar and report sentences · 20 questions | Twenty questions. Take your little brush, and work carefully from the top layer down!
++ set Test | Unit 31
+To dig carefully in the ground to find old things is to [[excavate]]. (e…) :: khai quật.
+Nobody has been able to ___ the strange letters on the stone. :: decipher|speculate|inhabit :: giải mã.
+The vase was completely [[intact]]. Not even a scratch! (i…) :: nguyên vẹn.
+Sand and mud that sink to the bottom are called ___. :: sediment|specimen|cargo :: trầm tích.
+If it [[hadn’t]] been for the rain, the village would never have been found. (not) :: If it hadn’t been for.
+But ___ your help, I’d still be looking for my keys. :: for|of|without :: But for + danh từ.
+He put on a helmet. [[Otherwise]], the stone would have hurt him. (O…) :: Nếu không thì.
+The tooth was deeply ___ in the rock. :: embedded|inhabited|speculated :: gắn chặt.
+There were no [[survivors]] on the ship. (SURVIVE) :: Chỉ người, số nhiều.
+It’s a common [[misconception]] that the sun goes round the earth. (CONCEPT) :: mis- … -ion.
+We shouldn’t ___ how clever early humans were. :: underestimate|misunderstanding|overlook at :: đánh giá thấp.
+The first result was only ___, so they did a second test. :: tentative|conclusive|medieval :: chưa chắc chắn.
+His story about the ghost is highly [[implausible]]. (PLAUSIBLE) :: im- trước p.
+This recipe dates [[back]] to 1780. :: date back to.
+The two groups ___ in the same valley for thousands of years. :: coexisted|corroded|unearthed :: cùng tồn tại.
+The sea retreated, [[exposing]] an old road. (EXPOSE) :: , + V-ing.
+[[Prior]] to the excavation, a radar was used. (P…) :: prior to: trước khi.
+A lot of evidence was lost ___ the meantime. :: in|on|at :: in the meantime.
+~The fossil was covered by several layers of sediment. :: layers of sediment.
+~New evidence has recently come to light. :: come to light.
+@page spell | Vocabulary | Use of English – Unit 31 | Collocations and word families from Day 1 to Day 4 · 20 questions | A woman plants a tomato and finds a Roman. Look at the words around each gap!
++ mcz The Roman under the tomatoes
+Mrs Kerr only wanted to plant tomatoes. She’d dug about forty centimetres when she {1} across something hard. It was a small blue stone. Next to it was another one, and next to that, a tiny white fish. She {2} her hands on her skirt and phoned the university.
+“It {3} back to the third century,” said the professor, lying on his stomach. “It’s the floor of a Roman house. And it’s perfectly {4}!” If it hadn’t {5} for the tomatoes, nobody would ever have known.
+The team stayed all summer. They {6} out their work with tiny brushes, and Mrs Kerr made tea. In the {7}, the tomatoes grew in buckets on the stairs. Little by little, the experts pieced {8} the story of the house. Somebody had had a bath here, and somebody had written a word on the wall.
+It took a week to {9} it. Everybody was hoping for a name or a prayer. “Well?” asked Mrs Kerr. The professor cleared his throat.
+“It’s a shopping list,” he said. “And there’s {10} evidence that they were out of onions.”
+- came|fell|went|looked :: <b>come across</b>: tình cờ gặp.
+- wiped|waved|wore|washed up :: <b>wipe your hands</b>: lau tay.
+- dates|goes on|counts|turns :: <b>date back to</b>: có từ.
+- intact|extinct|exact|embedded :: <b>perfectly intact</b>: còn nguyên vẹn.
+- been|had|gone|was :: <b>If it hadn’t been for</b>.
+- carried|took|made|brought :: <b>carry out work</b>: tiến hành.
+- meantime|meanwhile|while|between :: <b>in the meantime</b>: trong lúc đó.
+- together|along|apart|up :: <b>piece together</b>: chắp nối.
+- decipher|corrode|salvage|speculate :: <b>decipher</b>: giải mã.
+- conclusive|tentatively|waterlogged|primitive of :: <b>conclusive evidence</b>.
++ wform The museum of wrong ideas
+In a side street of our town, there’s a small museum with a strange collection. It shows only things that turned out to be wrong. The [[FOUND>founder]], a retired teacher called Mr Ash, believes that we learn more from mistakes than from great [[DISCOVER>discoveries]].
+In the first room, you can see a dinosaur with its head on the wrong end. That isn’t a joke. In the nineteenth century, a famous scientist really did this, much to his later [[EMBARRASS>embarrassment]]. Next to it is a map of an [[INHABIT>uninhabited]] island that has never existed. It’s been drawn so [[BEAUTY>beautifully]] that sailors looked for it for two hundred years.
+Mr Ash doesn’t laugh at these people. “Their ideas were perfectly [[REASON>reasonable]] at the time,” he says. “What looks [[LOGICAL>illogical]] today was once the best [[EXPLAIN>explanation]] that anybody had.”
+The last room is empty. There’s only a mirror, and under it, a sign: “What are you wrong about?” Most visitors stand there for a [[SURPRISE>surprisingly]] long time. By the way, the opening hours on the door are [[CORRECT>incorrect]], too. That’s the only exhibit that nobody finds funny.
+- Chỉ người lập ra: đuôi <b>-er</b>.
+- Sau great cần danh từ số nhiều: đuôi <b>-ies</b>.
+- Sau his later cần danh từ: đuôi <b>-ment</b>.
+- Trước danh từ island cần tính từ, nghĩa là không có người ở: <b>un-</b>.
+- Bổ nghĩa cho drawn cần trạng từ.
+- Sau perfectly cần tính từ: đuôi <b>-able</b>.
+- Nghĩa trái ngược: tiền tố <b>il-</b> trước l.
+- Sau the best cần danh từ: đuôi <b>-tion</b>.
+- Bổ nghĩa cho long cần trạng từ.
+- Giờ mở cửa bị sai: tiền tố <b>in-</b>.
+@page write | Writing | Writing – Your second version | Use your teacher’s feedback and write the report again | Every ship needs a second look before it goes to the museum. So does your report!
++ set Step 1 | Check your report | ✅ What would you do? | chart=wreck
+Your overview says, “Overall, there are many things.” ___ :: Name the number of stages and the phases.|Add “very”.|Delete it. :: Overview cần số giai đoạn và các pha.
+You wrote, “The ship was sank.” Change it to “The ship [[sank]].” (SINK) :: sink: tự chìm, chủ động.
+You wrote, “In 1600, people build on the new land.” ___ :: Use the past: “built”.|Use the future.|It’s fine. :: Mốc quá khứ.
+You wrote, “Filling with mud, the air couldn’t get in.” The subject is wrong. Which repair is right? :: Filled with mud, the ship was protected from the air.|Filling with mud, the air stayed out.|The mud filled, the air. :: Chủ ngữ phải là con tàu.
+You wrote, “I think the factory was ugly.” ___ :: Delete it.|Move it to the end.|Add a reason. :: Không nêu ý kiến.
+You forgot stage 7. Add: “The ground was opened, and the wood was [[kept]] wet.” (KEEP) :: Bị động: was kept.
+You used “then” five times. Which one can replace it? :: subsequently|prior to|whereas :: subsequently: sau đó.
+“The factory made way for a car park.” Is that correct? :: Yes.|No: “made a way to”.|No: “was made way”. :: make way for.
+Add a comparison: “In contrast [[to]] the mud, the museum needed five years to protect the wood.” :: in contrast to.
+How many years lie between the first and the last dated stage? :: 920|1100|45 :: Từ 1100 tới 2020.
+~It was not until 2020 that the ship was discovered. :: It was not until … that.
+~The mud kept the air out, protecting the wood. :: , protecting.
++ write Step 2 | Write the report again | 160 | chart=wreck
+<p>The diagram shows how a trading ship came to lie under a car park and how it was later brought to a museum. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p>Write a better version of your own report. Do not copy the model.</p>
+STEP Introduction | **The diagram illustrates the process by which** … | 30
+STEP Overview | **Overall,** … **stages, beginning with** … **and ending with** … | 35
+STEP Body 1 | **Having sunk** … **, the ship** … **Over the following centuries,** … | 50
+STEP Body 2 | **It was not until** … **that** … **Once** … | 45
+CHECK Every correction from your teacher | All eight stages | One contrast in the overview and one in the bodies | At least 160 words
+MODEL
+The diagram illustrates the process by which a medieval trading ship disappeared under a growing town and was finally put on show in a museum.
+Overall, there are eight stages, beginning with an accident at sea and ending with an exhibition. For most of this time, the ship was simply forgotten, and both its loss and its discovery were matters of chance or technology rather than of planning.
+Having sunk at the mouth of a river in 1100, the ship slowly filled with mud, which sealed it off from the air. Over the following centuries, the river became narrower. By 1600, houses were standing on land that had once been water. A factory was added in 1850, only to be demolished in 1975 and replaced by a car park.
+It was not until 2020 that the ship was noticed again, when its outline appeared on a radar picture. Workers opened the ground, taking care that the wood did not dry out. Once it had been removed, it was dried for five years. This is a long time compared with the excavation, but a very short one compared with the nine centuries underground.
+@dict A very old joke
+Man: We’ve found a [[wall]]. // Woman: How old is it?
+Man: Two thousand [[years]]. // Woman: Is there anything written on it?
+Man: Yes, but I can’t [[read]] it. // Woman: Let me see. Oh!
+Man: Is it a [[prayer]]? // Woman: No.
+Man: Is it a [[love]] letter? // Woman: No. It’s a joke.
+Man: A joke? Is it [[funny]]? // Woman: It was, two thousand years ago.
+Man: Tell me. // Woman: A man goes to the [[doctor]] with a fish on his head.
+Man: And? // Woman: That’s all. The rest is [[broken]].
+Man: So we’ll never know the [[end]]? // Woman: Keep digging.
+Man: I won’t be able to [[sleep]] tonight.

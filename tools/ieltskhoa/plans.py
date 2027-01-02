@@ -410,3 +410,16 @@ def interchange():   # Day 26 (Listening): bến xe trung tâm, đứng ở cổ
         + f'<circle cx="240" cy="244" r="58" fill="{_GR}" stroke="#444" stroke-width="2"/>' + _box(224, 222, 32, 44) + '<rect x="190" y="402" width="100" height="14" fill="#fbf6e3"/>' + rooms
         + '<g fill="#222">' + T(240, 92, '', 14) + T(240, 133, 'platforms 1–5', 16, M) + T(240, 284, 'clock tower', 13, M) + T(262, 388, 'main entrance', 15, M) + T(240, 438, '★ You are here', 17, M)
         + ''.join(T(x, y, l, 26, M) for l, x, y in (('A', 84, 367), ('B', 84, 257), ('C', 84, 147), ('D', 240, 56), ('E', 396, 147), ('F', 396, 257), ('G', 396, 367), ('H', 202, 357))) + '</g>')
+
+# ---- Khóa 7.0–7.5 ----
+def rock_wall():   # Day 2 (Listening): vách đá trong bảo tàng, năm lớp, tám nhãn A–H
+    L = lambda y, h, c: f'<rect x="10" y="{y}" width="460" height="{h}" fill="{c}"/>'
+    N = lambda x, y, t: f'<rect x="{x - 17}" y="{y - 21}" width="34" height="30" rx="6" fill="#fff" stroke="#444" stroke-width="2"/>' + T(x, y + 3, t, 22, M + ' font-weight="900"')
+    fish = '<path d="M150 250q46 -40 120 -8l34 -24v48l-34 -24q-74 32 -120 8z" fill="#fff" stroke="#444" stroke-width="2.5"/><circle cx="172" cy="243" r="4" fill="#444"/><path d="M196 230v34M212 226v42M228 226v42M244 229v36" stroke="#888" stroke-width="2.5"/>'
+    ladder = '<path d="M428 20V372M456 20V372" stroke="#7a5a3a" stroke-width="5"/>' + ''.join(f'<path d="M428 {y}H456" stroke="#7a5a3a" stroke-width="4"/>' for y in range(38, 370, 24))
+    return _svg('Diagram of a rock wall with five layers and places A to H', 480, 400,
+        L(14, 24, '#b9d99a') + L(38, 74, '#f7e7b0') + L(112, 9, '#222') + L(121, 74, '#d9cfc4') + L(195, 105, '#f6f6f2') + L(300, 76, '#b5b0ac')
+        + '<rect x="10" y="14" width="460" height="362" fill="none" stroke="#444" stroke-width="2.5"/>' + fish + ladder
+        + '<g fill="#222">' + T(200, 32, 'soil', 16, M) + T(222, 80, 'sand', 17, M) + T(222, 110, '', 12) + T(222, 164, 'clay', 17, M) + T(222, 292, 'chalk', 17, M) + T(222, 344, 'dark rock', 17, M)
+        + T(300, 138, '▲ ash', 14, M) + T(442, 394, 'ladder', 15, M)
+        + N(60, 80, 'A') + N(396, 80, 'B') + N(60, 152, 'C') + N(396, 166, 'D') + N(60, 252, 'E') + N(368, 252, 'F') + N(60, 344, 'G') + N(396, 344, 'H') + '</g>')

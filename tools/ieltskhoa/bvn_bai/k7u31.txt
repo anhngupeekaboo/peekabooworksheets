@@ -1,0 +1,498 @@
+=== 1
+--- use
+The team will [[excavate]] the field before the road is built. (e…) :: <b>excavate</b>: khai quật.
+I ___ across this photo while I was looking for my passport. :: stumbled|fell over|excavated :: <b>stumble across</b>: tình cờ thấy.
+Nobody could [[decipher]] the doctor’s handwriting, not even the doctor. (d…) :: <b>decipher</b>: đọc ra, giải mã.
+The castle was built in ___ times, around 1250. :: medieval|prehistoric|recent :: <b>medieval</b>: thời Trung cổ.
+People painted on the walls of caves in [[prehistoric]] times. (HISTORY) :: <b>prehistoric</b>: thời tiền sử.
+The invention of the printing press marked the beginning of a new ___. :: era|relic|trace :: <b>a new era</b>: kỷ nguyên mới.
+This typewriter is a [[relic]] from my grandfather’s office. (r…) :: <b>a relic</b>: di vật.
+The [[remnants]] of the birthday cake were found under the sofa. (r…, plural) :: <b>remnants</b>: phần còn lại.
+The glass fell down three floors and stayed completely ___. :: intact|ancient|deciphered :: <b>intact</b>: nguyên vẹn.
+He disappeared without a [[trace]], and so did my umbrella. (t…) :: <b>without a trace</b>: không dấu vết.
+Statues of great [[antiquity]] stood in the garden. (ANTIQUE) :: <b>of great antiquity</b>: rất cổ.
+~This tradition dates back to the Middle Ages. :: date back to: có từ.
+--- gram Speaking hypothetically | If it hadn’t been for, But for, Otherwise … · 12 questions | If it hadn’t been for a hole in the ground, this lesson would have been about something else!
+R One thing saved us | **If it hadn’t been for** + noun, … **would have** V3 | **If it hadn’t been for** the rope, he would have fallen.
+R Short and formal | **But for** + noun, … **would have** V3 | **But for** the dog, they would have gone home.
+R A full stop | Sentence. **Otherwise,** … **would have** V3 | He took a lamp. **Otherwise,** he would have got lost.
+R Then and now | If + **had V3**, … **would** + V (now) | If I **had studied** art, I **would be** poor and happy today.
+If it ___ for the storm, we would never have met. :: hadn’t been|wasn’t|hasn’t been :: If it <b>hadn’t been</b> for.
+But [[for]] your map, we would still be in the forest. :: <b>But for</b> + danh từ.
+She closed the door. [[Otherwise]], the cow would have come in. (O…) :: <b>Otherwise</b>: nếu không thì.
+If they had turned left, they ___ the cave. :: would have missed|would miss|had missed :: Điều kiện loại 3: would have + V3.
+If he had learned to swim, he [[would]] not be standing on a chair now. :: Kết quả ở hiện tại: <b>would</b> + V.
+Which sentence means the same as “But for the key, we couldn’t have got in”? :: We got in because we had the key.|We had no key.|We got in without a key. :: Có chìa khóa nên vào được.
+If the builders had been more careful, the wall might still be ___. :: standing|stood up|stand :: might be + V-ing.
+Find the mistake: “If I would have known, I would have baked a cake.” :: would have known|have baked|cake :: Sau if: <b>had known</b>.
+Find the mistake: “But for it rained, we would have walked.” :: it rained|But|walked :: But for + <b>danh từ</b>: the rain.
+Had it not [[been]] for the teacher, nobody would have believed them. :: Had it not <b>been</b> for.
+~Otherwise, they would never have found it. :: Otherwise + would have.
+~If it hadn’t been for him, I would have given up. :: If it hadn’t been for.
+--- build Build your writing – The journey of an old pot (your plan) | Step 2: sentences · Step 3: three phases | One farmer, one broken pot and a lot of very small brushes. First, find the phases!
+C {"kind": "flow", "title": "From a field to a museum: the journey of an old pot", "steps": [["🚶", "a farmer finds a piece of an old pot in a field"], ["📐", "archaeologists divide the field into squares"], ["⛏️", "they remove the soil, layer by layer"], ["📷", "each piece is photographed and given a number"], ["🧼", "the pieces are washed and dried in a laboratory"], ["🧩", "experts glue them together and fill the gaps"], ["📅", "they find out how old the pot is"], ["🏛️", "the pot goes on show in a museum"]]}
+How many stages does the diagram show? :: eight|three|one :: Tám giai đoạn.
+Which stages take place outdoors? :: 1 to 4|5 to 8|all of them :: Ngoài đồng: 1 tới 4.
+Where does the second phase take place? :: in a laboratory|in a shop|on a farm :: Trong phòng thí nghiệm.
+What is the main contrast? :: The first half is outdoors, and the second half is indoors.|Farmers are faster than experts.|Pots are cheaper than glue. :: Ngoài trời và trong nhà.
+Which tense does this diagram need? :: the present simple|the past perfect|the future :: Quy trình chung: hiện tại đơn.
+Each piece is photographed and [[given]] a number. (GIVE) :: Bị động: be + V3.
+The field is [[divided]] into squares. (DIVIDE) :: be <b>divided into</b>.
+Another word for “take away the soil” is “[[remove]] the soil”. (r…) :: <b>remove</b>: lấy đi.
+~The pieces are washed and dried in a laboratory. :: Bị động hiện tại đơn.
+~The process can be grouped into three phases. :: be grouped into.
+--- cloze Step 3 | Put the plan into words · 12 gaps
+The diagram shows [[how]] an old pot travels [[from]] a field to a museum. There are [[eight]] stages, and they can be grouped [[into]] three phases.
+In the first phase, the [[work]] is done outdoors. A farmer [[finds]] a piece of a pot, and the field is [[excavated]] with great care. In the second phase, the pieces are [[examined]] and put together in a laboratory. The third phase is the shortest. The pot is finally [[shown]] to the public.
+The main contrast is [[between]] the field and the laboratory. If the farmer [[hadn’t|hadn't]] looked down, the pot would still be [[under]] the ground.
+--- para Your turn: an insect in amber (your plan) | 80
+C {"kind": "flow", "title": "How an insect ends up in amber", "steps": [["🌲", "a sticky liquid called resin runs down a tree"], ["🦟", "an insect lands on it and gets stuck"], ["💧", "more resin covers the insect"], ["🍂", "the tree falls and is buried in the ground"], ["⏳", "over millions of years, the resin turns into hard amber"], ["🌊", "the sea washes the amber out of the ground"], ["🏖️", "somebody finds it on the beach"], ["🔬", "it is cut and polished, and scientists examine the insect"]]}
+T Look at the diagram. Divide the eight stages into phases, and write one or two sentences for each phase.
+S Phase 1 | **In the first phase,** … **gets stuck** … | 30
+S Phase 2 | **Underground,** … **turns into** … | 25
+S Phase 3 | **Eventually,** … **is washed out** … | 25
+K Three phases with three names
+K The present simple and the passive
+K No “then, then, then”
+M In the first phase, a small accident happens. Resin runs down a tree, an insect lands on it and gets stuck, and more resin covers its body. / Underground, a much slower phase begins. The tree falls and is buried, and over millions of years, the sticky resin turns into hard amber. / Eventually, the sea washes the amber out of the ground. Somebody finds it on the beach, and it is cut, polished and examined by scientists.
+--- rnew Four boys, one dog and a hole in the ground | True / False / Not Given, Summary completion, Multiple choice · 12 questions · 20 minutes | In September 1940, four boys climbed into a hole with a lamp that they’d made themselves. Above their heads, a bull as long as a car was waiting!
+rub Questions 1–5: TRUE, FALSE or NOT GIVEN? Questions 6–9: complete the summary. Write ONE WORD ONLY from the passage for each answer. Questions 10–12: choose the correct letter, A, B, C or D.
+post Would you rather visit a perfect copy, or see nothing at all? Why?
+---
+H Questions 1–5
+T Marcel Ravidat hoped that the hole would lead to a castle. :: TRUE :: Cậu nghĩ đó là <b>lối bí mật tới lâu đài</b>.
+T The four boys went to the same school. :: NOT GIVEN :: Bài <b>không nói</b> về trường của họ.
+T The boys told their teacher on the first day. :: FALSE :: Họ <b>giữ bí mật vài ngày</b>.
+T The artists of Lascaux painted the animal that they ate most often again and again. :: FALSE :: Tuần lộc <b>hầu như không có</b> trên tường.
+T Visitors can no longer enter the original cave. :: TRUE :: Hang <b>đóng cửa từ 1963</b>.
+H Questions 6–9 · How the paintings were made
+N The cave was dark, so the artists used small lamps that burned animal [[fat]]. :: Đèn đốt bằng <b>fat</b>, mỡ động vật.
+N Their colours came from [[minerals]] that they ground into powder. :: Màu từ <b>minerals</b>, khoáng chất.
+N To reach the ceiling, they must have built something out of [[wood]]. :: Giàn đứng làm bằng <b>wood</b>, gỗ.
+N They used the shape of the [[rock]] to make the animals look real. :: Tận dụng hình dạng của <b>rock</b>, vách đá.
+H Questions 10–12
+C What damaged the paintings after 1948? | the water of a river | the breath of the visitors | the cameras of the scientists | a fire in the forest :: B :: <b>Hơi thở</b> của hơn một ngàn khách mỗi ngày.
+C What is Lascaux II? | a second cave with paintings | a film about the boys | a copy of a part of the cave | the new name of the village :: C :: Một <b>bản sao</b> gần đó.
+C What does the writer think about the copy? | It’s a waste of money. | It can still touch people. | It’s better than the original. | It should be closed, too. :: B :: Tác giả thấy người ta vẫn <b>im lặng và xúc động</b>.
+---
+[A] Near the village of Montignac, in the south-west of France, a large tree had fallen in a storm many years before. Where its roots had been, there was a hole, and on 8 September 1940, a dog called Robot took a great interest in it. His owner was Marcel Ravidat, an eighteen-year-old who was learning to be a mechanic. He threw a few stones into the hole and listened. They rolled for a surprisingly long time. {{1 People in the village had always talked about a secret tunnel that led to the old castle, and perhaps to a treasure. Marcel was sure that he’d found it.}}
+[B] Four days later, he came back with three other boys and a lamp that he’d made himself. They made the hole bigger with a knife, and Marcel slid down first, head first, on his stomach. At the bottom, he held up the lamp. There was no treasure. But there were horses on the walls, and deer, and huge black bulls that seemed to run across the ceiling. {{3 The boys promised each other not to tell anybody.}} They came back the next day with a rope, and they managed to keep their secret for almost a week, which is probably a record for four teenagers. Then they told their old teacher, Léon Laval.
+[C] The teacher thought that it was a joke. He only climbed down because he didn’t want to look like a coward. When he came up again, he was a different man. Experts arrived within days, and they agreed: the paintings were about 17,000 years old.
+[D] How did people do this, so deep under the ground? {{6 They must have worked by the light of small stone lamps that burned animal fat. Over a hundred of them have been found in the cave.}} {{7 The red, yellow and black colours were made of minerals, which were ground into powder and mixed with water.}} {{8 Some of the animals are so high up that nobody could have reached them from the floor. The artists must have built a platform out of wood.}} {{9 And they were clever: where the rock curved outwards, they painted the round belly of a horse, so that it seems to breathe.}} The largest bull is more than five metres long.
+[E] Nobody knows why they did it. It can’t have been a picture of their menu. {{4 The bones that were found in the area show that these people lived mainly on reindeer, and yet there’s hardly a single reindeer on the walls.}} Were the paintings a kind of prayer, a school or a map of the stars? All of this has been suggested, and none of it has been proved.
+[F] In 1948, the cave was opened to the public, with steps, electric light and a large bronze door. Up to 1,200 people a day came to see it. {{10 Every one of them breathed out warm, wet air, and within a few years, the walls that had been dry for thousands of years began to change.}} Green spots appeared, and a thin white layer covered some of the animals. {{5 In 1963, the cave was closed, and only a handful of scientists have been allowed inside since then.}}
+[G] {{11 Twenty years later, a copy of the two most beautiful rooms was opened only 200 metres away. It’s called Lascaux II}}, and it was painted by hand with the same kind of colours. Since 2016, there’s even been a complete copy in a modern building at the bottom of the hill. Some people complain that it’s like looking at a photo of a cake. {{12 I thought so, too, until I saw a group of noisy teenagers walk in. After ten seconds, not one of them was talking.}}
+[H] Two of the four boys, Marcel and his friend Jacques, loved the cave so much that they became its first guides. But for a fallen tree and a curious dog, they would have gone home that day with dirty trousers and nothing to tell. So if your dog won’t come when you call him, give him another minute. He may be onto something.
+--- rlex
+treasure | noun | a collection of gold, money or other valuable things | kho báu | hidden gold | The map led to the [[treasure]], and the treasure was a cheese.
+roll | verb | to move by turning over and over | lăn | move like a ball | The orange [[rolled]] under the piano and lived there for a year.
+promise | verb | to say that you’ll definitely do something | hứa | give your word | He [[promised]] to come at six, but he didn’t say on which day.
+coward | noun | a person who isn’t brave | kẻ nhát gan | he runs away from danger | Don’t call me a [[coward]]. I’m just very fast.
+powder | noun | a dry substance made of very small pieces | bột | like dust or flour | There was white [[powder]] on his nose. He’d been baking.
+platform | noun | a raised place where you can stand | bục, giàn đứng | something to stand on | She stood on a [[platform]] and still couldn’t see the parade.
+curve | verb | to bend in the shape of part of a circle | uốn cong | not straight | The road [[curves]] around the lake like a sleepy snake.
+bull | noun | a male animal of the cow family | con bò đực | a cow’s husband | The [[bull]] looked at my red jacket, and I took it off.
+handful | noun | a very small number | một nhúm, số ít | only a few | A [[handful]] of guests stayed for the speech.
+curious | adjective | wanting to know about something | tò mò | wanting to find out | The [[curious]] goat ate the letter before I could read it.
+--- rtrans
+They rolled for a surprisingly long time. :: Chúng lăn lâu đến đáng ngạc nhiên.|Chúng lăn một lúc rồi bất ngờ dừng lại.|Người ta ngạc nhiên vì chúng không lăn. :: surprisingly: một cách đáng ngạc nhiên.
+The boys promised each other not to tell anybody. :: Các cậu hứa với nhau không kể cho ai.|Các cậu hứa kể cho nhau nghe mọi chuyện.|Không ai tin lời hứa của các cậu. :: promise not to: hứa không làm gì.
+The teacher thought that it was a joke. :: Thầy giáo nghĩ đó là chuyện đùa.|Thầy giáo nghĩ ra một chuyện đùa.|Thầy giáo bị các cậu chê cười. :: joke: trò đùa.
+He only climbed down because he didn’t want to look like a coward. :: Thầy chỉ leo xuống vì không muốn trông như kẻ nhát gan.|Thầy không leo xuống vì thầy nhát gan.|Thầy leo xuống để tìm một kẻ nhát gan. :: look like: trông giống.
+They must have worked by the light of small stone lamps that burned animal fat. :: Hẳn là họ đã làm việc dưới ánh sáng của những chiếc đèn đá nhỏ đốt bằng mỡ động vật.|Họ phải làm những chiếc đèn đá nhỏ hình con vật.|Hẳn là họ đã làm việc vào ban ngày để khỏi đốt đèn. :: must have + V3: hẳn là đã.
+Over a hundred of them have been found in the cave. :: Người ta đã tìm thấy hơn một trăm cái trong hang.|Hơn một trăm người đã tìm ra hang.|Hang đã được tìm thấy hơn một trăm năm. :: over: hơn.
+The artists must have built a platform out of wood. :: Hẳn là các họa sĩ đã dựng một giàn đứng bằng gỗ.|Các họa sĩ phải rời giàn gỗ ra ngoài.|Các họa sĩ được yêu cầu dựng một giàn gỗ. :: out of wood: bằng gỗ.
+It can’t have been a picture of their menu. :: Đó không thể nào là hình vẽ thực đơn của họ.|Họ không biết vẽ thực đơn.|Đó chắc chắn là hình vẽ thực đơn của họ. :: can’t have + V3: không thể nào đã.
+All of this has been suggested, and none of it has been proved. :: Tất cả các ý này đều từng được nêu ra, và chưa ý nào được chứng minh.|Tất cả đều được chứng minh, và không ai phản đối.|Chưa ai từng nêu ra các ý này. :: none of it: không điều nào.
+Green spots appeared, and a thin white layer covered some of the animals. :: Các đốm xanh xuất hiện, và một lớp trắng mỏng phủ lên vài con vật.|Các con vật màu xanh và trắng xuất hiện.|Người ta sơn một lớp trắng lên các đốm xanh. :: layer: lớp.
+Some people complain that it’s like looking at a photo of a cake. :: Có người than rằng việc đó giống như ngắm ảnh một chiếc bánh.|Có người thích chụp ảnh bánh ở đó.|Có người than rằng ở đó không bán bánh. :: Ý nói: bản sao không bằng đồ thật.
+After ten seconds, not one of them was talking. :: Sau mười giây, không còn ai trong số họ nói chuyện.|Sau mười giây, chỉ một người ngừng nói.|Họ nói chuyện liên tục mười giây một lần. :: not one of them: không một ai.
+=== 2
+--- use
+The body of a [[fossil]] fish was found in the middle of the desert. (f…) :: <b>fossil</b>: hóa thạch.
+Sand, mud and small stones at the bottom of a river are called ___. :: sediment|specimens|chambers :: <b>sediment</b>: trầm tích.
+Leaves [[decompose]] faster when it’s warm and wet. (d…) :: <b>decompose</b>: phân hủy.
+A piece of glass was ___ in the tyre. :: embedded|decomposed|speculated :: <b>embedded in</b>: găm chặt vào.
+The museum paid a fortune for this rare [[specimen]] of a beetle. (s…) :: <b>a rare specimen</b>: mẫu vật hiếm.
+Sharks are the top ___ in the sea. :: predators|sediments|chambers :: <b>a top predator</b>: loài săn mồi hàng đầu.
+Behind the bookcase, there was a secret [[chamber]] full of jam. (c…) :: <b>a secret chamber</b>: phòng bí mật.
+I’d rather not [[speculate]] about why the cat is wet. (s…) :: <b>speculate about</b>: phỏng đoán về.
+There’s been a lot of [[speculation]] about the new teacher. (SPECULATE) :: <b>speculation</b>: sự phỏng đoán.
+The waves have slowly ___ away the rock. :: worn|gone|decomposed :: <b>wear away</b>: bào mòn.
+The fish [[fossilised]] before anybody could eat it. (FOSSIL) :: <b>fossilise</b>: hóa đá.
+~Bones are often embedded in several layers of rock. :: embedded in: nằm chặt trong.
+--- gram The order of events | prior to, subsequently, in the meantime · 12 questions | Prior to breakfast, he was a monster. Subsequently, he was a teacher. In the meantime, there was coffee!
+R Before | **prior to** + noun / V-ing · **previously** | **Prior to** the storm, the beach was wide.
+R After | **subsequently** · **following** + noun · **once** + clause | **Following** the storm, the road was closed.
+R At the same time | **meanwhile** · **in the meantime** · **while** + clause | She dug the hole. **Meanwhile,** he held the lamp.
+R In the end | **eventually** · **at which point** | The rope broke, **at which point** we all sat down.
+Prior to [[leaving]] the house, he always talks to the fish. (leave) :: prior to + <b>V-ing</b>.
+The bones were found in 1950 and ___ sent to London. :: subsequently|previously|prior to :: <b>subsequently</b>: sau đó.
+We’ll know more tomorrow. In the [[meantime]], please don’t touch the egg. (m…) :: <b>in the meantime</b>: trong lúc chờ.
+___ the discovery, hundreds of visitors arrived. :: Following|Once|Meanwhile :: <b>Following</b> + danh từ.
+Once the mud ___ dried, the footprint was safe. :: had|has|will have :: Once + <b>had + V3</b>.
+He looked for three years, and [[eventually]] he found the ring in his own shoe. (EVENT) :: <b>eventually</b>: cuối cùng.
+The hotel is called The Old School. ___, it was a prison. :: Previously|Eventually|Subsequently :: <b>Previously</b>: trước đó.
+The lights went out, at ___ point the baby began to laugh. :: which|that|what :: <b>at which point</b>: lúc đó.
+Find the mistake: “Following he discovered the tooth, he called a dentist.” :: he discovered|called|dentist :: following + <b>danh từ</b>: the discovery of.
+Find the mistake: “Meanwhile the water rose, they ran.” :: Meanwhile|rose|ran :: Nối hai mệnh đề: <b>While / As</b>.
+~Prior to this, the valley was under water. :: prior to this: trước đó.
+~The bones were subsequently cleaned by hand. :: subsequently trước V3.
+--- build Build your writing – The journey of an old pot (introduction and overview) | Step 2: sentences · Step 3: introduction and overview | Two sentences, one farmer, eight stages. Tell us the whole story before it begins!
+C {"kind": "flow", "title": "From a field to a museum: the journey of an old pot", "steps": [["🚶", "a farmer finds a piece of an old pot in a field"], ["📐", "archaeologists divide the field into squares"], ["⛏️", "they remove the soil, layer by layer"], ["📷", "each piece is photographed and given a number"], ["🧼", "the pieces are washed and dried in a laboratory"], ["🧩", "experts glue them together and fill the gaps"], ["📅", "they find out how old the pot is"], ["🏛️", "the pot goes on show in a museum"]]}
+Which introduction is the best one? :: The diagram illustrates the process by which a broken pot is found, repaired and put on show.|The diagram shows a pot.|I like old pots, and this is a good one. :: Nêu đủ nội dung bằng chữ của mình.
+The diagram illustrates the process [[by]] which a pot reaches a museum. :: the process <b>by which</b>.
+“goes on show” = “is [[exhibited]]” (EXHIBITION) :: be <b>exhibited</b>: được trưng bày.
+Overall, the process ___ eight stages. :: consists of|consists in of|is consisting :: <b>consist of</b>.
+It begins with a chance find and [[ends]] with a public exhibition. (end) :: Chủ ngữ số ít.
+Which fact belongs in the overview? :: The work moves from the field to the laboratory.|The pieces are washed.|The field has squares. :: Nét chính.
+While the first half takes place [[outdoors]], the second half is done inside. (OUTDOOR) :: Trạng từ: <b>outdoors</b>.
+Find the mistake: “The diagram shows how is a pot repaired.” :: is a pot|shows|diagram :: how + câu kể: how a pot <b>is repaired</b>.
+~The process can be divided into three main phases. :: be divided into.
+~Almost all of the work is done by experts. :: Bị động hiện tại đơn.
+--- cloze Step 3 | Put the introduction and the overview together · 12 gaps
+The diagram [[illustrates]] the process by [[which]] a broken pot is recovered from a field, [[repaired]] in a laboratory and finally shown in a museum.
+[[Overall]], the process [[consists]] of eight stages, beginning with a chance [[discovery]] and [[ending]] with an exhibition. It can be [[divided]] into three phases. [[While]] the first half of the work is done [[outdoors]] and needs a great [[deal]] of space, the second half takes place at a table and needs a lot of [[patience]].
+--- para Your turn: an insect in amber (introduction and overview) | 70
+C {"kind": "flow", "title": "How an insect ends up in amber", "steps": [["🌲", "a sticky liquid called resin runs down a tree"], ["🦟", "an insect lands on it and gets stuck"], ["💧", "more resin covers the insect"], ["🍂", "the tree falls and is buried in the ground"], ["⏳", "over millions of years, the resin turns into hard amber"], ["🌊", "the sea washes the amber out of the ground"], ["🏖️", "somebody finds it on the beach"], ["🔬", "it is cut and polished, and scientists examine the insect"]]}
+T Look at the diagram. Write the introduction and the overview.
+S Introduction | **The diagram illustrates the process by which** … | 30
+S Overview | **Overall,** … **stages, beginning with** … **While** … **,** … | 40
+K The title in new words
+K The number of stages, the beginning and the end
+K One contrast and no single details
+M The diagram illustrates the process by which an insect that lived millions of years ago was preserved in amber and finally reached the table of a scientist. / Overall, there are eight stages, beginning with an accident on a tree and ending in a laboratory. While the insect is trapped within a very short time, it takes millions of years until it comes to light again, and people play a role only in the last two stages.
+--- rnew The fish that nobody wanted to believe in | Sentence completion, Matching features, Yes / No / Not Given · 12 questions · 20 minutes | It had been extinct for about 66 million years. So what was it doing in a taxi?
+rub Questions 1–4: complete the sentences. Write ONE WORD ONLY from the passage for each answer. Questions 5–8: match each statement with the correct person, A–D. Questions 9–12: do the statements agree with the claims of the writer? Write YES, NO or NOT GIVEN.
+post Have you ever been sure of something that nobody believed? What did you do?
+---
+H Questions 1–4
+N The fish was lying under a pile of sharks, and its colour was a beautiful [[blue]]. :: Con cá có màu <b>blue</b>, xanh.
+N It was so big and smelly that the driver of a [[taxi]] didn’t want to take it. :: Tài xế <b>taxi</b> không muốn chở.
+N Because nobody had room for it, the fish was wrapped in newspaper and an old [[sheet]]. :: Bọc trong báo và <b>sheet</b>, khăn trải giường.
+N Today, the animals live in deep water, where they rest in [[caves]] during the day. :: Ban ngày chúng nghỉ trong <b>caves</b>, hang.
+H Questions 5–8 · Match each statement with the correct person
+N A. &nbsp;Marjorie Courtenay-Latimer
+N B. &nbsp;Captain Goosen
+N C. &nbsp;the director of the museum
+N D. &nbsp;J. L. B. Smith
+M This person said that the fish was nothing special. :: C :: Giám đốc bảo chỉ là <b>cá mú thường</b>.
+M This person made a drawing and wrote a letter. :: A :: Cô <b>vẽ hình và gửi thư</b>.
+M This person phoned the museum when there was something interesting on board. :: B :: Thuyền trưởng <b>gọi điện</b> cho bảo tàng.
+M This person was on holiday when the fish was found. :: D :: Ông Smith đang <b>nghỉ lễ</b> xa nhà.
+H Questions 9–12
+Y Courtenay-Latimer should have been more confident about her discovery from the beginning. :: NOT GIVEN :: Tác giả <b>không nhận xét</b> về điều này.
+Y It was a pity that the inside of the fish was thrown away. :: YES :: Tác giả gọi đó là <b>mất mát đáng buồn</b>.
+Y The words “living fossil” describe the animal perfectly. :: NO :: Tác giả thấy cách gọi này <b>gây hiểu lầm</b>.
+Y People who work in small museums deserve more respect. :: YES :: Không có cô ở bảo tàng nhỏ thì <b>không ai biết</b>.
+---
+[A] Three days before Christmas in 1938, the telephone rang in a small museum in East London, a port in South Africa. {{7 The caller was a fisherman, Captain Goosen, who always let the museum know when there was something unusual among his fish.}} Marjorie Courtenay-Latimer, who was thirty-one and ran the museum almost on her own, had no time. But she wanted to wish the crew a happy Christmas, so she went to the harbour.
+[B] On the deck, there was a heap of sharks. {{1 She pulled one or two of them aside, and there it lay: a fish one and a half metres long, of a beautiful pale blue, with silver spots.}} She’d never seen anything like it. Its scales were as hard as armour, and its four lower fins looked like short, fat legs.
+[C] {{2 The taxi driver refused to have the smelly thing in his car. He only gave in when she threatened to call another one.}} Back at the museum, she searched her books. She found a picture of something similar, but it must have been a mistake, because that animal had died out at the same time as the dinosaurs. {{5 The director had a quick look and told her that it was only a rock cod, a very ordinary fish.}} She didn’t believe him.
+[D] It was the middle of summer, and the fish was beginning to decompose. She tried the hospital, where they keep the dead, and a company that stored frozen food. Both of them said no. {{3 In the end, a man who stuffed animals helped her to wrap it in newspaper and in an old sheet from her mother’s bed}}, and they poured a chemical over it. {{6 Then she made a little drawing and sent it, with a letter, to J. L. B. Smith, who taught chemistry at a university and knew more about fish than anybody else in the country.}}
+[E] {{8 But Smith was away for the holidays, and the letter didn’t reach him until 3 January.}} When he saw the drawing, he later wrote, a bomb seemed to go off in his head. He sent a telegram at once and told her to keep the bones and everything inside. {{10 It was too late. The fish had been stuffed, and the soft parts had been thrown away with the rubbish. It was a sad loss, because nobody would see another one for fourteen years.}}
+[F] In February, Smith finally stood in front of it. There was no doubt. It was a coelacanth, a member of a group of fish that were thought to have been extinct for about 66 million years. It was as if somebody had met a dinosaur at the bus stop. He named it Latimeria, after the young woman who hadn’t believed her boss.
+[G] Since then, we’ve learned more. {{4 The animals live at a depth of more than 100 metres, and they spend the day in caves, side by side, doing very little.}} They can become extremely old, perhaps even a hundred. You’ll often read that they’re “living fossils”. {{11 It’s a nice phrase, but it’s misleading. The fish in the sea today aren’t the same as those in the rocks. They’ve changed, too, only not very much on the outside.}}
+[H] It’s easy to tell this as the story of a fish. I think that it’s the story of a young woman with a badly paid job and a good pair of eyes. {{12 But for people like her, who know every shell in their little collection, the blue fish would have been soup, and science would never have heard of it. We ought to remember that the next time a small museum has to close.}} And we ought to be polite to taxi drivers, who sometimes carry more than they know.
+--- rlex
+harbour | noun | a place on the coast where ships can stay safely | bến cảng | where boats are parked | The [[harbour]] smells of fish and freedom.
+heap | noun | an untidy pile of something | đống | a messy pile | There’s a [[heap]] of socks in the hall, and it’s growing.
+scale | noun | one of the thin, hard pieces on the skin of a fish | vảy cá | it covers a fish | There were fish [[scales]] in my coffee.
+armour | noun | metal clothes that soldiers wore in the past | áo giáp | a suit made of metal | The knight took off his [[armour]] and looked rather thin.
+fin | noun | a thin part of a fish that it uses for swimming | vây cá | it helps a fish to swim | We saw a [[fin]] and left the water at once.
+refuse | verb | to say that you won’t do something | từ chối | say no | The donkey [[refused]] to cross the bridge.
+threaten | verb | to say that you’ll do something unpleasant | đe dọa | say that you’ll do something bad | She [[threatened]] to sing, so we washed the dishes.
+ordinary | adjective | normal, not special | bình thường | nothing special | It looked like an [[ordinary]] egg, until it knocked.
+misleading | adjective | giving a wrong idea | gây hiểu lầm | it gives the wrong impression | The sign “Free beer” was a little [[misleading]].
+wrap | verb | to cover something with paper or cloth | gói, bọc | do this with a present | He [[wrapped]] the bicycle in three metres of paper.
+--- rtrans
+She’d never seen anything like it. :: Cô chưa từng thấy thứ gì giống như vậy.|Cô không thích thứ mình nhìn thấy.|Cô đã thấy nhiều con giống như vậy. :: anything like it: thứ gì tương tự.
+Its scales were as hard as armour. :: Vảy của nó cứng như áo giáp.|Vảy của nó cứng hơn cả đá ngầm.|Áo giáp của nó nặng như cái cân. :: scale ở đây là vảy cá.
+The taxi driver refused to have the smelly thing in his car. :: Tài xế không chịu cho cái thứ bốc mùi đó lên xe.|Tài xế từ chối vì xe ông ta bốc mùi.|Tài xế chở nó vì xe đã có mùi sẵn. :: refuse to: không chịu.
+She didn’t believe him. :: Cô không tin ông ấy.|Ông ấy không tin cô.|Cô tin lời ông ấy. :: Chủ ngữ là cô.
+Both of them said no. :: Cả hai nơi đều từ chối.|Không nơi nào từ chối cô cả.|Chỉ một trong hai nơi đồng ý giúp. :: both: cả hai.
+The letter didn’t reach him until 3 January. :: Mãi tới ngày 3 tháng 1, lá thư mới tới tay ông.|Lá thư tới tay ông trước ngày 3 tháng 1.|Ông không đọc thư cho tới hết tháng 1. :: not … until: mãi tới … mới.
+It was too late. :: Đã quá muộn.|Ông ấy tới nơi rất trễ.|Lúc đó vẫn còn kịp. :: too late: quá muộn.
+There was no doubt. :: Không còn nghi ngờ gì nữa.|Ông vẫn rất nghi ngờ con cá đó.|Ở đó không ai dám chắc chắn điều gì. :: no doubt: chắc chắn.
+It was as if somebody had met a dinosaur at the bus stop. :: Cứ như thể ai đó gặp khủng long ở trạm xe buýt.|Có người đã nhìn thấy khủng long ở trạm xe buýt.|Con khủng long đợi người ở trạm xe buýt. :: as if: cứ như thể.
+They can become extremely old, perhaps even a hundred. :: Chúng có thể sống rất thọ, có lẽ tới cả trăm tuổi.|Chúng đã sống trên trái đất một trăm năm.|Có lẽ chỉ còn một trăm con rất già. :: even a hundred: thậm chí một trăm.
+It’s a nice phrase, but it’s misleading. :: Cách nói đó hay, nhưng dễ gây hiểu lầm.|Cách nói đó vừa hay vừa mô tả rất chính xác.|Cách nói đó sai nên nghe không hay chút nào. :: misleading: gây hiểu lầm.
+It’s easy to tell this as the story of a fish. :: Rất dễ kể chuyện này như chuyện về một con cá.|Kể chuyện cho cá nghe thì rất dễ.|Chuyện về con cá này khó kể. :: tell this as: kể chuyện này như là.
+=== 3
+--- use
+With a little [[ingenuity]], you can open a bottle with a spoon. (INGENIOUS) :: <b>ingenuity</b>: sự khéo léo.
+Life on the island was ___: no water, no light, no chocolate. :: primitive|plausible|extinct :: <b>primitive</b>: thô sơ.
+It’s a common [[misconception]] that goldfish forget everything. (m…) :: <b>a common misconception</b>: quan niệm sai phổ biến.
+Don’t ___ her. She’s small, but she’s a judo teacher. :: underestimate|inhabit|coexist :: <b>underestimate</b>: đánh giá thấp.
+That’s a perfectly [[plausible]] excuse, but where’s the dog? (p…) :: <b>a plausible excuse</b>: lời giải thích hợp lý.
+Only four families ___ the whole valley. :: inhabit|coexist|live :: <b>inhabit</b> + nơi chốn, không có giới từ.
+The island has two hundred [[inhabitants]] and one policeman. (INHABIT) :: <b>inhabitant</b>: cư dân.
+Cars and bicycles have to [[coexist]] on this narrow road. (c…) :: <b>coexist</b>: cùng tồn tại.
+Many birds are facing ___ because their forests are disappearing. :: extinction|ingenuity|misconception :: <b>face extinction</b>: đứng trước nguy cơ tuyệt chủng.
+Mammoths [[died]] out about four thousand years ago. (die) :: <b>die out</b>: tuyệt chủng.
+His explanation was completely [[implausible]], so nobody believed it. (PLAUSIBLE) :: <b>implausible</b>: khó tin.
+~The danger was seriously underestimated at first. :: be seriously underestimated.
+--- gram Words that say no | un-, in-, im-, il-, ir-, dis-, mis-, -less · 12 questions | The sign said, “This irregular, illegible, incomplete sign is unimportant.” Everybody read it twice!
+R un- and in- | **un-** believable · **in-** complete | An **un**believable story with an **in**complete ending.
+R The first letter decides | **im-** + p, m · **il-** + l · **ir-** + r | **im**patient, **il**legible, **ir**regular
+R Wrong, or the opposite | **mis-** = wrongly · **dis-** = the opposite | He **mis**read the map. She **dis**agreed.
+R Without | noun + **-less** | a **tooth**less smile, a **point**less question
+His handwriting is [[illegible]], so nobody knows what to buy. (LEGIBLE) :: <b>il-</b> trước l.
+The buses run at [[irregular]] times, mostly never. (REGULAR) :: <b>ir-</b> trước r.
+Don’t be so ___. The cake needs forty minutes. :: impatient|inpatient|unpatient :: <b>im-</b> trước p.
+She [[misread]] the sign and ended up in the men’s sauna. (READ) :: <b>mis-</b>: đọc sai.
+I have to ___ with you: soup is not a drink. :: disagree|misagree|unagree :: <b>dis-</b> + agree.
+It’s [[pointless]] to argue with a cat. (POINT) :: <b>-less</b>: vô ích.
+The puzzle is ___. Somebody has eaten the last piece. :: incomplete|uncomplete|discomplete :: <b>in-</b> + complete.
+The story was so [[unbelievable]] that everybody believed it. (BELIEVE) :: <b>un-</b> … <b>-able</b>.
+Find the mistake: “It was unlogical to put the milk in the oven.” :: unlogical|put|oven :: <b>illogical</b>.
+Which one does NOT mean “without”? :: restless waiter with a hat|a toothless crocodile|a cloudless sky :: restless: bồn chồn.
+~There was a serious misunderstanding. :: misunderstanding: sự hiểu lầm.
+~It is impossible to replace this vase. :: impossible to + V.
+--- build Build your writing – The journey of an old pot (two body paragraphs) | Step 2: sentences · Step 3: two bodies | Hold up your umbrella: this way to the field, and then this way to the laboratory!
+C {"kind": "flow", "title": "From a field to a museum: the journey of an old pot", "steps": [["🚶", "a farmer finds a piece of an old pot in a field"], ["📐", "archaeologists divide the field into squares"], ["⛏️", "they remove the soil, layer by layer"], ["📷", "each piece is photographed and given a number"], ["🧼", "the pieces are washed and dried in a laboratory"], ["🧩", "experts glue them together and fill the gaps"], ["📅", "they find out how old the pot is"], ["🏛️", "the pot goes on show in a museum"]]}
+Which stages belong in Body 1? :: 1 to 4|5 to 8|only 1 :: Phần ngoài đồng.
+The process begins [[when]] a farmer finds a piece of a pot. (w…) :: The process begins <b>when</b>.
+This is followed ___ the excavation of the site. :: by|from|with :: be <b>followed by</b> + danh từ.
+The [[removal]] of the soil is slow work. (REMOVE) :: Sau The cần danh từ: đuôi <b>-al</b>.
+Once all the pieces have been [[photographed]], they are taken to a laboratory. (PHOTOGRAPH) :: have been + <b>V3</b>.
+In ___ to the first phase, the second takes place indoors. :: contrast|compare|opposite :: <b>in contrast to</b>.
+Just [[as]] the field was divided into squares, so the pieces are now put in order. :: <b>Just as</b> …, so ….
+The final stage [[involves]] the exhibition of the pot. (INVOLVE) :: Chủ ngữ số ít: <b>involves</b>.
+~The pieces are then glued together by experts. :: Bị động hiện tại đơn.
+~The soil is removed layer by layer. :: layer by layer: từng lớp một.
+--- cloze Step 3 | Put the two body paragraphs together · 12 gaps
+The process begins [[when]] a farmer comes [[across]] a piece of an old pot. The field is then divided into squares, and the soil is [[removed]] one layer at a [[time]]. Every piece that comes to [[light]] is photographed and given a number.
+[[Once]] the work outdoors has been completed, the second phase [[begins]]. In [[contrast]] to the excavation, it takes place in a laboratory. The pieces are [[washed]], dried and glued together, and any gaps are [[filled]]. This is [[followed]] by tests which show how old the pot is. The final [[stage]] is its exhibition in a museum.
+--- para Your turn: an insect in amber (two body paragraphs) | 110
+C {"kind": "flow", "title": "How an insect ends up in amber", "steps": [["🌲", "a sticky liquid called resin runs down a tree"], ["🦟", "an insect lands on it and gets stuck"], ["💧", "more resin covers the insect"], ["🍂", "the tree falls and is buried in the ground"], ["⏳", "over millions of years, the resin turns into hard amber"], ["🌊", "the sea washes the amber out of the ground"], ["🏖️", "somebody finds it on the beach"], ["🔬", "it is cut and polished, and scientists examine the insect"]]}
+T Write the two body paragraphs about the diagram. Signal the phases, and compare them.
+S Body 1: stages 1–3 | **The process begins when** … **This is followed by** … | 45
+S Body 2: stages 4–8 | **Once** … **In contrast to** … **Eventually,** … | 65
+K One topic sentence for each paragraph
+K Four or five signposts
+K Two comparisons
+M The process begins when resin, a sticky liquid, runs down the trunk of a tree. An insect lands on it and is unable to free itself. This is followed by more resin, which covers its whole body and protects it from the air. / Once the tree has fallen and has been buried in the ground, the next phase begins. In contrast to the sudden accident on the tree, it takes millions of years. During this time, the resin turns into amber. Eventually, just as the earth once hid it, so the sea uncovers it again. The amber is washed onto a beach, where somebody finds it. In the final stage, it is cut and polished, so that scientists can examine the insect through the clear stone.
+--- lex
+hump | noun | a round part on the back | cái bướu, lưng gù | a camel has one or two | The camel keeps its lunch in its [[hump]].
+spine | noun | the row of bones down the middle of your back | cột sống | the bones in your back | A cold shower sends a shiver down my [[spine]].
+shoulder | noun | the part of the body between the neck and the arm | vai | the top of your arm | There was a parrot on his [[shoulder]] and crumbs on his hat.
+relative | noun | a member of your family | họ hàng | your aunt, for example | Our [[relatives]] are coming for a day. They’ve brought beds.
+furniture | noun | things such as tables, chairs and beds | đồ nội thất | tables and chairs | The [[furniture]] was so small that it must have been for dolls.
+match | noun | something that is exactly the same | sự trùng khớp | exactly the same | These socks are a perfect [[match]], apart from the colour.
+monster | noun | a large, ugly and frightening creature | quái vật | a frightening creature | The [[monster]] under my bed snores louder than I do.
+plenty | pronoun | as much as you need or more | nhiều, dư dả | more than enough | Two spoons are [[plenty]], thank you. I said spoons, not buckets.
+source | noun | a book or a person that gives information | nguồn tài liệu | where your information comes from | My main [[source]] of news is the lady on the second floor.
+otherwise | adverb | if not | nếu không thì | if this doesn’t happen | Hold the ladder, [[otherwise]] I’ll visit you.
+--- lmiss
+Question 1 – “Why did they choose this topic?” Which word tells you that a reason is coming? :: because|although|unless :: Câu hỏi why: nghe <b>lý do</b>.
+Question 2 – Option C is “hardly any chance of success”. Which words could mean the same? :: one in a million|nine out of ten|quite likely :: Một phần triệu: hầu như không có.
+Question 3 – “When was the skeleton first seen?” Ella may first tell you ___. :: what she had imagined|what she had for lunch|what it cost :: Cô ấy nói điều tưởng tượng trước.
+Question 4 – “bent to one side” could also be ___. :: curved like a letter|broken in two|as straight as a tree :: curved: cong.
+Question 5 – Three people with jobs and countries. What should you listen for? :: the job and the country together|only the city|the age :: Đối chiếu cả nghề và nơi ở.
+Question 6 – Option A is “It needs a better picture.” The professor might say, “___” :: I can’t see anything.|It’s too long.|Who wrote this? :: Hình không rõ.
+Question 9 – “It may not be true.” Which words show this? :: “People used to say that …”|“The test shows that …”|“I measured it.” :: Lời đồn, chưa chắc đúng.
+Questions 6–10 – The five parts of the project come ___. :: in the same order as in the recording|in any order|only at the end :: Câu hỏi theo thứ tự băng.
+--- lseg
+2 :: Why did they almost choose the Roman baths? :: They’re very near.|They’re very old.|The professor wanted it. :: because they’re just round the corner.
+5 :: What happened to the church? :: It was pulled down.|It became a museum.|It was moved to London. :: Later, the church was pulled down.
+9 :: When did they know who it was? :: after they’d uncovered the whole skeleton|as soon as they saw a bone|before they started :: Not until they’d uncovered the rest of him.
+11 :: What might people not have noticed? :: that one shoulder was higher|that he was the king|that he was cold :: Under his clothes, you might not have noticed it.
+14 :: What was the relative surprised about? :: that there was a king in his family|that he had to move to Leicester|that his furniture was old :: He’d had no idea that there was a king in the family.
+21 :: How long should the part about Shakespeare be? :: a page and a half|six pages|half a page :: One and a half would be plenty.
+30 :: What does Ella say about the king’s feet? :: They’re gone, probably because of builders.|They were very big.|They’re in the river. :: His feet are missing. But that was probably some builders.
+36 :: What happens if they don’t write the list? :: They won’t get a mark.|They’ll have to start again.|They’ll lose their books. :: Otherwise, I can’t give you a mark.
+--- ldic
+Oliver :: It’s the element of [[surprise]].
+Ella :: They started in the morning, and just after [[lunch]], they saw a bone.
+Oliver :: One [[shoulder]] must have been higher than the other.
+Ella :: So somebody had to find a living [[relative]], after five hundred years.
+Ella :: He was making [[furniture]] in London.
+Professor :: Couldn’t you find a photo from the [[air]]?
+Oliver :: He wrote a play about the king, and he made him look like a [[monster]].
+Professor :: And by the way, where have you [[parked]]?
+=== 4
+--- use
+A ship or a large boat is also called a [[vessel]]. (v…) :: <b>vessel</b>: tàu thuyền.
+The plane was carrying a ___ of fresh flowers. :: cargo|salvage|corrosion :: <b>a cargo of</b>: một chuyến hàng.
+Firefighters [[salvaged]] the old piano from the burning school. (salvage) :: <b>salvage</b>: cứu lấy.
+My shoes are completely ___. I’ve been walking in the river. :: waterlogged|tentative|conclusive :: <b>waterlogged</b>: sũng nước.
+Salt [[corrodes]] the bottom of cars in winter. (c…) :: <b>corrode</b>: ăn mòn.
+She took a few ___ steps on the ice and sat down. :: tentative|conclusive|invaluable :: <b>tentative steps</b>: những bước dè dặt.
+We’ve reached a tentative [[agreement]]: no singing before seven. (AGREE) :: <b>a tentative agreement</b>: thỏa thuận tạm thời.
+The video is ___ proof that the dog can open the fridge. :: conclusive|inconclusive|tentative :: <b>conclusive proof</b>: bằng chứng xác đáng.
+The first tests were [[inconclusive]]. (CONCLUDE) :: <b>inconclusive</b>: chưa kết luận được.
+This old map has proved ___ to the researchers. :: invaluable|worthless of|waterlogged :: <b>prove invaluable</b>: tỏ ra vô giá.
+The secret recipe came to [[light]] after ninety years. (l…) :: <b>come to light</b>: được phát hiện.
+~The evidence is still far from conclusive. :: far from conclusive.
+--- gram Results with -ing | leaving, causing, having been … · 12 questions | He sneezed, blowing out all the candles, waking the baby and ending the party!
+R The result | sentence, **V-ing** … (= and this …) | The dam broke, **flooding** the valley.
+R First this, then that | **Having** + V3, subject … | **Having lost** its roof, the house fell apart.
+R Passive | **V3** … , subject … | **Buried** in sand, the boat was safe.
+R Check the subject | Both parts need the **same subject** | **Walking** home, **I** found a ring. (Not: a ring was found.)
+The river burst its banks, [[flooding]] the whole village. (FLOOD) :: Kết quả: , + <b>V-ing</b>.
+The roof fell in, ___ a large hole. :: leaving|leaves|left with :: , <b>leaving</b>.
+___ by snow, the car looked like a cake. :: Covered|Covering|Having covered :: Nghĩa bị động: <b>V3</b>.
+Having [[eaten]] the whole pizza, he asked for the menu. (EAT) :: Having + <b>V3</b>.
+The path is narrow, ___ it difficult to pass. :: making|makes|made :: , <b>making it</b> + tính từ.
+Having [[been]] repaired twice, the chair was stronger than ever. :: Having <b>been</b> + V3.
+The factory closed, resulting [[in]] the loss of 200 jobs. :: <b>result in</b> + kết quả.
+Which sentence is correct? :: Looking out of the window, she saw a fox.|Looking out of the window, a fox was there.|Looked out of the window, she saw a fox. :: Chủ ngữ là người nhìn.
+Find the mistake: “Having finish the report, he went to bed.” :: finish|report|went :: Having + <b>finished</b>.
+Find the mistake: “Burying under the sand, the houses were forgotten.” :: Burying|sand|forgotten :: <b>Buried</b>.
+~The ice melted, causing serious floods. :: , causing + danh từ.
+~Protected by clay, the wood remained intact. :: V3 đầu câu.
+--- build Build your writing – The journey of an old pot (results and the whole report) | Step 2: sentences · Step 3: the links of a whole report | Eight stages are lying on the table like eight broken pieces. Where’s the glue?
+C {"kind": "flow", "title": "From a field to a museum: the journey of an old pot", "steps": [["🚶", "a farmer finds a piece of an old pot in a field"], ["📐", "archaeologists divide the field into squares"], ["⛏️", "they remove the soil, layer by layer"], ["📷", "each piece is photographed and given a number"], ["🧼", "the pieces are washed and dried in a laboratory"], ["🧩", "experts glue them together and fill the gaps"], ["📅", "they find out how old the pot is"], ["🏛️", "the pot goes on show in a museum"]]}
+The soil is removed layer by layer, [[exposing]] more and more pieces. (EXPOSE) :: Kết quả: , + <b>V-ing</b>.
+Each piece gets a number, ___ it easier to put the pot together later. :: making|makes|made by :: , <b>making it easier</b>.
+___ and dried, the pieces are ready for the glue. :: Washed|Washing|Having wash :: Nghĩa bị động: <b>V3</b>.
+Once the gaps have been [[filled]], the pot is nearly complete. (FILL) :: have been + <b>V3</b>.
+“It’s a very boring job.” What do you do with this sentence? :: Cross it out.|Add “extremely”.|Put it in the overview. :: Task 1 không nêu ý kiến.
+Which stage is missing? “The pieces are photographed, glued together and dated.” :: They’re washed and dried.|They’re sold.|They’re broken. :: Thiếu giai đoạn 5.
+Find the mistake: “Having been washed, experts glue the pieces.” :: Having been washed|experts|glue :: Chuyên gia không được rửa: sai chủ ngữ.
+Overall, far more work is done after the excavation [[than]] most people expect. :: more … <b>than</b>.
+~The pot is finally exhibited in a museum. :: Bị động hiện tại đơn.
+~Having been dated, the pot goes on show. :: Having been + V3.
+--- cloze Step 3 | Put the links of a whole report together · 12 gaps
+The diagram illustrates [[how]] a broken pot makes its [[way]] from a field to a museum. [[Overall]], there are eight stages in three phases, [[half]] of which take place outdoors.
+The process [[begins]] when a farmer finds a piece of a pot. The soil is then removed, [[exposing]] more pieces, [[each]] of which is photographed.
+[[Having]] been washed and dried, the pieces are glued together. [[In]] contrast to the work in the field, this needs hardly [[any]] space. It is only [[after]] the pot has been dated [[that]] the public can finally see it.
+--- para Your turn: an insect in amber (the whole report) | 160
+C {"kind": "flow", "title": "How an insect ends up in amber", "steps": [["🌲", "a sticky liquid called resin runs down a tree"], ["🦟", "an insect lands on it and gets stuck"], ["💧", "more resin covers the insect"], ["🍂", "the tree falls and is buried in the ground"], ["⏳", "over millions of years, the resin turns into hard amber"], ["🌊", "the sea washes the amber out of the ground"], ["🏖️", "somebody finds it on the beach"], ["🔬", "it is cut and polished, and scientists examine the insect"]]}
+T Write the whole report. Use your sentences from Day 1 to Day 3, and add two or three results with -ing.
+S Introduction | **The diagram illustrates the process by which** … | 25
+S Overview | **Overall,** … **While** … **,** … | 35
+S Body 1 | **The process begins when** … **, covering** … | 45
+S Body 2 | **Once** … **, turning** … **Eventually,** … | 55
+K All eight stages
+K One contrast in the overview
+K Two or three results with -ing
+K At least 160 words and no opinion
+M The diagram illustrates the process by which an insect is preserved in amber and eventually reaches a laboratory. / Overall, there are eight stages, which fall into three phases: an accident on a tree, a long period underground and the discovery. While the insect is trapped in a very short time, the rest of the process takes millions of years. / The process begins when sticky resin runs down the trunk of a tree. An insect lands on it and gets stuck. More resin then flows over the animal, covering its whole body and keeping the air out. / Once the tree has fallen, it is buried in the ground. Over millions of years, the resin gradually hardens, turning into amber. Eventually, the sea washes the amber out of the ground, carrying it to a beach, where it is found by chance. In contrast to the earlier stages, which are entirely natural, the last one is done by people. Having been cut and polished, the amber is as clear as glass, so that scientists can examine the insect inside.
+--- lex
+branch | noun | a part of a tree that grows out from the middle | cành cây | a tree’s arm | The bird sat on the [[branch]] and complained about the weather.
+disgusting | adjective | extremely unpleasant | kinh tởm | really horrible | The soup looked [[disgusting]], but it tasted even worse.
+cough | verb | to push air out of your throat with a sudden noise | ho | you do it when you have a cold | He [[coughed]] so loudly that the pianist stopped.
+mosquito | noun | a small flying insect that bites people | con muỗi | it bites you at night | There’s one [[mosquito]] in the room, and it’s got my address.
+flame | noun | the hot, bright part of a fire | ngọn lửa | the bright part of a fire | The [[flame]] went out, and so did the romance.
+loaf | noun | bread that has been baked in one piece | ổ bánh mì | bread before you cut it | He carried a [[loaf]] under his arm like a newspaper.
+wool | noun | the soft hair of sheep | len | a sheep’s hair | This jumper is made of [[wool]], and the sheep wants it back.
+flute | noun | a musical instrument like a thin pipe | cây sáo | you blow into it | She plays the [[flute]], and the neighbours play football.
+get rid of | phrase | to make yourself free of something you don’t want | loại bỏ | throw away | I can’t [[get rid of]] this song in my head.
+post | noun | a strong piece of wood that stands in the ground | cây cột | it stands in the ground | The goat was tied to a [[post]], and now the post is gone, too.
+--- lmiss
+Gap 1 – “Shape of the house: ___” Which kind of word do you need? :: an adjective|a verb|a number :: Hình dạng: <b>tính từ</b>.
+Gap 2 – “Walls made of wood, mud and ___” The missing word is ___. :: a material|a very bright colour|the name of a person :: Một loại <b>vật liệu</b>.
+Gap 3 – The speaker may first mention what “most people” believe. Is that the answer? :: No, she’ll correct it.|Yes, most people are right.|Yes, if she repeats it twice. :: Cô ấy sẽ đính chính.
+Gap 4 – “The smoke keeps ___ away.” You should expect ___. :: small animals|pieces of furniture|a date in history :: Khói đuổi con vật nhỏ.
+Gap 5 – “Hardest job of the day” – she’ll probably mention ___ before she gives the answer. :: other jobs that were easier|her favourite song|her address :: Nói việc dễ hơn trước.
+Gap 6 – “Soup with beans and ___” The word is probably ___. :: a vegetable in the plural|a drink|an adverb :: Một loại rau củ, số nhiều.
+Gap 9 – “Thing she missed most” – she says “My bed? No.” What do you do? :: keep listening|write “bed” at once|write “no” and go on :: Đợi câu trả lời thật.
+Gap 10 – “Misconception: that life was ___” You need ___. :: an adjective about a feeling|a noun in the plural form|the name of a place in Britain :: Sau was cần <b>tính từ</b>.
+--- lseg
+2 :: Why did Zoe keep looking for a corner? :: She was used to normal rooms.|She’d lost something there.|She wanted to sleep there. :: We’re used to rooms with corners.
+3 :: How did Zoe feel about the mud at the end of the day? :: proud of her work|angry with the others|still disgusted :: By the evening, I was proud of my wall.
+4 :: Where does the smoke go? :: slowly through the roof|through a hole|out of the door only :: the smoke simply finds its way out through the roof.
+6 :: Why is carrying water not so bad? :: You can talk while you do it.|The river is next to the house.|Somebody else does it. :: You can do that and talk.
+7 :: Why weren’t there any potatoes? :: Europe didn’t have them yet.|Nobody liked them.|The harvest was bad. :: potatoes didn’t come to Europe until much later.
+8 :: What was the problem with the wet coat? :: its weight|its smell|its colour :: It’s heavy, so heavy that I had to sit down.
+9 :: What was the flute made of? :: a bone|a branch|a pot :: made a little flute out of a bone.
+11 :: When did Zoe feel lonely? :: when she was back at home|on the first evening|when it rained :: on the day I came home and closed my own front door.
+--- ldic
+Zoe :: You do that with your bare [[hands]].
+Zoe :: I’ve never [[slept]] so well in summer.
+Zoe :: There was [[meat]] only once, on the last day.
+Zoe :: Nobody wanted to sit next to us on the [[train]] home.
+Zoe :: Our clothes were made of [[wool]].
+Zoe :: I’d been [[afraid]] of the evenings.
+Zoe :: By the third night, we had music until [[midnight]].
+Zoe :: I’ll take your questions now, and there’s some [[bread]] at the back.
+=== 5
+--- gram The report grammar of Unit 31 | Hypotheses, time words, results with -ing · 14 questions | Fourteen little bones. Put them together, and you’ll get a whole dinosaur!
+R Hypotheses | **If it hadn’t been for** / **But for** + noun, … **would have** V3 | **But for** the rain, we would have missed the cave.
+R Time | **prior to** · **subsequently** · **in the meantime** · **eventually** | It was **subsequently** moved to a museum.
+R Results | sentence, **V-ing** · **Having** + V3 · **V3** | The cliff fell, **exposing** a skeleton.
+R Negatives | **im-** plausible · **in-** conclusive · **mis-** understand · **-less** | an **im**plausible story
+If it hadn’t [[been]] for the map, we would have got lost. :: If it hadn’t <b>been</b> for.
+___ for the cold, the mammoth would have decomposed. :: But|If|Without :: <b>But for</b> + danh từ.
+Prior to [[moving]] to the coast, they had never seen a boat. (move) :: prior to + <b>V-ing</b>.
+The cave was found in 1940 and [[subsequently]] opened to the public. (SUBSEQUENT) :: <b>subsequently</b>: sau đó.
+The volcano erupted, ___ the town with ash. :: covering|covers|covered by :: , <b>covering</b>.
+Having [[sunk]] in a storm, the ship was forgotten. (SINK) :: Having + <b>V3</b>: sunk.
+___ in 1900, the object is still a mystery today. :: Discovered|Discovering|Having discovered :: Nghĩa bị động: <b>V3</b>.
+It was not [[until]] 1959 that somebody understood it. :: It was not <b>until</b> … that.
+Just as the sea hid the ship, ___ it protected the metal. :: so|then|as :: just as …, <b>so</b> ….
+The results were [[inconclusive]], so the test was repeated. (CONCLUSIVE) :: <b>in-</b> + conclusive.
+Find the mistake: “Cleaning the metal, a wheel was found.” :: Cleaning the metal|was|wheel :: Bánh xe không lau chùi: sai chủ ngữ.
+Find the mistake: “If he would have looked, he would have seen it.” :: would have looked|have seen|it :: Sau if: <b>had looked</b>.
+~Otherwise, the secret would never have been discovered. :: would have been + V3.
+~In the meantime, the coins were kept in a safe. :: in the meantime.
+--- build Build your writing – How a cave is formed | Step 2: sentences · Step 3: a very short report | It starts with one drop of rain, and it ends with a stone forest under the ground. Bring a lamp!
+C {"kind": "flow", "title": "How a cave is formed", "steps": [["🌧️", "rain falls and takes in carbon dioxide from the air and the soil"], ["💧", "the water runs into small cracks in the rock"], ["🧪", "it slowly dissolves the rock"], ["🕳️", "the cracks grow into wide tunnels full of water"], ["⬇️", "the water level sinks, and air fills the tunnels"], ["💦", "water drips from the ceiling and leaves minerals behind"], ["🗿", "stone columns grow down from the ceiling and up from the floor"]]}
+How many stages are there? :: seven|eight|three :: Bảy giai đoạn.
+Which sentence is the best overview? :: It is an entirely natural process in which water first removes rock and later builds it up again.|First it rains, and then the water goes down.|Caves are cold and dark. :: Nét chính và tương phản.
+Rain takes in carbon dioxide before it [[runs]] into the cracks. (run) :: Chủ ngữ it: thêm <b>-s</b>.
+The water slowly dissolves the rock, [[turning]] small cracks into wide tunnels. (TURN) :: , + <b>V-ing</b>.
+The water level sinks, ___ air to fill the tunnels. :: allowing|letting|making :: <b>allow</b> sth <b>to</b> do.
+Water drips from the ceiling, leaving minerals ___. :: behind|back of|away to :: <b>leave behind</b>: để lại.
+In the first half, rock is removed. In the second half, the [[reverse]] happens. (r…) :: <b>the reverse happens</b>: điều ngược lại.
+Find the mistake: “Stone columns are grown down from the ceiling.” :: are grown|down|from :: Chủ động: columns <b>grow</b>.
+~Once the tunnels are empty, a new phase begins. :: Once + mệnh đề.
+~The whole process takes place under the ground. :: take place: diễn ra, không bị động.
+--- cloze Step 3 | Put the short report together · 12 gaps
+The diagram illustrates the natural process by [[which]] a cave is formed. [[Overall]], there are seven stages. Water first [[destroys]] rock and then, much later, builds it up again.
+The process begins [[when]] rain takes in carbon dioxide and [[runs]] into cracks in the ground. It slowly dissolves the rock, [[creating]] wide tunnels. [[Eventually]], the water level sinks, and the tunnels fill [[with]] air.
+In the [[final]] stages, the [[reverse]] happens. Water drips from the ceiling, [[leaving]] minerals behind, and stone columns grow up from the floor as well as [[down]] from the ceiling.
+--- rnew The shoebox from the bottom of the sea | Matching information, True / False / Not Given, Short answers · 12 questions · 20 minutes | It looked like a piece of old bread. Then it dried, it split, and there was a wheel inside. How can a machine be older than machines?
+rub Questions 1–4: the passage has eight paragraphs, A–H. Which paragraph contains the following information? Questions 5–9: TRUE, FALSE or NOT GIVEN? Questions 10–12: answer the questions. Choose ONE WORD ONLY from the passage for each answer.
+post Which object from your home would puzzle scientists in two thousand years? What would they think that it was?
+---
+H Questions 1–4 · Write the correct letter, A–H
+M a theory about why no other machines of this kind have been found :: G :: Đồng bị <b>nấu chảy</b> để dùng lại.
+M the reason why some people thought that the object was a mistake :: C :: Nó quá <b>phức tạp</b> so với thời đó.
+M the accident that led sailors to the island :: A :: Họ phải <b>tránh bão</b>.
+M how the machine was used by somebody who turned a handle :: E :: Quay <b>tay cầm</b> để xem bầu trời.
+H Questions 5–9
+T The divers were looking for the ship when they found it. :: FALSE :: Họ là thợ <b>lặn tìm bọt biển</b>.
+T The statues were more interesting to people at first than the piece of metal. :: TRUE :: Cục kim loại <b>nằm trong thùng</b>, ai cũng nhìn tượng.
+T Price was the first person to dive to the ship after 1901. :: NOT GIVEN :: Bài <b>không nói</b> Price có lặn hay không.
+T The machine could tell its owner when an eclipse was possible. :: TRUE :: Nó báo trước <b>nhật thực, nguyệt thực</b>.
+T All the parts of the machine have been found. :: FALSE :: Mới có <b>chưa tới một nửa</b>.
+H Questions 10–12
+P What did the metal look like when it was brought up? old [[bread]] :: Trông như bánh mì cũ: <b>bread</b>.
+P What kind of pictures allowed researchers to look inside the object? [[X-ray|X-rays|Xray]] pictures :: Ảnh chụp <b>X-ray</b>, tia X.
+P What does the writer say that the machine should teach us to be? [[modest]] :: Nên <b>modest</b>, khiêm tốn.
+---
+[A] {{3 In the spring of 1900, a storm forced a Greek boat to look for shelter near the small island of Antikythera.}} {{5 The men on board were divers who made their living by collecting sponges.}} While they were waiting for better weather, they thought that they might as well have a look at the sea floor. The first diver came up again after a few minutes, pale and shaking. There were dead people down there, he said, and horses.
+[B] They were statues, made of bronze and marble, and they belonged to a Roman ship that had gone down about sixty years before the birth of Christ. It was the richest shipwreck that anybody had ever seen. {{6 The statues were carried to a museum in Athens, where everybody admired them. Nobody took much notice of a green lump of metal in a wooden box.}} {{10 It was about as big as a shoebox, and it looked like a piece of old bread.}}
+[C] Then it dried, and it split. In May 1902, somebody noticed a small wheel inside, with neat little teeth, like the wheel of a clock. That was impossible. Clocks with wheels like that didn’t appear until more than a thousand years later. {{2 It was far too complicated for its time, some experts said, and so it must have fallen into the sea by accident, from a much later ship.}} The box was put away again.
+[D] It took fifty years before a British scientist, Derek de Solla Price, began to ask the right questions. {{11 In the 1970s, he had X-ray pictures taken of the lump, and they showed about thirty wheels in several layers, as thin as coins.}} Later, a machine as heavy as a small lorry was brought to Athens to look even deeper. It made letters visible that nobody had read for two thousand years. They were part of the instructions.
+[E] So what was it? {{4 Imagine a wooden box with a handle on the side. You turn the handle, and the hands on the front begin to move. They show you where the sun and the moon will be on any day that you choose.}} {{8 On the back, two long spirals tell you in which month you should expect the sun or the moon to go dark.}} There was even a small dial for the sports calendar, so that nobody would miss the Olympic Games. It was the universe in a box, more than two thousand years ago.
+[F] Nobody knows who made it, or for whom. We can only speculate. It may have been used by a teacher, or it may have been the favourite toy of somebody who was very rich. {{9 Less than half of it has survived, in 82 pieces, and researchers still disagree about what the missing part looked like.}} Several teams have built working copies, and no two of them are the same.
+[G] The strangest question is a different one. Nobody begins with a masterpiece. There must have been earlier models, simpler ones, and a workshop where people learned how to do it. So where are they all? {{1 The most plausible answer is a sad one. Bronze was expensive. When a machine no longer worked, it was melted down, and the metal was turned into coins or pots.}} This one has survived only because its ship sank.
+[H] We like to think of history as a staircase, with ourselves on the top step. The box from Antikythera tells another story. People knew something wonderful, and then they forgot it, and it took more than a thousand years to find it again. {{12 It ought to make us a little more modest.}} And it makes me wonder what else is lying at the bottom of the sea, next to a horse without a head, waiting for a storm.
+--- rlex
+shelter | noun | a place that protects you from bad weather or danger | chỗ trú | a place to hide from the rain | We found [[shelter]] under a very small tree with four cows.
+diver | noun | a person who works or swims under water | thợ lặn | somebody who works under water | The [[diver]] came up with a shoe and a surprised octopus.
+sponge | noun | something soft that you use for washing | bọt biển | you wash yourself with it | Don’t eat that. It’s a [[sponge]], and not a cake.
+lump | noun | a piece of something without a special shape | cục, tảng | a shapeless piece | There was a [[lump]] in the sauce. It was a button.
+take notice of | phrase | to pay attention to something | chú ý tới | look at and think about | Nobody [[took notice of]] the man in the banana costume.
+handle | noun | the part that you hold or turn with your hand | tay cầm, tay quay | you hold it | The [[handle]] came off, and now we live in the kitchen.
+visible | adjective | able to be seen | nhìn thấy được | you can see it | The castle is [[visible]] from the moon, says my uncle. It isn’t.
+instructions | noun | words that tell you how to do something | hướng dẫn | they tell you how to do it | He threw away the [[instructions]] and built a bed with five legs.
+masterpiece | noun | an extremely good piece of work | kiệt tác | the best work of an artist | My pancake is a [[masterpiece]]. Look, it’s got ears!
+melt | verb | to become liquid because of heat | tan chảy, nấu chảy | turn from ice into water | My ice cream [[melted]] before he had finished his speech.
+--- rtrans
+They thought that they might as well have a look at the sea floor. :: Họ nghĩ thôi thì cứ xem thử đáy biển cũng được.|Họ nghĩ từ trên thuyền, mình nhìn đáy biển rất rõ.|Họ nghĩ không nên xuống xem đáy biển. :: might as well: thôi thì cứ.
+There were dead people down there, he said, and horses. :: Anh ta nói dưới đó có người chết và cả ngựa.|Anh ta nói người ta chết vì ngã ngựa.|Anh ta nói dưới đó không có người, chỉ có ngựa. :: Thật ra đó là tượng.
+Nobody took much notice of a green lump of metal in a wooden box. :: Chẳng ai để ý mấy tới một cục kim loại xanh trong thùng gỗ.|Không ai được phép xem cục kim loại xanh.|Ai cũng ghi chép rất kỹ về cục kim loại xanh trong thùng gỗ đó. :: take notice of: để ý tới.
+Then it dried, and it split. :: Rồi nó khô đi và nứt ra.|Rồi người ta sấy khô và cưa nó ra.|Rồi nó khô cứng lại nên không thể nứt ra được. :: split: nứt, tách ra.
+The box was put away again. :: Cái hộp lại bị cất đi.|Cái hộp lại được đem ra trưng bày.|Người ta lại bỏ thêm đồ vào hộp. :: put away: cất đi.
+They were part of the instructions. :: Chúng là một phần của bản hướng dẫn.|Chúng nằm ngoài bản hướng dẫn.|Họ đã xé một phần bản hướng dẫn. :: they: các chữ vừa đọc được.
+It was the universe in a box, more than two thousand years ago. :: Đó là cả vũ trụ trong một chiếc hộp, từ hơn hai ngàn năm trước.|Hai ngàn năm trước, người ta tin vũ trụ có hình hộp.|Chiếc hộp đã bay vào vũ trụ hai ngàn năm trước. :: Cách nói hình ảnh.
+Nobody knows who made it, or for whom. :: Không ai biết ai làm ra nó, hay làm cho ai.|Không ai biết nó được làm ở đâu và khi nào.|Người làm ra nó không quen biết ai. :: for whom: cho ai.
+Several teams have built working copies, and no two of them are the same. :: Vài nhóm đã làm bản sao chạy được, và không có hai bản nào giống nhau.|Chỉ có hai nhóm làm được bản sao, và hai bản đó giống hệt nhau.|Vài nhóm đang sao chép tài liệu làm việc. :: working: hoạt động được.
+Nobody begins with a masterpiece. :: Không ai mới bắt đầu đã làm ra kiệt tác.|Không ai muốn làm ra kiệt tác.|Ai cũng bắt đầu bằng một kiệt tác. :: begin with: bắt đầu bằng.
+This one has survived only because its ship sank. :: Cái này còn lại chỉ nhờ con tàu chở nó bị chìm.|Cái này còn lại dù con tàu không chìm.|Chỉ mình nó sống sót nên con tàu chìm. :: only because: chỉ vì.
+People knew something wonderful, and then they forgot it. :: Con người từng biết một điều tuyệt vời, rồi lại quên mất.|Con người quên đi rồi mới biết điều đó tuyệt vời.|Con người biết rằng quên đi cũng là một điều tuyệt vời. :: forget, forgot, forgotten.
